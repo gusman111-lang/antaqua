@@ -1,10 +1,10 @@
 {
- "kod": 37,
- "wersja": "25.1",
- "pl": "Przebudowa akwarium: domki można zaznaczyć, przestawić i usunąć, strzałki do przesuwania widoku, a wejście jest teraz na samej górze sklepu.",
- "en": "Tank rebuild: houses can be selected, moved and removed, arrows move the view, and the entry is now at the very top of the shop.",
- "sha256": "bf5785e863e8b5c19ed3e6cf7b9b1a10ad413be54170fde4ec03fdfc356c0c82",
- "bajty": 23687218,
+ "kod": 38,
+ "wersja": "25.2",
+ "pl": "Przebudowa pokazuje zielone i czerwone pola: od razu widać, gdzie ozdoba pasuje. Na głównym ekranie możesz też oddalić całe akwarium.",
+ "en": "Rebuild mode shows green and red tiles, so you see at once where a decoration fits. You can also zoom the whole tank out on the main screen.",
+ "sha256": "b8026a7ef117b19339c4c59ac1d35f24cb459826204ee033df67c32856f3fef8",
+ "bajty": 23695410,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/cd1b1590ade600c4486f87d39c30e0a27390cba5/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/c78a6f521243c9acb088d33828f9f20dd9d4b968/Antaqua.apk"
 }
