@@ -1,0 +1,10 @@
+{
+ "kod": 29,
+ "wersja": "24.1",
+ "pl": "Kupowanie mrówek z wyborem gatunku, kolonia do 1500 mrówek i automatyczne aktualizacje.",
+ "en": "Choose ants by species, colonies of up to 1500 ants and automatic updates.",
+ "sha256": "26f93bfeed2590e08e30141ce4c9b01347fe589360bee3955ccc9f8d10f1e399",
+ "bajty": 23347172,
+ "minSdk": 24,
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/3de8518ab8c669369707ae1163c1d5020bef20af/Antaqua.apk"
+}
