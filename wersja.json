@@ -1,10 +1,10 @@
 {
- "kod": 30,
- "wersja": "24.2",
- "pl": "Ranking testerów: wpisz nick i zobacz, kto jaki ma poziom.",
- "en": "Testers' ranking: enter a nickname and see everyone's level.",
- "sha256": "5be59c34efad39ec3351f34ca0cb1839dac83abf875125debc6c2e2c386e376f",
- "bajty": 23355364,
+ "kod": 31,
+ "wersja": "24.3",
+ "pl": "Okienka w stylu gry, język dobierany sam i tygodnie na filmiku.",
+ "en": "Game-style windows, language picked automatically and weeks in the opening film.",
+ "sha256": "c9db4302579a9885d6a137134fd0b5f222a5f3b580f9fe1f01218917fde04d65",
+ "bajty": 23359460,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/fb17a51be2173eb8723a2d8f8d24974ecb69be29/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/b6477cf97060ffdc02ee36efd0a34c692bc25bf0/Antaqua.apk"
 }
