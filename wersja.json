@@ -1,10 +1,10 @@
 {
- "kod": 39,
- "wersja": "25.3",
- "pl": "Przebudowa akwarium bez wody w tle, a na start widać akwarium na wprost, z wysokości oczu.",
- "en": "Rebuild mode without water in the background, starting with a front view of the tank at eye level.",
- "sha256": "2f5811f12c44bc30286732acdb6d68bafca7f4ffb55a64c12768ea75749f13b4",
+ "kod": 40,
+ "wersja": "25.4",
+ "pl": "Naprawione aktualizowanie na telefonach Xiaomi, Redmi i POCO.",
+ "en": "Updating fixed on Xiaomi, Redmi and POCO phones.",
+ "sha256": "fd8fe2cdb9f62adae059949ed8bcc2d1a2b63d0ea12f962c0f354fbcce97d61f",
  "bajty": 23695410,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/cccec5171feb5f9818a8b1a8226dc21a1d0bc2d4/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/e5166dfbacabb8a30042a65eab1625ce8286f568/Antaqua.apk"
 }
