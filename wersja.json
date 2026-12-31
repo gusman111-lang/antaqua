@@ -1,10 +1,10 @@
 {
- "kod": 36,
- "wersja": "25.0",
- "pl": "Przebudowa akwarium w 3D, ponad 50 nowych roślin, kamieni i ozdób, kolorowy piasek, kupowanie po kilka sztuk i dużo nowych zabaw z rybkami.",
- "en": "Rebuild your tank in 3D, over 50 new plants, stones and decorations, coloured sand, buying several at once and lots of new ways to play with the fish.",
- "sha256": "476d3b914bdf46e9fc8d87c3cb43105c3a093518119dd6cc1d1a2c7c262c725d",
- "bajty": 23662642,
+ "kod": 37,
+ "wersja": "25.1",
+ "pl": "Przebudowa akwarium: domki można zaznaczyć, przestawić i usunąć, strzałki do przesuwania widoku, a wejście jest teraz na samej górze sklepu.",
+ "en": "Tank rebuild: houses can be selected, moved and removed, arrows move the view, and the entry is now at the very top of the shop.",
+ "sha256": "bf5785e863e8b5c19ed3e6cf7b9b1a10ad413be54170fde4ec03fdfc356c0c82",
+ "bajty": 23687218,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/ccf31a48a159e88d18a9fb5a19cbd4eb27bb3f7d/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/cd1b1590ade600c4486f87d39c30e0a27390cba5/Antaqua.apk"
 }
