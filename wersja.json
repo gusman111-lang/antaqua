@@ -1,10 +1,10 @@
 {
- "kod": 31,
- "wersja": "24.3",
- "pl": "Okienka w stylu gry, język dobierany sam i tygodnie na filmiku.",
- "en": "Game-style windows, language picked automatically and weeks in the opening film.",
- "sha256": "c9db4302579a9885d6a137134fd0b5f222a5f3b580f9fe1f01218917fde04d65",
+ "kod": 32,
+ "wersja": "24.4",
+ "pl": "Gra sama wykrywa i pobiera nowe wersje.",
+ "en": "The game finds and downloads new versions by itself.",
+ "sha256": "70f86bd63c71678e52770093b6bedb3e5dc418268e476eb316d9c08e84834761",
  "bajty": 23359460,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/b6477cf97060ffdc02ee36efd0a34c692bc25bf0/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/717ddebe8380443c74c55e3b1234c8c4d70ec43f/Antaqua.apk"
 }
