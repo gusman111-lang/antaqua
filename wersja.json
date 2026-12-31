@@ -1,10 +1,10 @@
 {
- "kod": 32,
- "wersja": "24.4",
- "pl": "Gra sama wykrywa i pobiera nowe wersje.",
- "en": "The game finds and downloads new versions by itself.",
- "sha256": "70f86bd63c71678e52770093b6bedb3e5dc418268e476eb316d9c08e84834761",
+ "kod": 33,
+ "wersja": "24.5",
+ "pl": "Kosz u mrówek otwiera widok z góry, a mrówki sypią wykopaną ziemię na kupki, które trzeba wyrzucać.",
+ "en": "The ant bin opens a top view, and ants tip dug soil onto piles for you to clear.",
+ "sha256": "385eec1af20b4f146179a619432849b273967698c38f88fed32f9eefef68ad74",
  "bajty": 23359460,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/717ddebe8380443c74c55e3b1234c8c4d70ec43f/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/c2e06a64266b79aa0f2caa485da2737c76bbff82/Antaqua.apk"
 }
