@@ -1,10 +1,10 @@
 {
- "kod": 38,
- "wersja": "25.2",
- "pl": "Przebudowa pokazuje zielone i czerwone pola: od razu widać, gdzie ozdoba pasuje. Na głównym ekranie możesz też oddalić całe akwarium.",
- "en": "Rebuild mode shows green and red tiles, so you see at once where a decoration fits. You can also zoom the whole tank out on the main screen.",
- "sha256": "b8026a7ef117b19339c4c59ac1d35f24cb459826204ee033df67c32856f3fef8",
+ "kod": 39,
+ "wersja": "25.3",
+ "pl": "Przebudowa akwarium bez wody w tle, a na start widać akwarium na wprost, z wysokości oczu.",
+ "en": "Rebuild mode without water in the background, starting with a front view of the tank at eye level.",
+ "sha256": "2f5811f12c44bc30286732acdb6d68bafca7f4ffb55a64c12768ea75749f13b4",
  "bajty": 23695410,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/c78a6f521243c9acb088d33828f9f20dd9d4b968/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/cccec5171feb5f9818a8b1a8226dc21a1d0bc2d4/Antaqua.apk"
 }
