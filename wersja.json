@@ -1,10 +1,10 @@
 {
- "kod": 34,
- "wersja": "24.6",
- "pl": "Kosz u mrówek z widokiem z góry, kupki ziemi do wyrzucania i pewniejsze aktualizacje.",
- "en": "Top view for the ant bin, soil piles to clear and more reliable updates.",
- "sha256": "abc2a8eacb7ba391e5edc97971174a20a2a3a9c5d25b69c67d21971741eb18a4",
- "bajty": 23363556,
+ "kod": 35,
+ "wersja": "24.7",
+ "pl": "Do 3 kont na jednym telefonie: Ustawienia, Konta.",
+ "en": "Up to 3 accounts on one phone: Settings, Accounts.",
+ "sha256": "5343ad8fcb7c9de96f2ede0bd43fdda9ba8ba51fbee30fb8e2aa7a6fc1733c4f",
+ "bajty": 23367652,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/7eebb81f644181e3f3841c34ade2f71312e641c9/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/2a34ab3be514b0d3a2738c8693468692c0117de9/Antaqua.apk"
 }
