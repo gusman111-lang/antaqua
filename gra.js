@@ -2423,7 +2423,7 @@ for(let i36=0,a36=$it(this.$life.$brood);i36<a36.length;i36++){let b=a36[i36];if
 let x=(m[0]+(b.$ox*m[2]));
 let y=(m[1]+(b.$oy*m[3]));
 let w=(this.wall_FF(x,y)+0.02);
-let g=J_Scene.cl_FFF((((this.$life.$now-b.$at))/((1.5*this.$life.day_()))),0,1);
+let g=J_Scene.cl_FFF((((this.$life.$now-b.$at))/((0.54*this.$life.day_()))),0,1);
 let me=((b.$stage===0)?this.$mEgg:this.$mLarva);
 let wr=((b.$stage===1)?(0.05*Math.sin(((T*2.2)+(b.$ox*40)))):0);
 this.$s.$S.f_StringF("uYoung",0);
@@ -3350,6 +3350,98 @@ this.$s.tiles_TestZ(null,false);
 this.save_();
 }
 }
+class J_Away extends A_Object{
+$real=0;
+$nowF=0;
+$nowA=0;
+$wage=0;
+$bornF=0;
+$fish=0;
+$moodF=0;
+$litter=0;
+$ants=0;
+$born=0;
+$died=0;
+$total=0;
+$rooms=0;
+$moodA=0;
+c_(){const T72=this;
+0;
+return this;}
+static ready_Colony(c){let r=0;
+let d=c.d_J(c.$last);
+for(let i=3;(i<c.$nest.$nodes.size());i++)if((c.$nest.ready_IF(i,d)))r++;
+return r;
+}
+static take_Context(x){let a=new J_Away().c_();
+a.$real=A_System.currentTimeMillis();
+a.$nowF=J_Store.now_I(0);
+a.$nowA=J_Store.now_I(3);
+a.$wage=J_Game.$st[7];
+a.$bornF=J_Game.$st[5];
+let w=J_Store.get_Context(x);
+{a.$fish=w.$fish.size();
+a.$moodF=Math.round((w.mood_()*100));
+a.$litter=w.litter_();
+}
+let c=J_Store.ants_Context(x);
+{a.$ants=c.$life.$ants.size();
+a.$born=c.$bornAll;
+a.$died=c.$diedAll;
+a.$total=c.$total;
+a.$rooms=J_Away.ready_Colony(c);
+a.$moodA=Math.round((c.mood_()*100));
+}
+return a;
+}
+save_SharedPreferences(p){const T72=this;
+p.edit().putString("away",((((((((((((((((((((((((((this.$real+"|")+this.$nowF)+"|")+this.$nowA)+"|")+this.$wage)+"|")+this.$bornF)+"|")+this.$fish)+"|")+this.$moodF)+"|")+this.$litter)+"|")+this.$ants)+"|")+this.$born)+"|")+this.$died)+"|")+this.$total)+"|")+this.$rooms)+"|")+this.$moodA)).apply();
+}
+static load_SharedPreferences(p){let s=p.getString("away",null);
+if(((s===null)))return null;
+let q=$S.split(s,"\\|");
+if(((q.length!==14)))return null;
+let a=new J_Away().c_();
+try{a.$real=A_Long.parseLong(q[0]);
+a.$nowF=A_Long.parseLong(q[1]);
+a.$nowA=A_Long.parseLong(q[2]);
+a.$wage=A_Long.parseLong(q[3]);
+a.$bornF=A_Long.parseLong(q[4]);
+a.$fish=A_Integer.parseInt(q[5]);
+a.$moodF=A_Integer.parseInt(q[6]);
+a.$litter=A_Integer.parseInt(q[7]);
+a.$ants=A_Integer.parseInt(q[8]);
+a.$born=A_Integer.parseInt(q[9]);
+a.$died=A_Integer.parseInt(q[10]);
+a.$total=A_Integer.parseInt(q[11]);
+a.$rooms=A_Integer.parseInt(q[12]);
+a.$moodA=A_Integer.parseInt(q[13]);
+}
+catch(x73){x73=$ex(x73);if(x73 instanceof A_NumberFormatException){let e=x73;{return null;
+}
+}else throw x73;}
+return a;
+}
+static news_ListJ(l,from){let o=new A_ArrayList();
+for(let i=(l.size()-1|0);((i>=0)&&(o.size()<3));i--){let n=l.get(i);
+if(((n.$t<=from)))break;
+let no=(o.contains(n.$s)||$S.contains(n.$s," dożyła"));
+for(let i74=0,a74=J_Away.$DULL;i74<a74.length;i74++){let d=a74[i74];if(($S.startsWith(n.$s,d)))no=true;
+}
+if((!no))o.add(0,n.$s);
+}
+return o;
+}
+static lack_IaFZ(w,v,ill){if((ill))return ((w===1)?"Jedna mrówka choruje":"Jedna rybka choruje");
+let k=0;
+for(let i=1;(i<5);i++)if(((v[i]<v[k])))k=i;
+return ((v[k]<0.5)?J_Away.$LACK[w][k]:null);
+}
+static word_F(m){return ((m>0.75)?"Szczęśliwe":((m>0.55)?"Zadowolone":((m>0.38)?"Takie sobie":((m>0.2)?"Smutne":"Nieszczęśliwe"))));
+}
+static color_F(m){return ((m>0.75)?(-6561443):((m>0.55)?(-2759830):((m>0.38)?(-14249):(-30101))));
+}
+}
 class J_Badge extends A_View{
 $name=null;
 $sub=null;
@@ -3362,13 +3454,13 @@ $end=null;
 $gone=false;
 $dn=0;
 $LEN=0;
-$i72(){const T72=this;
+$i75(){const T75=this;
 this.$t0=A_SystemClock.uptimeMillis();
 this.$p=new A_Paint(1);
 }
-c_ContextStringIIIRunnable(c,name,k,n,xp,end){const T72=this;
+c_ContextStringIIIRunnable(c,name,k,n,xp,end){const T75=this;
 super.$c(c);
-this.$i72();
+this.$i75();
 this.$name=name;
 this.$full=(k>=n);
 this.$prog=(k/n);
@@ -3383,7 +3475,7 @@ static cl_F(v){return Math.max(0,Math.min(1,v));
 static back_F(u){u=(J_Badge.cl_F(u)-1);
 return ((1+(((2.4*u)*u)*u))+((1.4*u)*u));
 }
-onDraw(g){const T72=this;
+onDraw(g){const T75=this;
 let t=(A_SystemClock.uptimeMillis()-this.$t0);
 let u=(t/this.$LEN);
 if(((u>=1))){if((!this.$gone)){this.$gone=true;
@@ -3476,20 +3568,20 @@ $todo=null;
 $prog=null;
 $paid=0;
 $seen=0;
-$i73(){const T73=this;
+$i76(){const T76=this;
 this.$todo=[0,1,2,3,4];
 this.$prog=new Int32Array(13);
 }
-c_I(w){const T73=this;
+c_I(w){const T76=this;
 0;
-this.$i73();
+this.$i76();
 this.$w=w;
 return this;}
-roll_Random(r){const T73=this;
+roll_Random(r){const T76=this;
 let l=new A_ArrayList();
 let old=new A_ArrayList();
 for(let i=0;(i<13);i++){let y=false;
-for(let i74=0,a74=this.$todo;i74<a74.length;i74++){let t=a74[i74];y=!!(y|(t===i));
+for(let i77=0,a77=this.$todo;i77<a77.length;i77++){let t=a77[i77];y=!!(y|(t===i));
 }
 ((y?old:l)).add(i);
 }
@@ -3502,10 +3594,10 @@ A_Arrays.fill(this.$prog,0);
 this.$paid=0;
 this.$seen=0;
 }
-done_(){const T73=this;
+done_(){const T76=this;
 return A_Integer.bitCount((this.$paid&31));
 }
-hit_IIZ(id,n,demo){const T73=this;
+hit_IIZ(id,n,demo){const T76=this;
 for(let k=0;(k<5);k++)if((((this.$todo[k]===id)&&((((this.$paid>>k)&1))===0)))){this.$prog[id]=Math.min(J_Bonus.$N[this.$w][id],(this.$prog[id]+n|0));
 if(((this.$prog[id]<J_Bonus.$N[this.$w][id]))){if(((!demo&&(J_Bonus.$N[this.$w][id]<=3))))J_Game.win_StringIII(J_Bonus.$Q[this.$w][id],this.$prog[id],J_Bonus.$N[this.$w][id],0);
 return 0;
@@ -3524,21 +3616,21 @@ return 1;
 }
 return 0;
 }
-once_IIZ(id,bit,demo){const T73=this;
+once_IIZ(id,bit,demo){const T76=this;
 let b=$lshl(1,(((Math.imul(id,7)+bit|0))%52));
 if(((($land(this.$seen,b))!==0)))return 0;
 this.$seen=$lor(this.$seen,b);
 return this.hit_IIZ(id,1,demo);
 }
-save_(){const T73=this;
+save_(){const T76=this;
 let b=new A_StringBuilder(((("X|"+this.$paid)+"|")+this.$seen));
-for(let i75=0,a75=this.$todo;i75<a75.length;i75++){let i=a75[i75];b.append("|").append(i);
+for(let i78=0,a78=this.$todo;i78<a78.length;i78++){let i=a78[i78];b.append("|").append(i);
 }
-for(let i76=0,a76=this.$prog;i76<a76.length;i76++){let i=a76[i76];b.append("|").append(i);
+for(let i79=0,a79=this.$prog;i79<a79.length;i79++){let i=a79[i79];b.append("|").append(i);
 }
 return $str(b);
 }
-load_aString(a){const T73=this;
+load_aString(a){const T76=this;
 this.$paid=A_Integer.parseInt(a[1]);
 this.$seen=A_Long.parseLong(a[2]);
 for(let i=0;(i<5);i++)this.$todo[i]=A_Integer.parseInt(a[(3+i|0)]);
@@ -3555,48 +3647,48 @@ $n=null;
 $l=null;
 $check=null;
 $stay=false;
-$i77(){const T77=this;
+$i80(){const T80=this;
 this.$n=$z(3,null);
 this.$l=$z(3,null);
 }
-c_Activity(a){const T77=this;
+c_Activity(a){const T80=this;
 0;
-this.$i77();
+this.$i80();
 this.$a=a;
 this.$d=new A_Dialog(a);
 this.$d.requestWindowFeature(1);
 return this;}
-setTitle_CharSequence(s){const T77=this;
+setTitle_CharSequence(s){const T80=this;
 this.$title=s;
 return this;
 }
-setMessage_CharSequence(s){const T77=this;
+setMessage_CharSequence(s){const T80=this;
 this.$body=s;
 return this;
 }
-setView_View(v){const T77=this;
+setView_View(v){const T80=this;
 this.$extra=v;
 return this;
 }
-check_Check(c){const T77=this;
+check_Check(c){const T80=this;
 this.$check=c;
 return this;
 }
-setCancelable_Z(b){const T77=this;
+setCancelable_Z(b){const T80=this;
 this.$stay=!b;
 return this;
 }
-setPositiveButton_CharSequenceOnClickListener(s,k){const T77=this;
+setPositiveButton_CharSequenceOnClickListener(s,k){const T80=this;
 this.$n[0]=s;
 this.$l[0]=k;
 return this;
 }
-setNeutralButton_CharSequenceOnClickListener(s,k){const T77=this;
+setNeutralButton_CharSequenceOnClickListener(s,k){const T80=this;
 this.$n[1]=s;
 this.$l[1]=k;
 return this;
 }
-setNegativeButton_CharSequenceOnClickListener(s,k){const T77=this;
+setNegativeButton_CharSequenceOnClickListener(s,k){const T80=this;
 this.$n[2]=s;
 this.$l[2]=k;
 return this;
@@ -3622,7 +3714,7 @@ g.setStroke(a.dp_F(2),(-14249));
 e.setBackground(g);
 return e;
 }
-show_(){const T77=this;
+show_(){const T80=this;
 if((this.$a.isFinishing()))return this;
 let c=new A_LinearLayout(this.$a);
 c.setOrientation(1);
@@ -3650,13 +3742,13 @@ let id=[(-1),(-3),(-2)];
 let first=true;
 for(let i=0;(i<3);i++)if(((this.$n[i]!==null))){let k=i;
 let b=this.$a.button_StringZOnClickListener("",first,new (class  extends A_Object{
-c_(){const T78=this;
+c_(){const T81=this;
 0;
 return this;}
-onClick(v){const T78=this;
-if(((((k===0)&&(T77.$check!==null))&&!T77.$check.ok_())))return;
-T77.$d.dismiss();
-if(((T77.$l[k]!==null)))T77.$l[k].onClick(T77.$d,id[k]);
+onClick(v){const T81=this;
+if(((((k===0)&&(T80.$check!==null))&&!T80.$check.ok_())))return;
+T80.$d.dismiss();
+if(((T80.$l[k]!==null)))T80.$l[k].onClick(T80.$d,id[k]);
 }
 })().c_());
 b.setText(this.$n[i]);
@@ -3687,10 +3779,10 @@ w.setSoftInputMode(16);
 }
 J_Box.$open++;
 this.$d.setOnDismissListener(new (class  extends A_Object{
-c_(){const T79=this;
+c_(){const T82=this;
 0;
 return this;}
-onDismiss(q){const T79=this;
+onDismiss(q){const T82=this;
 J_Box.$open=Math.max(0,(J_Box.$open-1|0));
 }
 })().c_());
@@ -3705,7 +3797,7 @@ return this;
 class J_Box_Check extends A_Object{
 }
 class J_Breed extends A_Object{
-c_(){const T81=this;
+c_(){const T84=this;
 0;
 return this;}
 static type_I(sp){{switch((sp)){
@@ -3740,7 +3832,7 @@ let m=0;
 let f=0;
 let my=0;
 let fy=0;
-for(let i82=0,a82=$it(w.$fish);i82<a82.length;i82++){let q=a82[i82];if(((q.$sp===sp))){if((q.$male)){my++;
+for(let i85=0,a85=$it(w.$fish);i85<a85.length;i85++){let q=a85[i85];if(((q.$sp===sp))){if((q.$male)){my++;
 if((q.adult_J(now)))m++;
 }
 else {fy++;
@@ -3760,7 +3852,7 @@ return null;
 }
 static room_(){return Math.min(J_World.cap_(),(J_Game.endless_I(0)?99:(44+J_Packs.room_()|0)));
 }
-static eggs_WorldI(w,sp){for(let i83=0,a83=$it(w.$eggs);i83<a83.length;i83++){let e=a83[i83];if(((e.$sp===sp)))return e;
+static eggs_WorldI(w,sp){for(let i86=0,a86=$it(w.$eggs);i86<a86.length;i86++){let e=a86[i86];if(((e.$sp===sp)))return e;
 }
 return null;
 }
@@ -3801,7 +3893,7 @@ $top=0;
 $bot=0;
 $rn=null;
 $cols=null;
-$i84(){const T84=this;
+$i87(){const T87=this;
 this.$p=new A_Paint(3);
 this.$fx=(-1);
 this.$cut=new A_Rect();
@@ -3809,9 +3901,9 @@ this.$bit=$arr([46,6],"F");
 this.$rn=new A_Random();
 this.$cols=new Int32Array(46);
 }
-c_ContextIBitmap(c,kind,b){const T84=this;
+c_ContextIBitmap(c,kind,b){const T87=this;
 super.$c(c);
-this.$i84();
+this.$i87();
 this.$kind=kind;
 this.$pic=b;
 this.$dn=this.getResources().getDisplayMetrics().density;
@@ -3820,13 +3912,13 @@ let i=J_Chore.$IC[kind];
 this.$cut.set(Math.imul((i%6),k),Math.imul((i/6|0),k),(Math.imul((i%6),k)+k|0),(Math.imul((i/6|0),k)+k|0));
 }
 return this;}
-wiped_F(part){const T84=this;
+wiped_F(part){const T87=this;
 }
-done_FF(x,y){const T84=this;
+done_FF(x,y){const T87=this;
 }
-tapped_(){const T84=this;
+tapped_(){const T87=this;
 }
-puff_FFFFIF(x,y,vx,vy,col,r){const T84=this;
+puff_FFFFIF(x,y,vx,vy,col,r){const T87=this;
 let q=this.$bit[(this.$bn++%this.$bit.length)];
 q[0]=x;
 q[1]=y;
@@ -3836,32 +3928,32 @@ q[4]=r;
 q[5]=1;
 this.$cols[(((this.$bn-1|0))%this.$bit.length)]=col;
 }
-add_F(v){const T84=this;
+add_F(v){const T87=this;
 if((this.$over))return;
 this.$prog=Math.min(1,(this.$prog+v));
 if(((this.$prog>=1))){this.$over=true;
 let x=this.$fx;
 let y=this.$fy;
 this.post(new (class  extends A_Object{
-c_(){const T85=this;
+c_(){const T88=this;
 0;
 return this;}
-run(){const T85=this;
-T84.done_FF(x,y);
+run(){const T88=this;
+T87.done_FF(x,y);
 }
 })().c_());
 }
 }
-taps_(){const T84=this;
+taps_(){const T87=this;
 return ((this.$kind===2)||(this.$kind===5));
 }
-cx_(){const T84=this;
+cx_(){const T87=this;
 return (this.getWidth()/2);
 }
-cy_(){const T84=this;
+cy_(){const T87=this;
 return (this.getHeight()*(((this.taps_()||(this.$kind===3))?0.46:((this.$kind===4)?0.13:0.3))));
 }
-onTouchEvent(e){const T84=this;
+onTouchEvent(e){const T87=this;
 let a=e.getActionMasked();
 let x=e.getX();
 let y=e.getY();
@@ -3903,7 +3995,7 @@ this.$ly=y;
 }
 return true;
 }
-glass_(){const T84=this;
+glass_(){const T87=this;
 if(((((this.$kind!==0)||(this.$g!==null))||(this.getWidth()===0))))return;
 this.$top=(this.getHeight()*0.1);
 this.$bot=(this.getHeight()*0.84);
@@ -3913,10 +4005,10 @@ this.$gb=A_Bitmap.createBitmap(this.$g.$w,this.$g.$h,A_Bitmap_Config.ARGB_8888);
 this.$gb.setPixels(this.$g.$px,0,this.$g.$w,0,0,this.$g.$w,this.$g.$h);
 this.$prog=Math.min(0.99,(((1-this.$g.$left))/0.95));
 }
-make_II(w,h){const T84=this;
+make_II(w,h){const T87=this;
 return new J_Grime().c_IIJF(w,h,A_SystemClock.uptimeMillis(),0.5);
 }
-onDraw(c){const T84=this;
+onDraw(c){const T87=this;
 this.glass_();
 let t=A_SystemClock.uptimeMillis();
 let dt=((this.$last===0)?0:Math.min(0.05,(((t-this.$last))/1000)));
@@ -4004,7 +4096,7 @@ if((!this.$over))this.postInvalidateOnAnimation();
 }
 }
 class J_Club extends A_Object{
-c_(){const T86=this;
+c_(){const T89=this;
 0;
 return this;}
 static val_I(m){let v=J_Game.$st[J_Club.$MS[m]];
@@ -4060,7 +4152,7 @@ J_Game.$msgs.add("Wszystkie wyzwania tygodnia! Dostajesz 60 monet.");
 }
 }
 static join_aJ(a){let b=new A_StringBuilder();
-for(let i87=0,a87=a;i87<a87.length;i87++){let v=a87[i87];b.append(((b.length()>0)?",":"")).append(v);
+for(let i90=0,a90=a;i90<a90.length;i90++){let v=a90[i90];b.append(((b.length()>0)?",":"")).append(v);
 }
 return $str(b);
 }
@@ -4097,15 +4189,15 @@ $cut=null;
 $stay=false;
 $hx=0;
 $hy=0;
-$i88(){const T88=this;
+$i91(){const T91=this;
 this.$t0=A_SystemClock.uptimeMillis();
 this.$p=new A_Paint(3);
 this.$cut=new A_Rect();
 this.$hx=(-1);
 }
-c_ContextIStringBitmap(c,kind,txt,b){const T88=this;
+c_ContextIStringBitmap(c,kind,txt,b){const T91=this;
 super.$c(c);
-this.$i88();
+this.$i91();
 this.$kind=kind;
 this.$txt=J_L.t_String(txt);
 this.$pic=b;
@@ -4114,28 +4206,28 @@ if(((b!==null))){let k=(b.getWidth()/6|0);
 this.$cut.set(Math.imul(4,k),0,Math.imul(5,k),k);
 }
 return this;}
-spots_(){const T88=this;
+spots_(){const T91=this;
 return null;
 }
-onTouchEvent(e){const T88=this;
+onTouchEvent(e){const T91=this;
 return false;
 }
-ring_CanvasFFFI(g,x,y,q,A){const T88=this;
+ring_CanvasFFFI(g,x,y,q,A){const T91=this;
 this.$p.setStyle(A_Paint_Style.STROKE);
 this.$p.setStrokeWidth((4*this.$dn));
 this.$p.setColor((-14249));
 this.$p.setAlpha($i(((A*((1-q))))));
 g.drawCircle(x,y,(((10+(34*q)))*this.$dn),this.$p);
 }
-onDraw(g){const T88=this;
+onDraw(g){const T91=this;
 let t=(A_SystemClock.uptimeMillis()-this.$t0);
 if((((t>3400)&&!this.$stay))){let q=this.getParent();
 if(((q instanceof A_ViewGroup)))this.post(new (class  extends A_Object{
-c_(){const T89=this;
+c_(){const T92=this;
 0;
 return this;}
-run(){const T89=this;
-(q).removeView(T88);
+run(){const T92=this;
+(q).removeView(T91);
 }
 })().c_());
 return;
@@ -4277,8 +4369,10 @@ $starve=0;
 $born=0;
 $died=0;
 $hungryDead=0;
+$bornAll=0;
+$diedAll=0;
 $lifeDay=0;
-$i90(){const T90=this;
+$i93(){const T93=this;
 this.$every=30;
 this.$cycle=30;
 this.$drops=5;
@@ -4305,23 +4399,23 @@ this.$qDay=(-1);
 this.$care=0.5;
 this.$away=new Int32Array(5);
 }
-c_(){const T90=this;
+c_(){const T93=this;
 0;
-this.$i90();
+this.$i93();
 return this;}
 static hv_I(t){return (((t>=15)&&(t<=22))||(t>=31));
 }
-evNow_JI(now,d){const T90=this;
+evNow_JI(now,d){const T93=this;
 return ((now<this.$forceTo)?this.$force:(J_Weather.wet_()?1:(J_Weather.snow_()?6:((J_Weather.active_()&&(J_Colony.ev_I(d)===1))?0:J_Colony.ev_I(d)))));
 }
-r_(){const T90=this;
+r_(){const T93=this;
 let z=((this.$rng|0)+1831565813|0);
 this.$rng=z;
 let q=Math.imul(((z^(z>>>15|0))),((1|z)));
 q=((q+Math.imul(((q^(q>>>7|0))),((61|q)))|0)^q);
 return (((((q^(q>>>14|0)))>>>8|0))/16777216);
 }
-note_JString(t,s){const T90=this;
+note_JString(t,s){const T93=this;
 if((!this.$demo))J_Game.see_String(s);
 this.$notes.add(new J_World_Note().c_JString(t,s));
 while(((this.$notes.size()>160)))this.$notes.remove(0);
@@ -4342,6 +4436,7 @@ c.$nest=new J_Nest().c_JI(c.$seed,style);
 J_Game.$room=J_Game.$roomX=0;
 c.$life=new J_Life().c_Colony(c);
 c.$life.populate_I(c.$first);
+c.$life.cradle_();
 c.$pop=c.$first;
 c.$pan.sync_();
 c.note_JString(now,"Młoda królowa ukryła się głęboko w ziemi. Pierwsze robotnice ruszają do pracy.");
@@ -4349,12 +4444,12 @@ c.put_IFJ(0,(-1),now);
 c.put_IFJ(1,1,now);
 return c;
 }
-kind_(){const T90=this;
+kind_(){const T93=this;
 return ((this.$kind<0)?Math.max(0,Math.min(3,this.$style)):this.$kind);
 }
-worth_J(now){const T90=this;
+worth_J(now){const T93=this;
 let s=0;
-for(let i91=0,a91=$it(this.$life.$ants);i91<a91.length;i91++){let a=a91[i91];s+=(((a.$soldier?2:1))*((0.6+(J_Kind.price_I(this.$life.kindOf_Ant(a))/400))));
+for(let i94=0,a94=$it(this.$life.$ants);i94<a94.length;i94++){let a=a94[i94];s+=(((a.$soldier?2:1))*((0.6+(J_Kind.price_I(this.$life.kindOf_Ant(a))/400))));
 }
 let d=this.d_J(now);
 for(let i=3;(i<this.$nest.$nodes.size());i++)if(((this.$nest.cham_IF(i,d)>=0.95)))s+=3;
@@ -4362,7 +4457,7 @@ return Math.round((s*Math.max(0,Math.min(1,(((this.day_J(now)-1|0))/10)))));
 }
 static found_JIColony(now,k,old){let c=J_Colony.create_JIIII(now,old.$cycle,old.$drops,J_Kind.style_I(k),old.$pace);
 c.$kind=k;
-for(let i92=0,a92=$it(c.$life.$ants);i92<a92.length;i92++){let a=a92[i92];c.$life.look_Ant(a);
+for(let i95=0,a95=$it(c.$life.$ants);i95<a95.length;i95++){let a=a95[i95];c.$life.look_Ant(a);
 }
 let first=c.$notes.get((c.$notes.size()-1|0));
 for(let i=0;(i<old.$ext);i++)c.widen_JI(now,old.$wing[i]);
@@ -4372,19 +4467,19 @@ c.space_();
 c.$every=old.$every;
 return c;
 }
-adults_(){const T90=this;
+adults_(){const T93=this;
 let n=0;
 let s=0;
-for(let i93=0,a93=$it(this.$life.$ants);i93<a93.length;i93++){let a=a93[i93];if((this.sellable_Ant(a))){n++;
+for(let i96=0,a96=$it(this.$life.$ants);i96<a96.length;i96++){let a=a96[i96];if((this.sellable_Ant(a))){n++;
 s+=(((a.$soldier?2:1))*((1+(J_Kind.price_I(this.$life.kindOf_Ant(a))/400))));
 }
 }
 return [n,((n===0)?1:Math.max(1,Math.round((s/n))))];
 }
-sellable_Ant(a){const T90=this;
+sellable_Ant(a){const T93=this;
 return ((((a!==this.$life.$me)&&(a.$carry<0))&&(a.$it===null))&&!$eq(J_Life.age_AntJF(a,this.$last,this.$life.day_()),"młoda"));
 }
-sellSome_IJ(n,now){const T90=this;
+sellSome_IJ(n,now){const T93=this;
 let q=this.adults_();
 if((((q[0]<n)||((this.$life.$ants.size()-n|0)<12))))return 0;
 let k=0;
@@ -4400,7 +4495,7 @@ J_Game.stat_II(6,k);
 this.note_JString(now,(("Część robotnic trafia do nowego opiekuna. Dostajesz monety: "+m)+"."));
 return m;
 }
-welcome_IJ(k,now){const T90=this;
+welcome_IJ(k,now){const T93=this;
 let a=this.$life.spawn_I(3);
 a.$kd=k;
 this.$life.look_Ant(a);
@@ -4408,16 +4503,16 @@ this.$pop=this.$life.$ants.size();
 this.note_JString(now,(("Z losowania dołącza nowa mrówka: "+a.name_())+"."));
 return a;
 }
-fits_I(k){const T90=this;
+fits_I(k){const T93=this;
 let h=this.kind_();
 if((!J_Kind.friends_II(h,k)))return false;
-for(let i94=0,a94=$it(this.$life.$ants);i94<a94.length;i94++){let a=a94[i94];{let g=this.$life.kindOf_Ant(a);
+for(let i97=0,a97=$it(this.$life.$ants);i97<a97.length;i97++){let a=a97[i97];{let g=this.$life.kindOf_Ant(a);
 if(((((g!==h)&&J_Kind.friends_II(h,g))&&!J_Kind.friends_II(g,k))))return false;
 }
 }
 return true;
 }
-invite_IJ(k,now){const T90=this;
+invite_IJ(k,now){const T93=this;
 if((((this.$life.$ants.size()>=J_Game.ants_())||!this.fits_I(k))))return null;
 let a=this.$life.spawn_I(3);
 a.$kd=k;
@@ -4426,13 +4521,13 @@ this.$pop=this.$life.$ants.size();
 this.note_JString(now,(("Do kolonii dołącza nowa mrówka: "+a.name_())+"."));
 return a;
 }
-sick_(){const T90=this;
+sick_(){const T93=this;
 if((!this.$vet.on_()))return null;
-for(let i95=0,a95=$it(this.$life.$ants);i95<a95.length;i95++){let a=a95[i95];if(((a.$id===this.$vet.$who)))return a;
+for(let i98=0,a98=$it(this.$life.$ants);i98<a98.length;i98++){let a=a98[i98];if(((a.$id===this.$vet.$who)))return a;
 }
 return null;
 }
-clinic_J(now){const T90=this;
+clinic_J(now){const T93=this;
 if(((this.$demo||J_Story.held_I(3))))return;
 let q=this.$life.$rn;
 if((this.$vet.late_())){let a=this.sick_();
@@ -4450,45 +4545,45 @@ this.$vet.start_IJ(k,b.$id);
 if((nw))this.note_JString(now,(("Coś dolega mrówce: "+b.name_())+". Zajrzyj do niej, ma nad sobą krzyżyk."));
 }
 }
-day_J(now){const T90=this;
+day_J(now){const T93=this;
 return J_Story.day_JJ(this.$start,now);
 }
-d_J(now){const T90=this;
+d_J(now){const T93=this;
 if(((this.$dv<=0)))this.$dv=this.plan_J(now);
 return this.$dv;
 }
-plan_J(now){const T90=this;
+plan_J(now){const T93=this;
 return (Math.max(0.7,(((J_Story.age_JJ((this.$start+28800000),now)*30)/this.$cycle)+0.7))+this.$dug);
 }
-wage_(){const T90=this;
+wage_(){const T93=this;
 return (J_Game.wage_IFF(1,this.mood_(),this.$pop)*((1+(0.08*this.wings_I(4)))));
 }
-appetite_(){const T90=this;
+appetite_(){const T93=this;
 return (((26+(this.$pop*3.2)))*(((J_Game.$level[1]<=3)?0.7:1)));
 }
-thin_(){const T90=this;
+thin_(){const T93=this;
 return ((!this.$demo&&!J_Story.$fast)&&(this.food_()<(this.appetite_()/48)));
 }
-hours_I(k){const T90=this;
+hours_I(k){const T93=this;
 let t=J_Story.mul_I(3);
 return ((k===0)?(((this.food_()/this.appetite_())*24)/t):((k===2)?((((this.$wet/1.5)/((J_Game.lv_II(1,9)?0.67:1)))*24)/t):(-1)));
 }
-crumb_(){const T90=this;
+crumb_(){const T93=this;
 return Math.max(2,Math.round(((((0.3*this.appetite_())*0.8)/(((960/Math.max(15,this.$every))*0.77)))/0.35)));
 }
-cramped_(){const T90=this;
+cramped_(){const T93=this;
 return (((this.$pop>=(J_Game.ants_()*0.85))||(this.$pan.full_()>0.9))||((this.$life.digNode_()<0)&&(this.$pop>100)));
 }
-rework_Nest(n){const T90=this;
-for(let i96=0,a96=$it(this.$wider);i96<a96.length;i96++){let w=a96[i96];n.swell_IF($i(w[0]),w[1]);
+rework_Nest(n){const T93=this;
+for(let i99=0,a99=$it(this.$wider);i99<a99.length;i99++){let w=a99[i99];n.swell_IF($i(w[0]),w[1]);
 }
-for(let i97=0,a97=$it(this.$bypass);i97<a97.length;i97++){let b=a97[i97];n.detour_IIF($i(b[0]),$i(b[1]),b[2]);
+for(let i100=0,a100=$it(this.$bypass);i100<a100.length;i100++){let b=a100[i100];n.detour_IIF($i(b[0]),$i(b[1]),b[2]);
 }
 }
-widen_J(now){const T90=this;
+widen_J(now){const T93=this;
 return this.widen_JI(now,0);
 }
-widen_JI(now,k){const T90=this;
+widen_JI(now,k){const T93=this;
 if(((this.$ext>=100)))return false;
 if(((this.$ext>=this.$extDay.length))){this.$extDay=A_Arrays.copyOf(this.$extDay,(this.$ext+6|0));
 this.$wing=A_Arrays.copyOf(this.$wing,(this.$ext+6|0));
@@ -4504,51 +4599,51 @@ this.space_();
 this.note_JString(now,((this.$ext<=2)?"Terrarium jest głębsze. Mrówki kopią nowe komnaty w głębi ziemi.":"Terrarium jest szersze. Mrówki kopią nowe komnaty z boku."));
 return true;
 }
-wings_I(k){const T90=this;
+wings_I(k){const T93=this;
 let s=0;
 for(let i=0;(i<this.$ext);i++)if(((((this.$wing[i]===k)&&(this.$last>0))&&(this.$dv>(this.$extDay[i]+2)))))s++;
 return s;
 }
-space_(){const T90=this;
+space_(){const T93=this;
 J_Game.$room=this.$ext;
 let x=0;
 for(let i=0;(i<this.$ext);i++)x=((x+((this.$wing[i]===2)?15:((this.$wing[i]===4)?(-10):0))|0)|0);
 J_Game.$roomX=x;
 }
-harvest_(){const T90=this;
+harvest_(){const T93=this;
 return ((Math.imul(88,this.wings_I(1))*Math.min(1,(0.15+(this.$wet*1.7))))*Math.min(1,(this.$pop/40)));
 }
-crew_(){const T90=this;
+crew_(){const T93=this;
 return ((this.$ext<2)?0:Math.round((J_Game.ants_()*0.6)));
 }
-hands_(){const T90=this;
+hands_(){const T93=this;
 return (this.$life.$ants.size()>=this.crew_());
 }
-lunch_(){const T90=this;
+lunch_(){const T93=this;
 return (this.hours_I(0)>=3);
 }
-soil_(){const T90=this;
+soil_(){const T93=this;
 let n=0;
-for(let i98=0,a98=$it(this.$items);i98<a98.length;i98++){let i=a98[i98];if((((i.$type===36)&&(i.$up===0))))n++;
+for(let i101=0,a101=$it(this.$items);i101<a101.length;i101++){let i=a101[i101];if((((i.$type===36)&&(i.$up===0))))n++;
 }
 return n;
 }
-trash_(){const T90=this;
+trash_(){const T93=this;
 return (this.heavy_()+this.soil_()|0);
 }
-soilMax_(){const T90=this;
+soilMax_(){const T93=this;
 return Math.min(10,(4+Math.imul(2,this.$nest.side_())|0));
 }
-soilFull_(){const T90=this;
+soilFull_(){const T93=this;
 if(((this.soil_()<this.soilMax_())))return false;
-for(let i99=0,a99=$it(this.$items);i99<a99.length;i99++){let i=a99[i99];if(((((i.$type===36)&&(i.$up===0))&&(i.$amt<i.$tot))))return false;
+for(let i102=0,a102=$it(this.$items);i102<a102.length;i102++){let i=a102[i102];if(((((i.$type===36)&&(i.$up===0))&&(i.$amt<i.$tot))))return false;
 }
 return true;
 }
-heapAt_IF(e,s){const T90=this;
+heapAt_IF(e,s){const T93=this;
 for(let k=0;(k<2);k++,s=(-s)){let b=null;
-let bd=2.3;
-for(let i100=0,a100=$it(this.$items);i100<a100.length;i100++){let i=a100[i100];if(((((((i.$type===36)&&(i.$up===0))&&(i.$amt<i.$tot))&&((((i.$x-J_Nest.$EX[e]))*s)>0))&&(Math.abs((i.$x-J_Nest.$EX[e]))<bd)))){bd=Math.abs((i.$x-J_Nest.$EX[e]));
+let bd=3.2;
+for(let i103=0,a103=$it(this.$items);i103<a103.length;i103++){let i=a103[i103];if(((((((i.$type===36)&&(i.$up===0))&&(i.$amt<i.$tot))&&((((i.$x-J_Nest.$EX[e]))*s)>0))&&(Math.abs((i.$x-J_Nest.$EX[e]))<bd)))){bd=Math.abs((i.$x-J_Nest.$EX[e]));
 b=i;
 }
 }
@@ -4560,26 +4655,28 @@ if(((p!==null)))return p;
 }
 return null;
 }
-heapNew_IF(e,s){const T90=this;
+heapNew_IF(e,s){const T93=this;
 let n=new J_Colony_Item().c_();
 n.$type=36;
 n.$amt=n.$tot=150;
 let b=null;
 let bs=1000000000;
-for(let u=0.85;(u<2.6);u+=0.09)for(let z=(-0.45);(z>(-1.75));z-=0.1){let x=(J_Nest.$EX[e]+(s*u));
+let gu=(1.1+(1.1*this.r_()));
+let gz=((-0.65)-(1.5*this.r_()));
+for(let u=0.85;(u<3.1);u+=0.09)for(let z=(-0.45);(z>(-2.7));z-=0.1){let x=(J_Nest.$EX[e]+(s*u));
 let ok=(Math.abs(x)<(this.$nest.sw_()-0.42));
 for(let q=0;((q<3)&&ok);q++)ok=($hy((x-J_Nest.$EX[q]),(z+0.1))>(J_Colony.$RAD[36]+0.62));
 if(((!ok||!this.fits_ItemFF(n,x,z))))continue;
-let v=(Math.abs((u-1.05))+(Math.abs((z+0.75))*0.5));
+let v=(Math.abs((u-gu))+(Math.abs((z-gz))*0.7));
 if(((v<bs))){bs=v;
 b=[x,z];
 }
 }
 return b;
 }
-heap_FFI(x,z,n){const T90=this;
+heap_FFI(x,z,n){const T93=this;
 if((((x===0)&&(z===0))))return;
-for(let i101=0,a101=$it(this.$items);i101<a101.length;i101++){let i=a101[i101];if(((((i.$type===36)&&(i.$up===0))&&($hy((i.$x-x),(i.$z-z))<0.2)))){i.$amt=Math.min(i.$tot,(i.$amt+n|0));
+for(let i104=0,a104=$it(this.$items);i104<a104.length;i104++){let i=a104[i104];if(((((i.$type===36)&&(i.$up===0))&&($hy((i.$x-x),(i.$z-z))<0.2)))){i.$amt=Math.min(i.$tot,(i.$amt+n|0));
 return;
 }
 }
@@ -4597,9 +4694,9 @@ if((!this.fits_ItemFF(i,x,z)))return;
 this.$items.add(i);
 this.$life.$rev++;
 }
-heavy_(){const T90=this;
+heavy_(){const T93=this;
 let n=0;
-for(let i102=0,a102=$it(this.$items);i102<a102.length;i102++){let i=a102[i102];if(((((i.heavy_()&&(i.$type!==36))&&(i.$sink===0))&&(i.$up===0))))n++;
+for(let i105=0,a105=$it(this.$items);i105<a105.length;i105++){let i=a105[i105];if(((((i.heavy_()&&(i.$type!==36))&&(i.$sink===0))&&(i.$up===0))))n++;
 }
 return n;
 }
@@ -4608,7 +4705,7 @@ if(((d<3)))return 0;
 let h=J_Geo.hash_III(d,3,7);
 return ((h<0.16)?1:((h<0.28)?2:((h<0.4)?3:((h<0.52)?5:(((d>30)&&(h<0.58))?4:0)))));
 }
-random_(){const T90=this;
+random_(){const T93=this;
 let q=this.r_();
 if(((((this.$style!==1)&&(this.want_I(1)<0.5))&&(this.r_()<0.38))))return [4,10,29][$i(((this.r_()*3)))];
 if(((q<0.72))){let f=((this.$style===1)?[0,0,14,0,14,2,8,12,1,3]:((this.$style===2)?[4,10,4,10,9,2,7,1,13,11]:[0,1,2,3,4,7,8,9,10,11,12,13,14]));
@@ -4618,37 +4715,37 @@ if(((q<0.8)))return ((this.r_()<0.5)?5:6);
 let h=15;
 for(let k=0;(k<6);k++){h=(15+$i(((this.r_()*8)))|0);
 let is=false;
-for(let i103=0,a103=$it(this.$items);i103<a103.length;i103++){let i=a103[i103];if(((i.$type===h)))is=true;
+for(let i106=0,a106=$it(this.$items);i106<a106.length;i106++){let i=a106[i106];if(((i.$type===h)))is=true;
 }
 if((!is))break;
 }
 return h;
 }
-most_(){const T90=this;
+most_(){const T93=this;
 return ((Math.min(10,(5+(((J_Game.$level[1]-1|0))/3|0)|0))+(this.$ext/4|0)|0)+Math.imul(2,this.wings_I(3))|0);
 }
-lots_(){const T90=this;
+lots_(){const T93=this;
 if((((this.$lot<this.most_())&&(J_World.left_JI(this.$lotAt,3)===0))))this.$lot=this.most_();
 return Math.min(this.$lot,this.most_());
 }
-use_(){const T90=this;
+use_(){const T93=this;
 if(((this.lots_()===this.most_())))this.$lotAt=J_World.real_();
 this.$lot=Math.max(0,(this.lots_()-1|0));
 }
-bonus_IIJ(id,n,now){const T90=this;
+bonus_IIJ(id,n,now){const T93=this;
 this.roll_J(now);
 this.prize_IJ(this.$bon.hit_IIZ(id,n,this.$demo),now);
 }
-bonusOnce_IIJ(id,bit,now){const T90=this;
+bonusOnce_IIJ(id,bit,now){const T93=this;
 this.roll_J(now);
 this.prize_IJ(this.$bon.once_IIZ(id,bit,this.$demo),now);
 }
-prize_IJ(k,now){const T90=this;
+prize_IJ(k,now){const T93=this;
 if(((k===0)))return;
 this.$life.lay_I(((k===2)?3:1));
 if(((k===2)))this.note_JString(now,"Wszystkie dodatkowe zadania zrobione! Królowa składa trzy jaja więcej.");
 }
-want_I(k){const T90=this;
+want_I(k){const T93=this;
 let n=Math.max(8,this.$pop);
 {switch((k)){
 case 0: return (Math.min(1,(this.food_()/(((n*0.5)+5))))*((0.6+(0.4*Math.min(1,(this.sweet_()/(((n*0.16)+1))))))));
@@ -4658,7 +4755,7 @@ case 3: return Math.max(0,(1-(((this.heavy_()+(this.soil_()*0.3)))/((this.slots_
 default: return Math.min(1,(0.15+(0.9*this.cared_())));
 }}
 }
-mood_(){const T90=this;
+mood_(){const T93=this;
 let a=0;
 let m=1;
 let w=[0.28,0.2,0.18,0.2,0.14];
@@ -4668,12 +4765,12 @@ m=Math.min(m,v);
 }
 return ((a*((0.75+(0.25*Math.min(1,(m*2.5))))))*((this.$vet.on_()?0.88:1)));
 }
-worst_(){const T90=this;
+worst_(){const T93=this;
 let b=0;
 for(let k=1;(k<5);k++)if(((this.want_I(k)<this.want_I(b))))b=k;
 return b;
 }
-water_J(now){const T90=this;
+water_J(now){const T93=this;
 this.$wet=Math.min(1,(this.$wet+0.55));
 this.$force=1;
 this.$forceTo=(now+$lmul(14000,((J_Story.$fast?60:1))));
@@ -4681,13 +4778,13 @@ this.note_JString(now,"Ziemia jest wilgotna. Jajom i larwom od razu lepiej.");
 this.quest_IIJ(8,1,now);
 this.bonus_IIJ(3,1,now);
 }
-done_(){const T90=this;
+done_(){const T93=this;
 return A_Integer.bitCount((this.$paid&31));
 }
-cared_(){const T90=this;
+cared_(){const T93=this;
 return ((0.5*this.$care)+((0.5*this.done_())/5));
 }
-roll_J(now){const T90=this;
+roll_J(now){const T93=this;
 if(((J_Story.held_I(3)&&(this.$qDay>=0))))return;
 let q=Math.trunc(J_World.midnight_J((now-J_Story.sk_I(3)))/3600000);
 if(((q===this.$qDay)))return;
@@ -4711,14 +4808,14 @@ A_Collections.shuffle(l,rn);
 this.$todo=[0,f,l.get(0),l.get(1),l.get(2)];
 for(let k=0;((((k<6)&&(this.heavy_()<2))&&(this.$nest!==null))&&(this.$life!==null));k++){let t=(15+rn.nextInt(8)|0);
 let is=false;
-for(let i104=0,a104=$it(this.$items);i104<a104.length;i104++){let i=a104[i104];is=!!(is|(i.$type===t));
+for(let i107=0,a107=$it(this.$items);i107<a107.length;i107++){let i=a107[i107];is=!!(is|(i.$type===t));
 }
 if((!is)){this.put_IFJ(t,(((this.r_()-0.5))*3.6),now);
 this.note_JString(now,(("Z góry spada: "+J_Colony.$IT[t])+"."));
 }
 }
 }
-quest_IIJ(id,n,now){const T90=this;
+quest_IIJ(id,n,now){const T93=this;
 this.roll_J(now);
 for(let k=0;(k<5);k++)if((((this.$todo[k]===id)&&((((this.$paid>>k)&1))===0)))){this.$prog[id]=Math.min(J_Colony.$QN[id],(this.$prog[id]+n|0));
 if(((this.$prog[id]<J_Colony.$QN[id]))){if(((!this.$demo&&(J_Colony.$QN[id]<=3))))J_Game.win_StringII(J_Colony.$Q[id],this.$prog[id],J_Colony.$QN[id]);
@@ -4746,15 +4843,15 @@ this.note_JString(now,"Wszystkie zadania na dziś zrobione! Królowa składa dod
 return;
 }
 }
-gift_IJ(t,now){const T90=this;
+gift_IJ(t,now){const T93=this;
 let c=(((t===5)||(t===6))?11:(J_Colony.hv_I(t)?(-1):((((t===4)||(t===10))||(t===29))?1:((((t===0)||(t===14))||(t===30))?3:((((t===1)||(t===12))||(t===26))?4:((((t===7)||(t===9))||(t===24))?(-1):2))))));
 if(((c>0)))this.quest_IIJ(c,1,now);
 }
-clean_ItemJ(i,now){const T90=this;
+clean_ItemJ(i,now){const T93=this;
 if(((i.$up>0)))return;
 i.$up=0.001;
 this.$life.free_Item(i);
-for(let i105=0,a105=$it(this.$life.$ants);i105<a105.length;i105++){let a=a105[i105];if(((a.$it===i))){a.$it=null;
+for(let i108=0,a108=$it(this.$life.$ants);i108<a108.length;i108++){let a=a108[i108];if(((a.$it===i))){a.$it=null;
 if((((a.$task===2)&&(a.$carry<0))))this.$life.idle_Ant(a);
 }
 }
@@ -4767,57 +4864,63 @@ this.bonus_IIJ(11,1,now);
 }
 this.$life.$rev++;
 }
-room_(){const T90=this;
+room_(){const T93=this;
 return Math.max(0,(1-(this.heavy_()/this.slots_())));
 }
-meatRoom_(){const T90=this;
+meatRoom_(){const T93=this;
 return ((this.want_I(1)<0.5)&&(this.used_()<(this.slots_()+3|0)));
 }
-sweet_(){const T90=this;
+sweet_(){const T93=this;
 return ((((this.$stock[1]+this.$stock[2])+this.$stock[3])+this.$stock[7])+(this.$stock[0]*0.3));
 }
-slots_(){const T90=this;
+slots_(){const T93=this;
 return Math.min(40,(8+Math.imul(2,J_Game.$level[1])|0));
 }
-used_(){const T90=this;
+used_(){const T93=this;
 let n=0;
-for(let i106=0,a106=$it(this.$items);i106<a106.length;i106++){let i=a106[i106];if((((i.$up===0)&&(i.$type!==36))))n++;
+for(let i109=0,a109=$it(this.$items);i109<a109.length;i109++){let i=a109[i109];if((((i.$up===0)&&(i.$type!==36))))n++;
 }
 return n;
 }
-spare_(){const T90=this;
+spare_(){const T93=this;
 return Math.max(0,(this.slots_()-this.used_()|0));
 }
-dump_Item(i){const T90=this;
-let l=0;
-let p=0;
-for(let i107=0,a107=$it(this.$items);i107<a107.length;i107++){let o=a107[i107];if((((((o!==i)&&o.heavy_())&&(o.$type!==36))&&(o.$up===0)))){if(((o.$x<(1.1-this.$nest.sw_()))))l++;
-if(((o.$x>(this.$nest.sw_()-1.1))))p++;
+dump_Item(i){const T93=this;
+let lim=(this.$nest.sw_()-0.42);
+let bs=(-1000000000);
+let b=null;
+for(let k=0;(k<90);k++){let x=Math.max((-lim),Math.min(lim,(i.$x+(((this.r_()-0.5))*5.6))));
+let z=((-0.6)-(this.r_()*2.28));
+if((!this.fits_ItemFF(i,x,z)))continue;
+let d=9;
+let o=1.3;
+for(let i110=0,a110=J_Nest.$EX;i110<a110.length;i110++){let e=a110[i110];d=Math.min(d,$hy((x-e),(z+0.1)));
+}
+if(((d<(i.rad_()+0.95))))continue;
+for(let i111=0,a111=$it(this.$items);i111<a111.length;i111++){let q=a111[i111];if(((((q!==i)&&(q.$up===0))&&q.heavy_()))){let go=(q.$st===4);
+o=Math.min(o,$hy((((go?q.$gx:q.$x))-x),(((go?q.$gz:q.$z))-z)));
 }
 }
-let s=((Math.abs((l-p|0))>1)?(((l>p)?1:(-1))):((i.$x<0)?(-1):1));
-for(let k=0.8;(k>0.3);k-=0.2)for(let x=(this.$nest.sw_()-0.32);(x>(this.$nest.sw_()-1.3));x-=0.14)for(let z=(-0.48);(z>(-2.2));z-=0.13){let ok=true;
-for(let i108=0,a108=$it(this.$items);i108<a108.length;i108++){let o=a108[i108];{if((((o===i)||(o.$up>0))))continue;
-let go=((o.$st===4)&&o.heavy_());
-let ox=(go?o.$gx:o.$x);
-let oz=(go?o.$gz:o.$z);
-if((($hy((ox-(x*s)),(oz-z))<(((i.rad_()+o.rad_()))*k)))){ok=false;
-break;
+let s=(((o*2)+Math.min(1.6,d))+(this.r_()*0.8));
+if(((s>bs))){bs=s;
+b=[x,z];
 }
 }
+if(((b!==null)))return b;
+for(let k=0;(k<200);k++){let x=((((2*this.r_())-1))*lim);
+let z=this.deep_();
+if((this.fits_ItemFF(i,x,z)))return [x,z];
 }
-if((ok))return [(x*s),z];
+return [(lim*(((i.$x<0)?(-1):1))),(-1.4)];
 }
-return [(((this.$nest.sw_()-0.42))*s),(-1.4)];
-}
-fits_ItemFF(i,x,z){const T90=this;
+fits_ItemFF(i,x,z){const T93=this;
 if(((((Math.abs(x)>(this.$nest.sw_()-0.32))||(z>(-0.34)))||(z<(-2.95)))))return false;
 for(let e=0;(e<3);e++)if((((z>(-0.72))&&(Math.abs((x-J_Nest.$EX[e]))<(0.44+(i.rad_()*0.85))))))return false;
-for(let i109=0,a109=$it(this.$items);i109<a109.length;i109++){let o=a109[i109];if(((((o!==i)&&(o.$up===0))&&($hy((o.$x-x),(((o.$z-z))*1.1))<(((i.rad_()+o.rad_()))*1.04)))))return false;
+for(let i112=0,a112=$it(this.$items);i112<a112.length;i112++){let o=a112[i112];if(((((o!==i)&&(o.$up===0))&&($hy((o.$x-x),(((o.$z-z))*1.1))<(((i.rad_()+o.rad_()))*1.04)))))return false;
 }
 return true;
 }
-settle_Item(i){const T90=this;
+settle_Item(i){const T93=this;
 let bx=i.$x;
 let bz=i.$z;
 for(let k=0;(k<160);k++){let a=(k*2.4);
@@ -4830,7 +4933,7 @@ return;
 }
 }
 }
-mini_J(now){const T90=this;
+mini_J(now){const T93=this;
 let i=this.put_IFJ(1,(((this.r_()-0.5))*2.4),now);
 if(((i===null)))return;
 this.$miniAt=J_World.real_();
@@ -4838,14 +4941,14 @@ i.$amt=i.$tot=Math.max(3,(i.$tot/2|0));
 this.note_JString(now,"Mała porcja z widżetu: garść nasion.");
 this.$life.$rev++;
 }
-grave_(){const T90=this;
+grave_(){const T93=this;
 if(((this.spare_()<=0)))return null;
 let i=new J_Colony_Item().c_();
 i.$type=35;
-i.$x=((this.r_()<0.5)?(-1):1);
+i.$x=((((2*this.r_())-1))*((this.$nest.sw_()-0.5)));
 return this.dump_Item(i);
 }
-bury_FFJ(x,z,now){const T90=this;
+bury_FFJ(x,z,now){const T93=this;
 let i=new J_Colony_Item().c_();
 i.$type=35;
 i.$at=now;
@@ -4858,13 +4961,13 @@ this.$items.add(i);
 this.$life.$rev++;
 this.note_JString(now,"Mrówki wyniosły zmarłą towarzyszkę na górę. Zajmuje jedno miejsce, wyrzuć ją do kosza.");
 }
-census_(){const T90=this;
+census_(){const T93=this;
 let t=J_World.today_();
 if(((t!==this.$lifeDay))){this.$lifeDay=t;
 this.$born=this.$died=this.$hungryDead=0;
 }
 }
-place_IFFJ(type,x,z,now){const T90=this;
+place_IFFJ(type,x,z,now){const T93=this;
 let i=this.put_IFJ(type,x,now);
 if(((i===null)))return null;
 i.$x=Math.max((0.35-this.$nest.sw_()),Math.min((this.$nest.sw_()-0.35),x));
@@ -4877,22 +4980,25 @@ this.note_JString(now,(("Z góry spada: "+J_Colony.$IT[type])+"."));
 this.$life.$rev++;
 return i;
 }
-put_IFJ(type,x,now){const T90=this;
+deep_(){const T93=this;
+return ((-0.45)-(this.r_()*2.43));
+}
+put_IFJ(type,x,now){const T93=this;
 let i=new J_Colony_Item().c_();
 i.$type=type;
 i.$at=now;
 if((((this.spare_()<=0)&&!((J_Food.meat_I(type)&&this.meatRoom_())))))return null;
 let lim=(this.$nest.sw_()-0.4);
 i.$x=x;
-i.$z=((-0.45)-(this.r_()*1.35));
+i.$z=this.deep_();
 for(let k=0;(k<60);k++){let ok=(Math.abs(i.$x)<lim);
-for(let i110=0,a110=J_Nest.$EX;i110<a110.length;i110++){let e=a110[i110];if((((Math.abs((i.$x-e))<(0.5+(J_Colony.$RAD[type]*0.8)))&&(i.$z>(-0.8)))))ok=false;
+for(let i113=0,a113=J_Nest.$EX;i113<a113.length;i113++){let e=a113[i113];if((((Math.abs((i.$x-e))<(0.5+(J_Colony.$RAD[type]*0.8)))&&(i.$z>(-0.8)))))ok=false;
 }
-for(let i111=0,a111=$it(this.$items);i111<a111.length;i111++){let o=a111[i111];if((($hy((o.$x-i.$x),(((o.$z-i.$z))*1.1))<(((J_Colony.$RAD[type]+J_Colony.$RAD[o.$type]))*1.04))))ok=false;
+for(let i114=0,a114=$it(this.$items);i114<a114.length;i114++){let o=a114[i114];if((($hy((o.$x-i.$x),(((o.$z-i.$z))*1.1))<(((J_Colony.$RAD[type]+J_Colony.$RAD[o.$type]))*1.04))))ok=false;
 }
 if((ok))break;
 i.$x=Math.max((-lim),Math.min(lim,(x+(((this.r_()-0.5))*((0.5+(k*0.16)))))));
-i.$z=((-0.4)-(this.r_()*1.6));
+i.$z=this.deep_();
 }
 i.$amt=i.$tot=(i.heavy_()?1:Math.round((J_Colony.$SIZE[type]*((0.65+(this.r_()*0.8))))));
 i.$drop=1;
@@ -4900,7 +5006,7 @@ i.$rot=((((this.r_()<0.5)?0:3.14))+(((this.r_()-0.5))*0.9));
 this.$items.add(i);
 return i;
 }
-tap_FJ(x,now){const T90=this;
+tap_FJ(x,now){const T93=this;
 if(((now<this.$lastDrop)))this.$lastDrop=0;
 this.$taps++;
 let go=((now-this.$lastDrop)>=60000);
@@ -4915,7 +5021,7 @@ this.note_JString(now,(("Z góry spada: "+J_Colony.$IT[t])+"."));
 this.$life.$rev++;
 return i;
 }
-stored_IJ(type,now){const T90=this;
+stored_IJ(type,now){const T93=this;
 let k=J_Colony.$CAT[type];
 if((((k===5)||(k===6))))this.$stock[k]=Math.min(140,(this.$stock[k]+1));
 else {let i=this.$pan.choose_IIAnt(type,(-1),null);
@@ -4926,7 +5032,7 @@ this.$pan.$in++;
 this.$total++;
 this.quest_IIJ(7,1,now);
 }
-stored_IAntJ(type,a,now){const T90=this;
+stored_IAntJ(type,a,now){const T93=this;
 if((!J_Pantry.edible_I(type))){this.stored_IJ(type,now);
 return;
 }
@@ -4935,29 +5041,29 @@ this.$pan.$in++;
 this.$total++;
 this.quest_IIJ(7,1,now);
 }
-took_ItemJ(i,now){const T90=this;
+took_ItemJ(i,now){const T93=this;
 i.$amt--;
 if(((i.$amt<=0))){this.$items.removeO(i);
-for(let i112=0,a112=$it(i.$team);i112<a112.length;i112++){let a=a112[i112];if((((a.$it===i)&&(a.$carry<0))))a.$it=null;
+for(let i115=0,a115=$it(i.$team);i115<a115.length;i115++){let a=a115[i115];if((((a.$it===i)&&(a.$carry<0))))a.$it=null;
 }
 this.quest_IIJ(13,1,now);
 this.note_JString(now,(("Rozebrane do ostatniego kawałka: "+J_Colony.$IT[i.$type])+"."));
 }
 }
-next_(){const T90=this;
+next_(){const T93=this;
 let b=null;
 let m=(this.want_I(1)<0.5);
-for(let i113=0,a113=$it(this.$items);i113<a113.length;i113++){let k=a113[i113];{if(((((k.$st!==6)||(k.$amt<=0))||(((J_Colony.$CAT[k.$type]!==5)&&(J_Colony.$CAT[k.$type]!==6))&&(this.$pan.choose_IIAnt(k.$type,(-1),null)<0)))))continue;
+for(let i116=0,a116=$it(this.$items);i116<a116.length;i116++){let k=a116[i116];{if(((((k.$st!==6)||(k.$amt<=0))||(((J_Colony.$CAT[k.$type]!==5)&&(J_Colony.$CAT[k.$type]!==6))&&(this.$pan.choose_IIAnt(k.$type,(-1),null)<0)))))continue;
 if(((m&&J_Food.meat_I(k.$type))))return k;
 if(((b===null)))b=k;
 }
 }
 return b;
 }
-food_(){const T90=this;
+food_(){const T93=this;
 return (((((this.$stock[0]+this.$stock[1])+this.$stock[2])+this.$stock[3])+this.$stock[4])+this.$stock[7]);
 }
-advance_J(now){const T90=this;
+advance_J(now){const T93=this;
 if(((now<this.$last))){this.$last=now;
 return;
 }
@@ -4985,7 +5091,7 @@ for(let i=3;(i<this.$nest.$nodes.size());i++)if((this.$nest.ready_IF(i,this.d_J(
 this.$away[4]=((this.$away[4]+(r1-r0|0)|0)|0);
 }
 }
-step_JJFZF(pv,now,dt,live,d0){const T90=this;
+step_JJFZF(pv,now,dt,live,d0){const T93=this;
 if((!this.$demo)){J_Game.peak_IJ(11,$tl(this.$pop));
 this.clinic_J(now);
 }
@@ -5018,7 +5124,7 @@ this.note_JString(now,(("Z góry spada: "+J_Colony.$IT[ty])+"."));
 }
 for(let q=(this.$items.size()-1|0);(q>=0);q--){let i=this.$items.get(q);
 if((((!i.heavy_()&&(i.$st!==4))&&((now-i.$at)>86400000)))){this.$life.free_Item(i);
-for(let i114=0,a114=$it(this.$life.$ants);i114<a114.length;i114++){let a=a114[i114];if(((a.$it===i)))a.$it=null;
+for(let i117=0,a117=$it(this.$life.$ants);i117<a117.length;i117++){let a=a117[i117];if(((a.$it===i)))a.$it=null;
 }
 this.$items.remove(q);
 this.$life.$waste+=2;
@@ -5077,7 +5183,7 @@ this.$life.$rev++;
 }
 if((!live)){let w=((((dt*24)*((24+(this.$pop*2))))*this.room_())*(((J_Weather.wet_()||J_Weather.snow_())?0.4:1)));
 let rm=new A_ArrayList();
-for(let i115=0,a115=$it(this.$items);i115<a115.length;i115++){let i=a115[i115];{i.$team.clear();
+for(let i118=0,a118=$it(this.$items);i118<a118.length;i118++){let i=a118[i118];{i.$team.clear();
 i.$drop=0;
 if((i.heavy_())){if(((i.$st!==5))){let g=this.dump_Item(i);
 i.$x=g[0];
@@ -5090,7 +5196,7 @@ else if(((i.$type===5))){rm.add(i);
 else i.$st=6;
 }
 }
-for(let i116=0,a116=$it(rm);i116<a116.length;i116++){let i=a116[i116];{this.$items.removeO(i);
+for(let i119=0,a119=$it(rm);i119<a119.length;i119++){let i=a119[i119];{this.$items.removeO(i);
 this.stored_IJ(5,now);
 this.$life.credit_II(6,1);
 }
@@ -5110,7 +5216,7 @@ if(((p!==null)))this.heap_FFI(p[0],p[1],Math.min(6,q));
 this.$life.$away=true;
 }
 else if(((J_Story.$fast||((this.$ran>0)&&((now-this.$ran)>8000))))){let w=(((J_Story.$fast?((dt*24)*((24+(this.$pop*2)))):(((Math.min(120000,(now-this.$ran))/3600000)*((24+(this.$pop*2))))*1.5)))*this.room_());
-if((J_Story.$fast))for(let i117=0,a117=$it(this.$items);i117<a117.length;i117++){let i=a117[i117];if(((((!i.heavy_()&&(i.$st<2))&&(i.$drop<=0))&&((now-i.$at)>3600000))))i.$st=6;
+if((J_Story.$fast))for(let i120=0,a120=$it(this.$items);i120<a120.length;i120++){let i=a120[i120];if(((((!i.heavy_()&&(i.$st<2))&&(i.$drop<=0))&&((now-i.$at)>3600000))))i.$st=6;
 }
 this.$ran=now;
 for(let g=0;((g<200)&&(((w>=1)||(this.r_()<w))));g++){w--;
@@ -5124,45 +5230,46 @@ if(((i.$amt<=0)))this.$life.$rev++;
 }
 if(((live&&this.$life.$away))){this.$life.$away=false;
 this.$life.throne_();
-for(let i118=0,a118=$it(this.$life.$ants);i118<a118.length;i118++){let a=a118[i118];this.$life.settle_Ant(a);
+for(let i121=0,a121=$it(this.$life.$ants);i121<a121.length;i121++){let a=a121[i121];this.$life.settle_Ant(a);
 }
 this.$life.$warm=24;
 }
 }
-bite_(){const T90=this;
+bite_(){const T93=this;
 if(((this.$dug<5)))this.$dug+=((((((this.soilFull_()?0.5:1))*(((J_Game.$level[1]>=4)?0.0033:0.0022)))*(((this.$style===3)?1.6:1)))*30)/Math.max(10,this.$cycle));
 let g=Math.max(0,(this.plan_J(this.$last)-this.$dv));
 this.$dv+=Math.min(g,(0.008+(g*0.18)));
 }
-save_(){const T90=this;
+save_(){const T93=this;
 let b=new A_StringBuilder(((((((((((((((((((((((((((("m3|"+this.$start)+"|")+this.$last)+"|")+this.$rng)+"|")+this.$cycle)+"|")+this.$drops)+"|")+this.$dayDone)+"|")+this.$total)+"|")+$fs(this.$pop))+"|")+this.$seed)+"|")+this.$style)+"|")+this.$pace)+"|")+$fs(this.$dug))+"|")+this.$lastDrop)+"|")+((this.$taps+Math.imul(this.$first,1000)|0))));
-for(let i119=0,a119=this.$stock;i119<a119.length;i119++){let s=a119[i119];b.append("|").append($fs(s));
+for(let i122=0,a122=this.$stock;i122<a122.length;i122++){let s=a122[i122];b.append("|").append($fs(s));
 }
 b.append("|").append(this.$every).append("|").append(this.$nextDrop).append("|").append(this.$ext);
-for(let i120=0,a120=this.$extDay;i120<a120.length;i120++){let x=a120[i120];b.append("|").append($fs(x));
+for(let i123=0,a123=this.$extDay;i123<a123.length;i123++){let x=a123[i123];b.append("|").append($fs(x));
 }
-for(let i121=0,a121=this.$wing;i121<a121.length;i121++){let x=a121[i121];b.append("|").append(x);
+for(let i124=0,a124=this.$wing;i124<a124.length;i124++){let x=a124[i124];b.append("|").append(x);
 }
 b.append(((((((((("\nD|"+this.$qDay)+"|")+this.$paid)+"|")+this.$streak)+"|")+this.$rooms)+"|")+$fs(this.$care)));
-for(let i122=0,a122=this.$todo;i122<a122.length;i122++){let i=a122[i122];b.append("|").append(i);
+for(let i125=0,a125=this.$todo;i125<a125.length;i125++){let i=a125[i125];b.append("|").append(i);
 }
-for(let i123=0,a123=this.$prog;i123<a123.length;i123++){let i=a123[i123];b.append("|").append(i);
+for(let i126=0,a126=this.$prog;i126<a126.length;i126++){let i=a126[i126];b.append("|").append(i);
 }
 b.append(("\nK|"+this.$kind));
-for(let i124=0,a124=$it(this.$wider);i124<a124.length;i124++){let w=a124[i124];b.append(((("\nR|"+$i(w[0]))+"|")+$fs(w[1])));
+for(let i127=0,a127=$it(this.$wider);i127<a127.length;i127++){let w=a127[i127];b.append(((("\nR|"+$i(w[0]))+"|")+$fs(w[1])));
 }
-for(let i125=0,a125=$it(this.$bypass);i125<a125.length;i125++){let w=a125[i125];b.append(((((("\nR|"+$i(w[0]))+"|")+$i(w[1]))+"|")+$fs(w[2])));
+for(let i128=0,a128=$it(this.$bypass);i128<a128.length;i128++){let w=a128[i128];b.append(((((("\nR|"+$i(w[0]))+"|")+$i(w[1]))+"|")+$fs(w[2])));
 }
 b.append(("\nW|"+$fs(this.$wet)));
 b.append(((((((((((("\nH|"+$fs(this.$starve))+"|")+this.$born)+"|")+this.$died)+"|")+this.$hungryDead)+"|")+this.$lifeDay)+"|")+$fs(this.$cash)));
-for(let i126=0,a126=this.$away;i126<a126.length;i126++){let v=a126[i126];b.append("|").append(v);
+for(let i129=0,a129=this.$away;i129<a129.length;i129++){let v=a129[i129];b.append("|").append(v);
 }
+b.append("|").append(this.$bornAll).append("|").append(this.$diedAll);
 this.$pan.save_StringBuilder(b);
 b.append(this.$vet.save_());
 b.append("\n").append(this.$bon.save_()).append(((((((((("\nC|"+this.$lot)+"|")+this.$lotAt)+"|")+this.$pourAt)+"|")+this.$miniAt)+"|")+this.$flyAt));
-for(let i127=0,a127=$it(this.$items);i127<a127.length;i127++){let i=a127[i127];if(((i.$up===0)))b.append(((((((((((((((((("\nI|"+i.$type)+"|")+i.$amt)+"|")+i.$tot)+"|")+$fs(i.$x))+"|")+$fs(i.$z))+"|")+$fs(i.$rot))+"|")+$fs(i.$sink))+"|")+i.$at)+"|")+((((i.$st===5)||(i.$st===6))?i.$st:0))));
+for(let i130=0,a130=$it(this.$items);i130<a130.length;i130++){let i=a130[i130];if(((i.$up===0)))b.append(((((((((((((((((("\nI|"+i.$type)+"|")+i.$amt)+"|")+i.$tot)+"|")+$fs(i.$x))+"|")+$fs(i.$z))+"|")+$fs(i.$rot))+"|")+$fs(i.$sink))+"|")+i.$at)+"|")+((((i.$st===5)||(i.$st===6))?i.$st:0))));
 }
-for(let i128=0,a128=$it(this.$notes);i128<a128.length;i128++){let n=a128[i128];b.append(((("\nN|"+n.$t)+"|")+n.$s));
+for(let i131=0,a131=$it(this.$notes);i131<a131.length;i131++){let n=a131[i131];b.append(((("\nN|"+n.$t)+"|")+n.$s));
 }
 this.$life.save_StringBuilder(b);
 return $str(b.append("\nEND"));
@@ -5171,7 +5278,7 @@ static load_String(s){if(((((s===null)||!((($S.startsWith(s,"m1|")||$S.startsWit
 try{let c=new J_Colony().c_();
 let v2=!$S.startsWith(s,"m1|");
 let v3=$S.startsWith(s,"m3|");
-for(let i129=0,a129=$S.split(s,"\n");i129<a129.length;i129++){let l=a129[i129];{let a=$S.split(l,"\\|",(-1));
+for(let i132=0,a132=$S.split(s,"\n");i132<a132.length;i132++){let l=a132[i132];{let a=$S.split(l,"\\|",(-1));
 if(($S.startsWith(a[0],"m"))){c.$start=A_Long.parseLong(a[1]);
 c.$last=A_Long.parseLong(a[2]);
 c.$rng=A_Long.parseLong(a[3]);
@@ -5219,7 +5326,8 @@ if(((a.length>8))){i.$sink=A_Float.parseFloat(a[7]);
 i.$at=A_Long.parseLong(a[8]);
 }
 if(((a.length>9)))i.$st=A_Integer.parseInt(a[9]);
-if((((i.heavy_()&&(i.$type!==36))&&(Math.abs(i.$x)<1.25))))i.$st=0;
+if((((i.heavy_()&&(i.$type!==36))&&(i.$st===5))))for(let i133=0,a133=J_Nest.$EX;i133<a133.length;i133++){let e=a133[i133];if((($hy((i.$x-e),(i.$z+0.1))<0.75)))i.$st=0;
+}
 c.$items.add(i);
 }
 else if(($eq(a[0],"H"))){c.$starve=A_Float.parseFloat(a[1]);
@@ -5229,6 +5337,9 @@ c.$hungryDead=A_Integer.parseInt(a[4]);
 c.$lifeDay=A_Long.parseLong(a[5]);
 c.$cash=A_Float.parseFloat(a[6]);
 for(let i=0;(i<5);i++)c.$away[i]=A_Integer.parseInt(a[(7+i|0)]);
+if(((a.length>13))){c.$bornAll=A_Integer.parseInt(a[12]);
+c.$diedAll=A_Integer.parseInt(a[13]);
+}
 }
 else if(($eq(a[0],"R"))){if(((a.length===3))){let w=[A_Integer.parseInt(a[1]),A_Float.parseFloat(a[2])];
 c.$wider.add(w);
@@ -5250,7 +5361,7 @@ c.$care=A_Float.parseFloat(a[5]);
 for(let i=0;(i<5);i++)c.$todo[i]=A_Integer.parseInt(a[(6+i|0)]);
 for(let i=0;(i<14);i++)c.$prog[i]=A_Integer.parseInt(a[(11+i|0)]);
 for(let i=0;(i<5);i++)if((((c.$todo[i]===12)&&((((c.$paid>>i)&1))===0))))for(let z=1;(z<12);z++){let in$=false;
-for(let i130=0,a130=c.$todo;i130<a130.length;i130++){let y=a130[i130];in$=!!(in$|(y===z));
+for(let i134=0,a134=c.$todo;i134<a134.length;i134++){let y=a134[i134];in$=!!(in$|(y===z));
 }
 if((!in$)){c.$todo[i]=z;
 break;
@@ -5274,25 +5385,25 @@ else if((v3))c.$life.load_aString(a);
 if((c.$life.$ants.isEmpty()))c.$life.populate_I($i(c.$life.target_F(c.d_J(c.$last))));
 else {c.$life.$now=c.$last;
 c.$life.$d=c.d_J(c.$last);
-for(let i131=0,a131=$it(c.$life.$ants);i131<a131.length;i131++){let a=a131[i131];c.$life.settle_Ant(a);
+for(let i135=0,a135=$it(c.$life.$ants);i135<a135.length;i135++){let a=a135[i135];c.$life.settle_Ant(a);
 }
 }
 c.$pop=c.$life.$ants.size();
 c.$pan.sync_();
 if(((c.$cycle!==30))){let k=(30/c.$cycle);
 c.$start=((c.$last-$tl((((((c.$last-c.$start)-28800000))*k))))-28800000);
-for(let i132=0,a132=$it(c.$life.$ants);i132<a132.length;i132++){let q=a132[i132];q.$born=(c.$last-$tl(((((c.$last-q.$born))*k))));
+for(let i136=0,a136=$it(c.$life.$ants);i136<a136.length;i136++){let q=a136[i136];q.$born=(c.$last-$tl(((((c.$last-q.$born))*k))));
 }
-for(let i133=0,a133=$it(c.$life.$brood);i133<a133.length;i133++){let q=a133[i133];q.$at=(c.$last-$tl(((((c.$last-q.$at))*k))));
+for(let i137=0,a137=$it(c.$life.$brood);i137<a137.length;i137++){let q=a137[i137];q.$at=(c.$last-$tl(((((c.$last-q.$at))*k))));
 }
 c.$cycle=30;
 c.$dayDone=c.day_J(c.$last);
 }
 return ((c.$start===0)?null:c);
 }
-catch(x134){x134=$ex(x134);if(x134 instanceof A_RuntimeException){let e=x134;{return null;
+catch(x138){x138=$ex(x138);if(x138 instanceof A_RuntimeException){let e=x138;{return null;
 }
-}else throw x134;}
+}else throw x138;}
 }
 }
 class J_Colony_Item extends A_Object{
@@ -5325,27 +5436,27 @@ $lifters=0;
 $at=0;
 $team=null;
 $path=null;
-$i135(){const T135=this;
+$i139(){const T139=this;
 this.$want=5;
 this.$team=new A_ArrayList();
 this.$path=new A_ArrayList();
 }
-c_(){const T135=this;
+c_(){const T139=this;
 0;
-this.$i135();
+this.$i139();
 return this;}
-grow_(){const T135=this;
+grow_(){const T139=this;
 return ((this.$type===36)?(0.4+(0.6*Math.sqrt(Math.min(1,(this.$amt/this.$tot))))):1);
 }
-rad_(){const T135=this;
+rad_(){const T139=this;
 return ((this.$type===36)?(J_Colony.$RAD[this.$type]*this.grow_()):(J_Colony.$RAD[this.$type]*(((this.heavy_()||(this.$type===5))?1:(0.45+((0.55*this.$amt)/this.$tot))))));
 }
-heavy_(){const T135=this;
+heavy_(){const T139=this;
 return J_Colony.hv_I(this.$type);
 }
 }
 class J_Decor extends A_Object{
-c_(){const T136=this;
+c_(){const T140=this;
 0;
 return this;}
 static add_GeoGeoDDDDDD(d,q,x,y,z,yaw,roll,s){let b=d.$nv;
@@ -5375,7 +5486,7 @@ for(let i=0;(i<q.$ni);i=((i+3|0)|0))d.tri_III((b+q.$ix[i]|0),(b+q.$ix[(i+1|0)]|0
 }
 static tri3_GeoaDaDaDaDD(g,a,b,c,col,mat){let n=J_Geo.nz_aD(J_Geo.x_aDaD(J_Geo.p_aD([(b[0]-a[0]),(b[1]-a[1]),(b[2]-a[2])]),J_Geo.p_aD([(c[0]-a[0]),(c[1]-a[1]),(c[2]-a[2])])));
 let s=g.$nv;
-for(let i137=0,a137=[a,b,c];i137<a137.length;i137++){let p=a137[i137];g.add_aD([p[0],p[1],p[2],n[0],n[1],n[2],col[0],col[1],col[2],mat]);
+for(let i141=0,a141=[a,b,c];i141<a141.length;i141++){let p=a141[i141];g.add_aD([p[0],p[1],p[2],n[0],n[1],n[2],col[0],col[1],col[2],mat]);
 }
 g.tri_III(s,(s+1|0),(s+2|0));
 }
@@ -5515,7 +5626,7 @@ if(((th===0))){}
 else if(((th===1))){let cc=[[0.62,0.46,0.34],[0.85,0.7,0.62],[0.42,0.34,0.52],[0.72,0.62,0.8],[0.66,0.52,0.22],[0.9,0.82,0.52],[0.55,0.27,0.24],[0.86,0.55,0.48]];
 let at=[[(-2.5),0.95,(-2.2)],[(-1.2),0.5,(-1.6)],[1.7,1,(-2.6)],[2.8,0.55,(-1.4)],[4.3,1.5,(-2.6)],[(-4.4),1.3,(-2.1)],[0.2,0.55,(-3.6)],[(-3.4),0.15,(-0.5)]];
 let i=0;
-for(let i138=0,a138=at;i138<a138.length;i138++){let a=a138[i138];{let k=Math.imul(((i%4)),2);
+for(let i142=0,a142=at;i142<a142.length;i142++){let a=a142[i142];{let k=Math.imul(((i%4)),2);
 for(let b=0;(b<6);b++){let an=((b*1.05)+i);
 J_Decor.branch_GeoRandomaDaDDDIaDaDD(g,r,J_Geo.p_aD([(a[0]+(Math.cos(an)*0.06)),((J_Decor.fy_DD(a[0],a[2])+a[1])-0.12),(a[2]+(Math.sin(an)*0.06))]),J_Geo.p_aD([(Math.cos(an)*0.75),1,((Math.sin(an)*0.55)+0.15)]),(0.22+(0.05*((i%3)))),0.045,0,cc[k],cc[(k+1|0)],(((i%2)===0)?0.9:1.3));
 }
@@ -5525,10 +5636,10 @@ i++;
 out.add(g);
 g=new J_Geo().c_I(10);
 let br=[[(-0.3),0.1,(-1.2),0.36],[(-1.9),0.1,(-0.4),0.3],[3.4,0.14,(-0.2),0.4],[0.95,0.1,(-0.6),0.26],[(-3),0.9,(-1.7),0.3],[2.2,0.95,(-2.2),0.34]];
-for(let i139=0,a139=br;i139<a139.length;i139++){let b=a139[i139];g.ball_DDDDDDIIDDDaDD(b[0],(J_Decor.fy_DD(b[0],b[2])+b[1]),b[2],b[3],(b[3]*0.78),b[3],26,38,0.06,1.2,b[0],((b[0]>0)?J_Geo.p_aD([0.6,0.52,0.3]):J_Geo.p_aD([0.58,0.4,0.36])),22);
+for(let i143=0,a143=br;i143<a143.length;i143++){let b=a143[i143];g.ball_DDDDDDIIDDDaDD(b[0],(J_Decor.fy_DD(b[0],b[2])+b[1]),b[2],b[3],(b[3]*0.78),b[3],26,38,0.06,1.2,b[0],((b[0]>0)?J_Geo.p_aD([0.6,0.52,0.3]):J_Geo.p_aD([0.58,0.4,0.36])),22);
 }
 let tb=[[(-1),0.75,(-2.4),0.55],[2.2,1.25,(-3.1),0.75],[(-3.6),1,(-2.9),0.7]];
-for(let i140=0,a140=tb;i140<a140.length;i140++){let b=a140[i140];{let q=new J_Geo().c_I(10);
+for(let i144=0,a144=tb;i144<a144.length;i144++){let b=a144[i144];{let q=new J_Geo().c_I(10);
 q.lathe_aaDIIaDDDI(J_Geo.c_aaD([J_Geo.p_aD([0.1,(-0.4)]),J_Geo.p_aD([0.07,(-0.1)]),J_Geo.p_aD([0.3,0.02]),J_Geo.p_aD([0.85,0.07]),J_Geo.p_aD([1,0.1]),J_Geo.p_aD([0.95,0.13]),J_Geo.p_aD([0.4,0.1]),J_Geo.p_aD([0.001,0.08])]),30,46,J_Geo.p_aD([0.56,0.46,0.36]),20,0.05,7);
 J_Decor.add_GeoGeoDDDDDD(g,q,b[0],(J_Decor.fy_DD(b[0],b[2])+b[1]),b[2],b[0],0.08,b[3]);
 }
@@ -5550,7 +5661,7 @@ g.tube_aaDDDIIDDaDaDDD(J_Geo.c_aaD([J_Geo.p_aD([x,(J_Decor.fy_DD(x,z)+0.03),z]),
 }
 else if(((th===2))){let st=[0.58,0.56,0.5];
 let col=[[(-1.9),(-2.7),3.3,1],[(-0.5),(-2.9),3.3,1],[1.1,(-2.8),2.2,0],[2.5,(-2.6),1.1,0],[(-3.2),(-3.6),1.9,0],[3.9,(-3.7),2.9,1]];
-for(let i141=0,a141=col;i141<a141.length;i141++){let c=a141[i141];J_Decor.add_GeoGeoDDDDDD(g,J_Decor.column_DDZI(c[2],0.235,(c[3]>0),$i(((c[0]*7)))),c[0],(J_Decor.fy_DD(c[0],c[1])-0.02),c[1],c[0],0,1);
+for(let i145=0,a145=col;i145<a145.length;i145++){let c=a145[i145];J_Decor.add_GeoGeoDDDDDD(g,J_Decor.column_DDZI(c[2],0.235,(c[3]>0),$i(((c[0]*7)))),c[0],(J_Decor.fy_DD(c[0],c[1])-0.02),c[1],c[0],0,1);
 }
 let q=new J_Geo().c_I(10);
 q.box_DDDDDDaDD((-1.05),0,(-0.36),1.05,0.3,0.36,st,0);
@@ -5707,7 +5818,7 @@ $conf=null;
 $r=null;
 $cut=null;
 $colors=null;
-$i142(){const T142=this;
+$i146(){const T146=this;
 this.$p=new A_Paint(3);
 this.$card=$z(12,null);
 this.$t0=(-1);
@@ -5715,15 +5826,15 @@ this.$rn=new A_Random();
 this.$r=new A_RectF();
 this.$cut=new A_Rect();
 }
-c_ContextaPrizeaBitmap(c,reel,art){const T142=this;
+c_ContextaPrizeaBitmap(c,reel,art){const T146=this;
 super.$c(c);
-this.$i142();
+this.$i146();
 this.$reel=reel;
 this.$art=art;
 this.$dn=this.getResources().getDisplayMetrics().density;
 this.$rot=0.37;
 return this;}
-spin_IPrizeBitmap(at,w,picture){const T142=this;
+spin_IPrizeBitmap(at,w,picture){const T146=this;
 this.$win=w;
 this.$big=picture;
 this.$reel[at]=w;
@@ -5739,11 +5850,11 @@ this.$tick=(-1);
 this.$done=false;
 this.invalidate();
 }
-stopped_(){const T142=this;
+stopped_(){const T146=this;
 }
-click_(){const T142=this;
+click_(){const T146=this;
 }
-make_I(i){const T142=this;
+make_I(i){const T146=this;
 let W=640;
 let H=236;
 let b=A_Bitmap.createBitmap(W,H,A_Bitmap_Config.ARGB_8888);
@@ -5777,7 +5888,7 @@ c.drawText(s,252,((s2===null)?(118+(h*0.36)):(110-(h*0.1))),z);
 if(((s2!==null)))c.drawText(s2,252,(110+h),z);
 return b;
 }
-onDraw(c){const T142=this;
+onDraw(c){const T146=this;
 let W=this.getWidth();
 let H=this.getHeight();
 let cx=(W/2);
@@ -5869,7 +5980,7 @@ this.confetti_CanvasFF(c,since,H);
 }
 if(((((this.$t0<0)||!this.$done)||(since<60))))this.postInvalidateOnAnimation();
 }
-rays_CanvasFFFF(c,x,y,a,u){const T142=this;
+rays_CanvasFFFF(c,x,y,a,u){const T146=this;
 let L=Math.max(this.getWidth(),this.getHeight());
 let col=(J_Lucky.$COL[this.$win.$tier]&16777215);
 for(let i=0;(i<14);i++){let v=((u*0.35)+((i*3.141592653589793)/7));
@@ -5884,7 +5995,7 @@ c.drawPath(z,this.$p);
 }
 this.$p.setAlpha(255);
 }
-prize_CanvasFFFF(c,x,y,s,u){const T142=this;
+prize_CanvasFFFF(c,x,y,s,u){const T146=this;
 if(((this.$big===null)))return;
 let v=(Math.min(1,(s/0.55))-1);
 let k=((1+(((2.4*v)*v)*v))+((1.4*v)*v));
@@ -5904,7 +6015,7 @@ let sw=((this.$win.$kind===0)?1:(1+(0.03*Math.sin((u*3)))));
 this.$r.set((x-((S*0.5)*sw)),(Y-(S*0.5)),(x+((S*0.5)*sw)),(Y+(S*0.5)));
 c.drawBitmap(this.$big,null,this.$r,this.$p);
 }
-boom_FF(x,y){const T142=this;
+boom_FF(x,y){const T146=this;
 let n=((this.$win.$tier===2)?220:((this.$win.$tier===1)?140:80));
 this.$conf=$z(n,null);
 let C=[(-14249),(-34212),(-7351985),(-11025194),(-3559681),(-1)];
@@ -5914,7 +6025,7 @@ this.$conf[i]=[x,y,((Math.cos(a)*v)),(((Math.sin(a)*v)-(260*this.$dn))),(this.$r
 }
 this.$colors=C;
 }
-confetti_CanvasFF(c,s,H){const T142=this;
+confetti_CanvasFF(c,s,H){const T146=this;
 if((((this.$conf===null)||(s>6))))return;
 for(let i=0;(i<this.$conf.length);i++){let q=this.$conf[i];
 let d=(((1-Math.exp(((-s)*1.5))))/1.5);
@@ -5946,7 +6057,7 @@ $uz=0;
 $tx=0;
 $ty=0;
 $tz=0;
-$i143(){const T143=this;
+$i147(){const T147=this;
 this.$mFace=$z(4,null);
 this.$mSym=$z(10,null);
 this.$rx=1;
@@ -5957,16 +6068,16 @@ static line_GeoDaDaD(g,r,c,p){let q=$z((p.length/2|0),null);
 for(let i=0;(i<q.length);i++)q[i]=J_Geo.p_aD([p[Math.imul(i,2)],p[(Math.imul(i,2)+1|0)],0.03]);
 g.tube_aaDDDIIDDaDaDDD(q,r,r,Math.max(6,Math.imul(q.length,4)),6,0,1,c,c,9,1);
 }
-c_Scene(s){const T143=this;
+c_Scene(s){const T147=this;
 0;
-this.$i143();
+this.$i147();
 this.$s=s;
 let w=[0.96,0.97,0.98];
 let dk=[0.1,0.08,0.1];
 let g=new J_Geo().c_I(10);
 g.ball_DDDDDDIIDDDaDD(0,0,0,0.125,0.08,0.016,10,28,0,1,0,w,15);
 let b=[[(-0.09),0.035,0.055],[(-0.02),0.06,0.062],[0.065,0.045,0.058],[0.1,(-0.02),0.05],[0.03,(-0.05),0.055],[(-0.07),(-0.04),0.055]];
-for(let i144=0,a144=b;i144<a144.length;i144++){let q=a144[i144];g.ball_DDDDDDIIDDDaDD(q[0],q[1],0,q[2],(q[2]*0.9),0.016,8,20,0,1,0,w,15);
+for(let i148=0,a148=b;i148<a148.length;i148++){let q=a148[i148];g.ball_DDDDDDIIDDDaDD(q[0],q[1],0,q[2],(q[2]*0.9),0.016,8,20,0,1,0,w,15);
 }
 g.ball_DDDDDDIIDDDaDD((-0.055),(-0.115),0,0.022,0.018,0.012,7,14,0,1,0,w,15);
 g.ball_DDDDDDIIDDDaDD((-0.075),(-0.148),0,0.013,0.011,0.01,6,12,0,1,0,w,15);
@@ -6022,7 +6133,7 @@ g.ball_DDDDDDIIDDDaDD(0,(0+(t*0.044)),0.024,((0.025*((1-t)))+0.003),0.01,0.011,6
 this.$mSym[k]=J_Scene.up_Geo(g);
 }
 return this;}
-face_FFF(x,y,z){const T143=this;
+face_FFF(x,y,z){const T147=this;
 if((!this.$s.$ride.$on)){this.$rx=1;
 this.$ry=this.$rz=this.$ux=this.$uz=this.$tx=this.$ty=0;
 this.$uy=this.$tz=1;
@@ -6046,7 +6157,7 @@ this.$ux=((this.$ty*this.$rz)-(this.$tz*this.$ry));
 this.$uy=((this.$tz*this.$rx)-(this.$tx*this.$rz));
 this.$uz=((this.$tx*this.$ry)-(this.$ty*this.$rx));
 }
-at_FFFFFFFMeshF(x,y,z,a,b,c,k,m,tilt){const T143=this;
+at_FFFFFFFMeshF(x,y,z,a,b,c,k,m,tilt){const T147=this;
 let p=this.$s.$S;
 p.f_StringFFF("uP",(((x+(this.$rx*a))+(this.$ux*b))+(this.$tx*c)),(((y+(this.$ry*a))+(this.$uy*b))+(this.$ty*c)),(((z+(this.$rz*a))+(this.$uz*b))+(this.$tz*c)));
 p.f_StringFFF("uF",this.$rx,this.$ry,this.$rz);
@@ -6058,7 +6169,7 @@ p.f_StringFFF("uS",k,k,k);
 this.$s.bind_Mesh(m);
 this.$s.el_II(0,m.$n);
 }
-draw_FFFFIIMeshF(x,y,z,k,face,sym,thing,rad){const T143=this;
+draw_FFFFIIMeshF(x,y,z,k,face,sym,thing,rad){const T147=this;
 this.face_FFF(x,y,z);
 if((this.$s.$ride.$on))k*=((this.$s.$ride.$w===0)?0.34:0.26);
 let two=((face>=0)&&(((sym>0)||(thing!==null))));
@@ -6078,7 +6189,7 @@ else if((((sym>0)&&(sym<10))))this.at_FFFFFFFMeshF(x,y,z,sx,0,(0.012*k),(k*((two
 }
 }
 class J_Food extends A_Object{
-c_(){const T145=this;
+c_(){const T149=this;
 0;
 return this;}
 static of_I(t){{switch((t)){
@@ -6157,19 +6268,19 @@ $wipe=0;
 $sx=0;
 $sy=0;
 $sz=0;
-$i146(){const T146=this;
+$i150(){const T150=this;
 this.$p=new A_ArrayList();
 this.$rn=new A_Random();
 }
-c_Scene(s){const T146=this;
+c_Scene(s){const T150=this;
 0;
-this.$i146();
+this.$i150();
 this.$s=s;
 return this;}
-busy_(){const T146=this;
+busy_(){const T150=this;
 return (this.$kind!==0);
 }
-play_IFFFF(k,dur,X,Y,Z){const T146=this;
+play_IFFFF(k,dur,X,Y,Z){const T150=this;
 if((!this.$back)){this.$bz=this.$s.$uz;
 this.$bx=this.$s.$ux;
 this.$by=this.$s.$uy;
@@ -6181,7 +6292,7 @@ this.$x=X;
 this.$y=Y;
 this.$z=Z;
 }
-view_FFF(zoom,nx,ny){const T146=this;
+view_FFF(zoom,nx,ny){const T150=this;
 if((!this.$back)){this.$bz=this.$s.$uz;
 this.$bx=this.$s.$ux;
 this.$by=this.$s.$uy;
@@ -6190,15 +6301,15 @@ this.$back=true;
 this.$s.$track=false;
 this.$s.aim_FFF(zoom,nx,ny);
 }
-stay_(){const T146=this;
+stay_(){const T150=this;
 this.$back=false;
 }
-flat_FFFFFF(X,Y,Z,zoom,zx,zy){const T146=this;
+flat_FFFFFF(X,Y,Z,zoom,zx,zy){const T150=this;
 let v=this.$s.$vp;
 let w=((((v[3]*X)+(v[7]*Y))+(v[11]*Z))+v[15]);
 return [((((((((v[0]*X)+(v[4]*Y))+(v[8]*Z))+v[12]))/w)/zoom)+(((zoom>1.003)?zx:0))),((((((((v[1]*X)+(v[5]*Y))+(v[9]*Z))+v[13]))/w)/zoom)+(((zoom>1.003)?zy:0)))];
 }
-burst_FFFIFFFFF(X,Y,Z,n,v,size,r,g,b){const T146=this;
+burst_FFFIFFFFF(X,Y,Z,n,v,size,r,g,b){const T150=this;
 for(let i=0;(i<n);i++){let a=(this.$rn.nextDouble()*6.283);
 let e=((this.$rn.nextDouble()*2)-1);
 let q=Math.sqrt((1-(e*e)));
@@ -6206,10 +6317,10 @@ let u=(v*((0.4+(0.8*this.$rn.nextFloat()))));
 this.part_FFFFFFFFFFFF(X,Y,Z,(((Math.cos(a)*q))*u),((e*u)+(v*0.35)),((((Math.sin(a)*q))*u)*0.5),(0.7+(this.$rn.nextFloat()*0.7)),(size*((0.5+this.$rn.nextFloat()))),r,g,b,(v*0.9));
 }
 }
-part_FFFFFFFFFFFF(X,Y,Z,vx,vy,vz,life,size,r,g,b,grav){const T146=this;
+part_FFFFFFFFFFFF(X,Y,Z,vx,vy,vz,life,size,r,g,b,grav){const T150=this;
 if(((this.$p.size()<420)))this.$p.add([X,Y,Z,vx,vy,vz,life,size,r,g,b,grav,life]);
 }
-step_F(dt){const T146=this;
+step_F(dt){const T150=this;
 for(let i=(this.$p.size()-1|0);(i>=0);i--){let q=this.$p.get(i);
 q[6]-=dt;
 if(((q[6]<=0))){this.$p.remove(i);
@@ -6252,10 +6363,10 @@ this.$s.aim_FFF(this.$bz,this.$bx,this.$by);
 static ease_FFF(a,b,u){u=J_Scene.cl_FFF((((u-a))/((b-a))),0,1);
 return ((u*u)*((3-(2*u))));
 }
-canX_F(u){const T146=this;
+canX_F(u){const T150=this;
 return (((2.7-(1.75*J_Fx.ease_FFF(0,0.16,u)))-(1.25*J_Fx.ease_FFF(0.2,0.84,u)))+(3.6*J_Fx.ease_FFF(0.86,1,u)));
 }
-at_MeshFFFFF(m,X,Y,Z,roll,k){const T146=this;
+at_MeshFFFFF(m,X,Y,Z,roll,k){const T150=this;
 let q=this.$s.$S;
 let c=Math.cos(roll);
 let n=Math.sin(roll);
@@ -6267,7 +6378,7 @@ q.f_StringFFF("uS",k,k,k);
 this.$s.bind_Mesh(m);
 this.$s.el_II(0,m.$n);
 }
-solids_(){const T146=this;
+solids_(){const T150=this;
 if(((this.$kind===1))){if(((this.$can===null))){let g=new J_Geo().c_I(10);
 let b=[0.16,0.52,0.6];
 let r=[0.92,0.72,0.24];
@@ -6305,8 +6416,8 @@ this.$sponge=J_Scene.up_Geo(q);
 this.at_MeshFFFFF(this.$sponge,this.$sx,this.$sy,this.$sz,(0.25+(0.15*Math.sin((this.$s.$time*14)))),(0.9*Math.min(1,(this.$wipe*6))));
 }
 }
-points_(){const T146=this;
-for(let i147=0,a147=$it(this.$p);i147<a147.length;i147++){let q=a147[i147];{let a=Math.min(1,((q[6]/q[12])*1.8));
+points_(){const T150=this;
+for(let i151=0,a151=$it(this.$p);i151<a151.length;i151++){let q=a151[i151];{let a=Math.min(1,((q[6]/q[12])*1.8));
 this.$s.pt_FFFFFFFFF(q[0],q[1],q[2],(q[7]*((0.5+(0.5*a)))),(q[8]*a),(q[9]*a),(q[10]*a),0.9,0);
 }
 }
@@ -6333,59 +6444,59 @@ $colony=null;
 $speed=0;
 $track=false;
 $wall=false;
-$i148(){const T148=this;
+$i152(){const T152=this;
 this.$q=new A_ArrayList();
 this.$page=0;
 this.$shift=0;
 this.$boost=0;
 }
-c_ContextScene(x,sc){const T148=this;
+c_ContextScene(x,sc){const T152=this;
 0;
-this.$i148();
+this.$i152();
 this.$ctx=x;
 this.$scene=sc;
 sc.$es3=true;
 sc.$pics=new (class  extends A_Object{
-c_(){const T149=this;
+c_(){const T153=this;
 0;
 return this;}
-load_I(k){const T149=this;
+load_I(k){const T153=this;
 return J_Web.picture_String(("pokoj"+k));
 }
 })().c_();
 return this;}
-start_(){const T148=this;
+start_(){const T152=this;
 if((this.$started))return;
 this.$started=true;
 J_Web.loop_Runnable(new (class  extends A_Object{
-c_(){const T150=this;
+c_(){const T154=this;
 0;
 return this;}
-run(){const T150=this;
-T148.frame_();
+run(){const T154=this;
+T152.frame_();
 }
 })().c_());
 }
-surface_SurfaceHolderII(ho,a,b){const T148=this;
+surface_SurfaceHolderII(ho,a,b){const T152=this;
 this.$w=a;
 this.$h=b;
 }
-gone_(){const T148=this;
+gone_(){const T152=this;
 }
-quit_(){const T148=this;
+quit_(){const T152=this;
 this.$quit=true;
 }
-post_Runnable(r){const T148=this;
+post_Runnable(r){const T152=this;
 this.$q.add(r);
 }
-visible_Z(v){const T148=this;
+visible_Z(v){const T152=this;
 this.$visible=v;
 this.$last=0;
 }
-lost_(){const T148=this;
+lost_(){const T152=this;
 this.$made=false;
 }
-frame_(){const T148=this;
+frame_(){const T152=this;
 if(((((this.$quit||!this.$visible)||(this.$w<=0))||(this.$error!==null)))){this.$last=0;
 return;
 }
@@ -6400,7 +6511,7 @@ this.$made=true;
 this.$scene.size_II(this.$w,this.$h);
 let rs=this.$q;
 this.$q=new A_ArrayList();
-for(let i151=0,a151=$it(rs);i151<a151.length;i151++){let r=a151[i151];r.run();
+for(let i155=0,a155=$it(rs);i155<a155.length;i155++){let r=a155[i155];r.run();
 }
 let md=J_Store.$mode;
 let gn=J_Store.now_I(md);
@@ -6420,14 +6531,14 @@ this.$scene.$tempo=((this.$shift===0)?J_Story.mul_I(md):1);
 this.$scene.$page=this.$page;
 this.$scene.draw_FJFF(dt,(gn+this.$shift),(this.$page*(((md===0)?(4.2+(2*((this.$scene.$TW-4.6)))):0.9))),0);
 }
-catch(x152){x152=$ex(x152);if(x152 instanceof A_RuntimeException){let e=x152;{this.$error=$str(e.getMessage());
+catch(x156){x156=$ex(x156);if(x156 instanceof A_RuntimeException){let e=x156;{this.$error=$str(e.getMessage());
 A_Log.e("Akwarium","render",e);
 }
-}else throw x152;}
+}else throw x156;}
 }
 }
 class J_Game extends A_Object{
-c_(){const T153=this;
+c_(){const T157=this;
 0;
 return this;}
 static ridden_I(w){let d=J_World.today_();
@@ -6476,7 +6587,7 @@ static exc_I(e){return ((e<6)?J_Game.$EXC[e]:(($lmul(Math.round(((3000*Math.pow(
 }
 static need_I(l){return ((l<=J_Game.$EASY.length)?J_Game.$EASY[(Math.max(1,l)-1|0)]:((l<=26)?Math.min(640,(100+Math.imul(60,((l-1|0)))|0)):(640+Math.imul(30,((l-26|0)))|0)));
 }
-static wage_IFF(w,mood,n){return ((((24*((1.25+((((w===0)?0.035:0.012))*n))))*((0.35+(0.65*Math.min(1,(mood/0.6))))))*J_Game.bonus_I(w))*J_Game.$boost);
+static wage_IFF(w,mood,n){return ((((48*((1.25+((((w===0)?0.035:0.012))*n))))*((0.35+(0.65*Math.min(1,(mood/0.6))))))*J_Game.bonus_I(w))*J_Game.$boost);
 }
 static night_J(c){let h=((((Math.trunc(((c-J_World.midnight_J(c)))/3600000))%24))|0);
 return (((h>=22)||(h<6))?0.45:1);
@@ -6565,7 +6676,7 @@ J_Game.$pearls=((J_Game.$pearls+(10+Math.imul(2,J_Game.$level[w])|0)|0)|0);
 J_Game.$ups.add([w,J_Game.$level[w]]);
 }
 }
-static hit_StringString(s,k){for(let i154=0,a154=$S.split(k,"~");i154<a154.length;i154++){let q=a154[i154];if(($S.contains(s,q)))return true;
+static hit_StringString(s,k){for(let i158=0,a158=$S.split(k,"~");i158<a158.length;i158++){let q=a158[i158];if(($S.contains(s,q)))return true;
 }
 return false;
 }
@@ -6578,13 +6689,13 @@ J_Game.xp_II(((i<12)?1:0),15);
 static found_(){return A_Long.bitCount(J_Game.$album);
 }
 static luxCost_I(w){let n=0;
-for(let i155=0,a155=J_Game.$LUX[w];i155<a155.length;i155++){let k=a155[i155];if((!J_Game.has_I(k)))n++;
+for(let i159=0,a159=J_Game.$LUX[w];i159<a159.length;i159++){let k=a159[i159];if((!J_Game.has_I(k)))n++;
 }
 return ((n===0)?0:(((w===0)||(n===J_Game.$LUX[w].length))?400:Math.imul(100,n)));
 }
 static lux_I(w){let c=J_Game.luxCost_I(w);
 if((((c===0)||!J_Game.pay_I(c))))return false;
-for(let i156=0,a156=J_Game.$LUX[w];i156<a156.length;i156++){let k=a156[i156];J_Game.$own=((J_Game.$own|(1<<k))|0);
+for(let i160=0,a160=J_Game.$LUX[w];i160<a160.length;i160++){let k=a160[i160];J_Game.$own=((J_Game.$own|(1<<k))|0);
 }
 return true;
 }
@@ -6664,8 +6775,8 @@ J_Tale.$at[1]=A_Integer.parseInt(a[27]);
 }
 else J_Game.$pearls=(Math.imul(J_Game.$pearls,3)+20|0);
 }
-catch(x157){x157=$ex(x157);if(x157 instanceof A_RuntimeException){let e=x157;{}
-}else throw x157;}
+catch(x161){x161=$ex(x161);if(x161 instanceof A_RuntimeException){let e=x161;{}
+}else throw x161;}
 }
 }
 class J_Geo extends A_Object{
@@ -6675,37 +6786,37 @@ $nv=0;
 $ix=null;
 $ni=0;
 $split=0;
-$i158(){const T158=this;
+$i162(){const T162=this;
 this.$v=new Float32Array(4096);
 this.$ix=new Int32Array(4096);
 this.$split=(-1);
 }
-c_I(stride){const T158=this;
+c_I(stride){const T162=this;
 0;
-this.$i158();
+this.$i162();
 this.$st=stride;
 return this;}
-add_aD(a){const T158=this;
+add_aD(a){const T162=this;
 if(((Math.imul(((this.$nv+1|0)),this.$st)>this.$v.length)))this.$v=A_Arrays.copyOf(this.$v,Math.imul(this.$v.length,2));
 for(let i=0;(i<this.$st);i++)this.$v[(Math.imul(this.$nv,this.$st)+i|0)]=((i<a.length)?a[i]:0);
 return this.$nv++;
 }
-tri_III(a,b,c){const T158=this;
+tri_III(a,b,c){const T162=this;
 if((((this.$ni+3|0)>this.$ix.length)))this.$ix=A_Arrays.copyOf(this.$ix,Math.imul(this.$ix.length,2));
 this.$ix[this.$ni++]=a;
 this.$ix[this.$ni++]=b;
 this.$ix[this.$ni++]=c;
 }
-quad_IIII(a,b,c,d){const T158=this;
+quad_IIII(a,b,c,d){const T162=this;
 this.tri_III(a,b,c);
 this.tri_III(a,c,d);
 }
-grid_III(s,nu,w){const T158=this;
+grid_III(s,nu,w){const T162=this;
 for(let i=0;(i<nu);i++)for(let j=0;(j<w);j++){let a=((s+Math.imul(i,((w+1|0)))|0)+j|0);
 this.quad_IIII(a,(a+1|0),((a+w|0)+2|0),((a+w|0)+1|0));
 }
 }
-normals_III(from,fromI,no){const T158=this;
+normals_III(from,fromI,no){const T162=this;
 let m=new A_HashMap();
 for(let i=fromI;(i<this.$ni);i=((i+3|0)|0)){let a=Math.imul(this.$ix[i],this.$st);
 let b=Math.imul(this.$ix[(i+1|0)],this.$st);
@@ -6719,7 +6830,7 @@ let wz=(this.$v[(c+2|0)]-this.$v[(a+2|0)]);
 let nx=((uy*wz)-(uz*wy));
 let ny=((uz*wx)-(ux*wz));
 let nz=((ux*wy)-(uy*wx));
-for(let i159=0,a159=[a,b,c];i159<a159.length;i159++){let k=a159[i159];{let h=this.key_I(k);
+for(let i163=0,a163=[a,b,c];i163<a163.length;i163++){let k=a163[i163];{let h=this.key_I(k);
 let n=m.get(h);
 if(((n===null)))m.put(h,n=$z(3,0));
 n[0]+=nx;
@@ -6734,7 +6845,7 @@ let l=(Math.sqrt((((n[0]*n[0])+(n[1]*n[1]))+(n[2]*n[2])))+1.0E-12);
 for(let k=0;(k<3);k++)this.$v[((Math.imul(i,this.$st)+no|0)+k|0)]=((n[k]/l));
 }
 }
-key_I(o){const T158=this;
+key_I(o){const T162=this;
 let a=((Math.round((this.$v[o]*4000))|0)&131071);
 let b=((Math.round((this.$v[(o+1|0)]*4000))|0)&131071);
 let c=((Math.round((this.$v[(o+2|0)]*4000))|0)&131071);
@@ -6780,7 +6891,7 @@ a=((a*((1-t)))+(e*t));
 }
 return Math.max(5.0E-4,a);
 }
-sheet_aaDaaDDIID(b,t,mat,ns,nt,flex){const T158=this;
+sheet_aaDaaDDIID(b,t,mat,ns,nt,flex){const T162=this;
 let s0=this.$nv;
 let i0=this.$ni;
 for(let i=0;(i<=ns);i++){let s=(i/ns);
@@ -6794,7 +6905,7 @@ this.add_aD([(B[0]+((((T[0]-B[0]))*q)*sc)),(B[1]+((((T[1]-B[1]))*q)*sc)),(B[2]+(
 this.grid_III(s0,ns,nt);
 this.normals_III(s0,i0,3);
 }
-std_IDDDDDDDDDD(sp,tl,ts,fork,d0,d1,dh,a0,a1,ah,pl){const T158=this;
+std_IDDDDDDDDDD(sp,tl,ts,fork,d0,d1,dh,a0,a1,ah,pl){const T162=this;
 let tb=(J_Geo.prof_IID(sp,0,0.98)*0.9);
 this.sheet_aaDaaDDIID(J_Geo.c_aaD([J_Geo.p_aD([(-0.205),tb]),J_Geo.p_aD([(-0.215),0]),J_Geo.p_aD([(-0.205),(-tb)])]),J_Geo.c_aaD([J_Geo.p_aD([((-0.22)-tl),ts]),J_Geo.p_aD([((-0.22)-(tl*((1-(fork*0.55))))),(ts*0.5)]),J_Geo.p_aD([((-0.22)-(tl*((1-fork)))),0]),J_Geo.p_aD([((-0.22)-(tl*((1-(fork*0.55))))),((-ts)*0.5)]),J_Geo.p_aD([((-0.22)-tl),(-ts)])]),2,26,9,0.6);
 let x0=(0.5-(0.72*d0));
@@ -6818,7 +6929,7 @@ static p_aD(a){return a;
 }
 static c_aaD(a){return a;
 }
-back_IDDZ(sp,u1,u2,top){const T158=this;
+back_IDDZ(sp,u1,u2,top){const T162=this;
 let r=$z(4,null);
 for(let i=0;(i<4);i++){let u=(u1+((((u2-u1))*i)/3));
 r[i]=J_Geo.p_aD([(0.5-(0.72*u)),(top?(J_Geo.prof_IID(sp,0,u)-0.012):((-J_Geo.prof_IID(sp,1,u))+0.012)),0]);
@@ -6941,7 +7052,7 @@ let L=((sp===5)?0.16:((sp===4)?0.17:0.13));
 for(let s=(-1);(s<=1);s=((s+2|0)|0))g.sheet_aaDaaDDIID(J_Geo.c_aaD([J_Geo.p_aD([0.28,(py+0.025),(pz*s)]),J_Geo.p_aD([0.265,(py-0.03),(pz*s)])]),J_Geo.c_aaD([J_Geo.p_aD([(0.28-(L*0.75)),(py+0.02),(((pz+(L*0.55)))*s)]),J_Geo.p_aD([(0.28-(L*1.05)),(py-0.05),(((pz+(L*0.42)))*s)]),J_Geo.p_aD([(0.28-(L*0.7)),(py-0.11),(((pz+(L*0.2)))*s)])]),3,9,5,1);
 return g;
 }
-blade_aaDDIaDaDDDI(path,w,n,side,root,thr,tint,shape){const T158=this;
+blade_aaDDIaDaDDDI(path,w,n,side,root,thr,tint,shape){const T162=this;
 let s0=this.$nv;
 let i0=this.$ni;
 for(let i=0;(i<=n);i++){let t=(i/n);
@@ -7100,7 +7211,7 @@ g.blade_aaDDIaDaDDDI(J_Geo.c_aaD([f,J_Geo.p_aD([(f[0]+((bx*S)*0.6)),(f[1]+(u*0.7
 }}
 return g;
 }
-ball_DDDDDDIIDDDaDD(x,y,z,rx,ry,rz,a,b,amp,fr,seed,col,mat){const T158=this;
+ball_DDDDDDIIDDDaDD(x,y,z,rx,ry,rz,a,b,amp,fr,seed,col,mat){const T162=this;
 let s0=this.$nv;
 let i0=this.$ni;
 for(let i=0;(i<=a);i++)for(let j=0;(j<=b);j++){let t=((i*3.141592653589793)/a);
@@ -7122,14 +7233,14 @@ this.quad_IIII(q,(q+1|0),((q+b|0)+2|0),((q+b|0)+1|0));
 this.normals_III(s0,i0,3);
 this.out_IDDD(s0,x,y,z);
 }
-out_IDDD(s0,x,y,z){const T158=this;
+out_IDDD(s0,x,y,z){const T162=this;
 let d=0;
 for(let i=s0;(i<this.$nv);i++){let o=Math.imul(i,this.$st);
 d+=(((((this.$v[o]-x))*this.$v[(o+3|0)])+(((this.$v[(o+1|0)]-y))*this.$v[(o+4|0)]))+(((this.$v[(o+2|0)]-z))*this.$v[(o+5|0)]));
 }
 if(((d<0)))for(let i=s0;(i<this.$nv);i++)for(let k=3;(k<6);k++)this.$v[(Math.imul(i,this.$st)+k|0)]*=(-1);
 }
-tube_aaDDDIIDDaDaDDD(path,r0,r1,n,m,rough,seed,c0,c1,mat,pw){const T158=this;
+tube_aaDDDIIDDaDaDDD(path,r0,r1,n,m,rough,seed,c0,c1,mat,pw){const T162=this;
 let s0=this.$nv;
 let i0=this.$ni;
 let up=[0.13,0.02,1];
@@ -7159,7 +7270,7 @@ return J_Geo.p_aD([(a[0]/l),(a[1]/l),(a[2]/l)]);
 }
 static x_aDaD(a,b){return J_Geo.p_aD([((a[1]*b[2])-(a[2]*b[1])),((a[2]*b[0])-(a[0]*b[2])),((a[0]*b[1])-(a[1]*b[0]))]);
 }
-lathe2_DDDDDaDD(x,y,z,r,h,c,mat){const T158=this;
+lathe2_DDDDDaDD(x,y,z,r,h,c,mat){const T162=this;
 let n=16;
 let s0=this.$nv;
 for(let i=0;(i<=n);i++)for(let k=0;(k<2);k++){let a=(((i*3.141592653589793)*2)/n);
@@ -7173,7 +7284,7 @@ this.add_aD([(x+(Math.cos(a)*r)),(y+h),(z+(Math.sin(a)*r)),0,1,0,c[0],c[1],c[2],
 }
 for(let i=0;(i<n);i++)this.tri_III(t,((t+1|0)+i|0),((t+2|0)+i|0));
 }
-lathe_aaDIIaDDDI(pr,n,m,col,mat,fl,fn){const T158=this;
+lathe_aaDIIaDDDI(pr,n,m,col,mat,fl,fn){const T162=this;
 let s0=this.$nv;
 let i0=this.$ni;
 for(let i=0;(i<=n);i++){let q=J_Geo.cp_aaDD(pr,(i/n));
@@ -7187,17 +7298,17 @@ this.quad_IIII(q,((q+m|0)+1|0),((q+m|0)+2|0),(q+1|0));
 }
 this.normals_III(s0,i0,3);
 }
-box_DDDDDDaDD(x0,y0,z0,x1,y1,z1,c,mat){const T158=this;
+box_DDDDDDaDD(x0,y0,z0,x1,y1,z1,c,mat){const T162=this;
 let P=[J_Geo.p_aD([x0,y0,z0]),J_Geo.p_aD([x1,y0,z0]),J_Geo.p_aD([x1,y1,z0]),J_Geo.p_aD([x0,y1,z0]),J_Geo.p_aD([x0,y0,z1]),J_Geo.p_aD([x1,y0,z1]),J_Geo.p_aD([x1,y1,z1]),J_Geo.p_aD([x0,y1,z1])];
 let f=[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
 let N=[J_Geo.p_aD([0,0,(-1)]),J_Geo.p_aD([0,0,1]),J_Geo.p_aD([(-1),0,0]),J_Geo.p_aD([1,0,0]),J_Geo.p_aD([0,1,0]),J_Geo.p_aD([0,(-1),0])];
 for(let i=0;(i<6);i++){let s=this.$nv;
-for(let i160=0,a160=f[i];i160<a160.length;i160++){let k=a160[i160];this.add_aD([P[k][0],P[k][1],P[k][2],N[i][0],N[i][1],N[i][2],c[0],c[1],c[2],mat]);
+for(let i164=0,a164=f[i];i164<a164.length;i164++){let k=a164[i164];this.add_aD([P[k][0],P[k][1],P[k][2],N[i][0],N[i][1],N[i][2],c[0],c[1],c[2],mat]);
 }
 this.quad_IIII(s,(s+1|0),(s+2|0),(s+3|0));
 }
 }
-prism_DDDDDDaDD(x,z,h,r,tx,tz,c,mat){const T158=this;
+prism_DDDDDDaDD(x,z,h,r,tx,tz,c,mat){const T162=this;
 for(let j=0;(j<6);j++){let a=((j*3.141592653589793)/3);
 let b=((((j+1|0))*3.141592653589793)/3);
 let m=(((a+b))/2);
@@ -7211,7 +7322,7 @@ this.add_aD([((x+(tx*y))+((Math.cos(b)*r)*0.82)),y,((z+(tz*y))+((Math.sin(b)*r)*
 this.add_aD([((x+(tx*y))+((Math.cos(a)*r)*0.82)),y,((z+(tz*y))+((Math.sin(a)*r)*0.82)),n[0],n[1],n[2],c[0],c[1],c[2],mat]);
 this.quad_IIII(s,(s+1|0),(s+2|0),(s+3|0));
 s=this.$nv;
-for(let i161=0,a161=[a,b];i161<a161.length;i161++){let q=a161[i161];this.add_aD([((x+(tx*y))+((Math.cos(q)*r)*0.82)),y,((z+(tz*y))+((Math.sin(q)*r)*0.82)),n2[0],n2[1],n2[2],c[0],c[1],c[2],mat]);
+for(let i165=0,a165=[a,b];i165<a165.length;i165++){let q=a165[i165];this.add_aD([((x+(tx*y))+((Math.cos(q)*r)*0.82)),y,((z+(tz*y))+((Math.sin(q)*r)*0.82)),n2[0],n2[1],n2[2],c[0],c[1],c[2],mat]);
 }
 this.add_aD([(x+(tx*h)),h,(z+(tz*h)),n2[0],n2[1],n2[2],c[0],c[1],c[2],mat]);
 this.tri_III(s,(s+1|0),(s+2|0));
@@ -7237,7 +7348,7 @@ let y=J_Geo.floor0_DD(x,z);
 let e=0.04;
 let a=1;
 let n=J_Geo.nz_aD(J_Geo.p_aD([(J_Geo.floor0_DD((x-e),z)-J_Geo.floor0_DD((x+e),z)),(2*e),(J_Geo.floor0_DD(x,(z-e))-J_Geo.floor0_DD(x,(z+e)))]));
-for(let i162=0,a162=ROCK;i162<a162.length;i162++){let R=a162[i162];{let dx=(((x-R[0]))/((R[3]*1.25)));
+for(let i166=0,a166=ROCK;i166<a166.length;i166++){let R=a166[i166];{let dx=(((x-R[0]))/((R[3]*1.25)));
 let dz=(((z-R[2]))/((R[5]*1.35)));
 a*=(1-(0.62*Math.exp(((-(((dx*dx)+(dz*dz))))*1.3))));
 }
@@ -7274,7 +7385,7 @@ return g;
 }
 static rocks_aaDZ(ROCK,wood){let g=new J_Geo().c_I(10);
 let i=0;
-for(let i163=0,a163=ROCK;i163<a163.length;i163++){let R=a163[i163];{if(((R.length>6)))continue;
+for(let i167=0,a167=ROCK;i167<a167.length;i167++){let R=a167[i167];{if(((R.length>6)))continue;
 let k=(0.85+(0.3*J_Geo.hash_III(i,3,1)));
 g.ball_DDDDDDIIDDDaDD(R[0],(J_Geo.floor0_DD(R[0],R[2])+(R[1]*0.55)),R[2],R[3],R[4],R[5],((R[3]>0.4)?54:24),((R[3]>0.4)?76:32),0.42,1.5,((11.3*i)+2),J_Geo.p_aD([(0.36*k),(0.36*k),(0.39*k)]),0);
 i++;
@@ -7292,7 +7403,7 @@ return g;
 }
 static chest_(){let g=new J_Geo().c_I(10);
 g.box_DDDDDDaDD((-0.36),0,(-0.22),0.36,0.3,0.22,J_Geo.$WOOD,1);
-for(let i164=0,a164=[(-0.37),(-0.04),0.29];i164<a164.length;i164++){let x=a164[i164];g.box_DDDDDDaDD(x,(-0.005),(-0.23),(x+0.08),0.31,0.23,J_Geo.p_aD([0.55,0.5,0.42]),2);
+for(let i168=0,a168=[(-0.37),(-0.04),0.29];i168<a168.length;i168++){let x=a168[i168];g.box_DDDDDDaDD(x,(-0.005),(-0.23),(x+0.08),0.31,0.23,J_Geo.p_aD([0.55,0.5,0.42]),2);
 }
 let r=new A_Random(4);
 for(let i=0;(i<46);i++)g.ball_DDDDDDIIDDDaDD(((r.nextDouble()*0.62)-0.31),(0.29+(r.nextDouble()*0.06)),((r.nextDouble()*0.36)-0.18),0.045,0.045,0.045,5,7,0,1,0,(((i%9)===0)?J_Geo.p_aD([0.9,0.15,0.25]):(((i%11)===0)?J_Geo.p_aD([0.2,0.8,0.9]):J_Geo.$GOLD)),2);
@@ -7305,14 +7416,14 @@ for(let i=0;(i<=1);i++)for(let j=0;(j<=m);j++){let a=((3.141592653589793*j)/m);
 g.add_aD([((i===0)?(-0.36):0.36),(Math.sin(a)*0.2),(0.22+(Math.cos(a)*0.22)),0,Math.sin(a),Math.cos(a),J_Geo.$WOOD[0],J_Geo.$WOOD[1],J_Geo.$WOOD[2],1]);
 }
 g.grid_III(s,1,m);
-for(let i165=0,a165=[(-0.37),(-0.04),0.29];i165<a165.length;i165++){let x=a165[i165];{s=g.$nv;
+for(let i169=0,a169=[(-0.37),(-0.04),0.29];i169<a169.length;i169++){let x=a169[i169];{s=g.$nv;
 for(let i=0;(i<=1);i++)for(let j=0;(j<=m);j++){let a=((3.141592653589793*j)/m);
 g.add_aD([(x+(i*0.08)),(Math.sin(a)*0.212),(0.22+(Math.cos(a)*0.232)),0,Math.sin(a),Math.cos(a),0.55,0.5,0.42,2]);
 }
 g.grid_III(s,1,m);
 }
 }
-for(let i166=0,a166=[(-0.36),0.36];i166<a166.length;i166++){let x=a166[i166];{s=g.add_aD([x,0,0.22,x,0,0,J_Geo.$WOOD[0],J_Geo.$WOOD[1],J_Geo.$WOOD[2],1]);
+for(let i170=0,a170=[(-0.36),0.36];i170<a170.length;i170++){let x=a170[i170];{s=g.add_aD([x,0,0.22,x,0,0,J_Geo.$WOOD[0],J_Geo.$WOOD[1],J_Geo.$WOOD[2],1]);
 for(let j=0;(j<=m);j++){let a=((3.141592653589793*j)/m);
 g.add_aD([x,(Math.sin(a)*0.2),(0.22+(Math.cos(a)*0.22)),Math.sign(x),0,0,J_Geo.$WOOD[0],J_Geo.$WOOD[1],J_Geo.$WOOD[2],1]);
 if(((j>0)))g.tri_III(s,(s+j|0),((s+j|0)+1|0));
@@ -7442,12 +7553,12 @@ $g=null;
 $px=null;
 $sum0=0;
 $left=0;
-$i167(){const T167=this;
+$i171(){const T171=this;
 this.$left=1;
 }
-c_IIJF(w,h,seed,dirt){const T167=this;
+c_IIJF(w,h,seed,dirt){const T171=this;
 0;
-this.$i167();
+this.$i171();
 this.$w=w;
 this.$h=h;
 this.$a=new Float32Array(Math.imul(w,h));
@@ -7489,7 +7600,7 @@ let c=(i&63);
 let d=((i+1|0)&63);
 return (((((n[(p+c|0)]*((1-u)))+(n[(p+d|0)]*u)))*((1-v)))+((((n[(q+c|0)]*((1-u)))+(n[(q+d|0)]*u)))*v));
 }
-wipe_FFFFF(x0,y0,x1,y1,r){const T167=this;
+wipe_FFFFF(x0,y0,x1,y1,r){const T171=this;
 let d=$hy((x1-x0),(y1-y0));
 let got=0;
 if(((d<0.01)))return 0;
@@ -7521,7 +7632,7 @@ if(((bx>=ax)))this.paint_IIII(ax,ay,(bx+1|0),(by+1|0));
 this.$left=Math.max(0,(this.$left-(got/this.$sum0)));
 return (got/this.$sum0);
 }
-paint_IIII(l,t,r,b){const T167=this;
+paint_IIII(l,t,r,b){const T171=this;
 for(let y=t;(y<b);y++)for(let x=l;(x<r);x++){let k=(Math.imul(y,this.$w)+x|0);
 let v=Math.min(1,this.$a[k]);
 let s=(0.75+(0.5*this.$g[k]));
@@ -7543,7 +7654,7 @@ $cut=null;
 $t0=0;
 $a=null;
 $b=null;
-$i168(){const T168=this;
+$i172(){const T172=this;
 this.$p=new A_Paint(3);
 this.$cut=new A_Rect();
 this.$t0=A_SystemClock.uptimeMillis();
@@ -7571,16 +7682,16 @@ static all_I(w){return (J_Guide.own_I(w).length+J_Guide.$REST.length|0);
 }
 static at_I(w){return (Math.min(J_Guide.own_I(w).length,J_Store.$tour[w])+Math.min(J_Guide.$REST.length,J_Store.$tour[2])|0);
 }
-c_ContextBitmap(c,hand){const T168=this;
+c_ContextBitmap(c,hand){const T172=this;
 super.$c(c);
-this.$i168();
+this.$i172();
 this.$dn=this.getResources().getDisplayMetrics().density;
 this.$pic=hand;
 if(((hand!==null))){let k=(hand.getWidth()/6|0);
 this.$cut.set(Math.imul(4,k),0,Math.imul(5,k),k);
 }
 return this;}
-box_(){const T168=this;
+box_(){const T172=this;
 let v=this.target_();
 if(((((v===null)||!v.isShown())||(v.getWidth()===0))))return null;
 v.getLocationInWindow(this.$a);
@@ -7589,14 +7700,14 @@ let x=(this.$a[0]-this.$b[0]|0);
 let y=(this.$a[1]-this.$b[1]|0);
 return new A_RectF(x,y,(x+v.getWidth()),(y+v.getHeight()));
 }
-onTouchEvent(e){const T168=this;
+onTouchEvent(e){const T172=this;
 if(((e.getActionMasked()===0))){let r=this.box_();
 let d=(((r!==null)&&r.contains(e.getX(),e.getY()))?this.tapped_():null);
 if(((d!==null)))this.postDelayed(d,450);
 }
 return false;
 }
-onDraw(c){const T168=this;
+onDraw(c){const T172=this;
 let r=this.box_();
 if(((r===null))){this.postInvalidateDelayed(300);
 return;
@@ -7636,7 +7747,7 @@ c.restore();
 }
 }
 class J_Info extends A_Object{
-c_(){const T169=this;
+c_(){const T173=this;
 0;
 return this;}
 static p_String(s){let i=$S.indexOf(s,124);
@@ -7663,49 +7774,49 @@ $vh=0;
 $tv=null;
 $started=false;
 $tick=null;
-$i170(){const T170=this;
+$i174(){const T174=this;
 this.$vw=720;
 this.$vh=1568;
 this.$tick=new (class  extends A_Object{
-c_(){const T171=this;
+c_(){const T175=this;
 0;
 return this;}
-run(){const T171=this;
-if(((T170.$over||(T170.$mp===null))))return;
+run(){const T175=this;
+if(((T174.$over||(T174.$mp===null))))return;
 let ms;
-try{ms=T170.$tv.getCurrentPosition();
+try{ms=T174.$tv.getCurrentPosition();
 }
-catch(x172){x172=$ex(x172);if(x172 instanceof A_IllegalStateException){let e=x172;{return;
+catch(x176){x176=$ex(x176);if(x176 instanceof A_IllegalStateException){let e=x176;{return;
 }
-}else throw x172;}
+}else throw x176;}
 let u=Math.min(1,((ms/10000)/0.78));
 let d=(1+$i(Math.min(11,(12*u)))|0);
-T170.$day.setText((((J_L.$en?"Week ":"Tydzień "))+d));
+T174.$day.setText((((J_L.$en?"Week ":"Tydzień "))+d));
 let v=Math.min(1,(ms/8000));
-(T170.$fill.getLayoutParams()).weight=v;
-(T170.$rest.getLayoutParams()).weight=(1-v);
-T170.$bar.requestLayout();
-T170.$load.setText((((((J_L.$en?J_Intro.$STEP:J_Intro.$KROK))[Math.min((J_Intro.$STEP.length-1|0),$i(((v*J_Intro.$STEP.length))))]+"  ")+Math.round((v*100)))+"%"));
-if((((ms>6000)&&!T170.$ready))){T170.$ready=true;
-T170.$warm.run();
+(T174.$fill.getLayoutParams()).weight=v;
+(T174.$rest.getLayoutParams()).weight=(1-v);
+T174.$bar.requestLayout();
+T174.$load.setText((((((J_L.$en?J_Intro.$STEP:J_Intro.$KROK))[Math.min((J_Intro.$STEP.length-1|0),$i(((v*J_Intro.$STEP.length))))]+"  ")+Math.round((v*100)))+"%"));
+if((((ms>6000)&&!T174.$ready))){T174.$ready=true;
+T174.$warm.run();
 }
-if((((ms>8000)&&!T170.$mark))){T170.$mark=true;
-T170.$day.animate().alpha(0).setDuration(200);
-T170.$bar.animate().alpha(0).setDuration(250);
-T170.$load.animate().alpha(0).setDuration(250);
-T170.$logo.setScaleX(0.6);
-T170.$logo.setScaleY(0.6);
-T170.$logo.animate().alpha(1).scaleX(1).scaleY(1).setDuration(480).setInterpolator(new A_OvershootInterpolator(1.6));
-T170.$name.setTranslationY(T170.dp_F(14));
-T170.$name.animate().alpha(1).translationY(0).setStartDelay(160).setDuration(360).setInterpolator(new A_DecelerateInterpolator());
+if((((ms>8000)&&!T174.$mark))){T174.$mark=true;
+T174.$day.animate().alpha(0).setDuration(200);
+T174.$bar.animate().alpha(0).setDuration(250);
+T174.$load.animate().alpha(0).setDuration(250);
+T174.$logo.setScaleX(0.6);
+T174.$logo.setScaleY(0.6);
+T174.$logo.animate().alpha(1).scaleX(1).scaleY(1).setDuration(480).setInterpolator(new A_OvershootInterpolator(1.6));
+T174.$name.setTranslationY(T174.dp_F(14));
+T174.$name.animate().alpha(1).translationY(0).setStartDelay(160).setDuration(360).setInterpolator(new A_DecelerateInterpolator());
 }
-T170.postDelayed(this,33);
+T174.postDelayed(this,33);
 }
 })().c_();
 }
-c_ContextRunnableRunnable(c,warm,done){const T170=this;
+c_ContextRunnableRunnable(c,warm,done){const T174=this;
 super.$c(c);
-this.$i170();
+this.$i174();
 this.$warm=warm;
 this.$done=done;
 this.$dn=this.getResources().getDisplayMetrics().density;
@@ -7753,39 +7864,39 @@ this.addView(this.$load,lp);
 this.$load.setAlpha(0);
 this.play_();
 this.setOnClickListener(new (class  extends A_Object{
-c_(){const T173=this;
+c_(){const T177=this;
 0;
 return this;}
-onClick(v){const T173=this;
-T170.end_();
+onClick(v){const T177=this;
+T174.end_();
 }
 })().c_());
 this.postDelayed(new (class  extends A_Object{
-c_(){const T174=this;
+c_(){const T178=this;
 0;
 return this;}
-run(){const T174=this;
-if((((T170.$mp===null)||!T170.$started)))T170.end_();
+run(){const T178=this;
+if((((T174.$mp===null)||!T174.$started)))T174.end_();
 }
 })().c_(),6000);
 this.postDelayed(new (class  extends A_Object{
-c_(){const T175=this;
+c_(){const T179=this;
 0;
 return this;}
-run(){const T175=this;
-T170.end_();
+run(){const T179=this;
+T174.end_();
 }
 })().c_(),14000);
 return this;}
-dp_F(v){const T170=this;
+dp_F(v){const T174=this;
 return Math.round((v*this.$dn));
 }
-at_I(y){const T170=this;
+at_I(y){const T174=this;
 let p=new A_FrameLayout_LayoutParams((-2),(-2),17);
 p.topMargin=y;
 return p;
 }
-label_ContextF(c,sp){const T170=this;
+label_ContextF(c,sp){const T174=this;
 let v=new A_TextView(c);
 v.setTextSize(sp);
 v.setTextColor((-1));
@@ -7794,49 +7905,49 @@ v.setShadowLayer(this.dp_F(8),0,this.dp_F(1),(-872409057));
 v.setGravity(17);
 return v;
 }
-play_(){const T170=this;
+play_(){const T174=this;
 this.$tv.setOnPreparedListener(new (class  extends A_Object{
-c_(){const T176=this;
+c_(){const T180=this;
 0;
 return this;}
-onPrepared(m){const T176=this;
-if((T170.$over))return;
-T170.$started=true;
-T170.$mp=m;
-T170.$day.animate().alpha(1).setDuration(300);
-T170.$bar.animate().alpha(1).setDuration(300);
-T170.$load.animate().alpha(1).setDuration(300);
-T170.post(T170.$tick);
+onPrepared(m){const T180=this;
+if((T174.$over))return;
+T174.$started=true;
+T174.$mp=m;
+T174.$day.animate().alpha(1).setDuration(300);
+T174.$bar.animate().alpha(1).setDuration(300);
+T174.$load.animate().alpha(1).setDuration(300);
+T174.post(T174.$tick);
 }
 })().c_());
 this.$tv.setOnCompletionListener(new (class  extends A_Object{
-c_(){const T177=this;
+c_(){const T181=this;
 0;
 return this;}
-onCompletion(m){const T177=this;
-T170.postDelayed(new (class  extends A_Object{
-c_(){const T178=this;
+onCompletion(m){const T181=this;
+T174.postDelayed(new (class  extends A_Object{
+c_(){const T182=this;
 0;
 return this;}
-run(){const T178=this;
-T170.end_();
+run(){const T182=this;
+T174.end_();
 }
 })().c_(),250);
 }
 })().c_());
 this.$tv.setOnErrorListener(new (class  extends A_Object{
-c_(){const T179=this;
+c_(){const T183=this;
 0;
 return this;}
-onError(m,x,y){const T179=this;
-T170.end_();
+onError(m,x,y){const T183=this;
+T174.end_();
 return true;
 }
 })().c_());
 this.$tv.setVideoURI(A_Uri.parse(("android.resource://pl.akwarium/"+this.getResources().getIdentifier("intro","raw","pl.akwarium"))));
 this.$tv.start();
 }
-end_(){const T170=this;
+end_(){const T174=this;
 if((this.$over))return;
 this.$over=true;
 if((!this.$ready)){this.$ready=true;
@@ -7844,28 +7955,28 @@ this.$warm.run();
 }
 this.$done.run();
 this.animate().alpha(0).setDuration(450).withEndAction(new (class  extends A_Object{
-c_(){const T180=this;
+c_(){const T184=this;
 0;
 return this;}
-run(){const T180=this;
-T170.free_();
-if(((T170.getParent()!==null)))(T170.getParent()).removeView(T170);
+run(){const T184=this;
+T174.free_();
+if(((T174.getParent()!==null)))(T174.getParent()).removeView(T174);
 }
 })().c_());
 }
-free_(){const T170=this;
+free_(){const T174=this;
 if(((this.$mp!==null))){this.$tv.stopPlayback();
 this.$mp=null;
 }
 }
-onDetachedFromWindow(){const T170=this;
+onDetachedFromWindow(){const T174=this;
 super.onDetachedFromWindow();
 this.$over=true;
 this.free_();
 }
 }
 class J_Kind extends A_Object{
-c_(){const T181=this;
+c_(){const T185=this;
 0;
 return this;}
 static friends_II(a,b){return ((a===b)||(((J_Kind.$WITH[a]&J_Kind.$WITH[b]))!==0));
@@ -7898,7 +8009,7 @@ p.f_StringFF("uShp",(J_Kind.$D[k][7]/100),(big?(J_Kind.$D[k][8]/100):0));
 }
 }
 class J_Kit extends A_Object{
-c_(){const T182=this;
+c_(){const T186=this;
 0;
 return this;}
 static b_DDDDDD(x0,y0,z0,x1,y1,z1){return [x0,y0,z0,x1,y1,z1];
@@ -7906,12 +8017,12 @@ static b_DDDDDD(x0,y0,z0,x1,y1,z1){return [x0,y0,z0,x1,y1,z1];
 static one_DDD(x,y,z){return [J_Kit.b_DDDDDD((-x),0,(-z),x,y,z)];
 }
 static join_aaaF(q){let l=new A_ArrayList();
-for(let i183=0,a183=q;i183<a183.length;i183++){let a=a183[i183];l.addAll(A_Arrays.asList(a));
+for(let i187=0,a187=q;i187<a187.length;i187++){let a=a187[i187];l.addAll(A_Arrays.asList(a));
 }
 return l.toArray($z(0,null));
 }
 static keep_(){let k=J_Props.house_FFFFF(1.05,0.72,3,0.42,1.25);
-for(let i184=0,a184=k;i184<a184.length;i184++){let q=a184[i184];{q[2]-=0.22;
+for(let i188=0,a188=k;i188<a188.length;i188++){let q=a188[i188];{q[2]-=0.22;
 q[5]-=0.22;
 }
 }
@@ -8051,7 +8162,7 @@ return q;
 }
 case 21: {let a=[[(-0.26),0,0.1,0.24],[0.24,0,0.16,0.22],[0.02,0,(-0.24),0.26],[(-0.1),0.22,0,0.2],[0.16,0.2,(-0.04),0.17],[0.03,0.4,(-0.02),0.14]];
 let i=0;
-for(let i185=0,a185=a;i185<a185.length;i185++){let q=a185[i185];J_Kit.put_GeoGeoDDDDD(g,J_Kit.chip_DDDIIaDD(q[3],(q[3]*0.72),(q[3]*0.85),(20+i|0),7,J_Kit.p_aD([(0.38+(0.03*((i%3)))),(0.37+(0.02*((i%2)))),0.36]),0),q[0],q[1],q[2],(i*1.3),1);
+for(let i189=0,a189=a;i189<a189.length;i189++){let q=a189[i189];J_Kit.put_GeoGeoDDDDD(g,J_Kit.chip_DDDIIaDD(q[3],(q[3]*0.72),(q[3]*0.85),(20+i|0),7,J_Kit.p_aD([(0.38+(0.03*((i%3)))),(0.37+(0.02*((i%2)))),0.36]),0),q[0],q[1],q[2],(i*1.3),1);
 }
 i++;
 return g;
@@ -8077,7 +8188,7 @@ return q;
 }
 case 24: {let a=[[(-0.36),0,0,0.52,0.52],[0.4,0,0.04,0.46,0.4],[0.08,0.3,(-0.05),0.42,0.52]];
 let i=0;
-for(let i186=0,a186=a;i186<a186.length;i186++){let q=a186[i186];{let m=J_Kit.rock_DDDDDDaDDI(q[3],q[4],(q[3]*0.72),0.52,2.6,(30+Math.imul(i,5)|0),J_Kit.p_aD([0.62,0.5,0.3]),0,46);
+for(let i190=0,a190=a;i190<a190.length;i190++){let q=a190[i190];{let m=J_Kit.rock_DDDDDDaDDI(q[3],q[4],(q[3]*0.72),0.52,2.6,(30+Math.imul(i,5)|0),J_Kit.p_aD([0.62,0.5,0.3]),0,46);
 J_Kit.put_GeoGeoDDDDD(g,m,q[0],q[1],q[2],(i*0.9),1);
 i++;
 }
@@ -8096,7 +8207,7 @@ return g;
 }
 case 26: {let a=[[0,0,0.5,1.55],[(-0.62),0.06,0.42,0.95],[0.6,0.02,0.44,1.1],[0.1,0.38,0.34,0.55]];
 let i=0;
-for(let i187=0,a187=a;i187<a187.length;i187++){let q=a187[i187];{let m=J_Kit.rock_DDDDDDaDDI(q[2],q[3],(q[2]*0.85),0.4,1.9,(40+Math.imul(i,3)|0),J_Kit.p_aD([0.37,0.37,0.41]),0,46);
+for(let i191=0,a191=a;i191<a191.length;i191++){let q=a191[i191];{let m=J_Kit.rock_DDDDDDaDDI(q[2],q[3],(q[2]*0.85),0.4,1.9,(40+Math.imul(i,3)|0),J_Kit.p_aD([0.37,0.37,0.41]),0,46);
 for(let k=0;(k<m.$nv);k++){let o=Math.imul(k,10);
 let u=Math.max(0,Math.min(1,(m.$v[(o+1|0)]/((q[3]*1.55)))));
 let w=(1-(0.8*u));
@@ -8153,7 +8264,7 @@ return g;
 case 32: J_Kit.put_GeoGeoDDDDD(g,J_Geo.amphora_(),0,(-0.05),0,0.4,0.95);
 return g;
 case 33: g.lathe_aaDIIaDDDI(J_Kit.c_aaD([J_Kit.p_aD([0.17,(-0.02)]),J_Kit.p_aD([0.21,0.02]),J_Kit.p_aD([0.25,0.18]),J_Kit.p_aD([0.265,0.33]),J_Kit.p_aD([0.25,0.48]),J_Kit.p_aD([0.21,0.64]),J_Kit.p_aD([0.18,0.66]),J_Kit.p_aD([0.17,0.62]),J_Kit.p_aD([0.001,0.62])]),34,26,wd,12,0.012,13);
-for(let i188=0,a188=[0.1,0.24,0.42,0.56];i188<a188.length;i188++){let y=a188[i188];{let R=(0.262-(Math.abs((y-0.33))*0.13));
+for(let i192=0,a192=[0.1,0.24,0.42,0.56];i192<a192.length;i192++){let y=a192[i192];{let R=(0.262-(Math.abs((y-0.33))*0.13));
 let a=$z(21,null);
 for(let i=0;(i<21);i++)a[i]=J_Kit.p_aD([(Math.cos(((i*3.141592653589793)/10))*R),y,(Math.sin(((i*3.141592653589793)/10))*R)]);
 g.tube_aaDDDIIDDaDaDDD(a,0.016,0.016,40,6,0,1,ir,ir,10,1);
@@ -8179,7 +8290,7 @@ g.tube_aaDDDIIDDaDaDDD(J_Kit.c_aaD([J_Kit.p_aD([(-0.34),1.14,0]),J_Kit.p_aD([0,1
 return g;
 case 35: {g.box_DDDDDDaDD((-0.06),(-0.2),(-0.14),0.06,1.1,(-0.02),dk,8);
 let m=new J_Geo().c_I(10);
-for(let i189=0,a189=[0.36,0.13];i189<a189.length;i189++){let R=a189[i189];{let a=$z(25,null);
+for(let i193=0,a193=[0.36,0.13];i193<a193.length;i193++){let R=a193[i193];{let a=$z(25,null);
 for(let i=0;(i<25);i++)a[i]=J_Kit.p_aD([(Math.cos(((i*3.141592653589793)/12))*R),(Math.sin(((i*3.141592653589793)/12))*R),0]);
 m.tube_aaDDDIIDDaDaDDD(a,((R>0.2)?0.035:0.06),((R>0.2)?0.035:0.06),48,8,0.02,1,wd,wd,8,1);
 }
@@ -8323,7 +8434,7 @@ return g;
 case 45: {let ye=J_Kit.p_aD([0.92,0.68,0.12]);
 g.ball_DDDDDDIIDDDaDD(0,0.6,0,1.25,0.46,0.46,34,48,0,1,0,ye,10);
 let a;
-for(let i190=0,a190=[(-0.7),0,0.7];i190<a190.length;i190++){let x=a190[i190];{let R=(0.47*Math.sqrt(Math.max(0,(1-((x*x)/1.6)))));
+for(let i194=0,a194=[(-0.7),0,0.7];i194<a194.length;i194++){let x=a194[i194];{let R=(0.47*Math.sqrt(Math.max(0,(1-((x*x)/1.6)))));
 a=$z(25,null);
 for(let i=0;(i<25);i++)a[i]=J_Kit.p_aD([x,(0.6+(Math.cos(((i*3.141592653589793)/12))*R)),(Math.sin(((i*3.141592653589793)/12))*R)]);
 g.tube_aaDDDIIDDaDaDDD(a,0.022,0.022,48,6,0,1,J_Kit.mul_aDD(ye,0.75),J_Kit.mul_aDD(ye,0.75),10,1);
@@ -8665,8 +8776,8 @@ static icon_Item(i){return ((i.$kind===0)?i.$type:((i.$kind===5)?(80+i.$id|0):((
 static list_WorldIJ(w,tab,now){let l=new A_ArrayList();
 let s=new A_ArrayList();
 let t=w.$theme;
-if(((tab<2))){for(let i191=0,a191=$it(w.$boxP);i191<a191.length;i191++){let p=a191[i191];if(((J_Kit.stone_I(p.$type)===((tab===1))))){let f=false;
-for(let i192=0,a192=$it(l);i192<a192.length;i192++){let i=a192[i192];if(((i.$type===p.$type))){i.$n++;
+if(((tab<2))){for(let i195=0,a195=$it(w.$boxP);i195<a195.length;i195++){let p=a195[i195];if(((J_Kit.stone_I(p.$type)===((tab===1))))){let f=false;
+for(let i196=0,a196=$it(l);i196<a196.length;i196++){let i=a196[i196];if(((i.$type===p.$type))){i.$n++;
 f=true;
 }
 }
@@ -8676,7 +8787,7 @@ l.add(i);
 }
 }
 }
-for(let i193=0,a193=$it(w.$props);i193<a193.length;i193++){let p=a193[i193];if(((J_Kit.stone_I(p.$type)===((tab===1))))){let i=J_Kit.item_IIIZ(0,p.$type,0,true);
+for(let i197=0,a197=$it(w.$props);i197<a197.length;i197++){let p=a197[i197];if(((J_Kit.stone_I(p.$type)===((tab===1))))){let i=J_Kit.item_IIIZ(0,p.$type,0,true);
 i.$p=p;
 s.add(i);
 }
@@ -8695,8 +8806,8 @@ for(let i=0;(i<r.length);i++)if(((r[i].length<7))){let on=!w.gone_II(0,i);
 ((on?s:l)).add(J_Kit.item_IIIZ(2,0,i,on));
 }
 }
-if(((tab===2))){for(let i194=0,a194=$it(w.$boxG);i194<a194.length;i194++){let p=a194[i194];{let f=false;
-for(let i195=0,a195=$it(l);i195<a195.length;i195++){let i=a195[i195];if((((i.$kind===1)&&(i.$type===p.$type)))){i.$n++;
+if(((tab===2))){for(let i198=0,a198=$it(w.$boxG);i198<a198.length;i198++){let p=a198[i198];{let f=false;
+for(let i199=0,a199=$it(l);i199<a199.length;i199++){let i=a199[i199];if((((i.$kind===1)&&(i.$type===p.$type)))){i.$n++;
 f=true;
 }
 }
@@ -8706,7 +8817,7 @@ l.add(i);
 }
 }
 }
-for(let i196=0,a196=$it(w.$plants);i196<a196.length;i196++){let p=a196[i196];if((w.seen_Plant(p))){let i=J_Kit.item_IIIZ(1,p.$type,0,true);
+for(let i200=0,a200=$it(w.$plants);i200<a200.length;i200++){let p=a200[i200];if((w.seen_Plant(p))){let i=J_Kit.item_IIIZ(1,p.$type,0,true);
 i.$q=p;
 s.add(i);
 }
@@ -8720,7 +8831,7 @@ for(let i=0;(i<d.length);i++){let on=!w.gone_II(2,i);
 ((on?s:l)).add(J_Kit.item_IIIZ(4,$i(d[i][0]),i,on));
 }
 }
-for(let i197=0,a197=$it(s);i197<a197.length;i197++){let i=a197[i197];J_Kit.where_WorldItem(w,i);
+for(let i201=0,a201=$it(s);i201<a201.length;i201++){let i=a201[i201];J_Kit.where_WorldItem(w,i);
 }
 l.addAll(s);
 return l;
@@ -8772,14 +8883,14 @@ else if((!J_Kit.stuck_WorldItem(w,i)))w.shift_IIFFFZ(J_Kit.slot_I(i.$kind),i.$id
 }
 static pick_WorldaFJ(w,y,now){let all=new A_ArrayList();
 let out=new A_ArrayList();
-for(let k=0;(k<3);k++)for(let i198=0,a198=$it(J_Kit.list_WorldIJ(w,k,now));i198<a198.length;i198++){let i=a198[i198];if((i.$in))all.add(i);
+for(let k=0;(k<3);k++)for(let i202=0,a202=$it(J_Kit.list_WorldIJ(w,k,now));i202<a202.length;i202++){let i=a202[i202];if((i.$in))all.add(i);
 }
 let d=new A_HashMap();
 let sand=90;
 for(let t=0.5;(t<90);t+=0.05)if((((y[1]+(y[4]*t))<J_Geo.floor_DD((y[0]+(y[3]*t)),(y[2]+(y[5]*t)))))){sand=t;
 break;
 }
-for(let i199=0,a199=$it(all);i199<a199.length;i199++){let i=a199[i199];{let leaf=(((i.$kind===1)||(i.$kind===3))||(i.$kind===4));
+for(let i203=0,a203=$it(all);i203<a203.length;i203++){let i=a203[i203];{let leaf=(((i.$kind===1)||(i.$kind===3))||(i.$kind===4));
 let R=J_Kit.size_WorldItem(w,i);
 let H=J_Kit.tall_WorldItemJ(w,i,now);
 let fl=((i.$kind===0)?i.$p.y_():J_Geo.floor_DD(i.$x,i.$z));
@@ -8809,10 +8920,10 @@ out.add(i);
 }
 }
 A_Collections.sort(out,new (class  extends A_Object{
-c_(){const T200=this;
+c_(){const T204=this;
 0;
 return this;}
-compare(a,b){const T200=this;
+compare(a,b){const T204=this;
 return A_Float.compare(d.get(a),d.get(b));
 }
 })().c_());
@@ -8827,7 +8938,7 @@ let a=((dx*c)-(dz*s));
 let b=((dx*s)+(dz*c));
 let e=((J_Props.$RAD[i.$type]<0.4)?0.12:0.06);
 if(((i.$type===1)))return ((Math.abs(a)<1.2)&&($hy((Y-0.78),b)<0.86));
-for(let i201=0,a201=J_Props.$WALL[i.$type];i201<a201.length;i201++){let q=a201[i201];if((((((((a>(q[0]-e))&&(a<(q[3]+e)))&&(Y>(q[1]-e)))&&(Y<((q[4]+e)+(((q[4]>=(H-0.01))?(H*0.25):0)))))&&(b>(q[2]-e)))&&(b<(q[5]+e)))))return true;
+for(let i205=0,a205=J_Props.$WALL[i.$type];i205<a205.length;i205++){let q=a205[i205];if((((((((a>(q[0]-e))&&(a<(q[3]+e)))&&(Y>(q[1]-e)))&&(Y<((q[4]+e)+(((q[4]>=(H-0.01))?(H*0.25):0)))))&&(b>(q[2]-e)))&&(b<(q[5]+e)))))return true;
 }
 return false;
 }
@@ -8840,7 +8951,7 @@ let up=(1.9-(0.85*((u+0.1))));
 return ((((Math.abs(((dx*Math.sin(i.$rot))+(dz*Math.cos(i.$rot))))<0.42)&&(u>(-2)))&&(u<1.4))&&(Math.abs((Y-Math.max(0.1,up)))<0.45));
 }
 if(((J_Decor.$PART[i.$type][i.$id][5]>0)))return ((r<R)&&(Y<H));
-for(let i202=0,a202=w.fix_();i202<a202.length;i202++){let f=a202[i202];if(((($hy((X-f[0]),(Z-f[1]))<f[2])&&(Y<(H*0.8)))))return true;
+for(let i206=0,a206=w.fix_();i206<a206.length;i206++){let f=a206[i206];if(((($hy((X-f[0]),(Z-f[1]))<f[2])&&(Y<(H*0.8)))))return true;
 }
 if(((i.$type===1)))for(let k=0;(k<8);k++){let q=J_Decor.$ROCK[1][k];
 if(((($hy((X-q[0]),(Z-q[2]))<q[3])&&(Y<((q[1]+q[4])+0.5)))))return true;
@@ -8861,14 +8972,14 @@ let a=((dx*c)-(dz*s));
 let b=((dx*s)+(dz*c));
 if(((p.$type===1)))return ((Math.abs(a)<(1.15+(r*0.8)))&&(Math.abs(b)<(0.82+(r*0.8))));
 if(((J_Props.$RAD[p.$type]<0.62)))return ($hy(dx,dz)<(((J_Props.$RAD[p.$type]+r))*0.88));
-for(let i203=0,a203=J_Props.$WALL[p.$type];i203<a203.length;i203++){let q=a203[i203];if(((((((q[1]<0.7)&&(a>(q[0]-(r*0.8))))&&(a<(q[3]+(r*0.8))))&&(b>(q[2]-(r*0.8))))&&(b<(q[5]+(r*0.8))))))return true;
+for(let i207=0,a207=J_Props.$WALL[p.$type];i207<a207.length;i207++){let q=a207[i207];if(((((((q[1]<0.7)&&(a>(q[0]-(r*0.8))))&&(a<(q[3]+(r*0.8))))&&(b>(q[2]-(r*0.8))))&&(b<(q[5]+(r*0.8))))))return true;
 }
 return false;
 }
 static rect_I(t){if(((J_Kit.$BASE[t]!==null)))return J_Kit.$BASE[t];
 let b=[9,9,(-9),(-9)];
 if(((t===1)))b=[(-1.18),(-0.8),1.18,0.8];
-else for(let i204=0,a204=J_Props.$WALL[t];i204<a204.length;i204++){let q=a204[i204];if(((q[1]<0.7))){b[0]=Math.min(b[0],q[0]);
+else for(let i208=0,a208=J_Props.$WALL[t];i208<a208.length;i208++){let q=a208[i208];if(((q[1]<0.7))){b[0]=Math.min(b[0],q[0]);
 b[1]=Math.min(b[1],q[2]);
 b[2]=Math.max(b[2],q[3]);
 b[3]=Math.max(b[3],q[5]);
@@ -8914,7 +9025,7 @@ return l;
 static others_WorldItem(w,me){let l=new A_ArrayList();
 let leaf=J_Kit.leafy_Item(me);
 let small=((me.$kind===0)&&J_Kit.tiny_I(me.$type));
-for(let k=0;(k<3);k++)for(let i205=0,a205=$it(J_Kit.list_WorldIJ(w,k,0));i205<a205.length;i205++){let i=a205[i205];{if(((!i.$in||((((i.$kind===me.$kind)&&(i.$id===me.$id))&&(i.$p===me.$p))&&(i.$q===me.$q)))))continue;
+for(let k=0;(k<3);k++)for(let i209=0,a209=$it(J_Kit.list_WorldIJ(w,k,0));i209<a209.length;i209++){let i=a209[i209];{if(((!i.$in||((((i.$kind===me.$kind)&&(i.$id===me.$id))&&(i.$p===me.$p))&&(i.$q===me.$q)))))continue;
 if((((!small&&(i.$kind===0))&&J_Kit.tiny_I(i.$type))))continue;
 if((((!small&&(i.$kind===2))&&(J_Decor.$ROCK[w.$theme][i.$id][3]<0.34))))continue;
 if(((small&&J_Kit.leafy_Item(i))))continue;
@@ -8935,14 +9046,14 @@ t.$rot=((((i.$kind===6)&&(w.$theme===0))&&(i.$id===1))?0:i.$rot);
 let leaf=J_Kit.leafy_Item(i);
 let small=((i.$kind===0)&&J_Kit.tiny_I(i.$type));
 let lo=9;
-for(let i206=0,a206=$it(me);i206<a206.length;i206++){let f=a206[i206];lo=Math.min(lo,Math.min((f.$a1-f.$a0),(f.$b1-f.$b0)));
+for(let i210=0,a210=$it(me);i210<a210.length;i210++){let f=a210[i210];lo=Math.min(lo,Math.min((f.$a1-f.$a0),(f.$b1-f.$b0)));
 }
 let st=Math.max(0.07,Math.min(0.24,(lo/4)));
 t.$half=(st/2);
 let cell=new A_ArrayList();
 let pl=new A_HashSet();
-for(let i207=0,a207=$it(me);i207<a207.length;i207++){let f=a207[i207];{let near=new A_ArrayList();
-for(let i208=0,a208=$it(no);i208<a208.length;i208++){let o=a208[i208];if((($hy((o.$x-f.$x),(o.$z-f.$z))<((o.$r+f.$r)+0.1))))near.add(o);
+for(let i211=0,a211=$it(me);i211<a211.length;i211++){let f=a211[i211];{let near=new A_ArrayList();
+for(let i212=0,a212=$it(no);i212<a212.length;i212++){let o=a212[i212];if((($hy((o.$x-f.$x),(o.$z-f.$z))<((o.$r+f.$r)+0.1))))near.add(o);
 }
 let na=Math.max(1,Math.round((((f.$a1-f.$a0))/st)));
 let nb=Math.max(1,Math.round((((f.$b1-f.$b0))/st)));
@@ -8955,7 +9066,7 @@ let ok=true;
 if(((((Math.abs(X)>hw)||(Z>3.7))||(Z<(((i.$kind===6)?(-5.46):(-5.12))))))){ok=false;
 J_Kit.add_ArrayListString(t.$names,"szyba akwarium");
 }
-for(let i209=0,a209=$it(near);i209<a209.length;i209++){let o=a209[i209];{let e=(((leaf&&(o.$r<0.45))||small)?(-Math.min(0.08,(o.$r*0.4))):0);
+for(let i213=0,a213=$it(near);i213<a213.length;i213++){let o=a213[i213];{let e=(((leaf&&(o.$r<0.45))||small)?(-Math.min(0.08,(o.$r*0.4))):0);
 if((o.has_FFF(X,Z,e))){ok=false;
 J_Kit.add_ArrayListString(t.$names,o.$name);
 t.$keys.add(o.$key);
@@ -9037,14 +9148,14 @@ i.$in=false;
 }
 static gather_WorldItem(w,me){let q=J_Kit.test_WorldItemFFArrayListZ(w,me,me.$x,me.$z,J_Kit.others_WorldItem(w,me),true);
 let n=0;
-for(let i210=0,a210=$it(J_Kit.list_WorldIJ(w,2,0));i210<a210.length;i210++){let i=a210[i210];if(((i.$in&&q.$keys.contains(((i.$kind===1)?i.$q:((Math.imul(i.$kind,1000)+i.$id|0))))))){J_Kit.store_WorldItem(w,i);
+for(let i214=0,a214=$it(J_Kit.list_WorldIJ(w,2,0));i214<a214.length;i214++){let i=a214[i214];if(((i.$in&&q.$keys.contains(((i.$kind===1)?i.$q:((Math.imul(i.$kind,1000)+i.$id|0))))))){J_Kit.store_WorldItem(w,i);
 n++;
 }
 }
 return n;
 }
 static refit_World(w){let n=0;
-for(let tab=0;(tab<2);tab++)for(let i211=0,a211=$it(J_Kit.list_WorldIJ(w,tab,0));i211<a211.length;i211++){let i=a211[i211];if(((i.$in&&(i.$kind===0)))){let t=J_Kit.test_WorldItemFFArrayListZ(w,i,i.$x,i.$z,J_Kit.others_WorldItem(w,i),true);
+for(let tab=0;(tab<2);tab++)for(let i215=0,a215=$it(J_Kit.list_WorldIJ(w,tab,0));i215<a215.length;i215++){let i=a215[i215];if(((i.$in&&(i.$kind===0)))){let t=J_Kit.test_WorldItemFFArrayListZ(w,i,i.$x,i.$z,J_Kit.others_WorldItem(w,i),true);
 if((((t.$keys.size()>t.$plants)||t.$names.contains("szyba akwarium")))){J_Kit.store_WorldItem(w,i);
 n++;
 }
@@ -9088,12 +9199,12 @@ $q=null;
 $x=0;
 $z=0;
 $rot=0;
-$i212(){const T212=this;
+$i216(){const T216=this;
 this.$n=1;
 }
-c_(){const T212=this;
+c_(){const T216=this;
 0;
-this.$i212();
+this.$i216();
 return this;}
 }
 class J_Kit_Foot extends A_Object{
@@ -9109,7 +9220,7 @@ $r=0;
 $round=false;
 $name=null;
 $key=null;
-c_FFFDDDDZStringObject(x,z,rot,a0,a1,b0,b1,round,n,k){const T213=this;
+c_FFFDDDDZStringObject(x,z,rot,a0,a1,b0,b1,round,n,k){const T217=this;
 0;
 this.$x=x;
 this.$z=z;
@@ -9124,7 +9235,7 @@ this.$name=n;
 this.$key=k;
 this.$r=$hy(Math.max(Math.abs(a0),Math.abs(a1)),Math.max(Math.abs(b0),Math.abs(b1)));
 return this;}
-has_FFF(X,Z,e){const T213=this;
+has_FFF(X,Z,e){const T217=this;
 let dx=(X-this.$x);
 let dz=(Z-this.$z);
 if(((((dx*dx)+(dz*dz))>(((this.$r+e))*((this.$r+e))))))return false;
@@ -9146,18 +9257,18 @@ $half=0;
 $rot=0;
 $f=null;
 $plants=0;
-$i214(){const T214=this;
+$i218(){const T218=this;
 this.$names=new A_ArrayList();
 this.$keys=new A_HashSet();
 this.$tile=new Float32Array(0);
 }
-c_(){const T214=this;
+c_(){const T218=this;
 0;
-this.$i214();
+this.$i218();
 return this;}
 }
 class J_Konto extends A_Object{
-c_(){const T215=this;
+c_(){const T219=this;
 0;
 return this;}
 static p_Context(c){return c.getApplicationContext().getSharedPreferences("konta",0);
@@ -9192,13 +9303,13 @@ let m=((k===J_Konto.cur_Context(c))?J_Game.$level[1]:J_Konto.p_Context(c).getInt
 return (J_L.$en?((("Aquarium: level "+a)+" · Ants: level ")+m):((("Akwarium: poziom "+a)+" · Mrówki: poziom ")+m));
 }
 static sha_String(s){try{let b=new A_StringBuilder();
-for(let i216=0,a216=A_MessageDigest.getInstance("SHA-256").digest($S.getBytes(s,"UTF-8"));i216<a216.length;i216++){let x=a216[i216];b.append($S.format("%02x",[(x&255)]));
+for(let i220=0,a220=A_MessageDigest.getInstance("SHA-256").digest($S.getBytes(s,"UTF-8"));i220<a220.length;i220++){let x=a220[i220];b.append($S.format("%02x",[(x&255)]));
 }
 return $str(b);
 }
-catch(x217){x217=$ex(x217);if(x217 instanceof A_Exception){let e=x217;{return "";
+catch(x221){x221=$ex(x221);if(x221 instanceof A_Exception){let e=x221;{return "";
 }
-}else throw x217;}
+}else throw x221;}
 }
 static admin_Context(c){if(((J_Konto.$adm>=0)))return (J_Konto.$adm===1);
 if((("68f8e57f0bc11279ca98e55c1cf1717b572ad112663e5f0fd94380f5b12dd5f5"===""))){J_Konto.$adm=0;
@@ -9207,8 +9318,8 @@ return false;
 let d="";
 try{d=(""+A_Settings_Secure.getString(c.getContentResolver(),"android_id"));
 }
-catch(x218){x218=$ex(x218);if(x218 instanceof A_RuntimeException){let e=x218;{}
-}else throw x218;}
+catch(x222){x222=$ex(x222);if(x222 instanceof A_RuntimeException){let e=x222;{}
+}else throw x222;}
 let m=((J_Konto.cur_Context(c)+":")+J_Konto.sha_String(("antaqua|"+d)));
 if(($eq(J_Konto.p_Context(c).getString("adm",""),m))){J_Konto.$adm=1;
 return true;
@@ -9232,9 +9343,9 @@ if(((k<0)))return (-1);
 J_Konto.wipe_ContextI(c,k);
 let a=J_Store.p_Context(c);
 let e=c.getApplicationContext().getSharedPreferences(("cfg"+J_Konto.tail_I(k)),0).edit();
-for(let i219=0,a219=["en","saver","talk","bub","solo"];i219<a219.length;i219++){let s=a219[i219];if((a.contains(s)))e.putBoolean(s,a.getBoolean(s,false));
+for(let i223=0,a223=["en","saver","talk","bub","solo"];i223<a223.length;i223++){let s=a223[i223];if((a.contains(s)))e.putBoolean(s,a.getBoolean(s,false));
 }
-for(let i220=0,a220=["home","lock","mode"];i220<a220.length;i220++){let s=a220[i220];if((a.contains(s)))e.putInt(s,a.getInt(s,0));
+for(let i224=0,a224=["home","lock","mode"];i224<a224.length;i224++){let s=a224[i224];if((a.contains(s)))e.putInt(s,a.getInt(s,0));
 }
 if((a.contains("weather")))e.putString("weather",a.getString("weather",null));
 e.commit();
@@ -9244,9 +9355,9 @@ return k;
 }
 static wipe_ContextI(c,k){if((((k<=0)||(k===J_Konto.cur_Context(c)))))return;
 let a=c.getApplicationContext();
-for(let i221=0,a221=["cfg","kasa","ranking"];i221<a221.length;i221++){let s=a221[i221];a.getSharedPreferences((s+J_Konto.tail_I(k)),0).edit().clear().commit();
+for(let i225=0,a225=["cfg","kasa","ranking"];i225<a225.length;i225++){let s=a225[i225];a.getSharedPreferences((s+J_Konto.tail_I(k)),0).edit().clear().commit();
 }
-for(let i222=0,a222=["akwarium","mrowki"];i222<a222.length;i222++){let n=a222[i222];for(let i223=0,a223=[".txt",".bak",".tmp"];i223<a223.length;i223++){let e=a223[i223];new A_File(a.getFilesDir(),((n+J_Konto.tail_I(k))+e)).delete();
+for(let i226=0,a226=["akwarium","mrowki"];i226<a226.length;i226++){let n=a226[i226];for(let i227=0,a227=[".txt",".bak",".tmp"];i227<a227.length;i227++){let e=a227[i227];new A_File(a.getFilesDir(),((n+J_Konto.tail_I(k))+e)).delete();
 }
 }
 }
@@ -9264,26 +9375,26 @@ J_Web.restart_();
 }
 static undo_Context(c){if((!J_Konto.admin_Context(c)))return;
 let e=J_Till.p_Context(c).edit();
-for(let i224=0,a224=J_Till.$ID;i224<a224.length;i224++){let id=a224[i224];e.remove(("own_"+id));
+for(let i228=0,a228=J_Till.$ID;i228<a228.length;i228++){let id=a228[i228];e.remove(("own_"+id));
 }
 e.remove("cents").remove("paid").remove("vcoin").remove("vmin").commit();
 J_Game.$boost=J_Till.boost_Context(c);
 }
 }
 class J_Konto_Test extends A_Object{
-c_(){const T225=this;
+c_(){const T229=this;
 0;
 return this;}
-price_String(id){const T225=this;
+price_String(id){const T229=this;
 return "TEST";
 }
-buy_ActivityString(a,id){const T225=this;
+buy_ActivityString(a,id){const T229=this;
 let k=J_Till.find_String(id);
 new J_Box().c_Activity(a).setTitle_CharSequence((J_L.$en?"Test purchase":"Zakup testowy")).setMessage_CharSequence(((((J_L.t_String(J_Till.$NAME[k])+"\n\n")+((J_L.$en?"In the store this would cost €":"W sklepie kosztowałoby to ")))+$S.format(J_L.loc_(),"%.2f",[(J_Till.$CENT[k]/100)]))+((J_L.$en?". Here you pay nothing.":" €. Tutaj nic nie płacisz.")))).setPositiveButton_CharSequenceOnClickListener((J_L.$en?"Buy (test)":"Kup (test)"),new (class  extends A_Object{
-c_(){const T226=this;
+c_(){const T230=this;
 0;
 return this;}
-onClick(d,q){const T226=this;
+onClick(d,q){const T230=this;
 let ok=J_Till.grant_ContextStringString(a,id,("test-"+A_System.nanoTime()));
 (a).toast_StringI((ok?(J_L.$en?"Test purchase works":"Zakup testowy działa"):(J_L.$en?"You already have it":"To już masz")),1);
 if(((a).opened_()))(a).shop_();
@@ -9291,37 +9402,37 @@ if(((a).opened_()))(a).shop_();
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Anuluj"),null).show_();
 return true;
 }
-resume_Activity(a){const T225=this;
+resume_Activity(a){const T229=this;
 }
-videoReady_(){const T225=this;
+videoReady_(){const T229=this;
 return true;
 }
-video_ActivityRunnable(a,r){const T225=this;
+video_ActivityRunnable(a,r){const T229=this;
 this.ad_ActivityStringRunnable(a,(J_L.$en?"A rewarded video would play here.":"Tu gracz obejrzałby film z nagrodą."),r);
 return true;
 }
-page_ActivityRunnable(a,r){const T225=this;
+page_ActivityRunnable(a,r){const T229=this;
 this.ad_ActivityStringRunnable(a,(J_L.$en?"A full-screen ad would appear here.":"Tu gracz zobaczyłby reklamę na cały ekran."),r);
 return true;
 }
-ad_ActivityStringRunnable(a,s,r){const T225=this;
+ad_ActivityStringRunnable(a,s,r){const T229=this;
 new J_Box().c_Activity(a).setTitle_CharSequence((J_L.$en?"Test ad":"Reklama testowa")).setMessage_CharSequence(s).setCancelable_Z(false).setPositiveButton_CharSequenceOnClickListener("OK",new (class  extends A_Object{
-c_(){const T227=this;
+c_(){const T231=this;
 0;
 return this;}
-onClick(d,q){const T227=this;
+onClick(d,q){const T231=this;
 if(((r!==null)))r.run();
 }
 })().c_()).show_();
 }
-privacyForm_(){const T225=this;
+privacyForm_(){const T229=this;
 return false;
 }
-privacy_Activity(a){const T225=this;
+privacy_Activity(a){const T229=this;
 }
 }
 class J_L extends A_Object{
-c_(){const T228=this;
+c_(){const T232=this;
 0;
 return this;}
 static put_StringString(k,v){let q=$S.toLowerCase(k,A_Locale.ROOT);
@@ -9330,7 +9441,7 @@ if(((l===null)))J_L.$map.put(String.fromCharCode(q.charCodeAt(0)),l=new A_ArrayL
 l.add([q,v]);
 }
 static init_(){J_L.$map=new A_HashMap();
-for(let i229=0,a229=J_L.$D;i229<a229.length;i229++){let s=a229[i229];{let i=$S.indexOf(s,124);
+for(let i233=0,a233=J_L.$D;i233<a233.length;i233++){let s=a233[i233];{let i=$S.indexOf(s,124);
 J_L.put_StringString($S.substring(s,0,i),$S.substring(s,(i+1|0)));
 }
 }
@@ -9349,14 +9460,14 @@ J_L.put_StringString(("odsuwają na bok "+a),(("push the "+n)+" aside"));
 J_L.put_StringString(("odnosi na stos "+a),(("haul the "+n)+" to the junk pile"));
 J_L.put_StringString(("odnoszą na stos "+a),(("haul the "+n)+" to the junk pile"));
 J_L.put_StringString(("udało się ruszyć "+a),("managed to move the "+n));
-for(let i230=0,a230=["nie ruszyła ","nie ruszyły ","nie ruszyło "];i230<a230.length;i230++){let v=a230[i230];J_L.put_StringString((v+g),("couldn't move the "+n));
+for(let i234=0,a234=["nie ruszyła ","nie ruszyły ","nie ruszyło "];i234<a234.length;i234++){let v=a234[i234];J_L.put_StringString((v+g),("couldn't move the "+n));
 }
 }
-for(let i231=0,a231=$it(J_L.$map.values());i231<a231.length;i231++){let l=a231[i231];A_Collections.sort(l,new (class  extends A_Object{
-c_(){const T232=this;
+for(let i235=0,a235=$it(J_L.$map.values());i235<a235.length;i235++){let l=a235[i235];A_Collections.sort(l,new (class  extends A_Object{
+c_(){const T236=this;
 0;
 return this;}
-compare(a,b){const T232=this;
+compare(a,b){const T236=this;
 return (b[0].length-a[0].length|0);
 }
 })().c_());
@@ -9378,7 +9489,7 @@ continue;
 }
 let hit=null;
 let l=J_L.$map.get(String.fromCharCode(q.charCodeAt(i)));
-if(((l!==null)))for(let i233=0,a233=$it(l);i233<a233.length;i233++){let k=a233[i233];if(($S.startsWith(q,k[0],i))){let e=(i+k[0].length|0);
+if(((l!==null)))for(let i237=0,a237=$it(l);i237<a237.length;i237++){let k=a237[i237];if(($S.startsWith(q,k[0],i))){let e=(i+k[0].length|0);
 if(((((e===n)||!A_Character.isLetter(s.charCodeAt(e)))||!A_Character.isLetter(k[0].charCodeAt((k[0].length-1|0)))))){hit=k;
 break;
 }
@@ -9409,7 +9520,7 @@ static loc_(){return (J_L.$en?A_Locale.US:A_Locale.GERMANY);
 }
 }
 class J_Lamp extends A_Object{
-c_(){const T234=this;
+c_(){const T238=this;
 0;
 return this;}
 static next_IFJ(k,r,now){return ((J_Lamp.$LIFE[k]===0)?9223372036854775807:(now+$tl((((J_Lamp.$LIFE[k]*((0.7+(0.6*r))))*86400000)))));
@@ -9481,7 +9592,7 @@ $digs=null;
 $late=null;
 $near=null;
 $cells=0;
-$i235(){const T235=this;
+$i239(){const T239=this;
 this.$ants=new A_ArrayList();
 this.$brood=new A_ArrayList();
 this.$trash=new A_ArrayList();
@@ -9506,26 +9617,26 @@ this.$digs=new A_ArrayList();
 this.$late=new A_ArrayList();
 this.$near=new A_ArrayList();
 }
-c_Colony(c){const T235=this;
+c_Colony(c){const T239=this;
 0;
-this.$i235();
+this.$i239();
 this.$c=c;
 this.$n=c.$nest;
 return this;}
-emo_AntIIF(a,face,sym,t){const T235=this;
+emo_AntIIF(a,face,sym,t){const T239=this;
 a.$face=face;
 a.$sym=sym;
 a.$emoT=t;
 a.$emoA=0;
 }
-clouds_(){const T235=this;
+clouds_(){const T239=this;
 let k=0;
-for(let i236=0,a236=$it(this.$ants);i236<a236.length;i236++){let a=a236[i236];if(((a.$emoT>0)))k++;
+for(let i240=0,a240=$it(this.$ants);i240<a240.length;i240++){let a=a240[i240];if(((a.$emoT>0)))k++;
 }
 return k;
 }
-feel_F(dt){const T235=this;
-for(let i237=0,a237=$it(this.$ants);i237<a237.length;i237++){let a=a237[i237];if(((a.$emoT>0))){a.$emoT-=dt;
+feel_F(dt){const T239=this;
+for(let i241=0,a241=$it(this.$ants);i241<a241.length;i241++){let a=a241[i241];if(((a.$emoT>0))){a.$emoT-=dt;
 a.$emoA=Math.min(1,(a.$emoA+(dt*5)));
 }
 }
@@ -9550,28 +9661,28 @@ if(((mt!==null)))this.emo_AntIIF(a,((a.$ni===mt)?0:1),(100+mt.$type|0),3);
 else if((((v<0.35)&&(this.$rn.nextFloat()<0.7))))this.emo_AntIIF(a,2,J_Life.$NICON[w],3.2);
 else this.emo_AntIIF(a,((m>0.6)?0:((m>0.38)?1:2)),(((a.$carry>=0)&&(a.$carry<100))?(100+a.$carry|0):(((a.$task===19)||(a.$task===21))?3:(-1))),2.6);
 }
-nd_I(i){const T235=this;
+nd_I(i){const T239=this;
 return this.$n.$nodes.get(i);
 }
-ready_I(i){const T235=this;
+ready_I(i){const T239=this;
 return this.$n.ready_IF(i,this.$d);
 }
 static cl_FFF(v,a,b){return ((v<a)?a:((v>b)?b:v));
 }
-find_I(kind){const T235=this;
+find_I(kind){const T239=this;
 let k=0;
 let b=(-1);
 for(let i=3;(i<this.$n.$nodes.size());i++)if(((((this.$n.kind_I(i)===kind)&&this.ready_I(i))&&(this.$rn.nextInt(++k)===0))))b=i;
 return b;
 }
-any_aI(ks){const T235=this;
-for(let i238=0,a238=ks;i238<a238.length;i238++){let k=a238[i238];{let i=this.find_I(k);
+any_aI(ks){const T239=this;
+for(let i242=0,a242=ks;i242<a242.length;i242++){let k=a242[i242];{let i=this.find_I(k);
 if(((i>=0)))return i;
 }
 }
 return 3;
 }
-near_II(from,kind){const T235=this;
+near_II(from,kind){const T239=this;
 let b=(-1);
 let bd=1000000000;
 for(let i=3;(i<this.$n.$nodes.size());i++)if((((this.$n.kind_I(i)===kind)&&this.ready_I(i)))){let q=$hy((this.nd_I(i)[0]-this.nd_I(from)[0]),(this.nd_I(i)[1]-this.nd_I(from)[1]));
@@ -9581,15 +9692,15 @@ b=i;
 }
 return b;
 }
-queen_(){const T235=this;
+queen_(){const T239=this;
 return this.$qn;
 }
-royal_(){const T235=this;
+royal_(){const T239=this;
 let b=3;
 for(let i=4;(i<this.$n.$nodes.size());i++)if(((((this.$n.kind_I(i)===11)&&this.ready_I(i))&&(this.nd_I(i)[1]<this.nd_I(b)[1]))))b=i;
 return b;
 }
-throne_(){const T235=this;
+throne_(){const T239=this;
 this.$qn=this.royal_();
 this.$qw.clear();
 this.$qx=this.sx_I(this.$qn);
@@ -9598,16 +9709,16 @@ this.$qhx=1;
 this.$qhy=0.1;
 this.$qset=true;
 }
-sx_I(i){const T235=this;
+sx_I(i){const T239=this;
 return (this.nd_I(i)[0]-(this.nd_I(i)[2]*0.1));
 }
-sy_I(i){const T235=this;
+sy_I(i){const T239=this;
 return (this.nd_I(i)[1]-(this.nd_I(i)[3]*0.4));
 }
-moving_(){const T235=this;
+moving_(){const T239=this;
 return !this.$qw.isEmpty();
 }
-queenMove_F(dt){const T235=this;
+queenMove_F(dt){const T239=this;
 if((!this.$qset)){this.throne_();
 return;
 }
@@ -9619,17 +9730,17 @@ this.$qn=b;
 this.$c.note_JString(this.$now,"Królowa przenosi się do lepszej komnaty, głębiej w ziemi. Robotnice ją osłaniają.");
 let k=0;
 let l=new A_ArrayList();
-for(let i239=0,a239=$it(this.$ants);i239<a239.length;i239++){let o=a239[i239];if(((!o.$surf&&this.spare_Ant(o))))l.add(o);
+for(let i243=0,a243=$it(this.$ants);i243<a243.length;i243++){let o=a243[i243];if(((!o.$surf&&this.spare_Ant(o))))l.add(o);
 }
 A_Collections.sort(l,new (class  extends A_Object{
-c_(){const T240=this;
+c_(){const T244=this;
 0;
 return this;}
-compare(p,q){const T240=this;
-return A_Double.compare($hy((p.$x-T235.$qx),(p.$y-T235.$qy)),$hy((q.$x-T235.$qx),(q.$y-T235.$qy)));
+compare(p,q){const T244=this;
+return A_Double.compare($hy((p.$x-T239.$qx),(p.$y-T239.$qy)),$hy((q.$x-T239.$qx),(q.$y-T239.$qy)));
 }
 })().c_());
-for(let i241=0,a241=$it(l);i241<a241.length;i241++){let o=a241[i241];{if(((k++>=7)))break;
+for(let i245=0,a245=$it(l);i245<a245.length;i245++){let o=a245[i245];{if(((k++>=7)))break;
 this.idle_Ant(o);
 this.start_AntIString(o,20,"Eskortuje królową");
 o.$wait=(k*0.5);
@@ -9676,7 +9787,7 @@ if((((this.$qT>=1)&&(g<0.06)))){this.$qT=0;
 this.$qw.remove(0);
 }
 }
-inRoom_FF(x,y){const T235=this;
+inRoom_FF(x,y){const T239=this;
 let b=(-1);
 let bs=1;
 for(let i=3;(i<this.$n.$nodes.size());i++)if((this.ready_I(i))){let q=this.nd_I(i);
@@ -9689,7 +9800,7 @@ b=i;
 }
 return b;
 }
-digNode_(){const T235=this;
+digNode_(){const T239=this;
 let b=(-1);
 let k=0;
 for(let i=3;(i<this.$n.$nodes.size());i++){let a=(this.$d-this.nd_I(i)[5]);
@@ -9697,18 +9808,18 @@ if((((((a>0.02)&&(a<1.72))&&(this.diggers_I(i)<5))&&(this.$rn.nextInt(++k)===0))
 }
 return b;
 }
-diggers_I(g){const T235=this;
+diggers_I(g){const T239=this;
 let k=0;
-for(let i242=0,a242=$it(this.$ants);i242<a242.length;i242++){let a=a242[i242];if((((a.$task===5)&&(a.$kind===g))))k++;
+for(let i246=0,a246=$it(this.$ants);i246<a246.length;i246++){let a=a246[i246];if((((a.$task===5)&&(a.$kind===g))))k++;
 }
 return k;
 }
-door_F(x){const T235=this;
+door_F(x){const T239=this;
 let b=0;
 for(let i=1;(i<3);i++)if(((this.ready_I(i)&&(Math.abs((J_Life.$EX[i]-x))<Math.abs((J_Life.$EX[b]-x))))))b=i;
 return b;
 }
-doorFrom_IF(node,x){const T235=this;
+doorFrom_IF(node,x){const T239=this;
 let b=0;
 let bd=1000000000;
 for(let i=0;(i<3);i++)if((this.ready_I(i))){let q=($hy((this.nd_I(i)[0]-this.nd_I(node)[0]),(this.nd_I(i)[1]-this.nd_I(node)[1]))+(Math.abs((J_Life.$EX[i]-x))*1.3));
@@ -9718,17 +9829,17 @@ b=i;
 }
 return b;
 }
-foodNode_I(from){const T235=this;
+foodNode_I(from){const T239=this;
 return this.foodNode_II(from,(-1));
 }
-foodNode_II(from,pref){const T235=this;
+foodNode_II(from,pref){const T239=this;
 let i=this.$c.$pan.nearest_II(from,pref);
 return ((i<0)?3:i);
 }
-take_AntFII(a,share,pref,who){const T235=this;
+take_AntFII(a,share,pref,who){const T239=this;
 return this.$c.$pan.bite_IFFII(a.$node,a.$x,share,pref,who);
 }
-stash_Ant(a){const T235=this;
+stash_Ant(a){const T239=this;
 if(((((a.$put===0)&&J_Pantry.edible_I(a.$carry))&&!this.$c.$pan.free_IAnt(a.$node,a)))){let k=this.$c.$pan.choose_IIAnt(a.$carry,a.$node,a);
 if((((k>=0)&&(k!==a.$node)))){a.say_String(("Tu już pełno. Niesie dalej: "+$S.toLowerCase(J_Nest.$NAME[this.$n.kind_I(k)])));
 this.emo_AntIIF(a,1,1,2);
@@ -9745,22 +9856,22 @@ this.emo_AntIIF(a,0,3,2.6);
 if(((t>=0)))this.$c.stored_IAntJ(t,a,this.$now);
 return true;
 }
-role_Ant(a){const T235=this;
+role_Ant(a){const T239=this;
 let q=(2+(this.$ants.size()/40|0)|0);
 let m=((q+1|0)+(this.$ants.size()/22|0)|0);
 let k=0;
-for(let i243=0,a243=$it(this.$ants);i243<a243.length;i243++){let o=a243[i243];{if(((this.job_Ant(o)!==2)))continue;
+for(let i247=0,a247=$it(this.$ants);i247<a247.length;i247++){let o=a247[i247];{if(((this.job_Ant(o)!==2)))continue;
 if(((o===a)))return ((k<q)?1:((k<m)?2:0));
 if(((++k>=m)))return 0;
 }
 }
 return 0;
 }
-work_Ant(a){const T235=this;
+work_Ant(a){const T239=this;
 let k=((this.job_Ant(a)===2)?this.role_Ant(a):0);
 return ((k===1)?"karmicielka królowej":((k===2)?"magazynierka":J_Life.$JOB[this.job_Ant(a)]));
 }
-mesh_(){const T235=this;
+mesh_(){const T239=this;
 let g=$i(Math.ceil(((2*this.$n.sw_())/0.08)));
 if(((g===this.$GX)))return;
 this.$GX=g;
@@ -9770,16 +9881,16 @@ this.$cost=new Float32Array(Math.imul(this.$GX,40));
 this.$ds=new Float32Array(Math.imul(this.$GX,40));
 this.$pv=new Int32Array(Math.imul(this.$GX,40));
 }
-gx_F(x){const T235=this;
+gx_F(x){const T239=this;
 return $i(J_Life.cl_FFF((((x-this.$X0))/0.08),0,(this.$GX-1|0)));
 }
 static gz_F(z){return $i(J_Life.cl_FFF(((((-z)-0.02))/0.08),0,39));
 }
-grid_Item(skip){const T235=this;
+grid_Item(skip){const T239=this;
 this.mesh_();
 A_Arrays.fill(this.$wall,false);
 A_Arrays.fill(this.$cost,1);
-for(let i244=0,a244=$it(this.$c.$items);i244<a244.length;i244++){let i=a244[i244];{if(((((i===skip)||(i.$drop>0))||(i.$up>0))))continue;
+for(let i248=0,a248=$it(this.$c.$items);i248<a248.length;i248++){let i=a248[i248];{if(((((i===skip)||(i.$drop>0))||(i.$up>0))))continue;
 let R=((i.rad_()+0.075)+this.$fat);
 for(let a=this.gx_F(((i.$x-R)-0.1));(a<=this.gx_F(((i.$x+R)+0.1)));a++)for(let b=0;(b<40);b++){let x=(this.$X0+(((a+0.5))*0.08));
 let z=((-0.02)-(((b+0.5))*0.08));
@@ -9794,7 +9905,7 @@ if(((((this.$fat>0)&&(z<i.$z))&&(Math.abs((x-i.$x))<R))))this.$cost[k]+=1.6;
 }
 }
 }
-plan_FFFFItem(x0,z0,x1,z1,skip){const T235=this;
+plan_FFFFItem(x0,z0,x1,z1,skip){const T239=this;
 this.grid_Item(skip);
 for(let e=0;(e<3);e++){if(((J_Nest.open_IF(e,this.$d)<=0)))continue;
 let in$=(((J_Nest.rim_FFI(x0,z0,e)<1.25)&&(z0>(-0.45)))||((J_Nest.rim_FFI(x1,z1,e)<1)&&(z1>(-0.36))));
@@ -9817,10 +9928,10 @@ A_Arrays.fill(this.$ds,1000000000);
 A_Arrays.fill(this.$pv,(-1));
 this.$ds[g]=0;
 let q=new A_PriorityQueue(64,new (class  extends A_Object{
-c_(){const T245=this;
+c_(){const T249=this;
 0;
 return this;}
-compare(a,b){const T245=this;
+compare(a,b){const T249=this;
 return A_Long.compare(a[0],b[0]);
 }
 })().c_());
@@ -9853,7 +9964,7 @@ if(((((k%2)===0)&&(u!==g))))o.add([(this.$X0+((((u%this.$GX)+0.5))*0.08)),((-0.0
 o.add([x1,z1]);
 return o;
 }
-lead_AntI(a,node){const T235=this;
+lead_AntI(a,node){const T239=this;
 if((a.$surf)){a.$way.clear();
 return;
 }
@@ -9879,13 +9990,13 @@ a.$edge=(-k0);
 a.$t=(1-a.$t);
 }
 }
-len_ArrayList(w){const T235=this;
+len_ArrayList(w){const T239=this;
 let l=0;
-for(let i246=0,a246=$it(w);i246<a246.length;i246++){let k=a246[i246];l+=this.$n.$edges.get((Math.abs(k)-1|0)).$len;
+for(let i250=0,a250=$it(w);i250<a250.length;i250++){let k=a250[i250];l+=this.$n.$edges.get((Math.abs(k)-1|0)).$len;
 }
 return l;
 }
-goNode_AntI(a,node){const T235=this;
+goNode_AntI(a,node){const T239=this;
 if(((node<0)))node=3;
 a.$goal=node;
 a.$toSurf=false;
@@ -9895,7 +10006,7 @@ a.$dig=false;
 a.$path.clear();
 this.lead_AntI(a,node);
 }
-goSurf_AntFF(a,x,z){const T235=this;
+goSurf_AntFF(a,x,z){const T239=this;
 a.$tx=J_Life.cl_FFF(x,(0.08-this.$n.sw_()),(this.$n.sw_()-0.08));
 a.$tz=J_Life.cl_FFF(z,(-3.14),(-0.05));
 for(let i=0;(i<3);i++)if(((((J_Nest.open_IF(i,this.$d)>0)&&(a.$tz>(-0.42)))&&(J_Nest.rim_FFI(a.$tx,a.$tz,i)<1.25)))){let L=J_Nest.$LEAN[i];
@@ -9912,13 +10023,13 @@ if((!a.$dig))this.lead_AntI(a,a.$goal);
 }
 else a.$way.clear();
 }
-start_AntIString(a,task,s){const T235=this;
+start_AntIString(a,task,s){const T239=this;
 a.$task=task;
 a.$step=0;
 a.$timer=0;
 if(((s!==null)))a.say_String(s);
 }
-idle_Ant(a){const T235=this;
+idle_Ant(a){const T239=this;
 if(((a.$it!==null))){a.$it.$team.removeO(a);
 a.$it=null;
 }
@@ -9930,7 +10041,7 @@ a.$busy=false;
 a.$step=0;
 a.$put=0;
 }
-drop_Ant(a){const T235=this;
+drop_Ant(a){const T239=this;
 if(((a.$carry<0))){a.$put=0;
 return true;
 }
@@ -9946,10 +10057,10 @@ a.$put=0;
 a.$carry=(-1);
 return true;
 }
-pile_Ant(a){const T235=this;
+pile_Ant(a){const T239=this;
 return (a.$surf||this.roomy_AntFFF(a,0.9,(-0.42),0.12));
 }
-roomy_AntFFF(a,w,oy,h){const T235=this;
+roomy_AntFFF(a,w,oy,h){const T239=this;
 let q=this.nd_I(a.$node);
 let bx=0;
 let by=oy;
@@ -9957,7 +10068,7 @@ let bd=(-1);
 for(let k=0;(k<7);k++){let x=(((this.$rn.nextFloat()-0.5))*w);
 let y=(oy+(((this.$rn.nextFloat()-0.5))*h));
 let m=9;
-for(let i247=0,a247=$it(this.$ants);i247<a247.length;i247++){let o=a247[i247];if((((((o!==a)&&!o.$surf)&&(o.$node===a.$node))&&(o.$edge===0))))m=Math.min(m,$hy(((o.$x-q[0])-(x*q[2])),((o.$y-q[1])-(y*q[3]))));
+for(let i251=0,a251=$it(this.$ants);i251<a251.length;i251++){let o=a251[i251];if((((((o!==a)&&!o.$surf)&&(o.$node===a.$node))&&(o.$edge===0))))m=Math.min(m,$hy(((o.$x-q[0])-(x*q[2])),((o.$y-q[1])-(y*q[3]))));
 }
 m=Math.min(m,(0.9*$hy((x*q[2]),((y*q[3])*1.6))));
 if(((a.$node===this.$qn)))m=Math.min(m,(0.7*$hy(((this.$qx-q[0])-(x*q[2])),((this.$qy-q[1])-(y*q[3])))));
@@ -9969,33 +10080,33 @@ if(((bd>0.2)))break;
 }
 return this.stand_AntFF(a,bx,by);
 }
-reach_Ant(a){const T235=this;
+reach_Ant(a){const T239=this;
 if(((a.$put===0))){a.$put=1;
 if((!this.pile_Ant(a)))return false;
 }
 a.$put=0;
 return true;
 }
-rank_Ant(a){const T235=this;
+rank_Ant(a){const T239=this;
 let r=0;
-for(let i248=0,a248=$it(this.$ants);i248<a248.length;i248++){let o=a248[i248];if((((o.$born<a.$born)||((o.$born===a.$born)&&(o.$id<a.$id)))))r++;
+for(let i252=0,a252=$it(this.$ants);i252<a252.length;i252++){let o=a252[i252];if((((o.$born<a.$born)||((o.$born===a.$born)&&(o.$id<a.$id)))))r++;
 }
 return r;
 }
-job_Ant(a){const T235=this;
+job_Ant(a){const T239=this;
 if((a.$soldier))return 3;
 let q=(((this.rank_Ant(a)+0.5))/this.$ants.size());
 return ((q<0.46)?0:((q<0.68)?1:2));
 }
 static asleep_Ant(a){return ((a.$task===11)&&(a.$step===3));
 }
-jams_F(dt){const T235=this;
+jams_F(dt){const T239=this;
 if(((((this.$heatT+=dt)<1)||this.$c.$demo)))return;
 let q=this.$heatT;
 this.$heatT=0;
 if(((this.$heat.length!==this.$n.$nodes.size())))this.$heat=new Float32Array(this.$n.$nodes.size());
 for(let i=0;(i<this.$heat.length);i++)this.$heat[i]*=(1-(0.02*q));
-for(let i249=0,a249=$it(this.$ants);i249<a249.length;i249++){let a=a249[i249];{if((((((a.$surf||J_Life.asleep_Ant(a))||a.$dig)||(a.$task===4))||(a===this.$me))))continue;
+for(let i253=0,a253=$it(this.$ants);i253<a253.length;i253++){let a=a253[i253];{if((((((a.$surf||J_Life.asleep_Ant(a))||a.$dig)||(a.$task===4))||(a===this.$me))))continue;
 if(((((a.$hold>1)||(a.$block>1.5))||(a.$stuck>0)))){let k=((a.$edge===0)?a.$node:(a.$way.isEmpty()?a.$goal:((this.$n.$edges.get((Math.abs(a.$edge)-1|0)).$b===a.$node)?this.$n.$edges.get((Math.abs(a.$edge)-1|0)).$a:this.$n.$edges.get((Math.abs(a.$edge)-1|0)).$b)));
 if((((k>=3)&&(k<this.$heat.length))))this.$heat[k]+=q;
 }
@@ -10009,13 +10120,13 @@ this.$heat[b]=0;
 this.$workAt=this.$time;
 this.relieve_I(b);
 }
-relieve_I(k){const T235=this;
+relieve_I(k){const T239=this;
 let w=1;
-for(let i250=0,a250=$it(this.$c.$wider);i250<a250.length;i250++){let f=a250[i250];if(((f[0]===k)))w=f[1];
+for(let i254=0,a254=$it(this.$c.$wider);i254<a254.length;i254++){let f=a254[i254];if(((f[0]===k)))w=f[1];
 }
 if(((w<1.3))){let f=((w===1)?1.16:1.32);
 let old=null;
-for(let i251=0,a251=$it(this.$c.$wider);i251<a251.length;i251++){let z=a251[i251];if(((z[0]===k)))old=z;
+for(let i255=0,a255=$it(this.$c.$wider);i255<a255.length;i255++){let z=a255[i255];if(((z[0]===k)))old=z;
 }
 if(((old===null)))this.$c.$wider.add([k,f]);
 else old[1]=f;
@@ -10027,10 +10138,10 @@ return true;
 }
 if(((this.$c.$bypass.size()>=10)))return false;
 let nb=new A_ArrayList();
-for(let i252=0,a252=$it(this.$n.$adj.get(k));i252<a252.length;i252++){let e=a252[i252];{let g=this.$n.$edges.get(e);
+for(let i256=0,a256=$it(this.$n.$adj.get(k));i256<a256.length;i256++){let e=a256[i256];{let g=this.$n.$edges.get(e);
 let o=((g.$a===k)?g.$b:g.$a);
 if((((o>=3)&&this.ready_I(o)))){nb.add(o);
-for(let i253=0,a253=$it(this.$n.$adj.get(o));i253<a253.length;i253++){let e2=a253[i253];{let h=this.$n.$edges.get(e2);
+for(let i257=0,a257=$it(this.$n.$adj.get(o));i257<a257.length;i257++){let e2=a257[i257];{let h=this.$n.$edges.get(e2);
 let o2=((h.$a===o)?h.$b:h.$a);
 if((((((o2>=3)&&(o2!==k))&&this.ready_I(o2))&&!nb.contains(o2))))nb.add(o2);
 }
@@ -10061,17 +10172,17 @@ this.$c.note_JString(this.$now,(("Zator! Mrówki kopią objazd obok komnaty: "+$
 this.emoAll_I(k);
 return true;
 }
-emoAll_I(k){const T235=this;
+emoAll_I(k){const T239=this;
 let m=0;
-for(let i254=0,a254=$it(this.$ants);i254<a254.length;i254++){let a=a254[i254];if(((((!a.$surf&&(a.$node===k))&&!J_Life.asleep_Ant(a))&&(m++<4))))this.emo_AntIIF(a,1,1,2.6);
+for(let i258=0,a258=$it(this.$ants);i258<a258.length;i258++){let a=a258[i258];if(((((!a.$surf&&(a.$node===k))&&!J_Life.asleep_Ant(a))&&(m++<4))))this.emo_AntIIF(a,1,1,2.6);
 }
 }
-nap_Ant(a){const T235=this;
+nap_Ant(a){const T239=this;
 this.start_AntIString(a,11,"Idzie spać do sypialni");
 a.$step=1;
 this.goNode_AntI(a,this.bedroom_Ant(a));
 }
-dorms_(){const T235=this;
+dorms_(){const T239=this;
 if((((Math.abs((this.$d-this.$dormD))<0.04)&&(this.$dorm.length>0))))return this.$dorm;
 this.$dormD=this.$d;
 let b=[(-1),(-1)];
@@ -10093,16 +10204,16 @@ if((((b[1]>=0)&&(bs[1]>12))))b[1]=(-1);
 this.$dorm=((b[0]<0)?[3]:((b[1]<0)?[b[0]]:b));
 return this.$dorm;
 }
-isDorm_I(i){const T235=this;
-for(let i255=0,a255=this.dorms_();i255<a255.length;i255++){let k=a255[i255];if(((k===i)))return true;
+isDorm_I(i){const T239=this;
+for(let i259=0,a259=this.dorms_();i259<a259.length;i259++){let k=a259[i259];if(((k===i)))return true;
 }
 return false;
 }
-bedroom_Ant(a){const T235=this;
+bedroom_Ant(a){const T239=this;
 let b=3;
 let bs=1000000000;
-for(let i256=0,a256=this.dorms_();i256<a256.length;i256++){let k=a256[i256];{let m=0;
-for(let i257=0,a257=$it(this.$ants);i257<a257.length;i257++){let o=a257[i257];if(((((o!==a)&&(o.$task===11))&&((((o.$step===3)&&(o.$node===k))||((o.$step<3)&&(o.$goal===k)))))))m++;
+for(let i260=0,a260=this.dorms_();i260<a260.length;i260++){let k=a260[i260];{let m=0;
+for(let i261=0,a261=$it(this.$ants);i261<a261.length;i261++){let o=a261[i261];if(((((o!==a)&&(o.$task===11))&&((((o.$step===3)&&(o.$node===k))||((o.$step<3)&&(o.$goal===k)))))))m++;
 }
 let v=((m*0.7)+((a.$surf?0:($hy((this.nd_I(k)[0]-a.$x),(this.nd_I(k)[1]-a.$y))*0.5))));
 if(((v<bs))){bs=v;
@@ -10116,16 +10227,16 @@ static bx_I(i){return (((-0.74)+(0.211*((i%8))))+((((i/8|0)===1)?0.09:0)));
 }
 static by_I(i){return ((i<8)?(-0.5):((i<16)?(-0.16):0.2));
 }
-bed_Ant(a){const T235=this;
+bed_Ant(a){const T239=this;
 let b=(-1);
 let bs=(-1000000000);
 let q=this.nd_I(a.$node);
 for(let i=0;(i<24);i++){let x=(q[0]+(J_Life.bx_I(i)*q[2]));
 let y=(q[1]+(J_Life.by_I(i)*q[3]));
 let v=(this.$rn.nextFloat()*0.02);
-for(let i258=0,a258=$it(this.$ants);i258<a258.length;i258++){let o=a258[i258];if(((((((o!==a)&&(o.$task===11))&&!o.$surf)&&(o.$node===a.$node))&&(o.$edge===0))))v-=(Math.max(0,(0.15-$hy((o.$x-x),(o.$y-y))))*30);
+for(let i262=0,a262=$it(this.$ants);i262<a262.length;i262++){let o=a262[i262];if(((((((o!==a)&&(o.$task===11))&&!o.$surf)&&(o.$node===a.$node))&&(o.$edge===0))))v-=(Math.max(0,(0.15-$hy((o.$x-x),(o.$y-y))))*30);
 }
-if(((this.$n.$adj.get(a.$node).size()>1)))for(let i259=0,a259=$it(this.$n.$adj.get(a.$node));i259<a259.length;i259++){let e=a259[i259];for(let i260=0,a260=this.$n.$edges.get(e).$p;i260<a260.length;i260++){let p=a260[i260];v-=(Math.max(0,(0.1-$hy((p[0]-x),(p[1]-y))))*6);
+if(((this.$n.$adj.get(a.$node).size()>1)))for(let i263=0,a263=$it(this.$n.$adj.get(a.$node));i263<a263.length;i263++){let e=a263[i263];for(let i264=0,a264=this.$n.$edges.get(e).$p;i264<a264.length;i264++){let p=a264[i264];v-=(Math.max(0,(0.1-$hy((p[0]-x),(p[1]-y))))*6);
 }
 }
 if(((v>bs))){bs=v;
@@ -10134,7 +10245,7 @@ b=i;
 }
 return [J_Life.bx_I(b),J_Life.by_I(b)];
 }
-choose_Ant(a){const T235=this;
+choose_Ant(a){const T239=this;
 let j=this.job_Ant(a);
 let rain=((this.$ev===1)&&!(((this.$c.$pan.full_()<0.22)&&(this.$rn.nextFloat()<0.35))));
 if(((a.$energy<0.14))){if(((this.$rn.nextFloat()<0.15))){this.start_AntIString(a,11,"Idzie coś zjeść i odpocząć");
@@ -10144,7 +10255,7 @@ else this.nap_Ant(a);
 return;
 }
 if(((((j<2)&&((!rain||(this.$rn.nextFloat()<0.4))))&&this.$news.hungry_()))){let m=null;
-for(let i261=0,a261=$it(this.$c.$items);i261<a261.length;i261++){let i=a261[i261];if(((((J_Food.meat_I(i.$type)&&J_News.ok_Item(i))&&(((((i.$st===6)&&(i.$team.size()<this.cap_Item(i)))||((i.$st===2)&&(i.$team.size()<i.$want)))||(((((i.$st===0)&&(i.$cool<=0))&&i.$team.isEmpty())&&(this.$news.going_Item(i)<2))&&((this.$now-i.$at)>15000)))))&&(((m===null)||(i.$st>m.$st))))))m=i;
+for(let i265=0,a265=$it(this.$c.$items);i265<a265.length;i265++){let i=a265[i265];if(((((J_Food.meat_I(i.$type)&&J_News.ok_Item(i))&&(((((i.$st===6)&&(i.$team.size()<this.cap_Item(i)))||((i.$st===2)&&(i.$team.size()<i.$want)))||(((((i.$st===0)&&(i.$cool<=0))&&i.$team.isEmpty())&&(this.$news.going_Item(i)<2))&&((this.$now-i.$at)>15000)))))&&(((m===null)||(i.$st>m.$st))))))m=i;
 }
 if((((m!==null)&&this.$c.$pan.fits_I(m.$type)))){if(((m.$st===6))){this.fetch_AntItem(a,m);
 return;
@@ -10167,7 +10278,7 @@ this.goNode_AntI(a,this.lounge_Ant(a));
 return;
 }
 if((((j===2)||((j===1)&&(this.$rn.nextFloat()<0.25))))){let bn=this.near_II(this.queen_(),3);
-if(((bn>=0)))for(let i262=0,a262=$it(this.$brood);i262<a262.length;i262++){let b=a262[i262];if(((((((b.$stage===0)&&(b.$by===null))&&(b.$node>=0))&&(b.$node!==bn))&&(this.$n.kind_I(b.$node)!==3)))){b.$by=a;
+if(((bn>=0)))for(let i266=0,a266=$it(this.$brood);i266<a266.length;i266++){let b=a266[i266];if(((((((b.$stage===0)&&(b.$by===null))&&(b.$node>=0))&&(b.$node!==bn))&&(this.$n.kind_I(b.$node)!==3)))){b.$by=a;
 a.$br=b;
 this.start_AntIString(a,6,"Idzie po jajo do królowej");
 this.goNode_AntI(a,b.$node);
@@ -10175,7 +10286,7 @@ return;
 }
 }
 let h=null;
-for(let i263=0,a263=$it(this.$brood);i263<a263.length;i263++){let b=a263[i263];if((((((b.$stage===1)&&(b.$by===null))&&(((b.$food<this.need_Brood(b))||((this.$c.$pan.$debt>0.1)&&((this.$now-b.$fed)>200000)))))&&(((h===null)||(b.$fed<h.$fed))))))h=b;
+for(let i267=0,a267=$it(this.$brood);i267<a267.length;i267++){let b=a267[i267];if((((((b.$stage===1)&&(b.$by===null))&&(((b.$food<this.need_Brood(b))||((this.$c.$pan.$debt>0.1)&&((this.$now-b.$fed)>200000)))))&&(((h===null)||(b.$fed<h.$fed))))))h=b;
 }
 if((((h!==null)&&(this.$c.food_()>=0.2)))){h.$by=a;
 a.$br=h;
@@ -10193,7 +10304,7 @@ this.goNode_AntI(a,this.$qn);
 return;
 }
 if(((this.count_I(19)<(1+(this.$brood.size()/4|0)|0)))){let o=null;
-for(let i264=0,a264=$it(this.$brood);i264<a264.length;i264++){let b=a264[i264];if(((((((b.$by===null)&&(b.$node>=0))&&(this.$n.kind_I(b.$node)===3))&&((this.$now-b.$seen)>90000))&&(((o===null)||(b.$seen<o.$seen))))))o=b;
+for(let i268=0,a268=$it(this.$brood);i268<a268.length;i268++){let b=a268[i268];if(((((((b.$by===null)&&(b.$node>=0))&&(this.$n.kind_I(b.$node)===3))&&((this.$now-b.$seen)>90000))&&(((o===null)||(b.$seen<o.$seen))))))o=b;
 }
 if(((o!==null))){o.$seen=this.$now;
 o.$by=a;
@@ -10214,7 +10325,7 @@ if((((((this.$c.$pan.$debt>0.06)&&(this.count_I(22)<(1+(this.$ants.size()/14|0)|
 this.goNode_AntI(a,this.foodNode_I(a.$node));
 return;
 }
-if((((this.find_I(8)>=0)||this.ready_I(0))))for(let i265=0,a265=$it(this.$trash);i265<a265.length;i265++){let t=a265[i265];if((((t.$by===null)&&((((j===2)||(j===1))||(this.$rn.nextFloat()<0.2)))))){t.$by=a;
+if((((this.find_I(8)>=0)||this.ready_I(0))))for(let i269=0,a269=$it(this.$trash);i269<a269.length;i269++){let t=a269[i269];if((((t.$by===null)&&((((j===2)||(j===1))||(this.$rn.nextFloat()<0.2)))))){t.$by=a;
 a.$kind=this.$trash.indexOf(t);
 this.start_AntIString(a,9,((t.$kind===1)?"Idzie po zmarłą towarzyszkę":"Idzie sprzątać komnatę"));
 this.goNode_AntI(a,t.$node);
@@ -10227,14 +10338,14 @@ this.goSurf_AntFF(a,(a.$ni.$x+(((this.$rn.nextFloat()-0.5))*0.3)),(a.$ni.$z+0.1)
 return;
 }
 if(((!rain&&(j!==2)))){let mh=this.$news.hungry_();
-for(let u=(mh?0:1);(u<2);u++)for(let i266=0,a266=$it(this.$c.$items);i266<a266.length;i266++){let i=a266[i266];if((((((((((u===1)||J_News.meat_I(i.$type)))&&(i.$st===2))&&(i.$up===0))&&(i.$drop<=0))&&(i.$team.size()<i.$want))&&(((j!==3)||(i.$want>5)))))){this.join_AntItem(a,i);
+for(let u=(mh?0:1);(u<2);u++)for(let i270=0,a270=$it(this.$c.$items);i270<a270.length;i270++){let i=a270[i270];if((((((((((u===1)||J_News.meat_I(i.$type)))&&(i.$st===2))&&(i.$up===0))&&(i.$drop<=0))&&(i.$team.size()<i.$want))&&(((j!==3)||(i.$want>5)))))){this.join_AntItem(a,i);
 return;
 }
 }
 }
 if((((j===0)&&!rain))){let b=null;
 let bs=(-1);
-for(let i267=0,a267=$it(this.$c.$items);i267<a267.length;i267++){let i=a267[i267];if((((((i.$st===6)&&(i.$up===0))&&(i.$drop<=0))&&(i.$amt>0)))){let cap=((this.$night>0.7)?(((this.cap_Item(i)+1|0))/2|0):this.cap_Item(i));
+for(let i271=0,a271=$it(this.$c.$items);i271<a271.length;i271++){let i=a271[i271];if((((((i.$st===6)&&(i.$up===0))&&(i.$drop<=0))&&(i.$amt>0)))){let cap=((this.$night>0.7)?(((this.cap_Item(i)+1|0))/2|0):this.cap_Item(i));
 if(((i.$team.size()<cap))){let s=(((i.$smell+(((J_News.meat_I(i.$type)&&this.$news.hungry_())?9:0)))+(this.$rn.nextFloat()*4))-Math.abs((i.$x-J_Life.$EX[this.door_F(i.$x)])));
 if(((s>bs))){bs=s;
 b=i;
@@ -10317,14 +10428,14 @@ a.$wait=2;
 a.$busy=false;
 a.$task=0;
 }
-tidy_(){const T235=this;
-for(let i268=0,a268=$it(this.$c.$pan.$bins.values());i268<a268.length;i268++){let b=a268[i268];if(((this.ready_I(b.$node)&&(b.$bits.size()>0)))){let t=this.stray_Bin(b);
+tidy_(){const T239=this;
+for(let i272=0,a272=$it(this.$c.$pan.$bins.values());i272<a272.length;i272++){let b=a272[i272];if(((this.ready_I(b.$node)&&(b.$bits.size()>0)))){let t=this.stray_Bin(b);
 if(((t!==null)))return b.$node;
 }
 }
 return (-1);
 }
-stray_Bin(b){const T235=this;
+stray_Bin(b){const T239=this;
 let k=this.$n.kind_I(b.$node);
 for(let i=(b.$bits.size()-1|0);(i>=0);i--){let t=b.$bits.get(i);
 let h=J_Pantry.home_I(t.$type);
@@ -10334,21 +10445,21 @@ if(((((((t.$amt>0.9)&&(g>=0))&&(g!==b.$node))&&(this.$n.kind_I(g)===J_Pantry.hom
 }
 return null;
 }
-beckon_FF(x,z){const T235=this;
+beckon_FF(x,z){const T239=this;
 let l=new A_ArrayList();
-for(let i269=0,a269=$it(this.$ants);i269<a269.length;i269++){let o=a269[i269];if((((this.spare_Ant(o)&&(o.$it===null))&&(this.job_Ant(o)!==2))))l.add(o);
+for(let i273=0,a273=$it(this.$ants);i273<a273.length;i273++){let o=a273[i273];if((((this.spare_Ant(o)&&(o.$it===null))&&(this.job_Ant(o)!==2))))l.add(o);
 }
 let X=x;
 A_Collections.sort(l,new (class  extends A_Object{
-c_(){const T270=this;
+c_(){const T274=this;
 0;
 return this;}
-compare(p,q){const T270=this;
+compare(p,q){const T274=this;
 return A_Float.compare(((Math.abs((p.$x-X))+((8.15-p.$y)))+((p.$surf?(-9):0))),((Math.abs((q.$x-X))+((8.15-q.$y)))+((q.$surf?(-9):0))));
 }
 })().c_());
 let k=0;
-for(let i271=0,a271=$it(l);i271<a271.length;i271++){let o=a271[i271];{if(((k>=(4+(this.$ants.size()/12|0)|0))))break;
+for(let i275=0,a275=$it(l);i275<a275.length;i275++){let o=a275[i275];{if(((k>=(4+(this.$ants.size()/12|0)|0))))break;
 this.idle_Ant(o);
 this.start_AntIString(o,1,"Biegnie sprawdzić nowe miejsce");
 o.$kind=2;
@@ -10359,7 +10470,7 @@ k++;
 }
 return k;
 }
-join_(){const T235=this;
+join_(){const T239=this;
 if(((this.$ants.size()>=J_Game.ants_())))return null;
 let a=this.spawn_I(this.queen_());
 a.$wait=0.5;
@@ -10367,14 +10478,14 @@ a.say_String("Właśnie dołączyła do kolonii");
 this.$c.$pop=this.$ants.size();
 return a;
 }
-queenSleeps_(){const T235=this;
+queenSleeps_(){const T239=this;
 return ((((Math.trunc(this.$now/1000)+this.$c.$seed))%940)<367);
 }
-lounge_Ant(a){const T235=this;
+lounge_Ant(a){const T239=this;
 let b=3;
 let bs=1000000000;
 let k=new Int32Array(this.$n.$nodes.size());
-for(let i272=0,a272=$it(this.$ants);i272<a272.length;i272++){let o=a272[i272];if((((o!==a)&&!o.$surf)))k[(((o.$edge===0)&&!o.$busy)?o.$node:((o.$goal<k.length)?o.$goal:3))]++;
+for(let i276=0,a276=$it(this.$ants);i276<a276.length;i276++){let o=a276[i276];if((((o!==a)&&!o.$surf)))k[(((o.$edge===0)&&!o.$busy)?o.$node:((o.$goal<k.length)?o.$goal:3))]++;
 }
 for(let i=3;(i<k.length);i++)if((this.ready_I(i))){let s=((((((k[i]+0.5))/((this.nd_I(i)[2]*2.2)))+(this.$rn.nextFloat()*1.6))+(((i===this.$qn)?2.5:0)))-(((this.$n.kind_I(i)===7)?0.8:0)));
 if(((s<bs))){bs=s;
@@ -10383,27 +10494,27 @@ b=i;
 }
 return b;
 }
-count_I(t){const T235=this;
+count_I(t){const T239=this;
 let k=0;
-for(let i273=0,a273=$it(this.$ants);i273<a273.length;i273++){let a=a273[i273];if(((a.$task===t)))k++;
+for(let i277=0,a277=$it(this.$ants);i277<a277.length;i277++){let a=a277[i277];if(((a.$task===t)))k++;
 }
 return k;
 }
-cols_(){const T235=this;
+cols_(){const T239=this;
 let k=Math.max(6,Math.round(((2*this.$n.sw_())/0.85)));
 if(((this.$seen.length!==Math.imul(k,4))))this.$seen=new Float32Array(Math.imul(k,4));
 return k;
 }
-colX_I(i){const T235=this;
+colX_I(i){const T239=this;
 let k=this.cols_();
 return (((this.$n.sw_()-0.35))*((((2*((i%k)))/((k-1|0)))-1)));
 }
-search_Ant(a){const T235=this;
+search_Ant(a){const T239=this;
 let b=0;
 let bs=(-1000000000);
 for(let i=0;(i<Math.imul(4,this.cols_()));i++){let x=this.colX_I(i);
 let s=(((Math.min(90,(this.$time-this.$seen[i]))*((((i/this.cols_()|0)<2)?1:0.75)))-((a.$surf?(Math.abs((x-a.$x))*5):0)))+(this.$rn.nextFloat()*12));
-for(let i274=0,a274=$it(this.$ants);i274<a274.length;i274++){let o=a274[i274];if((((((o!==a)&&(o.$task===1))&&o.$toSurf)&&($hy((o.$tx-x),(o.$tz-J_Life.$ROW[(i/this.cols_()|0)]))<0.5))))s-=60;
+for(let i278=0,a278=$it(this.$ants);i278<a278.length;i278++){let o=a278[i278];if((((((o!==a)&&(o.$task===1))&&o.$toSurf)&&($hy((o.$tx-x),(o.$tz-J_Life.$ROW[(i/this.cols_()|0)]))<0.5))))s-=60;
 }
 if(((s>bs))){bs=s;
 b=i;
@@ -10417,7 +10528,7 @@ return;
 }
 this.wander_Ant(a);
 }
-wander_Ant(a){const T235=this;
+wander_Ant(a){const T239=this;
 let x=(a.$surf?J_Life.cl_FFF((a.$x+(((this.$rn.nextFloat()-0.5))*2.4)),(0.2-this.$n.sw_()),(this.$n.sw_()-0.2)):(((this.$rn.nextFloat()-0.5))*(((2*this.$n.sw_())-0.5))));
 for(let k=0;(k<8);k++){let z=((-0.12)-(Math.pow(this.$rn.nextFloat(),1.4)*2.9));
 if((this.free_FF(x,z))){this.goSurf_AntFF(a,x,z);
@@ -10427,17 +10538,17 @@ x=(((this.$rn.nextFloat()-0.5))*(((2*this.$n.sw_())-0.5)));
 }
 this.goSurf_AntFF(a,x,(-0.1));
 }
-free_FF(x,z){const T235=this;
+free_FF(x,z){const T239=this;
 if(((J_Nest.hole_FFF(x,z,this.$d)>0.01)))return false;
-for(let i275=0,a275=$it(this.$c.$items);i275<a275.length;i275++){let i=a275[i275];if((($hy((x-i.$x),(z-i.$z))<(i.rad_()+0.09))))return false;
+for(let i279=0,a279=$it(this.$c.$items);i279<a279.length;i279++){let i=a279[i279];if((($hy((x-i.$x),(z-i.$z))<(i.rad_()+0.09))))return false;
 }
 return true;
 }
-rim_AntItemF(a,i,extra){const T235=this;
+rim_AntItemF(a,i,extra){const T239=this;
 let R=(((i.rad_()*0.96)+0.05)+extra);
 this.goSurf_AntFF(a,(i.$x+(Math.cos(a.$slot)*R)),(i.$z+((Math.sin(a.$slot)*R)*0.82)));
 }
-fetch_AntItem(a,i){const T235=this;
+fetch_AntItem(a,i){const T239=this;
 this.idle_Ant(a);
 a.$it=i;
 i.$team.add(a);
@@ -10445,7 +10556,7 @@ a.$slot=(this.$rn.nextFloat()*6.28);
 this.start_AntIString(a,2,("Idzie po: "+J_Colony.$IT[i.$type]));
 this.rim_AntItemF(a,i,0.02);
 }
-join_AntItem(a,i){const T235=this;
+join_AntItem(a,i){const T239=this;
 this.idle_Ant(a);
 a.$it=i;
 i.$team.add(a);
@@ -10454,49 +10565,49 @@ this.start_AntIString(a,4,("Biegnie pomóc: "+J_Colony.$IT[i.$type]));
 if(((this.clouds_()<9)))this.emo_AntIIF(a,1,1,2.2);
 this.rim_AntItemF(a,i,0.05);
 }
-cap_Item(i){const T235=this;
+cap_Item(i){const T239=this;
 if(((J_Pantry.edible_I(i.$type)&&!this.$c.$pan.fits_I(i.$type))))return 1;
 let rm=this.$c.room_();
 if(((J_Food.meat_I(i.$type)&&this.$news.hungry_())))rm=Math.max(rm,0.6);
 if(((rm<=0)))return 0;
 return Math.round(Math.max(1,(Math.min(Math.min(i.$amt,(2+(i.$amt*0.38))),(4+(this.$ants.size()*0.16)))*rm)));
 }
-field_(){const T235=this;
+field_(){const T239=this;
 let f=0;
-for(let i276=0,a276=$it(this.$c.$items);i276<a276.length;i276++){let i=a276[i276];if(((((!i.heavy_()&&(i.$type!==5))&&(i.$type!==6))&&(i.$st!==0))))f+=i.$amt;
+for(let i280=0,a280=$it(this.$c.$items);i280<a280.length;i280++){let i=a280[i280];if(((((!i.heavy_()&&(i.$type!==5))&&(i.$type!==6))&&(i.$st!==0))))f+=i.$amt;
 }
 return f;
 }
-plenty_(){const T235=this;
+plenty_(){const T239=this;
 return J_Life.cl_FFF((this.$c.food_()/Math.max(10,(this.$ants.size()*0.5))),0,1);
 }
-mood_F(dt){const T235=this;
+mood_F(dt){const T239=this;
 let w=J_Life.cl_FFF((((0.15+(0.55*J_Life.cl_FFF((this.field_()/((8+(this.$ants.size()*0.35)))),0,1)))+(0.3*this.plenty_()))-(((this.$c.heavy_()>=4)?0.15:0))),0,1);
 this.$zeal+=(((w-this.$zeal))*Math.min(1,(dt*0.12)));
 }
-state_(){const T235=this;
+state_(){const T239=this;
 let f=this.field_();
 let j=this.$c.heavy_();
 return (((this.$c.spare_()===0)&&(j>0))?"Góra jest pełna. Sprzątnij śmieci, żeby zrobić miejsce na jedzenie":((j>=this.$c.slots_())?"Śmieci zablokowały drogę do jedzenia. Sprzątnij je!":((j>=4)?"Śmieci utrudniają noszenie jedzenia. Sprzątnij stos":(this.$c.soilFull_()?"Kupki ziemi zajęły całe miejsce. Wyrzuć je, a mrówki będą kopać szybciej":((f>0)?((this.$zeal>0.62)?"Dużo jedzenia, wszystkie ręce do pracy":"Jest co nosić"):((this.plenty_()>0.5)?"Na górze pusto, żyją z zapasów i szukają":"Mało jedzenia, oszczędzają siły i szukają"))))));
 }
-hauling_(){const T235=this;
+hauling_(){const T239=this;
 let k=0;
-for(let i277=0,a277=$it(this.$c.$items);i277<a277.length;i277++){let i=a277[i277];if((((i.heavy_()&&(i.$st>=1))&&(i.$st<=4))))k++;
+for(let i281=0,a281=$it(this.$c.$items);i281<a281.length;i281++){let i=a281[i281];if((((i.heavy_()&&(i.$st>=1))&&(i.$st<=4))))k++;
 }
 return (k>=(1+(this.$ants.size()/70|0)|0));
 }
-need_Item(i){const T235=this;
+need_Item(i){const T239=this;
 return (i.heavy_()?Math.min(Math.min(10,Math.round((J_Life.$NEED[i.$type]*(((J_Game.$level[1]>=5)?0.34:0.5))))),Math.max(4,Math.round((this.$ants.size()*0.38)))):Math.min(J_Life.$NEED[i.$type],Math.max(3,(this.$ants.size()/3|0))));
 }
 static team_I(k){return ((k===1)?"jedna mrówka":((k<5)?(k+" mrówki"):(k+" mrówek")));
 }
-act_Ant(a){const T235=this;
+act_Ant(a){const T239=this;
 a.$busy=false;
 let i=a.$it;
 {switch((a.$task)){
 case 1: {for(let k=0,m=Math.imul(4,this.cols_());(k<m);k++)if((($hy((a.$x-this.colX_I(k)),(a.$z-J_Life.$ROW[(k/this.cols_()|0)]))<0.62)))this.$seen[k]=this.$time;
 let f=null;
-for(let i278=0,a278=$it(this.$c.$items);i278<a278.length;i278++){let k=a278[i278];if((((((((k.$drop<=0)&&(k.$up===0))&&(k.$cool<=0))&&(k.$st===0))&&((!k.heavy_()||!this.hauling_())))&&($hy((k.$x-a.$x),(k.$z-a.$z))<(k.rad_()+0.45)))))f=k;
+for(let i282=0,a282=$it(this.$c.$items);i282<a282.length;i282++){let k=a282[i282];if((((((((k.$drop<=0)&&(k.$up===0))&&(k.$cool<=0))&&(k.$st===0))&&((!k.heavy_()||!this.hauling_())))&&($hy((k.$x-a.$x),(k.$z-a.$z))<(k.rad_()+0.45)))))f=k;
 }
 if(((f!==null))){this.$news.learn_AntIItemF(a,0,f,120);
 f.$st=1;
@@ -10682,7 +10793,7 @@ a.$hx0=a.$hz0=0;
 if(((hp!==null))){a.$hx0=hp[0];
 a.$hz0=hp[1];
 let r0=(J_Colony.$RAD[36]*0.55);
-for(let i279=0,a279=$it(this.$c.$items);i279<a279.length;i279++){let q=a279[i279];if(((((q.$type===36)&&(q.$up===0))&&($hy((q.$x-hp[0]),(q.$z-hp[1]))<0.2))))r0=(q.rad_()*0.92);
+for(let i283=0,a283=$it(this.$c.$items);i283<a283.length;i283++){let q=a283[i283];if(((((q.$type===36)&&(q.$up===0))&&($hy((q.$x-hp[0]),(q.$z-hp[1]))<0.2))))r0=(q.rad_()*0.92);
 }
 let w=(Math.atan2(((-0.1)-hp[1]),(J_Life.$EX[e]-hp[0]))+(((this.$rn.nextFloat()-0.5))*1.9));
 this.goSurf_AntFF(a,(hp[0]+(Math.cos(w)*r0)),(hp[1]+(Math.sin(w)*r0)));
@@ -10812,7 +10923,7 @@ a.$feeds++;
 this.idle_Ant(a);
 return;
 case 9: {let t=null;
-for(let i280=0,a280=$it(this.$trash);i280<a280.length;i280++){let k=a280[i280];if(((k.$by===a)))t=k;
+for(let i284=0,a284=$it(this.$trash);i284<a284.length;i284++){let k=a284[i284];if(((k.$by===a)))t=k;
 }
 if(((a.$step===0))){if(((t===null))){this.idle_Ant(a);
 return;
@@ -11013,7 +11124,7 @@ return;
 }
 if(((a.$step===2))){a.$step=3;
 let o=null;
-for(let i281=0,a281=$it(this.$ants);i281<a281.length;i281++){let k=a281[i281];if(((((((k!==a)&&!k.$surf)&&(k.$node===a.$node))&&(k.$edge===0))&&(k.$task===11))))o=k;
+for(let i285=0,a285=$it(this.$ants);i285<a285.length;i285++){let k=a285[i285];if(((((((k!==a)&&!k.$surf)&&(k.$node===a.$node))&&(k.$edge===0))&&(k.$task===11))))o=k;
 }
 if(((o===null))){this.idle_Ant(a);
 return;
@@ -11055,7 +11166,7 @@ return;
 }
 case 17: if(((a.$step===0))){a.$step=1;
 let o=null;
-for(let i282=0,a282=$it(this.$ants);i282<a282.length;i282++){let k=a282[i282];if(((((((k!==a)&&!k.$surf)&&(k.$node===a.$node))&&(k.$edge===0))&&(k.$task===11))))o=k;
+for(let i286=0,a286=$it(this.$ants);i286<a286.length;i286++){let k=a286[i286];if(((((((k!==a)&&!k.$surf)&&(k.$node===a.$node))&&(k.$edge===0))&&(k.$task===11))))o=k;
 }
 if(((o===null))){this.idle_Ant(a);
 return;
@@ -11134,14 +11245,14 @@ static gen_I(t){return ((t<4)?J_Life.acc_I(t):["martwego chrząszcza","patyka","
 }
 static acc_I(t){return ["liść","nasiona","truskawkę","kostkę cukru","martwego chrząszcza","patyk","kamyki","okruch chleba","plaster jabłka","kawałek sera","gąsienicę","winogrono","ziarna kukurydzy","ciastko","płatek kwiatu","monetę","guzik","szklaną kulkę","klucz","kapsel","kostkę do gry","muszelkę","śrubkę","plaster arbuza","kawałek pizzy","kroplę miodu","fistaszka","piankę cukrową","borówkę","martwą muchę","grzyb","ołówek","żołądź","klocek","spinacz","zmarłą mrówkę","kupkę ziemi"][t];
 }
-fetchAgain_AntItem(a,i){const T235=this;
+fetchAgain_AntItem(a,i){const T239=this;
 if(((((i.$amt>0)&&(i.$team.size()<this.cap_Item(i)))&&(this.job_Ant(a)!==3)))){a.$it=null;
 i.$team.removeO(a);
 this.fetch_AntItem(a,i);
 }
 else this.idle_Ant(a);
 }
-hold_Ant(a){const T235=this;
+hold_Ant(a){const T239=this;
 a.$busy=true;
 a.$toSurf=a.$surf;
 if((a.$surf)){a.$tx=a.$x;
@@ -11154,7 +11265,7 @@ else if(((a.$edge===0))){a.$goal=a.$node;
 a.$way.clear();
 }
 }
-stand_AntFF(a,ox,oy){const T235=this;
+stand_AntFF(a,ox,oy){const T239=this;
 let q=this.nd_I(a.$node);
 if((!a.$surf)){let eb=((oy<0)?(oy*1.22):oy);
 let g=Math.sqrt(((ox*ox)+(eb*eb)));
@@ -11177,9 +11288,9 @@ a.$edge=0;
 a.$local=true;
 return false;
 }
-crowd_Ant(a){const T235=this;
+crowd_Ant(a){const T239=this;
 let k=new Int32Array(this.$n.$nodes.size());
-for(let i283=0,a283=$it(this.$ants);i283<a283.length;i283++){let o=a283[i283];if(((((!o.$surf&&(o!==a))&&(this.job_Ant(o)!==2))&&this.spare_Ant(o))))k[o.$node]++;
+for(let i287=0,a287=$it(this.$ants);i287<a287.length;i287++){let o=a287[i287];if(((((!o.$surf&&(o!==a))&&(this.job_Ant(o)!==2))&&this.spare_Ant(o))))k[o.$node]++;
 }
 let b=3;
 let bs=(-1);
@@ -11191,24 +11302,24 @@ b=i;
 }
 return b;
 }
-spare_Ant(o){const T235=this;
+spare_Ant(o){const T239=this;
 return ((o.$carry<0)&&((((((((((o.$task===0)||(o.$task===15))||(((o.$task===18)||(o.$task===17))))||(((o.$task===11)&&(o.$step!==3))&&(o.$energy>0.2)))||((o.$task===12)&&(o.$step<2)))||(o.$task===13))||(o.$task===1))||((o.$task===10)&&(this.$rn.nextFloat()<0.3)))||((o.$task===5)&&(o.$step===0)))));
 }
-call_AntItemI(a,i,k){const T235=this;
+call_AntItemI(a,i,k){const T239=this;
 let l=new A_ArrayList();
-for(let i284=0,a284=$it(this.$ants);i284<a284.length;i284++){let o=a284[i284];if(((((((o!==a)&&(o.$it===null))&&(o.$energy>0.12))&&this.spare_Ant(o))&&(((this.job_Ant(o)!==2)||(k>5))))))l.add(o);
+for(let i288=0,a288=$it(this.$ants);i288<a288.length;i288++){let o=a288[i288];if(((((((o!==a)&&(o.$it===null))&&(o.$energy>0.12))&&this.spare_Ant(o))&&(((this.job_Ant(o)!==2)||(k>5))))))l.add(o);
 }
 let q=a;
 A_Collections.sort(l,new (class  extends A_Object{
-c_(){const T285=this;
+c_(){const T289=this;
 0;
 return this;}
-compare(x,y){const T285=this;
+compare(x,y){const T289=this;
 return A_Float.compare(($hy((x.$x-q.$x),(x.$y-q.$y))+((x.$soldier?(-0.4):0))),($hy((y.$x-q.$x),(y.$y-q.$y))+((y.$soldier?(-0.4):0))));
 }
 })().c_());
 let g=0;
-for(let i286=0,a286=$it(l);i286<a286.length;i286++){let o=a286[i286];{if(((g>=k)))break;
+for(let i290=0,a290=$it(l);i290<a290.length;i290++){let o=a290[i290];{if(((g>=k)))break;
 if((((J_Life.$NEED[i.$type]>0)&&(i.$st!==6))))this.join_AntItem(o,i);
 else this.fetch_AntItem(o,i);
 if(((!i.heavy_()&&!o.$surf))){this.$news.learn_AntIItemF(o,0,i,60);
@@ -11223,7 +11334,7 @@ g++;
 }
 return g;
 }
-litter_AntI(a,kind){const T235=this;
+litter_AntI(a,kind){const T239=this;
 if((((this.$trash.size()>26)||a.$surf)))return;
 let t=new J_Life_Trash().c_();
 t.$node=a.$node;
@@ -11232,7 +11343,7 @@ t.$ox=(((this.$rn.nextFloat()-0.5))*1.2);
 t.$oy=(-0.4);
 this.$trash.add(t);
 }
-by_AntBrood(a,b){const T235=this;
+by_AntBrood(a,b){const T239=this;
 let q=this.nd_I(a.$node);
 let x=(b.$ox*q[2]);
 let y=(((b.$oy-0.05))*q[3]);
@@ -11241,11 +11352,11 @@ let k=Math.min(1,(0.17/l));
 if(((q[2]<0.05)))return true;
 return this.stand_AntFF(a,(b.$ox-((x*k)/q[2])),(b.$oy-((y*k)/q[3])));
 }
-spot_Brood(b){const T235=this;
+spot_Brood(b){const T239=this;
 b.$ox=(((this.$rn.nextFloat()-0.5))*1);
 b.$oy=((-0.18)-(this.$rn.nextFloat()*0.42));
 }
-items_F(dt){const T235=this;
+items_F(dt){const T239=this;
 for(let q=(this.$c.$items.size()-1|0);(q>=0);q--){let i=this.$c.$items.get(q);
 if(((i.$up>0))){i.$up+=(dt*1.5);
 if(((i.$up>=1))){this.$c.$items.remove(q);
@@ -11256,7 +11367,7 @@ continue;
 if(((i.$shake>0)))i.$shake-=dt;
 if(((i.$drop>0))){i.$drop=Math.max(0,(i.$drop-(dt*1.5)));
 if(((i.$drop===0))){this.$rev++;
-for(let i287=0,a287=$it(this.$ants);i287<a287.length;i287++){let a=a287[i287];if(((a.$surf&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()+0.55)))))this.scare_AntItem(a,i);
+for(let i291=0,a291=$it(this.$ants);i291<a291.length;i291++){let a=a291[i291];if(((a.$surf&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()+0.55)))))this.scare_AntItem(a,i);
 }
 }
 continue;
@@ -11273,7 +11384,7 @@ if(((((this.$ride!==null)&&this.$ride.$on)&&(this.$ride.$haul===i)))){this.$ride
 continue;
 }
 if((((i.$st===2)||(i.$st===3)))){let here=0;
-for(let i288=0,a288=$it(i.$team);i288<a288.length;i288++){let a=a288[i288];if((((a.$surf&&(a.$task===4))&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()+0.16)))))here++;
+for(let i292=0,a292=$it(i.$team);i292<a292.length;i292++){let a=a292[i292];if((((a.$surf&&(a.$task===4))&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()+0.16)))))here++;
 }
 here=Math.min(here,10);
 i.$here=here;
@@ -11287,7 +11398,7 @@ continue;
 if((((here>=want)||((i.$wait>24)&&(here>=2))))){i.$st=3;
 i.$timer=3.6;
 i.$shake=3.6;
-for(let i289=0,a289=$it(i.$team);i289<a289.length;i289++){let a=a289[i289];{a.say_String(("Raz, dwa, trzy! Próbują unieść: "+J_Colony.$IT[i.$type]));
+for(let i293=0,a293=$it(i.$team);i293<a293.length;i293++){let a=a293[i293];{a.say_String(("Raz, dwa, trzy! Próbują unieść: "+J_Colony.$IT[i.$type]));
 this.emo_AntIIF(a,3,(-1),3.2);
 }
 }
@@ -11305,7 +11416,7 @@ continue;
 let junk=i.heavy_();
 let e=this.door_F(i.$x);
 i.$lifters=here;
-for(let i290=0,a290=$it(i.$team);i290<a290.length;i290++){let a=a290[i290];{a.$lifts++;
+for(let i294=0,a294=$it(i.$team);i294<a294.length;i294++){let a=a294[i294];{a.$lifts++;
 this.emo_AntIIF(a,0,(((a.$id%3)===0)?3:(-1)),3);
 }
 }
@@ -11318,7 +11429,7 @@ this.$fat=(i.rad_()*0.6);
 i.$path=this.plan_FFFFItem(i.$x,i.$z,i.$gx,i.$gz,i);
 this.$fat=0;
 this.$c.note_JString(this.$now,(((("Udało się! "+J_Life.big_String(J_Life.team_I(here)))+((junk?(((here>1)&&(here<5))?" odnoszą na stos ":" odnosi na stos "):((here>4)?" razem niesie ":" niosą razem "))))+J_Life.acc_I(i.$type))+"."));
-for(let i291=0,a291=$it(i.$team);i291<a291.length;i291++){let a=a291[i291];a.say_String((((junk?"Odnosi na stos: ":"Niesie razem z innymi: "))+J_Colony.$IT[i.$type]));
+for(let i295=0,a295=$it(i.$team);i295<a295.length;i295++){let a=a295[i295];a.say_String((((junk?"Odnosi na stos: ":"Niesie razem z innymi: "))+J_Colony.$IT[i.$type]));
 }
 }
 }
@@ -11327,7 +11438,7 @@ else if(((i.$tries++<2))){i.$want=Math.max(6,Math.min((i.$want+5|0),(this.need_I
 i.$st=2;
 i.$wait=0;
 let m=null;
-for(let i292=0,a292=$it(i.$team);i292<a292.length;i292++){let a=a292[i292];if(((a.$surf&&(a.$task===4))))m=a;
+for(let i296=0,a296=$it(i.$team);i296<a296.length;i296++){let a=a296[i296];if(((a.$surf&&(a.$task===4))))m=a;
 }
 this.$c.note_JString(this.$now,(((J_Life.big_String(J_Life.team_I(here))+" to za mało na ")+J_Life.acc_I(i.$type))+". Jedna biegnie po posiłki."));
 if(((m!==null))){m.$task=3;
@@ -11337,10 +11448,10 @@ this.emo_AntIIF(m,2,1,4);
 i.$team.removeO(m);
 this.goNode_AntI(m,this.crowd_Ant(m));
 }
-for(let i293=0,a293=$it(i.$team);i293<a293.length;i293++){let a=a293[i293];a.say_String(("Czeka na posiłki przy: "+J_Colony.$IT[i.$type]));
+for(let i297=0,a297=$it(i.$team);i297<a297.length;i297++){let a=a297[i297];a.say_String(("Czeka na posiłki przy: "+J_Colony.$IT[i.$type]));
 }
 }
-else {for(let i294=0,a294=$it(i.$team);i294<a294.length;i294++){let a=a294[i294];this.emo_AntIIF(a,2,(-1),3);
+else {for(let i298=0,a298=$it(i.$team);i298<a298.length;i298++){let a=a298[i298];this.emo_AntIIF(a,2,(-1),3);
 }
 i.$st=0;
 i.$tries=0;
@@ -11354,7 +11465,7 @@ this.$rev++;
 }
 }
 else if(((i.$st===4))){let here=0;
-for(let i295=0,a295=$it(i.$team);i295<a295.length;i295++){let a=a295[i295];if((((a.$task===4)&&a.$surf)))here++;
+for(let i299=0,a299=$it(i.$team);i299<a299.length;i299++){let a=a299[i299];if((((a.$task===4)&&a.$surf)))here++;
 }
 if(((here<1))){i.$side=false;
 i.$st=0;
@@ -11365,7 +11476,7 @@ if((i.$path.isEmpty())){this.$rev++;
 if((i.$side)){i.$side=false;
 i.$st=0;
 i.$cool=(i.heavy_()?30:0);
-for(let i296=0,a296=$it(i.$team);i296<a296.length;i296++){let a=a296[i296];{a.say_String("Przejście wolne, można nosić");
+for(let i300=0,a300=$it(i.$team);i300<a300.length;i300++){let a=a300[i300];{a.say_String("Przejście wolne, można nosić");
 this.emo_AntIIF(a,0,3,2.4);
 if((!i.heavy_()))this.$news.learn_AntIItemF(a,0,i,80);
 }
@@ -11383,7 +11494,7 @@ this.$c.note_JString(this.$now,(("Na stosie leży: "+J_Colony.$IT[i.$type])+". D
 }
 else {i.$st=6;
 i.$smell=6;
-for(let i297=0,a297=$it(new A_ArrayList(i.$team));i297<a297.length;i297++){let a=a297[i297];{a.$busy=true;
+for(let i301=0,a301=$it(new A_ArrayList(i.$team));i301<a301.length;i301++){let a=a301[i301];{a.$busy=true;
 this.hold_Ant(a);
 a.$wait=0.3;
 a.say_String(("Zaczyna rozbiórkę: "+J_Colony.$IT[i.$type]));
@@ -11412,19 +11523,19 @@ i.$rot+=(((1.571-w))*Math.min(1,(dt*0.25)));
 if(((i.$type===17)))i.$roll+=((v*dt)/0.17);
 }
 }
-for(let i298=0,a298=$it(this.$c.$items);i298<a298.length;i298++){let i=a298[i298];if(((((i.$st===3)||(i.$st===4))||(i.$st===2)))){let k=0;
+for(let i302=0,a302=$it(this.$c.$items);i302<a302.length;i302++){let i=a302[i302];if(((((i.$st===3)||(i.$st===4))||(i.$st===2)))){let k=0;
 let m=Math.max(1,i.$team.size());
-for(let i299=0,a299=$it(i.$team);i299<a299.length;i299++){let a=a299[i299];{a.$slot=(((k++*6.2832)/m)+0.4);
+for(let i303=0,a303=$it(i.$team);i303<a303.length;i303++){let a=a303[i303];{a.$slot=(((k++*6.2832)/m)+0.4);
 }
 }
 }
 }
 }
-dismantle_ItemString(i,why){const T235=this;
+dismantle_ItemString(i,why){const T239=this;
 i.$st=6;
 i.$smell=7;
 i.$side=false;
-for(let i300=0,a300=$it(new A_ArrayList(i.$team));i300<a300.length;i300++){let a=a300[i300];{if(((((a.$task===4)&&a.$surf)&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()+0.3))))){a.$task=2;
+for(let i304=0,a304=$it(new A_ArrayList(i.$team));i304<a304.length;i304++){let a=a304[i304];{if(((((a.$task===4)&&a.$surf)&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()+0.3))))){a.$task=2;
 a.$step=0;
 a.$kind=0;
 a.$busy=false;
@@ -11440,19 +11551,19 @@ this.fetch_AntItem(a,i);
 }
 }
 }
-blocks_Item(i){const T235=this;
+blocks_Item(i){const T239=this;
 if((((i.$up>0)||(i.$drop>0))))return false;
 for(let e=0;(e<3);e++)if(((((J_Nest.open_IF(e,this.$d)>0)&&(i.$z>(-0.95)))&&($hy(((i.$x-J_Life.$EX[e])-(J_Nest.$LEAN[e]*0.12)),(((i.$z+0.14))*0.9))<(i.rad_()+0.34)))))return true;
 return false;
 }
-blocker_(){const T235=this;
+blocker_(){const T239=this;
 let b=null;
-for(let i301=0,a301=$it(this.$c.$items);i301<a301.length;i301++){let i=a301[i301];if((i.$side))return null;
+for(let i305=0,a305=$it(this.$c.$items);i305<a305.length;i305++){let i=a305[i305];if((i.$side))return null;
 else if((((((b===null)&&(i.$cool<=0))&&((((i.$st===0)||(i.$st===5))||((i.$st===6)&&i.$team.isEmpty()))))&&this.blocks_Item(i))))b=i;
 }
 return b;
 }
-clearWay_AntItem(a,i){const T235=this;
+clearWay_AntItem(a,i){const T239=this;
 i.$side=true;
 i.$st=2;
 i.$want=2;
@@ -11463,7 +11574,7 @@ this.join_AntItem(a,i);
 a.say_String(("Robi przejście, odsuwa: "+J_Colony.$IT[i.$type]));
 let b=null;
 let bd=1000000000;
-for(let i302=0,a302=$it(this.$ants);i302<a302.length;i302++){let o=a302[i302];if(((((((o!==a)&&(o!==this.$me))&&(o.$it===null))&&(o.$energy>0.1))&&this.spare_Ant(o)))){let g=$hy((o.$x-a.$x),(o.$surf?(o.$z-a.$z):((8.15-o.$y)+0.5)));
+for(let i306=0,a306=$it(this.$ants);i306<a306.length;i306++){let o=a306[i306];if(((((((o!==a)&&(o!==this.$me))&&(o.$it===null))&&(o.$energy>0.1))&&this.spare_Ant(o)))){let g=$hy((o.$x-a.$x),(o.$surf?(o.$z-a.$z):((8.15-o.$y)+0.5)));
 if(((g<bd))){bd=g;
 b=o;
 }
@@ -11473,7 +11584,7 @@ if(((b!==null))){this.join_AntItem(b,i);
 b.say_String(("Pomaga koleżance odsunąć: "+J_Colony.$IT[i.$type]));
 }
 }
-aside_ItemI(i,here){const T235=this;
+aside_ItemI(i,here){const T239=this;
 let bx=i.$x;
 let bz=(-1.1);
 let bs=1000000000;
@@ -11495,14 +11606,14 @@ i.$gx=bx;
 i.$gz=bz;
 i.$path=new A_ArrayList();
 i.$path.add([bx,bz]);
-for(let i303=0,a303=$it(i.$team);i303<a303.length;i303++){let a=a303[i303];{a.$lifts++;
+for(let i307=0,a307=$it(i.$team);i307<a307.length;i307++){let a=a307[i307];{a.$lifts++;
 a.say_String(("Odsuwa od wejścia: "+J_Colony.$IT[i.$type]));
 this.emo_AntIIF(a,3,(100+i.$type|0),2.6);
 }
 }
 this.$c.note_JString(this.$now,(("Mrówki robią przejście: odsuwają od wejścia "+J_Life.acc_I(i.$type))+"."));
 }
-unstick_AntF(a,dt){const T235=this;
+unstick_AntF(a,dt){const T239=this;
 if(((a.$ghost>0)))a.$ghost-=dt;
 if((((((!a.$busy||(a.$wait>0))||((((a.$task===4)&&(a.$it!==null))&&(a.$it.$st!==6))&&($hy((a.$x-a.$it.$x),(a.$z-a.$it.$z))<(a.$it.rad_()+0.22))))||(a.$task===24))||a.$dig))){a.$gT=0;
 a.$gx=a.$x;
@@ -11547,8 +11658,8 @@ a.$wait=0.4;
 }
 static big_String(s){return ($S.toUpperCase($S.substring(s,0,1))+$S.substring(s,1));
 }
-free_Item(i){const T235=this;
-for(let i304=0,a304=$it(new A_ArrayList(i.$team));i304<a304.length;i304++){let a=a304[i304];{if((((a.$task===4)||(a.$task===3)))){a.$it=null;
+free_Item(i){const T239=this;
+for(let i308=0,a308=$it(new A_ArrayList(i.$team));i308<a308.length;i308++){let a=a308[i308];{if((((a.$task===4)||(a.$task===3)))){a.$it=null;
 a.$wait=(0.3+(this.$rn.nextFloat()*0.5));
 a.$task=0;
 a.$busy=false;
@@ -11558,7 +11669,7 @@ a.$step=0;
 }
 i.$team.clear();
 }
-scare_AntItem(a,i){const T235=this;
+scare_AntItem(a,i){const T239=this;
 if((((a.$task===4)||(a.$task===3))))return;
 let cr=a.$carry;
 if(((cr>=0))){a.$wait=0;
@@ -11575,7 +11686,7 @@ let l=($hy(dx,dz)+0.01);
 this.goSurf_AntFF(a,(a.$x+((dx/l)*0.7)),(a.$z+((dz/l)*0.4)));
 a.$greet=(-1.4);
 }
-lay_I(k){const T235=this;
+lay_I(k){const T239=this;
 for(let i=0;(((i<k)&&(this.$brood.size()<50))&&((this.$ants.size()+this.$brood.size()|0)<(J_Game.ants_()+15|0)));i++){let b=new J_Life_Brood().c_();
 b.$node=this.$qn;
 b.$at=this.$now;
@@ -11584,36 +11695,59 @@ b.$oy=((-0.15)-(this.$rn.nextFloat()*0.4));
 this.$brood.add(b);
 }
 }
-rich_(){const T235=this;
+rich_(){const T239=this;
 return Math.min(1.08,((this.fed_()*((0.72+(0.4*this.$c.cared_()))))*((0.72+(0.36*this.$c.mood_())))));
 }
-fed_(){const T235=this;
+fed_(){const T239=this;
 let p=((((this.$c.$stock[4]+(this.$c.$stock[7]*0.5))+(this.$c.$stock[1]*0.4)))/Math.max(3,(this.$ants.size()*0.16)));
 return (J_Life.cl_FFF((this.$c.food_()/Math.max(6,(this.$ants.size()*0.45))),0,1)*((0.45+(0.55*J_Life.cl_FFF(p,0,1)))));
 }
-day_(){const T235=this;
+cradle_(){const T239=this;
+let q=[[2,0.55],[2,0.15],[1,0.5],[0,0.5],[0,0.1]];
+for(let i309=0,a309=q;i309<a309.length;i309++){let k=a309[i309];{let b=new J_Life_Brood().c_();
+b.$stage=$i(k[0]);
+b.$node=this.$qn;
+b.$at=(this.$now-$tl((((k[1]*0.36)*this.day_()))));
+b.$food=((b.$stage===1)?2:0);
+b.$ox=((-0.62)+(this.$rn.nextFloat()*0.3));
+b.$oy=((-0.15)-(this.$rn.nextFloat()*0.4));
+this.$brood.add(b);
+}
+}
+}
+soon_(){const T239=this;
+let m=(-1);
+let k=((((0.36*this.day_())*(((J_Game.$level[1]>=8)?0.8:1)))*((1.6-(0.65*Math.min(1,(this.$c.$wet*1.6))))))/3600000);
+for(let i310=0,a310=$it(this.$brood);i310<a310.length;i310++){let b=a310[i310];{let h=(((((b.$stage===0)?3.1:((b.$stage===1)?2.3:0.8)))*k)-(((this.$now-b.$at))/3600000));
+h=Math.max(0.2,h);
+if((((m<0)||(h<m))))m=h;
+}
+}
+return m;
+}
+day_(){const T239=this;
 return ($lmul(86400000,this.$c.$cycle)/30);
 }
-need_Brood(b){const T235=this;
-let g=J_Life.cl_FFF((((this.$now-b.$at))/((1.5*this.day_()))),0,1);
+need_Brood(b){const T239=this;
+let g=J_Life.cl_FFF((((this.$now-b.$at))/((0.54*this.day_()))),0,1);
 return (1+Math.floor((g*4)));
 }
-target_F(dd){const T235=this;
+target_F(dd){const T239=this;
 return ((this.$c.$first+(((135-this.$c.$first|0))*Math.pow(J_Life.cl_FFF((dd/30),0,1),1.12)))+((Math.max(0,(J_Game.ants_()-160|0))*1.05)*J_Life.cl_FFF((((dd-14))/20),0,1)));
 }
-nursery_(){const T235=this;
+nursery_(){const T239=this;
 return ((46+Math.imul(4,this.$c.$ext)|0)+Math.imul(14,this.$c.wings_I(2))|0);
 }
-lays_(){const T235=this;
+lays_(){const T239=this;
 return ((1+(0.06*this.$c.$ext))+(0.16*this.$c.wings_I(2)));
 }
-grow_FZ(days,off){const T235=this;
+grow_FZ(days,off){const T239=this;
 let D1=this.day_();
 this.$queenFed=Math.max(0,(this.$queenFed-(((days*30)/this.$c.$cycle)*5)));
 let thin=this.$c.thin_();
 if((((off&&(this.$c.food_()>2))&&!thin)))this.$queenFed=1;
 if(((!off&&(this.$nextEgg>(this.$now+(2*D1))))))this.$nextEgg=this.$now;
-if(((((((this.$now>=this.$nextEgg)&&!thin)&&((this.$ants.size()+this.$brood.size()|0)<(Math.min(J_Game.ants_(),(this.target_F((this.$d+3.2))*((0.52+(0.63*this.rich_())))))+(((((this.$brood.size()<9)&&(this.$d>5))&&(this.$ants.size()<Math.min(150,(J_Game.ants_()-8|0))))?40:0)))))&&(this.$queenFed>0.1))&&(this.$brood.size()<this.nursery_())))){let b=new J_Life_Brood().c_();
+if(((((((this.$now>=this.$nextEgg)&&!thin)&&((this.$ants.size()+this.$brood.size()|0)<Math.max(Math.min(J_Game.ants_(),(this.$ants.size()+5|0)),(Math.min(J_Game.ants_(),(this.target_F((this.$d+3.2))*((0.52+(0.63*this.rich_())))))+(((((this.$brood.size()<9)&&(this.$d>5))&&(this.$ants.size()<Math.min(150,(J_Game.ants_()-8|0))))?40:0))))))&&(this.$queenFed>0.1))&&(this.$brood.size()<this.nursery_())))){let b=new J_Life_Brood().c_();
 b.$node=this.queen_();
 b.$at=this.$now;
 b.$ox=((-0.62)+(this.$rn.nextFloat()*0.22));
@@ -11626,7 +11760,7 @@ if((off)){if((((((b.$stage===0)&&(b.$by===null))&&(this.find_I(3)>=0))&&(this.$n
 this.spot_Brood(b);
 }
 if((((b.$stage===1)&&(this.$c.food_()>1)))){while(((b.$food<this.need_Brood(b)))){b.$food++;
-for(let i305=0,a305=[4,1,3,2,7,0];i305<a305.length;i305++){let q=a305[i305];if(((this.$c.$stock[q]>=0.2))){this.$c.$stock[q]-=0.12;
+for(let i311=0,a311=[4,1,3,2,7,0];i311<a311.length;i311++){let q=a311[i311];if(((this.$c.$stock[q]>=0.2))){this.$c.$stock[q]-=0.12;
 this.$c.$pan.$out[1]+=0.34;
 break;
 }
@@ -11638,7 +11772,7 @@ if((((b.$node<0)&&(b.$by===null)))){b.$node=this.any_aI([3,1]);
 this.spot_Brood(b);
 }
 }
-let age=(((this.$now-b.$at))/(((D1*(((J_Game.$level[1]>=8)?0.8:1)))*((1.6-(0.65*Math.min(1,(this.$c.$wet*1.6))))))));
+let age=(((this.$now-b.$at))/((((0.36*D1)*(((J_Game.$level[1]>=8)?0.8:1)))*((1.6-(0.65*Math.min(1,(this.$c.$wet*1.6))))))));
 if((((b.$stage===0)&&(age>0.8)))){b.$stage=1;
 b.$at=this.$now;
 b.$food=0;
@@ -11649,6 +11783,7 @@ b.$at=this.$now;
 else if(((((b.$stage===2)&&(age>0.8))&&(b.$by===null)))){this.$brood.remove(k);
 this.$c.census_();
 this.$c.$born++;
+this.$c.$bornAll++;
 let a=this.spawn_I(((b.$node<0)?3:b.$node));
 a.$x=(this.nd_I(a.$node)[0]+(b.$ox*this.nd_I(a.$node)[2]));
 a.$y=(this.nd_I(a.$node)[1]+(b.$oy*this.nd_I(a.$node)[3]));
@@ -11686,20 +11821,21 @@ this.$c.$pop=this.$ants.size();
 }
 static span_Ant(a){return (27+(Math.imul(a.$id,37)%31)|0);
 }
-leave_I(k){const T235=this;
+leave_I(k){const T239=this;
 let a=this.$ants.get(k);
 this.idle_Ant(a);
-for(let i306=0,a306=$it(this.$trash);i306<a306.length;i306++){let t=a306[i306];if(((t.$by===a)))t.$by=null;
+for(let i312=0,a312=$it(this.$trash);i312<a312.length;i312++){let t=a312[i312];if(((t.$by===a)))t.$by=null;
 }
-for(let i307=0,a307=$it(this.$brood);i307<a307.length;i307++){let b=a307[i307];if(((b.$by===a)))b.$by=null;
+for(let i313=0,a313=$it(this.$brood);i313<a313.length;i313++){let b=a313[i313];if(((b.$by===a)))b.$by=null;
 }
 if(((this.$follow===a)))this.$follow=null;
 this.$ants.remove(k);
 }
-dies_IZ(k,off){const T235=this;
+dies_IZ(k,off){const T239=this;
 let a=this.$ants.get(k);
 this.$c.census_();
 this.$c.$died++;
+this.$c.$diedAll++;
 if(((off&&!J_Story.$fast))){let g=((this.$c.spare_()>(this.$c.slots_()/2|0))?this.$c.grave_():null);
 if(((g!==null)))this.$c.bury_FFJ(g[0],g[1],this.$now);
 else this.$waste++;
@@ -11707,18 +11843,18 @@ else this.$waste++;
 else this.litter_AntI(a,1);
 this.idle_Ant(a);
 this.$ants.remove(k);
-for(let i308=0,a308=$it(this.$trash);i308<a308.length;i308++){let t=a308[i308];if(((t.$by===a)))t.$by=null;
+for(let i314=0,a314=$it(this.$trash);i314<a314.length;i314++){let t=a314[i314];if(((t.$by===a)))t.$by=null;
 }
 if(((this.$follow===a)))this.$follow=null;
 }
-pace_(){const T235=this;
+pace_(){const T239=this;
 if((((((this.$c.food_()<0.3)||this.$c.thin_())||((this.$ants.size()+this.$brood.size()|0)>=J_Game.ants_()))||(this.$queenFed<=0.1))))return (-1);
 return (((((Math.imul(24,this.$c.$cycle)/30)*((1.7-(0.85*this.rich_()))))*(((this.$c.$style===2)?0.11:0.14)))*((J_Game.lv_II(1,15)?0.85:1)))/this.lays_());
 }
 static age_AntJF(a,now,D1){let q=(((now-a.$born))/D1);
 return ((q<4)?"młoda":((q>(J_Life.span_Ant(a)-5|0))?"stara":"dorosła"));
 }
-spawn_I(node){const T235=this;
+spawn_I(node){const T239=this;
 let a=new J_Life_Ant().c_();
 a.$id=this.$nextId++;
 a.$born=this.$now;
@@ -11731,20 +11867,23 @@ a.$y=this.nd_I(node)[1];
 this.$ants.add(a);
 return a;
 }
-look_Ant(a){const T235=this;
+static when_F(h){let k=Math.max(1,Math.round(h));
+return (J_L.$en?(("Next new ant: in about "+k)+" h, if the larvae are fed."):(("Następna nowa mrówka: za około "+k)+" godz., jeśli larwy dostaną jeść."));
+}
+look_Ant(a){const T239=this;
 let h=J_Geo.hash_III(a.$id,5,1);
 let g=J_Geo.hash_III(a.$id,9,4);
 a.$lane=((h*2)-1);
 a.$sz=(a.$soldier?0.8:(0.58+(0.1*g)));
 a.$sp=(0.85+(0.34*h));
 let k=this.kindOf_Ant(a);
-a.$sz*=J_Kind.size_I(k);
+a.$sz*=(J_Kind.size_I(k)*0.7);
 a.$sp*=J_Kind.speed_I(k);
 }
-kindOf_Ant(a){const T235=this;
+kindOf_Ant(a){const T239=this;
 return ((a.$kd<0)?this.$c.kind_():a.$kd);
 }
-settle_Ant(a){const T235=this;
+settle_Ant(a){const T239=this;
 this.idle_Ant(a);
 a.$carry=(-1);
 a.$surf=false;
@@ -11776,7 +11915,7 @@ a.$step=2;
 a.$wait=0;
 }
 }
-credit_II(what,k){const T235=this;
+credit_II(what,k){const T239=this;
 for(let q=0;((q<Math.imul(k,4))&&(k>0));q++){let a=this.$ants.get(this.$rn.nextInt(this.$ants.size()));
 let j=this.job_Ant(a);
 if((((what===4)&&(j===0)))){a.$loads++;
@@ -11790,20 +11929,20 @@ k--;
 }
 }
 }
-populate_I(k){const T235=this;
+populate_I(k){const T239=this;
 this.$now=this.$c.$last;
 this.$d=this.$c.d_J(this.$now);
 while(((this.$ants.size()<k))){let a=this.spawn_I(3);
 a.$born=(this.$now-$tl(((((((k-a.$id|0)+2|0))*this.day_())*0.22))));
 }
-for(let i309=0,a309=$it(this.$ants);i309<a309.length;i309++){let a=a309[i309];this.settle_Ant(a);
+for(let i315=0,a315=$it(this.$ants);i315<a315.length;i315++){let a=a315[i315];this.settle_Ant(a);
 }
 }
-cell_F(x){const T235=this;
+cell_F(x){const T239=this;
 let i=($i(Math.floor((x/0.3)))+(this.$cells/2|0)|0);
 return ((i<0)?0:((i>=this.$cells)?(this.$cells-1|0):i));
 }
-index_(){const T235=this;
+index_(){const T239=this;
 this.$cells=(Math.imul(2,$i(Math.ceil((((4+(2.3*((this.$n.side_()+1|0)))))/0.3))))+2|0);
 if(((this.$grid[0].length<this.$cells)))this.$grid=$arr([2,this.$cells],"L");
 else {A_Arrays.fill(this.$grid[0],null);
@@ -11827,7 +11966,7 @@ a.$e0=(a.$surf?0:e);
 if((a.$dig))this.$digs.add(a);
 }
 }
-step_FFIFJ(dt,dd,e,nt,t){const T235=this;
+step_FFIFJ(dt,dd,e,nt,t){const T239=this;
 this.$c.$pan.step_F(dt);
 this.index_();
 this.$d=dd;
@@ -11906,12 +12045,12 @@ else b.$y-=(ey*s);
 }
 }
 }
-above_Ant(a){const T235=this;
-for(let i310=0,a310=$it(this.$c.$items);i310<a310.length;i310++){let i=a310[i310];if((((((i.$up===0)&&(i.$drop<=0))&&(i!==a.$it))&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()*0.85)))))return true;
+above_Ant(a){const T239=this;
+for(let i316=0,a316=$it(this.$c.$items);i316<a316.length;i316++){let i=a316[i316];if((((((i.$up===0)&&(i.$drop<=0))&&(i!==a.$it))&&($hy((a.$x-i.$x),(a.$z-i.$z))<(i.rad_()*0.85)))))return true;
 }
 return false;
 }
-go_AntFFFFF(a,dx,dq,e,v,dt){const T235=this;
+go_AntFFFFF(a,dx,dq,e,v,dt){const T239=this;
 if((((a.$surf&&(a.$task!==24))&&this.above_Ant(a)))){v*=0.68;
 if((((((a.$task!==2)&&(a.$task!==4))&&(a.$carry<0))&&(this.$rn.nextFloat()<(dt*0.25)))))a.say_String("Wspina się i przechodzi górą");
 }
@@ -12002,9 +12141,9 @@ else a.$y+=(hq*s);
 a.$hi=true;
 this.keep_AntF(a,dt);
 }
-keep_AntF(a,dt){const T235=this;
+keep_AntF(a,dt){const T239=this;
 if((a.$surf)){if(((a.$ghost>0)))return;
-for(let i311=0,a311=$it(this.$c.$items);i311<a311.length;i311++){let i=a311[i311];{if(((((i.$drop>0)||(i.$up>0))||((i.$st!==3)&&(i.$st!==4)))))continue;
+for(let i317=0,a317=$it(this.$c.$items);i317<a317.length;i317++){let i=a317[i317];{if(((((i.$drop>0)||(i.$up>0))||((i.$st!==3)&&(i.$st!==4)))))continue;
 let ex=(a.$x-i.$x);
 let ez=(a.$z-i.$z);
 let g=($hy(ex,ez)+1.0E-4);
@@ -12029,7 +12168,7 @@ a.$x=(q[0]+(((a.$x-q[0]))*k));
 a.$y=(q[1]+(((a.$y-q[1]))*k));
 }
 }
-busyMouth_AntIF(a,k,rem){const T235=this;
+busyMouth_AntIF(a,k,rem){const T239=this;
 let e=Math.abs(k);
 let len=this.$n.$edges.get((e-1|0)).$len;
 if(((e<this.$lanes.length)))for(let o=this.$lanes[e];(o!==null);o=o.$ne)if((((((o!==a)&&!o.$surf)&&(o.$edge===k))&&(((o.$t*len)+rem)<0.23))))return true;
@@ -12038,7 +12177,7 @@ if((((((o!==a)&&!o.$surf)&&(o.$edge===k))&&(((o.$t*len)+rem)<0.23))))return true
 }
 return false;
 }
-move_AntF(a,dt){const T235=this;
+move_AntF(a,dt){const T239=this;
 a.$energy=Math.max(0,(a.$energy-((((a.$task===11)&&(a.$step===3))?0:(dt/420)))));
 if(((a.$greet>0)))a.$greet-=dt;
 else if(((a.$greet<0)))a.$greet=Math.min(0,(a.$greet+dt));
@@ -12275,7 +12414,7 @@ return;
 }
 this.place_AntEdgeIF(a,e,k0,Math.min(1,(dt*7)));
 }
-emerge_Ant(a){const T235=this;
+emerge_Ant(a){const T239=this;
 a.$surf=true;
 a.$edge=0;
 a.$t=0;
@@ -12288,7 +12427,7 @@ a.$block=0;
 a.$hd=Math.atan2(0.15,J_Nest.$LEAN[((a.$node<3)?a.$node:this.door_F(a.$x))]);
 a.$hs=true;
 }
-place_AntEdgeIF(a,e,k0,q){const T235=this;
+place_AntEdgeIF(a,e,k0,q){const T239=this;
 let u=((((k0>0)?a.$t:(1-a.$t)))*14);
 let k=$i(J_Life.cl_FFF(u,0,13));
 u-=k;
@@ -12307,16 +12446,16 @@ let L=((-0.06)+(a.$lane*0.007));
 a.$x+=((((qx-(ty*L))-a.$x))*q);
 a.$y+=((((qy+(tx*L))-a.$y))*q);
 }
-save_StringBuilder(b){const T235=this;
+save_StringBuilder(b){const T239=this;
 b.append(((((((((("\nL|"+this.$nextId)+"|")+this.$nextEgg)+"|")+$fs(this.$queenFed))+"|")+$fs(this.$waste))+"|")+this.$qn));
-for(let i312=0,a312=$it(this.$ants);i312<a312.length;i312++){let a=a312[i312];b.append(((((((((((((((((((((((("\nA|"+a.$id)+"|")+a.$born)+"|")+((a.$soldier?1:0)))+"|")+a.$loads)+"|")+a.$digs)+"|")+a.$feeds)+"|")+a.$lifts)+"|")+a.$finds)+"|")+$fs(a.$dist))+"|")+$fs(a.$energy))+"|")+a.$node)+"|")+a.$kd));
+for(let i318=0,a318=$it(this.$ants);i318<a318.length;i318++){let a=a318[i318];b.append(((((((((((((((((((((((("\nA|"+a.$id)+"|")+a.$born)+"|")+((a.$soldier?1:0)))+"|")+a.$loads)+"|")+a.$digs)+"|")+a.$feeds)+"|")+a.$lifts)+"|")+a.$finds)+"|")+$fs(a.$dist))+"|")+$fs(a.$energy))+"|")+a.$node)+"|")+a.$kd));
 }
-for(let i313=0,a313=$it(this.$brood);i313<a313.length;i313++){let q=a313[i313];b.append(((((((((((("\nB|"+q.$stage)+"|")+(((q.$node<0)?3:q.$node)))+"|")+q.$at)+"|")+$fs(q.$food))+"|")+$fs(q.$ox))+"|")+$fs(q.$oy)));
+for(let i319=0,a319=$it(this.$brood);i319<a319.length;i319++){let q=a319[i319];b.append(((((((((((("\nB|"+q.$stage)+"|")+(((q.$node<0)?3:q.$node)))+"|")+q.$at)+"|")+$fs(q.$food))+"|")+$fs(q.$ox))+"|")+$fs(q.$oy)));
 }
-for(let i314=0,a314=$it(this.$trash);i314<a314.length;i314++){let t=a314[i314];b.append(((((((("\nT|"+t.$node)+"|")+t.$kind)+"|")+$fs(t.$ox))+"|")+$fs(t.$oy)));
+for(let i320=0,a320=$it(this.$trash);i320<a320.length;i320++){let t=a320[i320];b.append(((((((("\nT|"+t.$node)+"|")+t.$kind)+"|")+$fs(t.$ox))+"|")+$fs(t.$oy)));
 }
 }
-load_aString(a){const T235=this;
+load_aString(a){const T239=this;
 if(($eq(a[0],"L"))){this.$nextId=A_Integer.parseInt(a[1]);
 this.$nextEgg=A_Long.parseLong(a[2]);
 this.$queenFed=A_Float.parseFloat(a[3]);
@@ -12456,7 +12595,7 @@ $br=null;
 $kind=0;
 $log=null;
 $doing=null;
-$i315(){const T315=this;
+$i321(){const T321=this;
 this.$kd=(-1);
 this.$energy=1;
 this.$node=3;
@@ -12474,14 +12613,14 @@ this.$nk=(-1);
 this.$log=new A_ArrayList();
 this.$doing="Rozgląda się";
 }
-c_(){const T315=this;
+c_(){const T321=this;
 0;
-this.$i315();
+this.$i321();
 return this;}
-name_(){const T315=this;
+name_(){const T321=this;
 return ((J_World.$F[(((Math.imul(this.$id,7)+3|0))%J_World.$F.length)]+" nr ")+this.$id);
 }
-say_String(s){const T315=this;
+say_String(s){const T321=this;
 if((!$eq(s,this.$doing))){this.$doing=s;
 this.$log.add(0,s);
 while(((this.$log.size()>7)))this.$log.remove((this.$log.size()-1|0));
@@ -12499,7 +12638,7 @@ $by=null;
 $claim=0;
 $fed=0;
 $seen=0;
-c_(){const T316=this;
+c_(){const T322=this;
 0;
 return this;}
 }
@@ -12509,12 +12648,12 @@ $kind=0;
 $ox=0;
 $oy=0;
 $by=null;
-c_(){const T317=this;
+c_(){const T323=this;
 0;
 return this;}
 }
 class J_Lucky extends A_Object{
-c_(){const T318=this;
+c_(){const T324=this;
 0;
 return this;}
 static ready_(){return (J_World.$now0||(J_Lucky.$day!==J_World.today_()));
@@ -12536,7 +12675,7 @@ static animal_IIRandom(w,t,r){let s=0;
 let q=new Float32Array(J_Lucky.count_I(w));
 for(let k=0;(k<q.length);k++){if(((!J_Lucky.can_II(w,k)||(J_Lucky.tier_II(w,k)!==t))))continue;
 let was=false;
-for(let i319=0,a319=J_Lucky.$last;i319<a319.length;i319++){let z=a319[i319];was=!!(was|(z===(k+Math.imul(100,w)|0)));
+for(let i325=0,a325=J_Lucky.$last;i325<a325.length;i325++){let z=a325[i325];was=!!(was|(z===(k+Math.imul(100,w)|0)));
 }
 q[k]=(was?0:(1/(((1+J_Lucky.level_II(w,k)|0)-(((t===0)?1:((t===1)?6:26)))|0))));
 if(((q[k]<0)))q[k]=0.1;
@@ -12602,7 +12741,7 @@ static name_Prize(p){return ((p.$kind===0)?(J_L.$en?(p.$id+(((p.$id===1)?" coin"
 static tierName_I(t){return (J_L.$en?["Common","Rare","Legendary"][t]:["Zwykła","Rzadka","Legendarna"][t]);
 }
 static save_(){let b=new A_StringBuilder(((((((J_Lucky.$day+",")+J_Lucky.$last[0])+",")+J_Lucky.$last[1])+",")+J_Lucky.$last[2]));
-for(let i320=0,a320=$it(J_Lucky.$hist);i320<a320.length;i320++){let h=a320[i320];b.append(";").append(h[0]).append(":").append(h[1]).append(":").append(h[2]).append(":").append(h[3]);
+for(let i326=0,a326=$it(J_Lucky.$hist);i326<a326.length;i326++){let h=a326[i326];b.append(";").append(h[0]).append(":").append(h[1]).append(":").append(h[2]).append(":").append(h[3]);
 }
 return $str(b);
 }
@@ -12623,7 +12762,7 @@ class J_Lucky_Prize extends A_Object{
 $kind=0;
 $id=0;
 $tier=0;
-c_III(k,i,t){const T321=this;
+c_III(k,i,t){const T327=this;
 0;
 this.$kind=k;
 this.$id=i;
@@ -12727,6 +12866,12 @@ $over=null;
 $badge=null;
 $loop1=null;
 $purse=null;
+$mood=null;
+$mFace=null;
+$mWord=null;
+$mLack=null;
+$mBar=null;
+$mCol=0;
 $held=null;
 $tryBar=null;
 $rideUi=null;
@@ -12758,6 +12903,7 @@ $flags=0;
 $cnt=null;
 $ages=null;
 $navSub=null;
+$gone=null;
 $st=0;
 $pc=0;
 $shown=false;
@@ -12790,7 +12936,7 @@ $spId=0;
 $spAt=0;
 $spXZ=null;
 $rowRank=null;
-$i322(){const T322=this;
+$i328(){const T328=this;
 this.$talk=$z(3,null);
 this.$said=["","",""];
 this.$saidKey=(-1);
@@ -12807,160 +12953,160 @@ this.$h=new A_Handler();
 this.$lng=$z(2,null);
 this.$icM=(-1);
 this.$loop=new (class  extends A_Object{
-c_(){const T323=this;
+c_(){const T329=this;
 0;
 return this;}
-run(){const T323=this;
-T322.labels_();
-if(((((!T322.$till&&T322.$shown)&&(T322.$intro===null))&&(T322.$start===null)))){T322.$till=true;
-J_Till.open_Activity(T322);
+run(){const T329=this;
+T328.labels_();
+if(((((!T328.$till&&T328.$shown)&&(T328.$intro===null))&&(T328.$start===null)))){T328.$till=true;
+J_Till.open_Activity(T328);
 }
-T322.$h.postDelayed(this,(!J_Game.$wins.isEmpty()?250:(((J_Store.$mode===3)&&(T322.$bTrack.getVisibility()===0))?400:((T322.$msg!==null)?700:1500))));
+T328.$h.postDelayed(this,(!J_Game.$wins.isEmpty()?250:(((J_Store.$mode===3)&&(T328.$bTrack.getVisibility()===0))?400:((T328.$msg!==null)?700:1500))));
 }
 })().c_();
 this.$speedKey=(-1);
 this.$workX=0.5;
 this.$sweeper=new (class  extends A_Object{
-c_(){const T324=this;
+c_(){const T330=this;
 0;
 return this;}
-run(){const T324=this;
-if(((T322.$sweepUi===null)))return;
-T322.$t.$boost=(A_System.currentTimeMillis()+2000);
-if((((A_SystemClock.uptimeMillis()-T322.$sweepAt)>20000)))T322.sweepHint_();
-T322.$h.postDelayed(this,500);
+run(){const T330=this;
+if(((T328.$sweepUi===null)))return;
+T328.$t.$boost=(A_System.currentTimeMillis()+2000);
+if((((A_SystemClock.uptimeMillis()-T328.$sweepAt)>20000)))T328.sweepHint_();
+T328.$h.postDelayed(this,500);
 }
 })().c_();
 this.$playing=new (class  extends A_Object{
-c_(){const T325=this;
+c_(){const T331=this;
 0;
 return this;}
-run(){const T325=this;
-if(((T322.$tool!==103)))return;
+run(){const T331=this;
+if(((T328.$tool!==103)))return;
 let n=A_SystemClock.uptimeMillis();
-let d=T322.$t.$scene.$play.$did;
-if(((d!==null))){T322.$t.$scene.$play.$did=null;
-T322.say_String(d);
-T322.$tipTo=(n+3500);
+let d=T328.$t.$scene.$play.$did;
+if(((d!==null))){T328.$t.$scene.$play.$did=null;
+T328.say_String(d);
+T328.$tipTo=(n+3500);
 }
-else if(((n>T322.$tipTo))){T322.$tipK=(((T322.$tipK+1|0))%J_Play.$TIP.length);
-T322.say_String(J_Play.$TIP[T322.$tipK]);
-T322.$tipTo=(n+5500);
+else if(((n>T328.$tipTo))){T328.$tipK=(((T328.$tipK+1|0))%J_Play.$TIP.length);
+T328.say_String(J_Play.$TIP[T328.$tipK]);
+T328.$tipTo=(n+5500);
 }
-T322.$h.postDelayed(this,200);
+T328.$h.postDelayed(this,200);
 }
 })().c_();
 this.$rideFish=(-1);
 this.$loop1=new (class  extends A_Object{
-c_(){const T326=this;
+c_(){const T332=this;
 0;
 return this;}
-run(){const T326=this;
-T322.labels_();
+run(){const T332=this;
+T328.labels_();
 }
 })().c_();
 this.$rKey=(-9);
 this.$rider=new (class  extends A_Object{
-c_(){const T327=this;
+c_(){const T333=this;
 0;
 return this;}
-run(){const T327=this;
-if(((T322.$rideUi===null)))return;
-let q=T322.$t.$scene.$ride;
-T322.$t.$boost=(A_System.currentTimeMillis()+1500);
-if(((q.$on&&(q.$left<=0)))){T322.endRide_();
-T322.minutes_();
+run(){const T333=this;
+if(((T328.$rideUi===null)))return;
+let q=T328.$t.$scene.$ride;
+T328.$t.$boost=(A_System.currentTimeMillis()+1500);
+if(((q.$on&&(q.$left<=0)))){T328.endRide_();
+T328.minutes_();
 return;
 }
-if((q.$on)){T322.$rTime.setText(J_MainActivity.ms_F(q.$left));
-T322.$rTime.setTextColor(((q.$left<15)?(-25990):(-1)));
+if((q.$on)){T328.$rTime.setText(J_MainActivity.ms_F(q.$left));
+T328.$rTime.setTextColor(((q.$left<15)?(-25990):(-1)));
 }
 let n=A_SystemClock.uptimeMillis();
 let wn=J_Game.won_();
-if((q.$race)){T322.$rKey=(-9);
+if((q.$race)){T328.$rKey=(-9);
 let all=7;
 let dn=(q.$place!==0);
-T322.$rPill.setBackground(T322.bg_IF(((dn&&(q.$place===1))?(-429938630):(-871877311)),26));
-T322.$rIco.setImageBitmap(T322.cell_II(2,15));
-if(((q.$cd>0))){T322.$rGoal.setText(((q.$cd>3)?(J_L.t_String("Ścigasz się z: ")+q.$foe):"Start za"));
-T322.$rNum.setText(((q.$cd>3)?"":(""+$i(Math.ceil(q.$cd)))));
+T328.$rPill.setBackground(T328.bg_IF(((dn&&(q.$place===1))?(-429938630):(-871877311)),26));
+T328.$rIco.setImageBitmap(T328.cell_II(2,15));
+if(((q.$cd>0))){T328.$rGoal.setText(((q.$cd>3)?(J_L.t_String("Ścigasz się z: ")+q.$foe):"Start za"));
+T328.$rNum.setText(((q.$cd>3)?"":(""+$i(Math.ceil(q.$cd)))));
 }
-else if((dn)){T322.$rGoal.setText(((q.$place===1)?"Wygrywasz!":"Tym razem druga. Spróbuj jeszcze raz!"));
-T322.$rNum.setText(((q.$place===1)?(("+"+q.$won)+" 🪙"):""));
+else if((dn)){T328.$rGoal.setText(((q.$place===1)?"Wygrywasz!":"Tym razem druga. Spróbuj jeszcze raz!"));
+T328.$rNum.setText(((q.$place===1)?(("+"+q.$won)+" 🪙"):""));
 }
-else {T322.$rGoal.setText(((q.$my>q.$his)?"Prowadzisz!":((q.$my===q.$his)?"Łeb w łeb":"Gonisz ją")));
-T322.$rNum.setText(((q.$my+"/")+all));
+else {T328.$rGoal.setText(((q.$my>q.$his)?"Prowadzisz!":((q.$my===q.$his)?"Łeb w łeb":"Gonisz ją")));
+T328.$rNum.setText(((q.$my+"/")+all));
 }
 }
-if((((q.$w===1)&&(T322.$rMaze!==null)))){let mz=(q.$maze&&!q.$mEnd);
+if((((q.$w===1)&&(T328.$rMaze!==null)))){let mz=(q.$maze&&!q.$mEnd);
 let key=(mz?q.$maps:(-1));
-if(((key!==T322.$mzKey))){T322.$mzKey=key;
-T322.$rMaze.set_StringFZZString((mz?"Mapa":"Labirynt"),(-1),(mz&&(q.$maps>0)),(mz&&(q.$maps===0)),(mz?(""+q.$maps):null));
+if(((key!==T328.$mzKey))){T328.$mzKey=key;
+T328.$rMaze.set_StringFZZString((mz?"Mapa":"Labirynt"),(-1),(mz&&(q.$maps>0)),(mz&&(q.$maps===0)),(mz?(""+q.$maps):null));
 }
 }
 {let hu=q.$hunt;
 let v=(hu?8:0);
-if(((T322.$rMaze.getVisibility()!==v)))T322.$rMaze.setVisibility(v);
+if(((T328.$rMaze.getVisibility()!==v)))T328.$rMaze.setVisibility(v);
 let cv=(((hu||q.$maze)||q.$race)?8:0);
-if(((T322.$rCoin.getVisibility()!==cv)))T322.$rCoin.setVisibility(cv);
+if(((T328.$rCoin.getVisibility()!==cv)))T328.$rCoin.setVisibility(cv);
 if(((cv===0))){let hl=J_Game.huntsLeft_I(q.$w);
-T322.$rCoin.set_StringFZZString("Monety",(-1),false,(hl===0),((hl>0)?(""+hl):null));
+T328.$rCoin.set_StringFZZString("Monety",(-1),false,(hl===0),((hl>0)?(""+hl):null));
 }
 }
 if((q.$race)){}
-else if((q.$hunt)){T322.$rKey=(-9);
+else if((q.$hunt)){T328.$rKey=(-9);
 let sc=$i(Math.ceil(q.$hT));
-T322.$rPill.setBackground(T322.bg_IF((q.$hEnd?(-429938630):((sc<=10)?(-424327378):(-871877311))),26));
-T322.$rIco.setImageBitmap(T322.cell_II(2,12));
-T322.$rGoal.setText((q.$hEnd?(J_L.$en?((("Collected: "+q.$hc)+" of ")+20):((("Zebrane: "+q.$hc)+" z ")+20)):(J_L.$en?("Coins: "+q.$hc):("Monety: "+q.$hc))));
-T322.$rNum.setText((q.$hEnd?(("+"+q.$won)+" 🪙"):(sc+" s")));
+T328.$rPill.setBackground(T328.bg_IF((q.$hEnd?(-429938630):((sc<=10)?(-424327378):(-871877311))),26));
+T328.$rIco.setImageBitmap(T328.cell_II(2,12));
+T328.$rGoal.setText((q.$hEnd?(J_L.$en?((("Collected: "+q.$hc)+" of ")+20):((("Zebrane: "+q.$hc)+" z ")+20)):(J_L.$en?("Coins: "+q.$hc):("Monety: "+q.$hc))));
+T328.$rNum.setText((q.$hEnd?(("+"+q.$won)+" 🪙"):(sc+" s")));
 }
-else if((q.$maze)){T322.$rKey=(-9);
-T322.$rPill.setBackground(T322.bg_IF((q.$mEnd?(-429938630):(-871877311)),26));
-T322.$rIco.setImageBitmap(T322.cell_II(2,(q.$mEnd?15:10)));
-if((q.$mEnd)){T322.$rGoal.setText((J_L.t_String("Labirynt ukończony! Czas: ")+J_MainActivity.ms_F(q.$mT)));
-T322.$rNum.setText((("+"+q.$won)+" 🪙"));
+else if((q.$maze)){T328.$rKey=(-9);
+T328.$rPill.setBackground(T328.bg_IF((q.$mEnd?(-429938630):(-871877311)),26));
+T328.$rIco.setImageBitmap(T328.cell_II(2,(q.$mEnd?15:10)));
+if((q.$mEnd)){T328.$rGoal.setText((J_L.t_String("Labirynt ukończony! Czas: ")+J_MainActivity.ms_F(q.$mT)));
+T328.$rNum.setText((("+"+q.$won)+" 🪙"));
 }
-else {let lc=J_Store.ants_Context(T322);
+else {let lc=J_Store.ants_Context(T328);
 let gt;
 {gt=q.mazeText_Life(lc.$life);
 }
-T322.$rGoal.setText(gt);
-T322.$rNum.setText(((q.$mi===0)?"":J_MainActivity.ms_F(q.$mT)));
+T328.$rGoal.setText(gt);
+T328.$rNum.setText(((q.$mi===0)?"":J_MainActivity.ms_F(q.$mT)));
 }
 }
-else if(((wn!==null))){T322.$rFlash=(n+1700);
-T322.$rGoal.setText("Zaliczone!");
-T322.$rNum.setText(("+"+$str(wn[3])));
-T322.$rIco.setImageBitmap(T322.cell_II(2,23));
-T322.$rPill.setBackground(T322.bg_IF((-429938630),26));
-T322.$rPill.setScaleX(1.18);
-T322.$rPill.setScaleY(1.18);
-T322.$rPill.animate().scaleX(1).scaleY(1).setDuration(420);
-T322.$rKey=(-9);
+else if(((wn!==null))){T328.$rFlash=(n+1700);
+T328.$rGoal.setText("Zaliczone!");
+T328.$rNum.setText(("+"+$str(wn[3])));
+T328.$rIco.setImageBitmap(T328.cell_II(2,23));
+T328.$rPill.setBackground(T328.bg_IF((-429938630),26));
+T328.$rPill.setScaleX(1.18);
+T328.$rPill.setScaleY(1.18);
+T328.$rPill.animate().scaleX(1).scaleY(1).setDuration(420);
+T328.$rKey=(-9);
 }
-else if((((q.$w===1)&&(q.$haul!==null)))){T322.$rKey=(-9);
-T322.$rPill.setBackground(T322.bg_IF((-871877311),26));
-T322.$rIco.setImageBitmap(T322.cell_II(2,((q.$haul.$st===4)?8:9)));
-T322.$rGoal.setText(((q.$haul.$st===4)?"Prowadź je na stos przy brzegu":"Koleżanki biegną"));
-T322.$rNum.setText(((q.$haul.$st===4)?"":((Math.min(q.$here,q.$want)+"/")+q.$want)));
+else if((((q.$w===1)&&(q.$haul!==null)))){T328.$rKey=(-9);
+T328.$rPill.setBackground(T328.bg_IF((-871877311),26));
+T328.$rIco.setImageBitmap(T328.cell_II(2,((q.$haul.$st===4)?8:9)));
+T328.$rGoal.setText(((q.$haul.$st===4)?"Prowadź je na stos przy brzegu":"Koleżanki biegną"));
+T328.$rNum.setText(((q.$haul.$st===4)?"":((Math.min(q.$here,q.$want)+"/")+q.$want)));
 }
-else if(((n>T322.$rFlash))){let k=(Math.imul(q.$step,100)+q.$got|0);
-if(((k!==T322.$rKey))){T322.$rKey=k;
-T322.$rPill.setBackground(T322.bg_IF((-871877311),26));
+else if(((n>T328.$rFlash))){let k=(Math.imul(q.$step,100)+q.$got|0);
+if(((k!==T328.$rKey))){T328.$rKey=k;
+T328.$rPill.setBackground(T328.bg_IF((-871877311),26));
 let end=(q.$step>=J_Ride.$GOAL[q.$w].length);
-T322.$rGoal.setText((end?"Wszystko zrobione. Zwiedzaj!":J_Ride.$GOAL[q.$w][q.$step]));
-T322.$rNum.setText((end?"":((q.$got+"/")+J_Ride.$NEED[q.$w][q.$step])));
-T322.$rIco.setImageBitmap(T322.cell_II(2,(end?15:(((q.$w===1)?[6,16,17,27,14,8]:[11,0,14,12,1,22,13]))[q.$step])));
+T328.$rGoal.setText((end?"Wszystko zrobione. Zwiedzaj!":J_Ride.$GOAL[q.$w][q.$step]));
+T328.$rNum.setText((end?"":((q.$got+"/")+J_Ride.$NEED[q.$w][q.$step])));
+T328.$rIco.setImageBitmap(T328.cell_II(2,(end?15:(((q.$w===1)?[6,16,17,27,14,8]:[11,0,14,12,1,22,13]))[q.$step])));
 }
 }
 let a=q.$act;
-if((((a>0)&&(a<J_Ride.$ACT.length)))){T322.$rAct.icon_BitmapI(T322.pic_I(2),J_Ride.$AIC[a]);
-T322.$rAct.set_StringFZZString(J_Ride.$ACT[a],(-1),true,false,null);
-T322.$rAct.setVisibility(0);
+if((((a>0)&&(a<J_Ride.$ACT.length)))){T328.$rAct.icon_BitmapI(T328.pic_I(2),J_Ride.$AIC[a]);
+T328.$rAct.set_StringFZZString(J_Ride.$ACT[a],(-1),true,false,null);
+T328.$rAct.setVisibility(0);
 }
-else T322.$rAct.setVisibility(8);
-T322.$h.postDelayed(this,120);
+else T328.$rAct.setVisibility(8);
+T328.$h.postDelayed(this,120);
 }
 })().c_();
 this.$mzKey=(-2);
@@ -12979,23 +13125,23 @@ this.$tutPad=(-1);
 this.$tipAt=(-1);
 this.$spId=(-1);
 }
-c_(){const T322=this;
+c_(){const T328=this;
 super.$c();
-this.$i322();
+this.$i328();
 return this;}
-dp_F(v){const T322=this;
+dp_F(v){const T328=this;
 return Math.round(A_TypedValue.applyDimension(1,v,this.getResources().getDisplayMetrics()));
 }
 static relang_View(v){if(((v instanceof J_MainActivity_T)))(v).setText((v).$raw);
 else if(((v instanceof J_MainActivity_B)))(v).setText((v).$raw);
 else if(((v instanceof A_ViewGroup)))for(let i=0;(i<(v).getChildCount());i++)J_MainActivity.relang_View((v).getChildAt(i));
 }
-at_IIIIIII(w,h,g,l,t,r,b){const T322=this;
+at_IIIIIII(w,h,g,l,t,r,b){const T328=this;
 let p=new A_FrameLayout_LayoutParams(w,h,g);
 p.setMargins(this.dp_F(l),this.dp_F(t),this.dp_F(r),this.dp_F(b));
 return p;
 }
-round_StringFOnClickListener(x,sp,l){const T322=this;
+round_StringFOnClickListener(x,sp,l){const T328=this;
 let b=this.button_StringZOnClickListener(x,false,l);
 b.setTextSize(sp);
 b.setMinWidth(0);
@@ -13004,12 +13150,12 @@ b.setPadding(0,0,0,this.dp_F(4));
 b.setBackground(this.bg_IF((-2146945727),28));
 return b;
 }
-gap_LinearLayoutViewI(p,v,top){const T322=this;
+gap_LinearLayoutViewI(p,v,top){const T328=this;
 let q=new A_LinearLayout_LayoutParams((-1),((v instanceof A_Button)?this.dp_F(48):(-2)));
 q.topMargin=this.dp_F(top);
 p.addView(v,q);
 }
-lonely_(){const T322=this;
+lonely_(){const T328=this;
 let v=(J_Store.solo_Context(this)?8:0);
 this.$rowWall.setVisibility(v);
 }
@@ -13017,10 +13163,10 @@ static lasts_J(ms){let d=Math.trunc(ms/86400000);
 let h=Math.trunc((ms%86400000)/3600000);
 return (J_L.$en?((("Running for "+(((d>0)?(d+(((d===1)?" day ":" days "))):"")))+h)+" h"):((("Trwa już "+(((d>0)?(d+(((d===1)?" dzień ":" dni "))):"")))+h)+" godz."));
 }
-opened_(){const T322=this;
+opened_(){const T328=this;
 return (this.$shade.getVisibility()===0);
 }
-drawer_Z(on){const T322=this;
+drawer_Z(on){const T328=this;
 if(((on===this.opened_())))return;
 this.$side.animate().cancel();
 if((on)){this.labels_();
@@ -13033,17 +13179,17 @@ this.$ui.animate().alpha(0).setDuration(150);
 }
 else {this.$shade.setVisibility(8);
 this.$side.animate().translationX(this.$side.getLayoutParams().width).setDuration(180).withEndAction(new (class  extends A_Object{
-c_(){const T328=this;
+c_(){const T334=this;
 0;
 return this;}
-run(){const T328=this;
-if((!T322.opened_()))T322.$side.setVisibility(8);
+run(){const T334=this;
+if((!T328.opened_()))T328.$side.setVisibility(8);
 }
 })().c_());
 this.$ui.animate().alpha(1).setDuration(180);
 }
 }
-quiet_(){const T322=this;
+quiet_(){const T328=this;
 this.noHand_();
 if(((this.$tool===103))){this.$t.$scene.$play.clear_();
 this.$h.removeCallbacks(this.$playing);
@@ -13061,33 +13207,33 @@ let c=this.colony_();
 {if(((c.$life!==null)))c.$life.$follow=null;
 }
 }
-lang_Z(en){const T322=this;
+lang_Z(en){const T328=this;
 J_Store.lang_ContextZ(this,en);
 J_MainActivity.relang_View(this.$root);
 this.labels_();
 if(((this.$start!==null)))this.$start.refresh_();
 J_Widget.refresh_ContextZ(this,true);
 }
-date_J(t){const T322=this;
+date_J(t){const T328=this;
 return new A_SimpleDateFormat((J_L.$en?"MMM d":"d.MM"),(J_L.$en?A_Locale.ENGLISH:new A_Locale("pl"))).format(new A_Date(t));
 }
-toast_StringI(s,d){const T322=this;
+toast_StringI(s,d){const T328=this;
 A_Toast.makeText(this,J_L.t_String(s),d).show();
 }
-text_FIZ(sp,col,bold){const T322=this;
+text_FIZ(sp,col,bold){const T328=this;
 let v=new J_MainActivity_T().c_Context(this);
 v.setTextSize(sp);
 v.setTextColor(col);
 if((bold))v.setTypeface(A_Typeface.create("sans-serif-medium",0));
 return v;
 }
-bg_IF(c,r){const T322=this;
+bg_IF(c,r){const T328=this;
 let g=new A_GradientDrawable();
 g.setColor(c);
 g.setCornerRadius(this.dp_F(r));
 return g;
 }
-button_StringZOnClickListener(s,main,l){const T322=this;
+button_StringZOnClickListener(s,main,l){const T328=this;
 let b=new J_MainActivity_B().c_Context(this);
 b.setText(s);
 b.setAllCaps(false);
@@ -13102,7 +13248,7 @@ b.setBackground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),this.b
 b.setOnClickListener(l);
 return b;
 }
-onCreate(s){const T322=this;
+onCreate(s){const T328=this;
 super.onCreate(s);
 let win=this.getWindow();
 win.setStatusBarColor(0);
@@ -13117,22 +13263,22 @@ this.$root.addView(sv);
 this.$t=new J_GLThread().c_ContextScene(this,new J_Scene().c_World(J_Store.get_Context(this)));
 this.$t.start_();
 this.$pinch=new A_ScaleGestureDetector(this,new (class  extends A_ScaleGestureDetector_SimpleOnScaleGestureListener{
-c_(){const T329=this;
+c_(){const T335=this;
 super.$c();
 return this;}
-onScale(g){const T329=this;
-T322.zoomTo_FFF(((((J_Store.$mode===0)?T322.$t.$scene.zoom_():T322.$t.$scene.$uz))*g.getScaleFactor()),g.getFocusX(),g.getFocusY());
-T322.zoomBtn_();
+onScale(g){const T335=this;
+T328.zoomTo_FFF(((((J_Store.$mode===0)?T328.$t.$scene.zoom_():T328.$t.$scene.$uz))*g.getScaleFactor()),g.getFocusX(),g.getFocusY());
+T328.zoomBtn_();
 return true;
 }
 })().c_());
 this.$pinch.setQuickScaleEnabled(false);
 sv.setOnTouchListener(new (class  extends A_Object{
-c_(){const T330=this;
+c_(){const T336=this;
 0;
 return this;}
-onTouch(v,e){const T330=this;
-T322.water_MotionEvent(e);
+onTouch(v,e){const T336=this;
+T328.water_MotionEvent(e);
 return true;
 }
 })().c_());
@@ -13143,11 +13289,11 @@ this.$chip.setShadowLayer(this.dp_F(4),0,this.dp_F(1),(-1342167760));
 this.$chip.setGravity(16);
 this.$chip.setMinHeight(this.dp_F(44));
 this.$chip.setOnClickListener(new (class  extends A_Object{
-c_(){const T331=this;
+c_(){const T337=this;
 0;
 return this;}
-onClick(v){const T331=this;
-T322.drawer_Z(true);
+onClick(v){const T337=this;
+T328.drawer_Z(true);
 }
 })().c_());
 this.$ui.addView(this.$chip,this.at_IIIIIII((-2),(-2),51,16,0,76,0));
@@ -13157,11 +13303,11 @@ this.$quests.setGravity(16);
 this.$quests.setMinHeight(this.dp_F(44));
 this.$quests.setPadding(this.dp_F(12),0,this.dp_F(12),0);
 this.$quests.setOnClickListener(new (class  extends A_Object{
-c_(){const T332=this;
+c_(){const T338=this;
 0;
 return this;}
-onClick(v){const T332=this;
-T322.needs_();
+onClick(v){const T338=this;
+T328.tasks_();
 }
 })().c_());
 let tl=new A_LinearLayout(this);
@@ -13177,6 +13323,7 @@ let pq=new A_LinearLayout_LayoutParams((-2),this.dp_F(44));
 pq.bottomMargin=this.dp_F(4);
 tl.addView(this.$purse,pq);
 tl.addView(this.$chip);
+tl.addView(this.moodBox_());
 tl.addView(this.$quests);
 this.$ui.addView(tl,this.at_IIIIIII((-2),(-2),51,16,0,76,0));
 this.$tut=new A_LinearLayout(this);
@@ -13196,11 +13343,11 @@ this.$tutText.setMaxLines(2);
 tc.addView(this.$tutText);
 this.$tut.addView(tc,new A_LinearLayout_LayoutParams(0,(-2),1));
 this.$tutNext=this.button_StringZOnClickListener("Dalej",false,new (class  extends A_Object{
-c_(){const T333=this;
+c_(){const T339=this;
 0;
 return this;}
-onClick(v){const T333=this;
-T322.tourNext_();
+onClick(v){const T339=this;
+T328.tourNext_();
 }
 })().c_());
 this.$tutNext.setTextSize(14);
@@ -13209,11 +13356,11 @@ this.$tutNext.setMinimumWidth(0);
 this.$tutNext.setPadding(this.dp_F(6),0,this.dp_F(6),0);
 this.$tut.addView(this.$tutNext,new A_LinearLayout_LayoutParams(this.dp_F(68),this.dp_F(44)));
 let te=this.button_StringZOnClickListener("✕",false,new (class  extends A_Object{
-c_(){const T334=this;
+c_(){const T340=this;
 0;
 return this;}
-onClick(v){const T334=this;
-T322.tutOff_();
+onClick(v){const T340=this;
+T328.tutOff_();
 }
 })().c_());
 te.setMinWidth(0);
@@ -13225,11 +13372,11 @@ tx.leftMargin=this.dp_F(4);
 this.$tut.addView(te,tx);
 this.$tutHead=t1;
 this.$bLamp=this.round_StringFOnClickListener("💡",23,new (class  extends A_Object{
-c_(){const T335=this;
+c_(){const T341=this;
 0;
 return this;}
-onClick(v){const T335=this;
-T322.go_String("Napraw lampę");
+onClick(v){const T341=this;
+T328.go_String("Napraw lampę");
 }
 })().c_());
 this.$bLamp.setPadding(0,0,0,0);
@@ -13238,36 +13385,36 @@ this.$bLamp.setBackground(this.bg_IF((-251692452),28));
 this.$bLamp.setVisibility(8);
 this.$ui.addView(this.$bLamp,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,116,10,0));
 this.$hnd=this.round_StringFOnClickListener("☰",22,new (class  extends A_Object{
-c_(){const T336=this;
+c_(){const T342=this;
 0;
 return this;}
-onClick(v){const T336=this;
-T322.drawer_Z(true);
+onClick(v){const T342=this;
+T328.drawer_Z(true);
 }
 })().c_());
 this.$hnd.setPadding(0,0,0,0);
 this.$hnd.setContentDescription(J_L.t_String("Otwórz menu"));
 this.$ui.addView(this.$hnd,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,0,10,0));
 this.$bGift=this.round_StringFOnClickListener("🎁",23,new (class  extends A_Object{
-c_(){const T337=this;
+c_(){const T343=this;
 0;
 return this;}
-onClick(v){const T337=this;
-T322.lucky_();
+onClick(v){const T343=this;
+T328.lucky_();
 }
 })().c_());
 this.$bGift.setPadding(0,0,0,0);
 this.$bGift.setContentDescription(J_L.t_String("Losowanie dnia"));
 this.$ui.addView(this.$bGift,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,58,10,0));
 this.$quick=this.round_StringFOnClickListener("+",24,new (class  extends A_Object{
-c_(){const T338=this;
+c_(){const T344=this;
 0;
 return this;}
-onClick(v){const T338=this;
-if(((T322.$tool>=0))){T322.quiet_();
-T322.labels_();
+onClick(v){const T344=this;
+if(((T328.$tool>=0))){T328.quiet_();
+T328.labels_();
 }
-else T322.go_String(((J_Store.$mode===3)?"Zrzuć":"Nakarm"));
+else T328.go_String(((J_Store.$mode===3)?"Zrzuć":"Nakarm"));
 }
 })().c_());
 let dk=new A_LinearLayout(this);
@@ -13275,38 +13422,38 @@ dk.setPadding(this.dp_F(4),0,this.dp_F(4),0);
 for(let i=0;(i<7);i++){let q=i;
 this.$dock[i]=new J_Orb().c_Context(this);
 this.$dock[i].setOnClickListener(new (class  extends A_Object{
-c_(){const T339=this;
+c_(){const T345=this;
 0;
 return this;}
-onClick(v){const T339=this;
+onClick(v){const T345=this;
 let m=((J_Store.$mode===3)?1:0);
 let tl=((m===1)?[(-9),(-9),101,100,104,(-9),(-9)]:[(-9),105,(-9),102,(-9),103,(-9)]);
-if((((T322.$chore!==null)&&$eq(J_MainActivity.$DOCKA[m][q],T322.$choreAct)))){T322.quiet_();
-T322.labels_();
+if((((T328.$chore!==null)&&$eq(J_MainActivity.$DOCKA[m][q],T328.$choreAct)))){T328.quiet_();
+T328.labels_();
 return;
 }
-if((((T322.$tool>=0)&&(((tl[q]===T322.$tool)||(((m===1)&&(q===0))&&(T322.$tool<100))))))){T322.quiet_();
-T322.labels_();
+if((((T328.$tool>=0)&&(((tl[q]===T328.$tool)||(((m===1)&&(q===0))&&(T328.$tool<100))))))){T328.quiet_();
+T328.labels_();
 return;
 }
-if(((T322.$tool>=0)))T322.quiet_();
+if(((T328.$tool>=0)))T328.quiet_();
 v.performHapticFeedback(1);
-T322.go_String(J_MainActivity.$DOCKA[m][q]);
+T328.go_String(J_MainActivity.$DOCKA[m][q]);
 }
 })().c_());
 dk.addView(this.$dock[i],new A_LinearLayout_LayoutParams(0,this.dp_F(90),1));
 }
 this.$ui.addView(dk,this.at_IIIIIII((-1),this.dp_F(90),80,0,0,0,4));
 this.$unzoom=this.round_StringFOnClickListener("1×",16,new (class  extends A_Object{
-c_(){const T340=this;
+c_(){const T346=this;
 0;
 return this;}
-onClick(v){const T340=this;
-T322.$t.$scene.$track=false;
-let near=(((J_Store.$mode===0)&&(T322.$t.$scene.$uz<=1.04))&&(T322.$t.$scene.$outT<0.5));
-T322.$t.$scene.aim_FFF((near?0.25:1),0,0);
-T322.$t.$boost=(A_System.currentTimeMillis()+3000);
-T322.labels_();
+onClick(v){const T346=this;
+T328.$t.$scene.$track=false;
+let near=(((J_Store.$mode===0)&&(T328.$t.$scene.$uz<=1.04))&&(T328.$t.$scene.$outT<0.5));
+T328.$t.$scene.aim_FFF((near?0.25:1),0,0);
+T328.$t.$boost=(A_System.currentTimeMillis()+3000);
+T328.labels_();
 }
 })().c_());
 this.$unzoom.setPadding(0,0,0,0);
@@ -13333,39 +13480,39 @@ this.$card=this.text_FIZ(13,(-1),false);
 this.$card.setLineSpacing(0,1.1);
 this.$card.setPadding(0,this.dp_F(8),this.dp_F(6),this.dp_F(8));
 this.$card.setOnClickListener(new (class  extends A_Object{
-c_(){const T341=this;
+c_(){const T347=this;
 0;
 return this;}
-onClick(v){const T341=this;
-let c=T322.colony_();
+onClick(v){const T347=this;
+let c=T328.colony_();
 let f;
 {f=((J_Store.$mode===3)?c.$life.$follow:null);
 }
-if((((f!==null)&&(T322.$msg===null))))T322.antSheet_Ant(f);
+if((((f!==null)&&(T328.$msg===null))))T328.antSheet_Ant(f);
 }
 })().c_());
 this.$bar.addView(this.$card,new A_LinearLayout_LayoutParams(0,(-2),1));
 this.$bTrack=this.button_StringZOnClickListener("Śledź",false,new (class  extends A_Object{
-c_(){const T342=this;
+c_(){const T348=this;
 0;
 return this;}
-onClick(v){const T342=this;
-if(((T322.$junk!==null))){T322.bin_Item(T322.$junk);
+onClick(v){const T348=this;
+if(((T328.$junk!==null))){T328.bin_Item(T328.$junk);
 return;
 }
-T322.chase_Z(!T322.$t.$scene.$track);
-T322.labels_();
+T328.chase_Z(!T328.$t.$scene.$track);
+T328.labels_();
 }
 })().c_());
 this.$bTrack.setBackground(this.bg_IF(872415231,20));
 this.$bar.addView(this.$bTrack,new A_LinearLayout_LayoutParams(this.dp_F(92),this.dp_F(44)));
 this.$bEnd=this.button_StringZOnClickListener("✕",false,new (class  extends A_Object{
-c_(){const T343=this;
+c_(){const T349=this;
 0;
 return this;}
-onClick(v){const T343=this;
-T322.quiet_();
-T322.labels_();
+onClick(v){const T349=this;
+T328.quiet_();
+T328.labels_();
 }
 })().c_());
 this.$bEnd.setBackground(this.bg_IF(0,20));
@@ -13375,11 +13522,11 @@ this.$ui.addView(this.$bar,this.at_IIIIIII((-1),(-2),80,12,0,12,104));
 this.$shade=new A_View(this);
 this.$shade.setVisibility(8);
 this.$shade.setOnTouchListener(new (class  extends A_Object{
-c_(){const T344=this;
+c_(){const T350=this;
 0;
 return this;}
-onTouch(v,e){const T344=this;
-if(((e.getActionMasked()===0)))T322.drawer_Z(false);
+onTouch(v,e){const T350=this;
+if(((e.getActionMasked()===0)))T328.drawer_Z(false);
 return true;
 }
 })().c_());
@@ -13413,24 +13560,24 @@ gr.setPadding(this.dp_F(9),this.dp_F(9),this.dp_F(9),this.dp_F(9));
 gr.setBackground(this.bg_IF(872415231,24));
 gr.setContentDescription(J_L.t_String("Ustawienia"));
 gr.setOnClickListener(new (class  extends A_Object{
-c_(){const T345=this;
+c_(){const T351=this;
 0;
 return this;}
-onClick(v){const T345=this;
-T322.drawer_Z(false);
-T322.more_();
-T322.$log.scrollTo(0,0);
+onClick(v){const T351=this;
+T328.drawer_Z(false);
+T328.more_();
+T328.$log.scrollTo(0,0);
 }
 })().c_());
 let gp=new A_LinearLayout_LayoutParams(this.dp_F(48),this.dp_F(48));
 gp.rightMargin=this.dp_F(8);
 top.addView(gr,gp);
 let cl=this.button_StringZOnClickListener("›",false,new (class  extends A_Object{
-c_(){const T346=this;
+c_(){const T352=this;
 0;
 return this;}
-onClick(v){const T346=this;
-T322.drawer_Z(false);
+onClick(v){const T352=this;
+T328.drawer_Z(false);
 }
 })().c_());
 cl.setTextSize(28);
@@ -13448,18 +13595,18 @@ for(let i=0;(i<2);i++){let m=Math.imul(i,3);
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))q.leftMargin=this.dp_F(8);
 pr.addView(this.$pill[i]=this.button_StringZOnClickListener(((i===0)?"Akwarium":"Mrówki"),false,new (class  extends A_Object{
-c_(){const T347=this;
+c_(){const T353=this;
 0;
 return this;}
-onClick(v){const T347=this;
-T322.home_();
-T322.quiet_();
-T322.$t.$speed=0;
-T322.$t.$scene.aim_FFF(1,0,0);
-J_Store.mode_ContextI(T322,m);
-T322.labels_();
-if((J_Store.fresh_ContextI(T322,((m===3)?1:0)))){T322.drawer_Z(false);
-T322.enter_I(m);
+onClick(v){const T353=this;
+T328.home_();
+T328.quiet_();
+T328.$t.$speed=0;
+T328.$t.$scene.aim_FFF(1,0,0);
+J_Store.mode_ContextI(T328,m);
+T328.labels_();
+if((J_Store.fresh_ContextI(T328,((m===3)?1:0)))){T328.drawer_Z(false);
+T328.enter_I(m);
 }
 }
 })().c_()),q);
@@ -13468,12 +13615,12 @@ this.gap_LinearLayoutViewI(p,pr,14);
 this.gap_LinearLayoutViewI(p,this.$title,0);
 this.gap_LinearLayoutViewI(p,this.$sub,0);
 this.$rowTale=this.nav_LinearLayoutIStringStringOnClickListener(p,32,"Fabuła","",new (class  extends A_Object{
-c_(){const T348=this;
+c_(){const T354=this;
 0;
 return this;}
-onClick(v){const T348=this;
-T322.drawer_Z(false);
-T322.tale_();
+onClick(v){const T354=this;
+T328.drawer_Z(false);
+T328.tale_();
 }
 })().c_());
 this.$taleSub=this.$navSub;
@@ -13485,12 +13632,12 @@ g.setPadding(this.dp_F(4),this.dp_F(8),this.dp_F(4),this.dp_F(2));
 for(let i=0;(i<3);i++){let q=(Math.imul(k,3)+i|0);
 this.$act[q]=new J_Orb().c_Context(this);
 this.$act[q].setOnClickListener(new (class  extends A_Object{
-c_(){const T349=this;
+c_(){const T355=this;
 0;
 return this;}
-onClick(v){const T349=this;
-T322.drawer_Z(false);
-T322.go_String(J_MainActivity.$ACT[((J_Store.$mode===3)?1:0)][q]);
+onClick(v){const T355=this;
+T328.drawer_Z(false);
+T328.go_String(J_MainActivity.$ACT[((J_Store.$mode===3)?1:0)][q]);
 }
 })().c_());
 g.addView(this.$act[q],new A_LinearLayout_LayoutParams(0,this.dp_F(90),1));
@@ -13513,64 +13660,64 @@ let ah=this.text_FIZ(13.5,(-14249),true);
 ah.setText("Aplikacja");
 this.gap_LinearLayoutViewI(p,ah,14);
 this.$rowWall=this.nav_LinearLayoutIStringStringOnClickListener(p,34,"Tapeta i widżety","",new (class  extends A_Object{
-c_(){const T350=this;
+c_(){const T356=this;
 0;
 return this;}
-onClick(v){const T350=this;
-T322.drawer_Z(false);
+onClick(v){const T356=this;
+T328.drawer_Z(false);
 }
 })().c_());
 this.$wallSub=this.$navSub;
 this.$rowSet=this.nav_LinearLayoutIStringStringOnClickListener(p,30,"Ustawienia","Język, samouczek, pogoda",new (class  extends A_Object{
-c_(){const T351=this;
+c_(){const T357=this;
 0;
 return this;}
-onClick(v){const T351=this;
-T322.drawer_Z(false);
-T322.more_();
-T322.$log.scrollTo(0,0);
+onClick(v){const T357=this;
+T328.drawer_Z(false);
+T328.more_();
+T328.$log.scrollTo(0,0);
 }
 })().c_());
 this.$rowRank=this.nav_LinearLayoutIStringStringOnClickListener(p,34,"Ranking testerów","Kto gra i jaki ma poziom",new (class  extends A_Object{
-c_(){const T352=this;
+c_(){const T358=this;
 0;
 return this;}
-onClick(v){const T352=this;
-T322.drawer_Z(false);
-J_Rank.show_MainActivity(T322);
+onClick(v){const T358=this;
+T328.drawer_Z(false);
+J_Rank.show_MainActivity(T328);
 }
 })().c_());
 this.$rowRank.setVisibility(8);
 this.nav_LinearLayoutIStringStringOnClickListener(p,31,"Ekran startowy","Wybór akwarium albo mrówek",new (class  extends A_Object{
-c_(){const T353=this;
+c_(){const T359=this;
 0;
 return this;}
-onClick(v){const T353=this;
-T322.drawer_Z(false);
-T322.chooser_();
+onClick(v){const T359=this;
+T328.drawer_Z(false);
+T328.chooser_();
 }
 })().c_());
 this.$guide=new (class  extends J_Guide{
-c_ContextBitmap(c,hand){const T354=this;
+c_ContextBitmap(c,hand){const T360=this;
 super.c_ContextBitmap(c,hand);
 return this;}
-target_(){const T354=this;
-return T322.tourView_();
+target_(){const T360=this;
+return T328.tourView_();
 }
-tapped_(){const T354=this;
-if((!T322.tourOn_()))return null;
-let w=T322.world_();
-let k=T322.tourStep_()[0];
-let door=((k>=20)&&!T322.opened_());
+tapped_(){const T360=this;
+if((!T328.tourOn_()))return null;
+let w=T328.world_();
+let k=T328.tourStep_()[0];
+let door=((k>=20)&&!T328.opened_());
 return new (class  extends A_Object{
-c_(){const T355=this;
+c_(){const T361=this;
 0;
 return this;}
-run(){const T355=this;
-if((door)){T322.labels_();
-T322.tourShow_();
+run(){const T361=this;
+if((door)){T328.labels_();
+T328.tourShow_();
 }
-else T322.tourGo_II(w,k);
+else T328.tourGo_II(w,k);
 }
 })().c_();
 }
@@ -13588,48 +13735,48 @@ this.$logList.setPadding(this.dp_F(22),this.dp_F(48),this.dp_F(22),this.dp_F(48)
 this.$log.addView(this.$logList);
 this.$root.addView(this.$log);
 this.$root.setOnApplyWindowInsetsListener(new (class  extends A_Object{
-c_(){const T356=this;
+c_(){const T362=this;
 0;
 return this;}
-onApplyWindowInsets(v,i){const T356=this;
+onApplyWindowInsets(v,i){const T362=this;
 let a=i.getSystemWindowInsetTop();
 let b=i.getSystemWindowInsetBottom();
-T322.$ui.setPadding(0,(a+T322.dp_F(6)|0),0,b);
-T322.$side.setPadding(0,((a+T322.dp_F(12)|0)+(((T322.$tutPad===1)?T322.dp_F(60):0))|0),0,(b+T322.dp_F(18)|0));
-{let tp=T322.$tut.getLayoutParams();
-tp.topMargin=(a+T322.dp_F(6)|0);
-T322.$tut.setLayoutParams(tp);
+T328.$ui.setPadding(0,(a+T328.dp_F(6)|0),0,b);
+T328.$side.setPadding(0,((a+T328.dp_F(12)|0)+(((T328.$tutPad===1)?T328.dp_F(60):0))|0),0,(b+T328.dp_F(18)|0));
+{let tp=T328.$tut.getLayoutParams();
+tp.topMargin=(a+T328.dp_F(6)|0);
+T328.$tut.setLayoutParams(tp);
 }
-T322.$log.setPadding(0,a,0,0);
-T322.$logList.setPadding(T322.dp_F(22),T322.dp_F(20),T322.dp_F(22),(b+T322.dp_F(28)|0));
-T322.$insT=a;
-T322.$insB=b;
-if(((T322.$start!==null)))T322.$start.pad_II((a+T322.dp_F(16)|0),(b+T322.dp_F(14)|0));
+T328.$log.setPadding(0,a,0,0);
+T328.$logList.setPadding(T328.dp_F(22),T328.dp_F(20),T328.dp_F(22),(b+T328.dp_F(28)|0));
+T328.$insT=a;
+T328.$insB=b;
+if(((T328.$start!==null)))T328.$start.pad_II((a+T328.dp_F(16)|0),(b+T328.dp_F(14)|0));
 return i;
 }
 })().c_());
 this.$jump=((this.getIntent()===null)?(-1):this.getIntent().getIntExtra("world",(-1)));
 this.$goWalls=((this.getIntent()!==null)&&this.getIntent().getBooleanExtra("walls",false));
 if(((s===null))){this.$intro=new J_Intro().c_ContextRunnableRunnable(this,new (class  extends A_Object{
-c_(){const T357=this;
+c_(){const T363=this;
 0;
 return this;}
-run(){const T357=this;
-T322.$t.visible_Z(T322.$shown);
+run(){const T363=this;
+T328.$t.visible_Z(T328.$shown);
 }
 })().c_(),new (class  extends A_Object{
-c_(){const T358=this;
+c_(){const T364=this;
 0;
 return this;}
-run(){const T358=this;
-T322.$intro=null;
-T322.$ui.setAlpha(1);
-if(((T322.$jump>=0)))T322.enter_I(T322.$jump);
-else T322.chooser_();
-T322.$jump=(-1);
-if((T322.$goWalls)){T322.$goWalls=false;
+run(){const T364=this;
+T328.$intro=null;
+T328.$ui.setAlpha(1);
+if(((T328.$jump>=0)))T328.enter_I(T328.$jump);
+else T328.chooser_();
+T328.$jump=(-1);
+if((T328.$goWalls)){T328.$goWalls=false;
 }
-J_Rank.tick_MainActivity(T322);
+J_Rank.tick_MainActivity(T328);
 }
 })().c_());
 this.$ui.setAlpha(0);
@@ -13638,21 +13785,21 @@ this.$root.addView(this.$intro,new A_FrameLayout_LayoutParams((-1),(-1)));
 this.setContentView(this.$root);
 this.labels_();
 }
-day_(){const T322=this;
+day_(){const T328=this;
 let x=A_Calendar.getInstance().get(11);
 return ((x>=7)&&(x<19));
 }
-w_(){const T322=this;
+w_(){const T328=this;
 return this.$t.$scene.$w;
 }
-now_(){const T322=this;
+now_(){const T328=this;
 return (J_Store.now_I(J_Store.$mode)+this.$t.$shift);
 }
 static pl_IStringStringString(n,a,b,c){let d=(n%10);
 let e=(n%100);
 return ((n+" ")+(((n===1)?a:((((d>=2)&&(d<=4))&&(((e<12)||(e>14))))?b:c))));
 }
-labels_(){const T322=this;
+labels_(){const T328=this;
 J_Update.tick_MainActivity(this);
 J_Rank.tick_MainActivity(this);
 if(((this.$rowRank!==null)))this.$rowRank.setVisibility((J_Rank.$on?0:8));
@@ -13785,11 +13932,14 @@ c.bonus_IIJ(7,n,this.now_());
 }
 this.$quests.setVisibility(((this.$fut===0)?0:8));
 {let md;
+let lk;
+let nv=new Float32Array(5);
 let dn;
 let jk=0;
 let sl;
 if(((m===3))){let c=this.colony_();
 {md=c.mood_();
+for(let k=0;(k<5);k++)nv[k]=c.want_I(k);
 dn=c.done_();
 jk=c.used_();
 sl=c.slots_();
@@ -13797,6 +13947,7 @@ sl=c.slots_();
 }
 else {let c=this.w_();
 {md=c.mood_();
+for(let k=0;(k<5);k++)nv[k]=c.want_I(k);
 dn=c.done_();
 jk=c.litter_();
 sl=c.slots_();
@@ -13808,20 +13959,22 @@ c.bonus_IIJ(7,n,this.now_());
 }
 }
 let ill=((this.$fut===0)&&(((m===3)?this.colony_().$vet.on_():this.w_().$vet.on_())));
-this.$quests.setText((((((((((ill?"✚ ":""))+J_MainActivity.mina_F(md))+" ")+Math.round((md*100)))+"%   Zadania ")+dn)+"/5")+(((m===3)?((("   Góra "+jk)+"/")+sl):((jk>0)?((("   Śmieci "+jk)+"/")+sl):"")))));
-this.$quests.setTextColor((((jk>=sl)||(md<0.35))?(-25990):(-14249)));
+lk=J_Away.lack_IaFZ(((m===3)?1:0),nv,ill);
+this.feel_FStringZ(md,lk,ill);
+this.$quests.setText(((("Zadania "+dn)+"/5")+(((m===3)?((("   Góra "+jk)+"/")+sl):((jk>0)?((("   Śmieci "+jk)+"/")+sl):"")))));
+this.$quests.setTextColor(((jk>=sl)?(-25990):(-14249)));
 }
 let calm=(((((((this.$intro===null)&&(this.$start===null))&&(this.$rideUi===null))&&(this.$arr===null))&&(this.$log.getVisibility()!==0))&&(((this.$over===null)||(this.$over.getParent()===null))))&&(((this.$badge===null)||(this.$badge.getParent()===null))));
 if(((calm&&(tn>this.$fxTo)))){let wn=J_Game.won_();
 if(((wn!==null))){this.noHand_();
 let me=$z(1,null);
 let b=new J_Badge().c_ContextStringIIIRunnable(this,wn[0],wn[1],wn[2],wn[3],new (class  extends A_Object{
-c_(){const T359=this;
+c_(){const T365=this;
 0;
 return this;}
-run(){const T359=this;
-T322.$root.removeView(me[0]);
-T322.$h.post(T322.$loop1);
+run(){const T365=this;
+T328.$root.removeView(me[0]);
+T328.$h.post(T328.$loop1);
 }
 })().c_());
 me[0]=b;
@@ -13847,7 +14000,7 @@ let lt=0;
 if(((m===3))){let c=this.colony_();
 {day=c.day_J(this.now_());
 let q=new Int32Array(3);
-for(let i360=0,a360=$it(c.$life.$brood);i360<a360.length;i360++){let b=a360[i360];q[b.$stage]++;
+for(let i366=0,a366=$it(c.$life.$brood);i366<a366.length;i366++){let b=a366[i366];q[b.$stage]++;
 }
 su=((((((((J_MainActivity.pl_IStringStringString(c.$life.$ants.size(),"mrówka","mrówki","mrówek")+", ")+J_MainActivity.pl_IStringStringString(q[0],"jajo","jaja","jaj"))+", ")+J_MainActivity.pl_IStringStringString(q[1],"larwa","larwy","larw"))+", ")+J_MainActivity.pl_IStringStringString(q[2],"kokon","kokony","kokonów"))+"\n")+c.$life.state_());
 nw=J_MainActivity.recent_List(c.$notes);
@@ -13859,7 +14012,7 @@ lt=c.$notes.get((c.$notes.size()-1|0)).$t;
 else {let w=this.w_();
 let n=this.now_();
 {let y=0;
-for(let i361=0,a361=$it(w.$fish);i361<a361.length;i361++){let f=a361[i361];if((!f.adult_J(n)))y++;
+for(let i367=0,a367=$it(w.$fish);i367<a367.length;i367++){let f=a367[i367];if((!f.adult_J(n)))y++;
 }
 day=w.day_J(n);
 su=((J_MainActivity.pl_IStringStringString(w.$fish.size(),"rybka","rybki","rybek")+(((y>0)?(", w tym "+J_MainActivity.pl_IStringStringString(y,"młoda","młode","młodych")):"")))+((w.$eggs.isEmpty()?"":". Jest ikra!")));
@@ -13895,7 +14048,7 @@ this.money_TextView(this.$purse);
 this.comment_IStringJ(m,last,lt);
 this.$feed.setVisibility((((J_Store.$talk&&(shown0===null))&&(this.$t.$error===null))?0:8));
 }
-push_String(x){const T322=this;
+push_String(x){const T328=this;
 if(((((x===null)||(x===""))||$eq(x,this.$said[2]))))return;
 this.$said[0]=this.$said[1];
 this.$said[1]=this.$said[2];
@@ -13905,7 +14058,7 @@ for(let i=0;(i<3);i++){this.$talk[i].setText(this.$said[i]);
 this.$talk[i].setVisibility(((this.$said[i]==="")?8:0));
 }
 }
-comment_IStringJ(m,last,lt){const T322=this;
+comment_IStringJ(m,last,lt){const T328=this;
 if(((this.$saidMode!==m))){this.$saidMode=m;
 A_Arrays.fill(this.$said,"");
 this.$saidKey=(-1);
@@ -13932,19 +14085,19 @@ static recent_List(l){let b=new A_StringBuilder();
 for(let i=(l.size()-1|0),k=0;((i>=0)&&(k<4));i--,k++)b.append(((k>0)?"\n":"")).append(l.get(i).$s);
 return $str(b);
 }
-home_(){const T322=this;
+home_(){const T328=this;
 if(((this.$fut>0))){this.$fut=30;
 this.future_();
 }
 }
-say_String(x){const T322=this;
+say_String(x){const T328=this;
 this.$msg=x;
 this.$cardAt=A_SystemClock.uptimeMillis();
 this.labels_();
 }
 static x10_I(v){return ((((v/10|0)+((J_L.$en?".":",")))+(v%10))+"×");
 }
-speeds_(){const T322=this;
+speeds_(){const T328=this;
 let m=J_Store.$mode;
 let w=((m===3)?1:0);
 let top=J_Game.top_I(w);
@@ -13963,41 +14116,41 @@ b.setContentDescription(J_MainActivity.x10_I(v));
 let p=new A_LinearLayout_LayoutParams(this.dp_F((open?64:80)),this.dp_F(52));
 if(((v>10)))p.leftMargin=this.dp_F(6);
 b.setOnClickListener(new (class  extends A_Object{
-c_(){const T362=this;
+c_(){const T368=this;
 0;
 return this;}
-onClick(z){const T362=this;
-if(((q>J_Game.top_I(w)))){T322.toast_StringI((("Odblokujesz to na poziomie "+((q-9|0)))+"."),0);
+onClick(z){const T368=this;
+if(((q>J_Game.top_I(w)))){T328.toast_StringI((("Odblokujesz to na poziomie "+((q-9|0)))+"."),0);
 return;
 }
-T322.home_();
+T328.home_();
 J_Story.tempo_II(m,q);
-J_Store.keep_Context(T322);
-T322.$speedKey=(-1);
-T322.labels_();
+J_Store.keep_Context(T328);
+T328.$speedKey=(-1);
+T328.labels_();
 }
 })().c_());
 this.$speedRow.addView(b,p);
 }
 this.$speedInfo.setText(((((((m===3)?"Szybsze tempo: mrówki biegają, kopią i rosną szybciej, ale też szybciej jedzą i częściej coś spada.":"Szybsze tempo: rybki pływają żwawiej i rosną szybciej, ale szybciej głodnieją, a szyba prędzej zarasta."))+"\n")+(((top<30)?(("Każdy poziom odblokowuje kolejny krok. Poziom zdobywasz zadaniami dnia i odkryciami. Teraz masz poziom "+J_Game.$level[w])+"."):"Masz odblokowane wszystkie prędkości.")))+"\nZadania zmieniają się o północy, bez względu na tempo."));
 }
-show_Runnable(r){const T322=this;
+show_Runnable(r){const T328=this;
 this.$t.$boost=(A_System.currentTimeMillis()+5000);
 this.$fxTo=(A_SystemClock.uptimeMillis()+1500);
 this.$t.post_Runnable(r);
 }
-glint_FFFIJ(x,y,z,n,wait){const T322=this;
+glint_FFFIJ(x,y,z,n,wait){const T328=this;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T363=this;
+c_(){const T369=this;
 0;
 return this;}
-run(){const T363=this;
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T364=this;
+run(){const T369=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T370=this;
 0;
 return this;}
-run(){const T364=this;
-T322.$t.$scene.$fx.burst_FFFIFFFFF(x,y,z,n,0.7,0.05,1,0.72,0.2);
+run(){const T370=this;
+T328.$t.$scene.$fx.burst_FFFIFFFFF(x,y,z,n,0.7,0.05,1,0.72,0.2);
 }
 })().c_());
 }
@@ -14006,41 +14159,41 @@ T322.$t.$scene.$fx.burst_FFFIFFFFF(x,y,z,n,0.7,0.05,1,0.72,0.2);
 static hm_J(ms){let m=(Math.trunc(ms/60000)+1);
 return (((Math.trunc(m/60)+":")+((((m%60)<10)?"0":"")))+(m%60));
 }
-later_StringJ(why,ms){const T322=this;
+later_StringJ(why,ms){const T328=this;
 let m=(Math.trunc(ms/60000)+1);
 this.say_String((((((J_L.t_String(why)+" ")+((J_L.$en?"Next time in ":"Następny raz za ")))+(((m>=60)?(Math.trunc(m/60)+" h "):"")))+(m%60))+" min."));
 }
-vacation_(){const T322=this;
+vacation_(){const T328=this;
 let m=J_Store.$mode;
 let on=!J_Story.held_I(m);
 let r=new (class  extends A_Object{
-c_(){const T365=this;
+c_(){const T371=this;
 0;
 return this;}
-run(){const T365=this;
-J_Store.tick_ContextZ(T322,false);
+run(){const T371=this;
+J_Store.tick_ContextZ(T328,false);
 J_Story.hold_IZ(m,on);
-if((!on)){if(((m===3))){let c=J_Store.ants_Context(T322);
+if((!on)){if(((m===3))){let c=J_Store.ants_Context(T328);
 {c.$qDay=(-1);
 c.$life.$now=J_Store.now_I(3);
 }
 }
-else {let w=J_Store.get_Context(T322);
+else {let w=J_Store.get_Context(T328);
 {w.$qDay=(-1);
 }
 }
 }
-J_Store.save_Context(T322);
-J_Widget.refresh_ContextZ(T322,true);
-T322.close_();
-T322.quiet_();
-T322.say_String((on?"Zatrzymane. Nikt nie głodnieje i nic się nie zmienia, dopóki nie wznowisz.":"Gra toczy się dalej!"));
+J_Store.save_Context(T328);
+J_Widget.refresh_ContextZ(T328,true);
+T328.close_();
+T328.quiet_();
+T328.say_String((on?"Zatrzymane. Nikt nie głodnieje i nic się nie zmienia, dopóki nie wznowisz.":"Gra toczy się dalej!"));
 }
 })().c_();
 if((on))this.ask_StringRunnable(((m===3)?"Terrarium stanie w miejscu: mrówki nie głodnieją i nie rosną.":"Akwarium stanie w miejscu: rybki nie głodnieją i nie rosną."),r);
 else r.run();
 }
-go_String(n){const T322=this;
+go_String(n){const T328=this;
 if(($eq(n,"Losowanie"))){this.lucky_();
 return;
 }
@@ -14136,11 +14289,11 @@ else if(($eq(n,"Podlej"))){c.$pourAt=J_World.real_();
 {c.water_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T366=this;
+c_(){const T372=this;
 0;
 return this;}
-run(){const T366=this;
-let f=T322.$t.$scene.$fx;
+run(){const T372=this;
+let f=T328.$t.$scene.$fx;
 f.play_IFFFF(1,3.6,0,0,0);
 f.view_FFF(1.7,0,0.9);
 }
@@ -14186,25 +14339,25 @@ return;
 w.$feedAt=J_World.real_();
 let fx=Math.max(0.2,Math.min(0.8,this.$workX));
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T367=this;
+c_(){const T373=this;
 0;
 return this;}
-run(){const T367=this;
-let q=T322.$t.$scene.world_FFF((T322.$t.$scene.$W*fx),(T322.$t.$scene.$HH*0.17),2);
-T322.$t.$scene.$fx.play_IFFFF(11,2.4,q[0],q[1],2);
+run(){const T373=this;
+let q=T328.$t.$scene.world_FFF((T328.$t.$scene.$W*fx),(T328.$t.$scene.$HH*0.17),2);
+T328.$t.$scene.$fx.play_IFFFF(11,2.4,q[0],q[1],2);
 }
 })().c_());
 for(let i=0;(i<2);i++)this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T368=this;
+c_(){const T374=this;
 0;
 return this;}
-run(){const T368=this;
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T369=this;
+run(){const T374=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T375=this;
 0;
 return this;}
-run(){const T369=this;
-T322.$t.$scene.touch_FFZ((T322.$t.$scene.$W*fx),(T322.$t.$scene.$HH*0.3),true);
+run(){const T375=this;
+T328.$t.$scene.touch_FFZ((T328.$t.$scene.$W*fx),(T328.$t.$scene.$HH*0.3),true);
 }
 })().c_());
 }
@@ -14216,32 +14369,32 @@ if((((left>0)&&(left<14400000)))){this.say_String((("Rybki są jeszcze syte przy
 return;
 }
 sp.edit().putLong("treat",A_System.currentTimeMillis()).apply();
-{for(let i370=0,a370=$it(w.$fish);i370<a370.length;i370++){let f=a370[i370];f.$born-=$tl(((10800000/f.$k)));
+{for(let i376=0,a376=$it(w.$fish);i376<a376.length;i376++){let f=a376[i376];f.$born-=$tl(((10800000/f.$k)));
 }
 w.quest_IIJ(7,1,this.now_());
 w.bonus_IIJ(3,1,this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T371=this;
+c_(){const T377=this;
 0;
 return this;}
-run(){const T371=this;
-let q=T322.$t.$scene.world_FFF((T322.$t.$scene.$W*0.5),(T322.$t.$scene.$HH*0.17),2);
-T322.$t.$scene.$fx.play_IFFFF(14,2.8,q[0],q[1],2);
+run(){const T377=this;
+let q=T328.$t.$scene.world_FFF((T328.$t.$scene.$W*0.5),(T328.$t.$scene.$HH*0.17),2);
+T328.$t.$scene.$fx.play_IFFFF(14,2.8,q[0],q[1],2);
 }
 })().c_());
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T372=this;
+c_(){const T378=this;
 0;
 return this;}
-run(){const T372=this;
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T373=this;
+run(){const T378=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T379=this;
 0;
 return this;}
-run(){const T373=this;
-for(let i=0;(i<4);i++)T322.$t.$scene.touch_FFZ((T322.$t.$scene.$W*((0.2+(0.2*i)))),(T322.$t.$scene.$HH*((0.28+(0.05*((i%2)))))),true);
-for(let i374=0,a374=$it(T322.$t.$scene.$bodies.values());i374<a374.length;i374++){let b=a374[i374];J_Scene.cheer_BodyIIF(b,0,3,3);
+run(){const T379=this;
+for(let i=0;(i<4);i++)T328.$t.$scene.touch_FFZ((T328.$t.$scene.$W*((0.2+(0.2*i)))),(T328.$t.$scene.$HH*((0.28+(0.05*((i%2)))))),true);
+for(let i380=0,a380=$it(T328.$t.$scene.$bodies.values());i380<a380.length;i380++){let b=a380[i380];J_Scene.cheer_BodyIIF(b,0,3,3);
 }
 }
 })().c_());
@@ -14271,11 +14424,11 @@ return;
 else if(($eq(n,"Pompka"))){{w.start_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T375=this;
+c_(){const T381=this;
 0;
 return this;}
-run(){const T375=this;
-let c=T322.$t.$scene;
+run(){const T381=this;
+let c=T328.$t.$scene;
 let q=c.$fx.flat_FFFFFF(2.15,(J_Geo.floor_DD(2.15,0.55)+1.2),0.55,c.$gz,c.$gx,c.$gy);
 c.$fx.play_IFFFF(12,3.6,0,0,0);
 c.$fx.view_FFF(2.4,q[0],q[1]);
@@ -14290,12 +14443,12 @@ return;
 else if(($eq(n,"Podmień wodę"))){{w.change_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T376=this;
+c_(){const T382=this;
 0;
 return this;}
-run(){const T376=this;
-T322.$t.$scene.$fx.play_IFFFF(13,3.4,0,0,0);
-T322.$t.$scene.$fx.view_FFF(1,0,0);
+run(){const T382=this;
+T328.$t.$scene.$fx.play_IFFFF(13,3.4,0,0,0);
+T328.$t.$scene.$fx.view_FFF(1,0,0);
 }
 })().c_());
 this.say_String("Woda jest znowu świeża.");
@@ -14307,11 +14460,11 @@ return;
 else {{w.lampFix_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T377=this;
+c_(){const T383=this;
 0;
 return this;}
-run(){const T377=this;
-let q=T322.$t.$scene;
+run(){const T383=this;
+let q=T328.$t.$scene;
 q.$fx.burst_FFFIFFFFF(((q.$w.$lamp===0)?1.15:0),8.2,(-4.4),40,1.3,0.09,1,0.85,0.4);
 }
 })().c_());
@@ -14324,7 +14477,7 @@ else this.fishEvents_();
 }
 this.labels_();
 }
-work_IString(k,act){const T322=this;
+work_IString(k,act){const T328=this;
 this.quiet_();
 this.drawer_Z(false);
 this.$t.$scene.$track=false;
@@ -14334,47 +14487,47 @@ this.$choreAct=act;
 let w=J_Store.get_Context(this);
 let d0=Math.max(0.03,w.$dirt);
 this.$chore=new (class  extends J_Chore{
-c_ContextIBitmap(c,kind,b){const T378=this;
+c_ContextIBitmap(c,kind,b){const T384=this;
 super.c_ContextIBitmap(c,kind,b);
 return this;}
-make_II(a,b){const T378=this;
+make_II(a,b){const T384=this;
 let n=A_SystemClock.uptimeMillis();
-if((((((T322.$grime===null)||(T322.$grime.$w!==a))||(T322.$grime.$h!==b))||((n-T322.$grimeAt)>900000))))T322.$grime=new J_Grime().c_IIJF(a,b,n,w.$dirt);
-T322.$grimeAt=n;
-return T322.$grime;
+if((((((T328.$grime===null)||(T328.$grime.$w!==a))||(T328.$grime.$h!==b))||((n-T328.$grimeAt)>900000))))T328.$grime=new J_Grime().c_IIJF(a,b,n,w.$dirt);
+T328.$grimeAt=n;
+return T328.$grime;
 }
-wiped_F(q){const T378=this;
+wiped_F(q){const T384=this;
 {w.scrub_FF(q,d0);
 }
-T322.$t.$boost=(A_System.currentTimeMillis()+2000);
+T328.$t.$boost=(A_System.currentTimeMillis()+2000);
 }
-tapped_(){const T378=this;
+tapped_(){const T384=this;
 this.performHapticFeedback(1);
 }
-done_FF(x,y){const T378=this;
-if(((T322.$chore!==this)))return;
-T322.quiet_();
+done_FF(x,y){const T384=this;
+if(((T328.$chore!==this)))return;
+T328.quiet_();
 this.performHapticFeedback(0);
-if(((k===0))){T322.$grime=null;
-{w.shine_J(T322.now_());
+if(((k===0))){T328.$grime=null;
+{w.shine_J(T328.now_());
 }
-T322.show_Runnable(new (class  extends A_Object{
-c_(){const T379=this;
+T328.show_Runnable(new (class  extends A_Object{
+c_(){const T385=this;
 0;
 return this;}
-run(){const T379=this;
-let q=T322.$t.$scene;
+run(){const T385=this;
+let q=T328.$t.$scene;
 for(let i=0;(i<9);i++){let g=q.world_FFF((q.$W*((0.12+(0.76*Math.random())))),(q.$HH*((0.12+(0.7*Math.random())))),3);
 q.$fx.burst_FFFIFFFFF(g[0],g[1],3,16,0.9,0.09,0.7,0.95,1);
 }
 }
 })().c_());
-T322.say_String("Szyba lśni!");
+T328.say_String("Szyba lśni!");
 }
-else {T322.$worked=true;
-T322.$workX=((x<0)?0.5:(x/Math.max(1,this.getWidth())));
-T322.go_String(act);
-T322.$worked=false;
+else {T328.$worked=true;
+T328.$workX=((x<0)?0.5:(x/Math.max(1,this.getWidth())));
+T328.go_String(act);
+T328.$worked=false;
 }
 }
 })().c_ContextIBitmap(this,k,this.pic_I(2));
@@ -14383,7 +14536,7 @@ this.say_String(J_Chore.$TXT[k]);
 if(((k!==0)))this.coach_IStringI((((k===2)||(k===5))?0:((k===3)?2:1)),J_Chore.$TXT[k],6);
 else this.coach_IString(1,"Pocieraj szybę palcem");
 }
-sweep_(){const T322=this;
+sweep_(){const T328=this;
 this.quiet_();
 this.drawer_Z(false);
 let am=(J_Store.$mode===3);
@@ -14399,7 +14552,7 @@ if(((c.$life!==null)))c.$life.$follow=null;
 }
 }
 else {this.$sweepAll=w.litter_();
-for(let i380=0,a380=$it(w.$junk);i380<a380.length;i380++){let j=a380[i380];if(((((j[5]===0)&&(j[4]<=0))&&!w.open_FF(j[1],j[2])))){let q=w.bare_();
+for(let i386=0,a386=$it(w.$junk);i386<a386.length;i386++){let j=a386[i386];if(((((j[5]===0)&&(j[4]<=0))&&!w.open_FF(j[1],j[2])))){let q=w.bare_();
 j[1]=q[0];
 j[2]=q[1];
 }
@@ -14418,23 +14571,23 @@ this.$sweepTx.setBackground(this.bg_IF((-871877311),24));
 this.$sweepTx.setPadding(this.dp_F(18),this.dp_F(10),this.dp_F(18),this.dp_F(10));
 f.addView(this.$sweepTx,this.at_IIIIIII((-2),(-2),49,0,6,0,0));
 let x=this.round_StringFOnClickListener("✕",20,new (class  extends A_Object{
-c_(){const T381=this;
+c_(){const T387=this;
 0;
 return this;}
-onClick(v){const T381=this;
-T322.quiet_();
-T322.labels_();
+onClick(v){const T387=this;
+T328.quiet_();
+T328.labels_();
 }
 })().c_());
 x.setPadding(0,0,0,0);
 x.setContentDescription(J_L.t_String("Zamknij"));
 f.addView(x,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,4,10,0));
 let b=this.button_StringZOnClickListener("Podpowiedź",false,new (class  extends A_Object{
-c_(){const T382=this;
+c_(){const T388=this;
 0;
 return this;}
-onClick(v){const T382=this;
-T322.sweepHint_();
+onClick(v){const T388=this;
+T328.sweepHint_();
 }
 })().c_());
 f.addView(b,this.at_IIIIIII((-2),this.dp_F(48),81,0,0,0,14));
@@ -14446,7 +14599,7 @@ this.sweepText_String(null);
 this.$t.$boost=(A_System.currentTimeMillis()+5000);
 this.$h.postDelayed(this.$sweeper,500);
 }
-sweepText_String(x){const T322=this;
+sweepText_String(x){const T328=this;
 if(((this.$sweepTx===null)))return;
 let n;
 if(((J_Store.$mode===3))){let c=J_Store.ants_Context(this);
@@ -14460,14 +14613,14 @@ else {let w=J_Store.get_Context(this);
 this.$sweepAll=Math.max(this.$sweepAll,n);
 this.$sweepTx.setText((((((((x!==null)?J_L.t_String(x):(J_L.$en?"Find the junk. Swipe to look around":"Znajdź śmieci. Przesuwaj palcem na boki")))+"\n")+((this.$sweepAll-n|0)))+" / ")+this.$sweepAll));
 }
-sweepHint_(){const T322=this;
+sweepHint_(){const T328=this;
 if(((J_Store.$mode===3))){this.sweepHintA_();
 return;
 }
 let w=J_Store.get_Context(this);
 let a=null;
 {let bd=1000000000;
-for(let i383=0,a383=$it(w.$junk);i383<a383.length;i383++){let j=a383[i383];if(((j[5]===0))){let d=Math.abs((j[1]-this.$t.$scene.$swx));
+for(let i389=0,a389=$it(w.$junk);i389<a389.length;i389++){let j=a389[i389];if(((j[5]===0))){let d=Math.abs((j[1]-this.$t.$scene.$swx));
 if(((d<bd))){bd=d;
 a=j;
 }
@@ -14481,21 +14634,21 @@ if(((Math.abs((j[1]-this.$t.$scene.$swx))>1.3)))this.$t.$page=Math.max((-0.5),Ma
 this.$sweepAt=A_SystemClock.uptimeMillis();
 this.$t.$boost=(A_System.currentTimeMillis()+5000);
 for(let i=0;(i<4);i++)this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T384=this;
+c_(){const T390=this;
 0;
 return this;}
-run(){const T384=this;
-if((((T322.$sweepUi!==null)&&(j[5]===0))))T322.glint_FFFIJ(j[1],(T322.$t.$scene.jy_aF(j)+0.15),j[2],22,0);
+run(){const T390=this;
+if((((T328.$sweepUi!==null)&&(j[5]===0))))T328.glint_FFFIJ(j[1],(T328.$t.$scene.jy_aF(j)+0.15),j[2],22,0);
 }
 })().c_(),(450+Math.imul(i,500)|0));
 }
-sweepHintA_(){const T322=this;
+sweepHintA_(){const T328=this;
 let an=this.$t.$scene.$ants;
 if((((an===null)||(an.$nest===null))))return;
 let c=J_Store.ants_Context(this);
 let a=null;
 {let bd=1000000000;
-for(let i385=0,a385=$it(c.$items);i385<a385.length;i385++){let i=a385[i385];if((((i.heavy_()&&(i.$up===0))&&(i.$drop<=0)))){let d=Math.abs((i.$x-this.$t.$scene.$swx));
+for(let i391=0,a391=$it(c.$items);i391<a391.length;i391++){let i=a391[i391];if((((i.heavy_()&&(i.$up===0))&&(i.$drop<=0)))){let d=Math.abs((i.$x-this.$t.$scene.$swx));
 if(((d<bd))){bd=d;
 a=i;
 }
@@ -14508,15 +14661,15 @@ if(((Math.abs((j.$x-this.$t.$scene.$swx))>1)))this.$t.$page=Math.max((-0.5),Math
 this.$sweepAt=A_SystemClock.uptimeMillis();
 this.$t.$boost=(A_System.currentTimeMillis()+5000);
 for(let i=0;(i<4);i++)this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T386=this;
+c_(){const T392=this;
 0;
 return this;}
-run(){const T386=this;
-if((((T322.$sweepUi!==null)&&(j.$up===0))))T322.glint_FFFIJ(j.$x,(an.sy_FF(j.$x,j.$z)+0.2),j.$z,22,0);
+run(){const T392=this;
+if((((T328.$sweepUi!==null)&&(j.$up===0))))T328.glint_FFFIJ(j.$x,(an.sy_FF(j.$x,j.$z)+0.2),j.$z,22,0);
 }
 })().c_(),(450+Math.imul(i,500)|0));
 }
-sweepEnd_(){const T322=this;
+sweepEnd_(){const T328=this;
 if(((this.$sweepUi===null)))return;
 this.$root.removeView(this.$sweepUi);
 this.$sweepUi=null;
@@ -14526,7 +14679,7 @@ this.$t.$scene.$sweep=false;
 this.$t.$page=this.$sweepPg;
 if((((this.$rideUi===null)&&(this.$arr===null))))this.$ui.setVisibility(0);
 }
-hold_IString(k,x){const T322=this;
+hold_IString(k,x){const T328=this;
 if(((this.$tool===k))){this.quiet_();
 return;
 }
@@ -14534,10 +14687,10 @@ this.$tool=k;
 this.say_String(x);
 this.coach_IStringI(((k===102)?1:((k===103)?2:0)),((k===102)?"Pocieraj szybę palcem":((k===103)?"Przytrzymaj palec, a rybka podpłynie":(((k===101)||(k===105))?"Stuknij rzecz, którą wyrzucasz":((k===100)?"Stuknij ziemię, a mrówki przybiegną":"Stuknij mrówkę, żeby ją poznać")))),((k===101)?1:((k===105)?5:((k===100)?2:((k===104)?3:0)))));
 }
-coach_IString(kind,x){const T322=this;
+coach_IString(kind,x){const T328=this;
 this.coach_IStringI(kind,x,0);
 }
-coach_IStringI(kind,x,sp){const T322=this;
+coach_IStringI(kind,x,sp){const T328=this;
 this.$coachK=kind;
 this.$coachS=sp;
 this.$coachTx=x;
@@ -14549,26 +14702,26 @@ if(((((sp===1)||(sp===2))||(sp===5)))){this.$t.$scene.$track=false;
 this.$t.$scene.aim_FFF(1,0,0);
 }
 let c=new (class  extends J_Coach{
-c_ContextIStringBitmap(c,kind,txt,b){const T387=this;
+c_ContextIStringBitmap(c,kind,txt,b){const T393=this;
 super.c_ContextIStringBitmap(c,kind,txt,b);
 return this;}
-spots_(){const T387=this;
-return T322.spots_I(sp);
+spots_(){const T393=this;
+return T328.spots_I(sp);
 }
 })().c_ContextIStringBitmap(this,kind,x,this.pic_I(2));
 c.$stay=(J_Store.tutOn_()&&(this.$tool>=0));
 this.$root.addView(c,new A_FrameLayout_LayoutParams((-1),(-1)));
 }
-speak_String(x){const T322=this;
+speak_String(x){const T328=this;
 if(((this.$tts===null))){this.$ttsWait=x;
 this.$tts=new A_TextToSpeech(this,new (class  extends A_Object{
-c_(){const T388=this;
+c_(){const T394=this;
 0;
 return this;}
-onInit(st){const T388=this;
-T322.$ttsOk=(st===0);
-if((T322.$ttsOk))T322.speak_String(T322.$ttsWait);
-else T322.toast_StringI("Ten telefon nie ma głosu do czytania.",0);
+onInit(st){const T394=this;
+T328.$ttsOk=(st===0);
+if((T328.$ttsOk))T328.speak_String(T328.$ttsWait);
+else T328.toast_StringI("Ten telefon nie ma głosu do czytania.",0);
 }
 })().c_());
 return;
@@ -14581,10 +14734,10 @@ return;
 this.$tts.setSpeechRate(0.92);
 this.$tts.speak(x,0,null,"x");
 }
-hush_(){const T322=this;
+hush_(){const T328=this;
 if((((this.$tts!==null)&&this.$ttsOk)))this.$tts.stop();
 }
-raw_FIZString(sp,col,b,x){const T322=this;
+raw_FIZString(sp,col,b,x){const T328=this;
 let v=new A_TextView(this);
 v.setTextSize(sp);
 v.setTextColor(col);
@@ -14593,20 +14746,20 @@ v.setLineSpacing(0,1.1);
 v.setText(x);
 return v;
 }
-sheet_BitmapStringStringaaStringStringStringStringRunnable(im,name,latin,rows,fact,own,act1,r1){const T322=this;
+sheet_BitmapStringStringaaStringStringStringStringRunnable(im,name,latin,rows,fact,own,act1,r1){const T328=this;
 for(let i=(this.$root.getChildCount()-1|0);(i>=0);i--)if(((this.$root.getChildAt(i) instanceof J_Coach)))this.$root.removeViewAt(i);
 if((((this.$over!==null)&&(this.$over.getParent()===this.$root))))this.$root.removeView(this.$over);
 let f=new A_FrameLayout(this);
 f.setBackgroundColor(1711413794);
 this.$over=f;
 let cl=new (class  extends A_Object{
-c_(){const T389=this;
+c_(){const T395=this;
 0;
 return this;}
-onClick(v){const T389=this;
-T322.hush_();
-T322.$root.removeView(f);
-T322.labels_();
+onClick(v){const T395=this;
+T328.hush_();
+T328.$root.removeView(f);
+T328.labels_();
 }
 })().c_();
 f.setOnClickListener(cl);
@@ -14647,7 +14800,7 @@ tx.addView(l);
 h1.addView(tx,new A_LinearLayout_LayoutParams(0,(-2),1));
 b.addView(h1);
 let say=new A_StringBuilder(name).append(". ");
-for(let i390=0,a390=rows;i390<a390.length;i390++){let q=a390[i390];{let r=new A_LinearLayout(this);
+for(let i396=0,a396=rows;i396<a396.length;i396++){let q=a396[i396];{let r=new A_LinearLayout(this);
 r.setGravity(16);
 r.setPadding(0,this.dp_F(10),0,0);
 let e=this.raw_FIZString(22,(-1),false,q[0]);
@@ -14687,30 +14840,30 @@ let dl=$i(Math.ceil(((((1-rp))*J_World.ripeDays_I(cf.$sp))/cf.$k)));
 let si=this.raw_FIZString(14.5,(-1),true,((rp>=1)?((J_L.$en?"Grown up! You can sell it. The longer it grows, the more it is worth.":"Wyhodowana! Możesz ją sprzedać. Im dłużej rośnie, tym więcej jest warta.")):((J_L.$en?((("You can sell it once it is grown, in about "+dl)+(((dl===1)?" day":" days")))+". Good care speeds it up."):(("Sprzedasz ją, gdy dorośnie, za około "+J_MainActivity.pl_IStringStringString(dl,"dzień","dni","dni"))+". Dobra opieka to przyspiesza.")))));
 sl.addView(si,new A_LinearLayout_LayoutParams(0,(-2),1));
 let sb=this.button_StringZOnClickListener(((((J_L.$en?"Sell: ":"Sprzedaj: "))+wr)+" 🪙"),(rp>=1),new (class  extends A_Object{
-c_(){const T391=this;
+c_(){const T397=this;
 0;
 return this;}
-onClick(v){const T391=this;
-if(((rp<1))){T322.toast_StringI("Ta rybka musi jeszcze podrosnąć.",0);
+onClick(v){const T397=this;
+if(((rp<1))){T328.toast_StringI("Ta rybka musi jeszcze podrosnąć.",0);
 return;
 }
-if(((J_Store.get_Context(T322).$fish.size()<=2))){T322.toast_StringI("Zostaw w akwarium przynajmniej dwie rybki.",0);
+if(((J_Store.get_Context(T328).$fish.size()<=2))){T328.toast_StringI("Zostaw w akwarium przynajmniej dwie rybki.",0);
 return;
 }
-T322.ask_StringRunnable((("Rybka trafi do nowego domu: "+cf.$name)+"."),new (class  extends A_Object{
-c_(){const T392=this;
+T328.ask_StringRunnable((("Rybka trafi do nowego domu: "+cf.$name)+"."),new (class  extends A_Object{
+c_(){const T398=this;
 0;
 return this;}
-run(){const T392=this;
-let q=J_Store.get_Context(T322);
+run(){const T398=this;
+let q=J_Store.get_Context(T328);
 let m;
 {m=q.sell_FishJ(cf,J_Store.now_I(0));
 }
-if(((m>0))){J_Store.save_Context(T322);
-T322.hush_();
-T322.$root.removeView(f);
-T322.close_();
-T322.say_String((J_L.t_String("Sprzedana! Monety: +")+m));
+if(((m>0))){J_Store.save_Context(T328);
+T328.hush_();
+T328.$root.removeView(f);
+T328.close_();
+T328.say_String((J_L.t_String("Sprzedana! Monety: +")+m));
 }
 }
 })().c_());
@@ -14728,22 +14881,22 @@ b.addView(sl,sq);
 let bt=new A_LinearLayout(this);
 let sp=$str(say);
 let q1=this.button_StringZOnClickListener(("🔊 "+J_L.t_String("Czytaj")),false,new (class  extends A_Object{
-c_(){const T393=this;
+c_(){const T399=this;
 0;
 return this;}
-onClick(v){const T393=this;
-T322.speak_String(sp);
+onClick(v){const T399=this;
+T328.speak_String(sp);
 }
 })().c_());
 q1.setTextSize(15);
 bt.addView(q1,new A_LinearLayout_LayoutParams(0,this.dp_F(52),1));
 if(((act1!==null))){let q2=this.button_StringZOnClickListener(act1,false,new (class  extends A_Object{
-c_(){const T394=this;
+c_(){const T400=this;
 0;
 return this;}
-onClick(v){const T394=this;
-T322.hush_();
-T322.$root.removeView(f);
+onClick(v){const T400=this;
+T328.hush_();
+T328.$root.removeView(f);
 r1.run();
 }
 })().c_());
@@ -14774,29 +14927,29 @@ iv.animate().scaleX(1).scaleY(1).setStartDelay(120).setDuration(420).setInterpol
 static rows_StringStringString(from,eats,size){let a=(J_L.$en?["Where it lives","What it eats","How big it grows"]:["Gdzie żyje","Co je","Jak duża rośnie"]);
 return ((size===null)?[["🌍",a[0],J_Info.p_String(from)],["🍽",a[1],J_Info.p_String(eats)]]:[["🌍",a[0],J_Info.p_String(from)],["🍽",a[1],J_Info.p_String(eats)],["📏",a[2],J_Info.p_String(size)]]);
 }
-species_IString(sp,own){const T322=this;
+species_IString(sp,own){const T328=this;
 let q=J_Info.$FISH[sp];
 let fb=this.photo_String(("ryba"+sp));
 this.sheet_BitmapStringStringaaStringStringStringStringRunnable(((fb===null)?this.cell_II(0,sp):fb),J_L.t_String(J_Life.big_String(J_World.$SP[sp])),q[0],J_MainActivity.rows_StringStringString(q[1],q[2],q[3]),J_Info.p_String(q[4]),((own===null)?null:J_L.t_String(own)),((this.$rideFish<0)?null:"Wciel się"),((this.$rideFish<0)?null:new (class  extends A_Object{
 $id=0;
-$i395(){const T395=this;
-this.$id=T322.$rideFish;
+$i401(){const T401=this;
+this.$id=T328.$rideFish;
 }
-c_(){const T395=this;
+c_(){const T401=this;
 0;
-this.$i395();
+this.$i401();
 return this;}
-run(){const T395=this;
-T322.ride_AntI(null,this.$id);
+run(){const T401=this;
+T328.ride_AntI(null,this.$id);
 }
 })().c_()));
 this.$rideFish=(-1);
 }
-learn_I(sp){const T322=this;
+learn_I(sp){const T328=this;
 let w=J_Store.get_Context(this);
 {let nw=(($land($lshr(J_Game.$seen,J_Game.bit_I(sp)),1))===0);
 let all=true;
-for(let i396=0,a396=$it(w.$fish);i396<a396.length;i396++){let f=a396[i396];if(((($land($lshr(J_Game.$seen,J_Game.bit_I(f.$sp)),1))===0)))all=false;
+for(let i402=0,a402=$it(w.$fish);i402<a402.length;i402++){let f=a402[i402];if(((($land($lshr(J_Game.$seen,J_Game.bit_I(f.$sp)),1))===0)))all=false;
 }
 if((nw)){J_Game.$seen=$lor(J_Game.$seen,$lshl(1,J_Game.bit_I(sp)));
 J_Game.xp_II(0,10);
@@ -14804,7 +14957,7 @@ J_Game.xp_II(0,10);
 if(((nw||all)))w.bonus_IIJ(2,1,this.now_());
 }
 }
-antSheet_Ant(a){const T322=this;
+antSheet_Ant(a){const T328=this;
 let c=this.colony_();
 let j;
 let own;
@@ -14820,20 +14973,20 @@ let kn;
 }
 this.jobSheet_IIStringAnt(j,kn,J_L.t_String(own),a);
 }
-jobSheet_IIStringAnt(j,style,own,a){const T322=this;
+jobSheet_IIStringAnt(j,style,own,a){const T328=this;
 let k=J_Info.$JOB[j];
 let q=J_Kind.$N[style];
 let rw=[["🐜",(J_L.$en?"Her job":"Czym się zajmuje"),J_Info.p_String(k[1])],["🔬",(J_L.$en?"Species":"Gatunek"),(((J_Info.p_String(q[0])+" (")+q[1])+")")],J_MainActivity.rows_StringStringString(q[2],q[3],null)[0],J_MainActivity.rows_StringStringString(q[2],q[3],null)[1]];
 this.sheet_BitmapStringStringaaStringStringStringStringRunnable(this.cell_II(2,((j===4)?26:((j===3)?25:24))),J_Info.p_String(k[0]),null,rw,((J_Info.p_String(k[2])+" ")+J_Info.p_String(q[4])),((((own===null)?"":(own+"\n")))+J_Info.p_String("W grze łączymy zwyczaje kilku gatunków: jedne mrówki hodują grzyby, inne doją mszyce.|The game mixes the habits of several species: some ants grow fungus, others milk aphids.")),(((a===null)||(this.$fut>0))?null:"Wciel się"),((a===null)?null:new (class  extends A_Object{
-c_(){const T397=this;
+c_(){const T403=this;
 0;
 return this;}
-run(){const T397=this;
-T322.ride_AntI(a,(-1));
+run(){const T403=this;
+T328.ride_AntI(a,(-1));
 }
 })().c_()));
 }
-quiz_(){const T322=this;
+quiz_(){const T328=this;
 this.home_();
 this.drawer_Z(false);
 this.quiet_();
@@ -14869,45 +15022,45 @@ let lo=A_Arrays.asList(o);
 A_Collections.shuffle(lo);
 let end=[false];
 let all=new A_StringBuilder(J_Info.p_String(q[0]));
-for(let i398=0,a398=$it(lo);i398<a398.length;i398++){let k=a398[i398];{let z=this.button_StringZOnClickListener("",false,null);
+for(let i404=0,a404=$it(lo);i404<a404.length;i404++){let k=a404[i404];{let z=this.button_StringZOnClickListener("",false,null);
 z.setText(J_Info.p_String(q[k]));
 z.setTextSize(17);
 all.append(". ").append(J_Info.p_String(q[k]));
 z.setOnClickListener(new (class  extends A_Object{
-c_(){const T399=this;
+c_(){const T405=this;
 0;
 return this;}
-onClick(v){const T399=this;
+onClick(v){const T405=this;
 if((end[0]))return;
 if(((k===1))){end[0]=true;
-z.setBackground(T322.bg_IF((-10508230),24));
+z.setBackground(T328.bg_IF((-10508230),24));
 res.setText((J_L.$en?"Yes! Well done!":"Tak! Brawo!"));
-if(((w===1))){let c=J_Store.ants_Context(T322);
-{c.bonus_IIJ(1,1,T322.now_());
+if(((w===1))){let c=J_Store.ants_Context(T328);
+{c.bonus_IIJ(1,1,T328.now_());
 }
 }
-else {let c=J_Store.get_Context(T322);
-{c.bonus_IIJ(1,1,T322.now_());
+else {let c=J_Store.get_Context(T328);
+{c.bonus_IIJ(1,1,T328.now_());
 }
 }
-T322.$h.postDelayed(new (class  extends A_Object{
-c_(){const T400=this;
+T328.$h.postDelayed(new (class  extends A_Object{
+c_(){const T406=this;
 0;
 return this;}
-run(){const T400=this;
-T322.hush_();
-T322.$root.removeView(f);
-T322.labels_();
+run(){const T406=this;
+T328.hush_();
+T328.$root.removeView(f);
+T328.labels_();
 }
 })().c_(),1300);
 }
 else {z.setEnabled(false);
 z.setAlpha(0.4);
-z.animate().translationX(T322.dp_F(10)).setDuration(60).withEndAction(new (class  extends A_Object{
-c_(){const T401=this;
+z.animate().translationX(T328.dp_F(10)).setDuration(60).withEndAction(new (class  extends A_Object{
+c_(){const T407=this;
 0;
 return this;}
-run(){const T401=this;
+run(){const T407=this;
 z.animate().translationX(0).setDuration(120);
 }
 })().c_());
@@ -14924,23 +15077,23 @@ res.setPadding(0,this.dp_F(10),0,0);
 b.addView(res);
 let bt=new A_LinearLayout(this);
 bt.addView(this.button_StringZOnClickListener(("🔊 "+J_L.t_String("Czytaj")),false,new (class  extends A_Object{
-c_(){const T402=this;
+c_(){const T408=this;
 0;
 return this;}
-onClick(v){const T402=this;
-T322.speak_String($str(all));
+onClick(v){const T408=this;
+T328.speak_String($str(all));
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.dp_F(48),1));
 let p2=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 p2.leftMargin=this.dp_F(8);
 bt.addView(this.button_StringZOnClickListener("Zamknij",false,new (class  extends A_Object{
-c_(){const T403=this;
+c_(){const T409=this;
 0;
 return this;}
-onClick(v){const T403=this;
-T322.hush_();
-T322.$root.removeView(f);
-T322.labels_();
+onClick(v){const T409=this;
+T328.hush_();
+T328.$root.removeView(f);
+T328.labels_();
 }
 })().c_()),p2);
 let p3=new A_LinearLayout_LayoutParams((-1),(-2));
@@ -14954,7 +15107,7 @@ b.setScaleX(0.8);
 b.setScaleY(0.8);
 b.animate().scaleX(1).scaleY(1).setDuration(320).setInterpolator(new A_OvershootInterpolator(1.6));
 }
-bar_FI(v,col){const T322=this;
+bar_FI(v,col){const T328=this;
 let b=new A_FrameLayout(this);
 b.setBackground(this.bg_IF(872415231,5));
 let in$=new A_View(this);
@@ -14965,7 +15118,7 @@ let p=new A_LinearLayout_LayoutParams((-1),this.dp_F(10));
 p.topMargin=this.dp_F(6);
 this.$logList.addView(b,p);
 }
-shelf_aII(k,cap){const T322=this;
+shelf_aII(k,cap){const T328=this;
 let b=new A_LinearLayout(this);
 b.setBackground(this.bg_IF(872415231,8));
 b.setClipToOutline(true);
@@ -14980,7 +15133,7 @@ let p=new A_LinearLayout_LayoutParams((-1),this.dp_F(20));
 p.topMargin=this.dp_F(6);
 this.$logList.addView(b,p);
 }
-pantry_(){const T322=this;
+pantry_(){const T328=this;
 let c=J_Store.ants_Context(this);
 {c.bonus_IIJ(6,1,this.now_());
 }
@@ -14997,14 +15150,14 @@ in$=c.$pan.$in;
 out=c.$pan.$out.slice();
 cap=c.$pan.room_();
 qf=c.$life.$queenFed;
-for(let i404=0,a404=$it(c.$life.$brood);i404<a404.length;i404++){let b=a404[i404];if(((b.$stage===1)))bb++;
+for(let i410=0,a410=$it(c.$life.$brood);i410<a410.length;i410++){let b=a410[i410];if(((b.$stage===1)))bb++;
 }
 for(let i=3;(i<c.$nest.$nodes.size());i++)if(((c.$pan.ready_I(i)&&(((i>3)||(c.$pan.size_I(i)>0)))))){rk.add([i,c.$pan.size_I(i),c.$pan.cap_I(i)]);
 rm.add(c.$pan.kinds_I(i));
 }
 }
 let n=0;
-for(let i405=0,a405=all;i405<a405.length;i405++){let q=a405[i405];n=((n+q|0)|0);
+for(let i411=0,a411=all;i411<a411.length;i411++){let q=a411[i411];n=((n+q|0)|0);
 }
 this.open_String("Spiżarnia kolonii");
 let f=this.text_FIZ(30,(-1),true);
@@ -15055,15 +15208,15 @@ r.setPadding(0,this.dp_F(14),0,0);
 let p=new A_LinearLayout_LayoutParams(this.dp_F(92),this.dp_F(48));
 p.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener("Pokaż",false,new (class  extends A_Object{
-c_(){const T406=this;
+c_(){const T412=this;
 0;
 return this;}
-onClick(v){const T406=this;
-T322.close_();
+onClick(v){const T412=this;
+T328.close_();
 let z=c.$nest.$nodes.get(q[0]);
-T322.$t.$scene.$track=false;
-T322.gaze_F(z[0]);
-T322.$t.$scene.aim_FFF(3.2,J_Ants.vx_F(z[0]),J_Ants.vy_F(z[1]));
+T328.$t.$scene.$track=false;
+T328.gaze_F(z[0]);
+T328.$t.$scene.aim_FFF(3.2,J_Ants.vx_F(z[0]),J_Ants.vy_F(z[1]));
 }
 })().c_()),p);
 this.shelf_aII(rm.get(i),q[2]);
@@ -15072,21 +15225,21 @@ this.para_String(" ");
 this.para_String("Zbieraczki znoszą jedzenie. Magazynierki układają je w komnatach. Karmicielki noszą kęsy królowej, a nianie larwom. Reszta je sama i dzieli się z towarzyszkami.");
 this.done_();
 }
-levelLine_(){const T322=this;
+levelLine_(){const T328=this;
 let w=((J_Store.$mode===3)?1:0);
 this.head_String(((((((w===1)?"Opiekun mrówek, poziom ":"Akwarysta, poziom "))+J_Game.$level[w])+": ")+J_Game.rank_I(w)));
 this.bar_FI((J_Game.$xp[w]/J_Game.need_I(J_Game.$level[w])),(-14249));
 this.para_String(((((("Doświadczenie: "+J_Game.$xp[w])+" z ")+J_Game.need_I(J_Game.$level[w]))+". Monety: ")+J_Game.$pearls));
 this.wide_StringZIOnClickListener("Co odblokujesz",false,8,new (class  extends A_Object{
-c_(){const T407=this;
+c_(){const T413=this;
 0;
 return this;}
-onClick(v){const T407=this;
-T322.path_();
+onClick(v){const T413=this;
+T328.path_();
 }
 })().c_());
 }
-pic_I(k){const T322=this;
+pic_I(k){const T328=this;
 if(((k===0)))return this.pic_Z(true);
 if(((k===1)))return this.pic_Z(false);
 if(((this.$icoPic===null))){let o=new A_BitmapFactory_Options();
@@ -15095,19 +15248,19 @@ this.$icoPic=A_BitmapFactory.decodeResource(this.getResources(),this.getResource
 }
 return this.$icoPic;
 }
-cell_II(sheet,k){const T322=this;
+cell_II(sheet,k){const T328=this;
 let b=this.pic_I(sheet);
 if(((b===null)))return null;
 let c=(b.getWidth()/6|0);
 return A_Bitmap.createBitmap(b,Math.imul((k%6),c),Math.imul((k/6|0),c),c,c);
 }
-ico_II(sheet,k){const T322=this;
+ico_II(sheet,k){const T328=this;
 let v=new A_ImageView(this);
 v.setImageBitmap(this.cell_II(sheet,k));
 v.setScaleType(A_ImageView_ScaleType.FIT_CENTER);
 return v;
 }
-pic_Z(fish){const T322=this;
+pic_Z(fish){const T328=this;
 if(((this.$fishPic===null))){let o=new A_BitmapFactory_Options();
 o.inScaled=false;
 this.$fishPic=A_BitmapFactory.decodeResource(this.getResources(),this.getResources().getIdentifier("rybki","drawable",this.getPackageName()),o);
@@ -15115,7 +15268,7 @@ this.$itemPic=A_BitmapFactory.decodeResource(this.getResources(),this.getResourc
 }
 return (fish?this.$fishPic:this.$itemPic);
 }
-icon_ZIZ(fish,k,open){const T322=this;
+icon_ZIZ(fish,k,open){const T328=this;
 let v=new A_ImageView(this);
 let b=this.pic_Z(fish);
 if(((b!==null))){let c=(b.getWidth()/6|0);
@@ -15129,7 +15282,7 @@ v.setAlpha(0.38);
 }
 return v;
 }
-tile_ZIStringIIOnClickListener(fish,k,name,lvl,have,l){const T322=this;
+tile_ZIStringIIOnClickListener(fish,k,name,lvl,have,l){const T328=this;
 let open=(have>=lvl);
 let t=new A_LinearLayout(this);
 t.setOrientation(1);
@@ -15148,16 +15301,16 @@ p.setGravity(17);
 t.addView(p);
 }
 t.setOnClickListener((open?l:new (class  extends A_Object{
-c_(){const T408=this;
+c_(){const T414=this;
 0;
 return this;}
-onClick(v){const T408=this;
-T322.toast_StringI("Najpierw zdobądź wyższy poziom. Pomogą w tym zadania dnia.",0);
+onClick(v){const T414=this;
+T328.toast_StringI("Najpierw zdobądź wyższy poziom. Pomogą w tym zadania dnia.",0);
 }
 })().c_()));
 return t;
 }
-grid_List(v){const T322=this;
+grid_List(v){const T328=this;
 let r=null;
 for(let i=0;((i<v.size())||((i%3)!==0));i++){if((((i%3)===0))){r=new A_LinearLayout(this);
 r.setPadding(0,this.dp_F(8),0,0);
@@ -15168,7 +15321,7 @@ if((((i%3)>0)))p.leftMargin=this.dp_F(8);
 r.addView(((i<v.size())?v.get(i):new A_Space(this)),p);
 }
 }
-gains_IILinearLayout(w,l,box){const T322=this;
+gains_IILinearLayout(w,l,box){const T328=this;
 let im=new A_ArrayList();
 let b=new A_StringBuilder();
 if(((w===0))){for(let i=0;(i<J_Game.$FISH.length);i++)if(((J_Game.$FISH[i]===l))){im.add(this.icon_ZIZ(true,i,(J_Game.lev_I(w)>=l)));
@@ -15202,7 +15355,7 @@ if(((w===1)))for(let i=0;((i<100)&&(J_Game.exl_I(i)<=l));i++)if(((J_Game.exl_I(i
 if(((l===26)))b.append(((w===0)?"\nMiejsce na 8 rybek więcej":""));
 if(((l>26)))b.append(((((b.length()>0)?"\n":""))+(((w===1)?"Jedna mrówka więcej i więcej monet z pracy kolonii":"Więcej monet za życie w akwarium"))));
 if((!im.isEmpty())){let r=new A_LinearLayout(this);
-for(let i409=0,a409=$it(im);i409<a409.length;i409++){let v=a409[i409];r.addView(v,new A_LinearLayout_LayoutParams(this.dp_F(58),this.dp_F(46)));
+for(let i415=0,a415=$it(im);i415<a415.length;i415++){let v=a415[i415];r.addView(v,new A_LinearLayout_LayoutParams(this.dp_F(58),this.dp_F(46)));
 }
 box.addView(r);
 }
@@ -15211,32 +15364,32 @@ t.setText($str(b));
 t.setLineSpacing(0,1.12);
 box.addView(t);
 }
-buyLevel_I(w){const T322=this;
+buyLevel_I(w){const T328=this;
 let k=J_Game.levelCost_I(w);
 let a=this.line_StringString("Kup następny poziom","Każdy następny kosztuje o 5 monet więcej. Zadania dają poziomy za darmo.");
 this.sm_LinearLayoutStringIOnClickListener(a,(k+" 🪙"),104,new (class  extends A_Object{
-c_(){const T410=this;
+c_(){const T416=this;
 0;
 return this;}
-onClick(v){const T410=this;
-if((!J_Game.buyLevel_I(w))){T322.poor_();
+onClick(v){const T416=this;
+if((!J_Game.buyLevel_I(w))){T328.poor_();
 return;
 }
-J_Store.keep_Context(T322);
-T322.close_();
+J_Store.keep_Context(T328);
+T328.close_();
 }
 })().c_());
 }
-path_(){const T322=this;
+path_(){const T328=this;
 let w=((J_Store.$mode===3)?1:0);
 this.open_String(((w===1)?"Droga opiekuna mrówek":"Droga akwarysty"));
 this.coins_();
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,"Dodatkowe minuty wcielenia",((w===0)?"Dłuższa zabawa jako rybka":"Dłuższa zabawa jako mrówka"),new (class  extends A_Object{
-c_(){const T411=this;
+c_(){const T417=this;
 0;
 return this;}
-onClick(v){const T411=this;
-T322.minutes_();
+onClick(v){const T417=this;
+T328.minutes_();
 }
 })().c_());
 let top=this.line_StringString(("Poziom "+J_Game.$level[w]),((("Doświadczenie: "+J_Game.$xp[w])+" z ")+J_Game.need_I(J_Game.$level[w])));
@@ -15271,7 +15424,7 @@ this.gains_IILinearLayout(w,l,b);
 }
 this.done_();
 }
-levelUp_II(w,l){const T322=this;
+levelUp_II(w,l){const T328=this;
 let f=new A_FrameLayout(this);
 f.setBackgroundColor((-654173662));
 f.setClickable(true);
@@ -15304,12 +15457,12 @@ bx.setGravity(1);
 this.gains_IILinearLayout(w,l,bx);
 b.addView(bx);
 let ok=this.button_StringZOnClickListener("Super!",true,new (class  extends A_Object{
-c_(){const T412=this;
+c_(){const T418=this;
 0;
 return this;}
-onClick(v){const T412=this;
-T322.$root.removeView(f);
-J_Till.page_ActivityJRunnable(T322,T322.$opened,null);
+onClick(v){const T418=this;
+T328.$root.removeView(f);
+J_Till.page_ActivityJRunnable(T328,T328.$opened,null);
 }
 })().c_());
 let op=new A_LinearLayout_LayoutParams((-1),this.dp_F(52));
@@ -15327,18 +15480,18 @@ n.setRotation((-25));
 n.animate().rotation(0).setDuration(700).setInterpolator(new A_OvershootInterpolator(2.5));
 this.$over=f;
 }
-done_(){const T322=this;
+done_(){const T328=this;
 this.wide_StringZIOnClickListener("Zamknij",true,20,new (class  extends A_Object{
-c_(){const T413=this;
+c_(){const T419=this;
 0;
 return this;}
-onClick(v){const T413=this;
-T322.close_();
+onClick(v){const T419=this;
+T328.close_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-album_(){const T322=this;
+album_(){const T328=this;
 let am=(J_Store.$mode===3);
 if((am)){let c=J_Store.ants_Context(this);
 {c.bonus_IIJ(8,1,this.now_());
@@ -15368,15 +15521,15 @@ if((!((ok&&am))))n.setText((ok?J_Life.big_String(J_World.$SP[i]):"?"));
 n.setGravity(17);
 b.addView(n);
 b.setOnClickListener(new (class  extends A_Object{
-c_(){const T414=this;
+c_(){const T420=this;
 0;
 return this;}
-onClick(z){const T414=this;
-if((!ok)){T322.toast_StringI((am?"Znajdź ją w mrowisku: wybierz lupę i stuknij mrówkę.":"Stuknij taką rybkę w akwarium, a tu się pojawi."),1);
+onClick(z){const T420=this;
+if((!ok)){T328.toast_StringI((am?"Znajdź ją w mrowisku: wybierz lupę i stuknij mrówkę.":"Stuknij taką rybkę w akwarium, a tu się pojawi."),1);
 return;
 }
-if((am))T322.jobSheet_IIStringAnt(k,J_Store.ants_Context(T322).kind_(),null,null);
-else T322.species_IString(k,null);
+if((am))T328.jobSheet_IIStringAnt(k,J_Store.ants_Context(T328).kind_(),null,null);
+else T328.species_IString(k,null);
 }
 })().c_());
 v.add(b);
@@ -15395,7 +15548,7 @@ this.$logList.addView(v);
 this.levelLine_();
 this.done_();
 }
-purse_(){const T322=this;
+purse_(){const T328=this;
 let p=new A_TextView(this);
 p.setTypeface(A_Typeface.create("sans-serif-medium",0));
 p.setTextSize(17);
@@ -15404,19 +15557,79 @@ p.setGravity(17);
 p.setPadding(this.dp_F(14),0,this.dp_F(14),0);
 p.setBackground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),this.bg_IF((-1291307711),22),null));
 p.setOnClickListener(new (class  extends A_Object{
-c_(){const T415=this;
+c_(){const T421=this;
 0;
 return this;}
-onClick(v){const T415=this;
-T322.home_();
-T322.drawer_Z(false);
-T322.shop_();
+onClick(v){const T421=this;
+T328.home_();
+T328.drawer_Z(false);
+T328.shop_();
 }
 })().c_());
 this.money_TextView(p);
 return p;
 }
-hourly_(){const T322=this;
+moodBox_(){const T328=this;
+this.$mood=new A_LinearLayout(this);
+this.$mood.setGravity(16);
+this.$mood.setPadding(this.dp_F(10),this.dp_F(7),this.dp_F(14),this.dp_F(8));
+this.$mood.setBackground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),this.bg_IF((-1291307711),18),null));
+this.$mood.setOnClickListener(new (class  extends A_Object{
+c_(){const T422=this;
+0;
+return this;}
+onClick(v){const T422=this;
+T328.needs_();
+}
+})().c_());
+this.$mFace=this.raw_FIZString(27,(-1),false,"");
+this.$mood.addView(this.$mFace);
+let c=new A_LinearLayout(this);
+c.setOrientation(1);
+let p=new A_LinearLayout_LayoutParams((-2),(-2));
+p.leftMargin=this.dp_F(9);
+this.$mood.addView(c,p);
+this.$mWord=this.raw_FIZString(15,(-1),true,"");
+this.$mWord.setMinWidth(this.dp_F(132));
+c.addView(this.$mWord);
+let b=new A_FrameLayout(this);
+b.setBackground(this.bg_IF(1090519039,4));
+this.$mBar=new A_View(this);
+b.addView(this.$mBar,new A_FrameLayout_LayoutParams(this.dp_F(1),(-1)));
+let q=new A_LinearLayout_LayoutParams((-1),this.dp_F(7));
+q.topMargin=this.dp_F(4);
+c.addView(b,q);
+this.$mLack=this.raw_FIZString(12.5,(-9783),false,"");
+this.$mLack.setPadding(0,this.dp_F(4),0,0);
+c.addView(this.$mLack);
+let z=new A_LinearLayout_LayoutParams((-2),(-2));
+z.topMargin=this.dp_F(4);
+z.bottomMargin=this.dp_F(7);
+this.$mood.setLayoutParams(z);
+return this.$mood;
+}
+feel_FStringZ(md,lack,ill){const T328=this;
+this.$mood.setVisibility(((this.$fut===0)?0:8));
+let s=(((J_L.t_String(J_Away.word_F(md))+"  ")+Math.round((md*100)))+"%");
+let l=((lack===null)?"":(((ill?"✚ ":""))+J_L.t_String(lack)));
+if((!$S.contentEquals(J_MainActivity.mina_F(md),this.$mFace.getText())))this.$mFace.setText(J_MainActivity.mina_F(md));
+let col=J_Away.color_F(md);
+if(((col!==this.$mCol))){this.$mCol=col;
+this.$mWord.setTextColor(col);
+this.$mBar.setBackground(this.bg_IF(col,4));
+}
+if((!$S.contentEquals(s,this.$mWord.getText()))){this.$mWord.setText(s);
+this.$mood.setContentDescription(((J_L.t_String("Nastrój")+": ")+s));
+}
+if((!$S.contentEquals(l,this.$mLack.getText())))this.$mLack.setText(l);
+this.$mLack.setVisibility(((l.length>0)?0:8));
+let w=Math.max(this.dp_F(5),Math.round(((this.$mBar.getParent()).getWidth()*Math.min(1,md))));
+let p=this.$mBar.getLayoutParams();
+if(((p.width!==w))){p.width=w;
+this.$mBar.setLayoutParams(p);
+}
+}
+hourly_(){const T328=this;
 let r=new Float32Array(2);
 let w=J_Store.get_Context(this);
 {r[0]=(J_Story.held_I(0)?0:((w.wage_()/24)*J_Story.mul_I(0)));
@@ -15426,7 +15639,7 @@ let c=J_Store.ants_Context(this);
 }
 return r;
 }
-money_TextView(p){const T322=this;
+money_TextView(p){const T328=this;
 let r=this.hourly_();
 let s=(("🪙 "+J_Game.$pearls)+$S.format(J_L.loc_(),(J_L.$en?"   +%.1f/h":"   +%.1f na godz."),[(r[0]+r[1])]));
 if((!$S.contentEquals(s,p.getText()))){let q=new A_SpannableString(s);
@@ -15437,7 +15650,7 @@ p.setText(q);
 p.setContentDescription((((J_L.$en?"Coins: ":"Monety: "))+J_Game.$pearls));
 }
 }
-income_(){const T322=this;
+income_(){const T328=this;
 let r=this.hourly_();
 this.head_String("Ile zarabiasz");
 let a=this.line_StringString("Samo wpada na godzinę",null);
@@ -15447,30 +15660,30 @@ let b=this.line_StringString("Z zadań dziennie",null);
 b.addView(this.raw_FIZString(18,(-14249),true,(((J_L.$en?"up to ":"do "))+Math.round((102*J_Game.$boost)))));
 this.para_String((J_L.$en?"Up to 51 in the aquarium and 51 in the terrarium. Coins also come from the daily chest, races, mazes, levels and medals. More animals, happier animals and a faster pace earn more.":"Do 51 w akwarium i 51 w terrarium. Monety dają też codzienna skrzynka, wyścigi, labirynty, poziomy i medale. Im więcej zwierząt, im lepszy nastrój i im szybsze tempo, tym więcej wpada."));
 }
-coins_(){const T322=this;
+coins_(){const T328=this;
 let c=this.raw_FIZString(30,(-14249),true,("🪙 "+J_Game.$pearls));
 this.$logList.addView(c);
 }
-priced_ViewI(t,cost){const T322=this;
+priced_ViewI(t,cost){const T328=this;
 if(((cost>0))){let p=this.raw_FIZString(13,(-14249),true,(cost+" 🪙"));
 p.setGravity(17);
 (t).addView(p);
 }
 return t;
 }
-poor_(){const T322=this;
+poor_(){const T328=this;
 this.toast_StringI(((J_Store.$mode===3)?"Brakuje monet. Zdobędziesz je zadaniami albo sprzedając dorosłe mrówki.":"Brakuje monet. Zdobędziesz je zadaniami albo sprzedając dorosłe rybki."),1);
 }
-minutes_(){const T322=this;
+minutes_(){const T328=this;
 this.open_String("Dodatkowe minuty wcielenia");
 this.coins_();
 if((((J_Till.$pay!==null)&&(J_Till.left_ContextZ(this,true)>0)))){let vl=this.line_StringString("Obejrzyj film: 2 minuty",("Zostało dzisiaj: "+J_Till.left_ContextZ(this,true)));
 this.sm_LinearLayoutStringIOnClickListener(vl,"▶",72,new (class  extends A_Object{
-c_(){const T416=this;
+c_(){const T423=this;
 0;
 return this;}
-onClick(q){const T416=this;
-T322.video_Z(true);
+onClick(q){const T423=this;
+T328.video_Z(true);
 }
 })().c_());
 }
@@ -15487,15 +15700,15 @@ for(let i=0;(i<3);i++){let k=i;
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(52),1);
 if(((i>0)))p.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener((((("+"+mn[i])+" min: ")+co[i])+" 🪙"),J_Game.can_I(co[i]),new (class  extends A_Object{
-c_(){const T417=this;
+c_(){const T424=this;
 0;
 return this;}
-onClick(v){const T417=this;
-if((!J_Game.minutes_III(W,mn[k],co[k]))){T322.poor_();
+onClick(v){const T424=this;
+if((!J_Game.minutes_III(W,mn[k],co[k]))){T328.poor_();
 return;
 }
-J_Store.save_Context(T322);
-T322.minutes_();
+J_Store.save_Context(T328);
+T328.minutes_();
 }
 })().c_()),p);
 }
@@ -15503,7 +15716,7 @@ this.$logList.addView(r);
 }
 this.done_();
 }
-roomShop_(){const T322=this;
+roomShop_(){const T328=this;
 J_Scene.$roomTry=(-1);
 if(((J_Store.$mode===3)))this.enter_I(0);
 this.open_String("Pokoje");
@@ -15525,8 +15738,8 @@ if(((b!==null))){let h0=b.getHeight();
 im.setImageBitmap(A_Bitmap.createBitmap(b,(Math.imul(h0,14)/100|0),(Math.imul(h0,17)/100|0),(Math.imul(h0,72)/100|0),(Math.imul(h0,52)/100|0)));
 }
 }
-catch(x418){x418=$ex(x418);if(x418 instanceof A_OutOfMemoryError){let e=x418;{}
-}else throw x418;}
+catch(x425){x425=$ex(x425);if(x425 instanceof A_OutOfMemoryError){let e=x425;{}
+}else throw x425;}
 c.addView(im,new A_FrameLayout_LayoutParams((-1),(-1)));
 let n=this.text_FIZ(18,(-1),true);
 n.setText((((on?"✓ ":""))+J_L.t_String(J_Room.$NAME[k])));
@@ -15538,34 +15751,34 @@ p.topMargin=this.dp_F(18);
 this.$logList.addView(c,p);
 let r=this.line_StringString((on?"Tu stoi teraz akwarium":(own?"Ten pokój jest Twój":(J_Room.$COST[k]+" 🪙"))),J_Room.$INFO[k]);
 if((!on)){this.sm_LinearLayoutStringIOnClickListener(r,"Podgląd",88,new (class  extends A_Object{
-c_(){const T419=this;
+c_(){const T426=this;
 0;
 return this;}
-onClick(v){const T419=this;
-T322.tryRoom_I(k);
+onClick(v){const T426=this;
+T328.tryRoom_I(k);
 }
 })().c_());
 this.sm_LinearLayoutStringIOnClickListener(r,(own?"Ustaw":"Kup"),72,new (class  extends A_Object{
-c_(){const T420=this;
+c_(){const T427=this;
 0;
 return this;}
-onClick(v){const T420=this;
-T322.takeRoom_I(k);
+onClick(v){const T427=this;
+T328.takeRoom_I(k);
 }
 })().c_());
 }
 }
 this.wide_StringZIOnClickListener("Wróć",false,20,new (class  extends A_Object{
-c_(){const T421=this;
+c_(){const T428=this;
 0;
 return this;}
-onClick(v){const T421=this;
-T322.furnish_();
+onClick(v){const T428=this;
+T328.furnish_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-takeRoom_I(k){const T322=this;
+takeRoom_I(k){const T328=this;
 let had=J_Room.has_I(k);
 if((!J_Room.buy_I(k))){this.poor_();
 return;
@@ -15579,7 +15792,7 @@ this.$tryBar=null;
 }
 this.say_String((((J_L.$en?"The aquarium now stands here: ":"Akwarium stoi teraz tutaj: "))+J_L.t_String(J_Room.$NAME[k])));
 }
-tryRoom_I(k){const T322=this;
+tryRoom_I(k){const T328=this;
 J_Scene.$roomTry=k;
 this.close_();
 if(((this.$tryBar!==null)))this.$root.removeView(this.$tryBar);
@@ -15597,22 +15810,22 @@ b.addView(d);
 let r=new A_LinearLayout(this);
 r.setPadding(0,this.dp_F(12),0,0);
 r.addView(this.button_StringZOnClickListener("Wróć",false,new (class  extends A_Object{
-c_(){const T422=this;
+c_(){const T429=this;
 0;
 return this;}
-onClick(v){const T422=this;
-T322.endTry_();
-T322.roomShop_();
+onClick(v){const T429=this;
+T328.endTry_();
+T328.roomShop_();
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.dp_F(52),1));
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(52),1);
 q.leftMargin=this.dp_F(10);
 r.addView(this.button_StringZOnClickListener((J_Room.has_I(k)?J_L.t_String("Ustaw"):(((J_L.t_String("Kup")+": ")+J_Room.$COST[k])+" 🪙")),true,new (class  extends A_Object{
-c_(){const T423=this;
+c_(){const T430=this;
 0;
 return this;}
-onClick(v){const T423=this;
-T322.takeRoom_I(k);
+onClick(v){const T430=this;
+T328.takeRoom_I(k);
 }
 })().c_()),q);
 b.addView(r);
@@ -15620,23 +15833,23 @@ let p=new A_FrameLayout_LayoutParams((-1),(-2),80);
 p.setMargins(this.dp_F(14),0,this.dp_F(14),(this.$insB+this.dp_F(14)|0));
 this.$root.addView(this.$tryBar=b,p);
 }
-endTry_(){const T322=this;
+endTry_(){const T328=this;
 J_Scene.$roomTry=(-1);
 if(((this.$tryBar!==null))){this.$root.removeView(this.$tryBar);
 this.$tryBar=null;
 }
 }
-furnish_(){const T322=this;
+furnish_(){const T328=this;
 let w=J_Store.get_Context(this);
 this.open_String("Urządzanie akwarium");
 this.coins_();
 this.rebuildCard_();
 this.wide_StringZIOnClickListener(((J_L.t_String("Pokój, w którym stoi akwarium")+": ")+J_L.t_String(J_Room.$NAME[J_Scene.$room])),true,12,new (class  extends A_Object{
-c_(){const T424=this;
+c_(){const T431=this;
 0;
 return this;}
-onClick(v){const T424=this;
-T322.roomShop_();
+onClick(v){const T431=this;
+T328.roomShop_();
 }
 })().c_());
 this.head_String("Oświetlenie");
@@ -15644,23 +15857,23 @@ for(let i=0;(i<J_Lamp.$NAME.length);i++){let k=i;
 let r=this.line_StringString(J_Lamp.$NAME[i],J_Lamp.$INFO[i]);
 let open=(J_Game.lev_I(0)>=J_Lamp.$LEVEL[i]);
 this.sm_LinearLayoutStringIOnClickListener(r,((w.$lamp===i)?(w.$dark?"Napraw":"Świeci"):((w.$lamp>i)?"✓":(!open?("🔒 poz. "+J_Lamp.$LEVEL[i]):(J_Lamp.$COST[i]+" 🪙")))),104,new (class  extends A_Object{
-c_(){const T425=this;
+c_(){const T432=this;
 0;
 return this;}
-onClick(v){const T425=this;
-if((((w.$lamp===k)&&w.$dark))){T322.close_();
-T322.go_String("Napraw lampę");
+onClick(v){const T432=this;
+if((((w.$lamp===k)&&w.$dark))){T328.close_();
+T328.go_String("Napraw lampę");
 return;
 }
-if((((w.$lamp>=k)||T322.locked_II(J_Lamp.$LEVEL[k],0))))return;
-if((!J_Game.pay_I(J_Lamp.$COST[k]))){T322.poor_();
+if((((w.$lamp>=k)||T328.locked_II(J_Lamp.$LEVEL[k],0))))return;
+if((!J_Game.pay_I(J_Lamp.$COST[k]))){T328.poor_();
 return;
 }
 {w.lampBuy_IJ(k,J_Store.now_I(0));
 }
-J_Store.save_Context(T322);
-T322.close_();
-T322.say_String("Nowa lampa świeci nad akwarium!");
+J_Store.save_Context(T328);
+T328.close_();
+T328.say_String("Nowa lampa świeci nad akwarium!");
 }
 })().c_());
 }
@@ -15671,54 +15884,54 @@ let own=(w.$wide>i);
 let open=(J_Game.lev_I(0)>=J_Props.$WL[i]);
 let r=this.line_StringString(J_Props.$WN[i],((i===0)?"Mieści się na jednym ekranie":((i===1)?"Przesuwaj palcem w lewo i w prawo":((i===2)?"Ponad dwa razy szersze, miejsce na zamek i statek":((i===3)?"Prawie trzy razy szersze":((i===4)?"Prawie cztery razy szersze":"Jeszcze szersze i miejsce na 6 rybek więcej"))))));
 this.sm_LinearLayoutStringIOnClickListener(r,(on?"Masz":(own?"✓":(!open?("🔒 poz. "+J_Props.$WL[i]):(J_Props.$WC[i]+" 🪙")))),104,new (class  extends A_Object{
-c_(){const T426=this;
+c_(){const T433=this;
 0;
 return this;}
-onClick(v){const T426=this;
-if((((w.$wide>=k)||T322.locked_II(J_Props.$WL[k],0))))return;
-if(((w.$wide<(k-1|0)))){T322.toast_StringI("Najpierw kup mniejsze powiększenie.",0);
+onClick(v){const T433=this;
+if((((w.$wide>=k)||T328.locked_II(J_Props.$WL[k],0))))return;
+if(((w.$wide<(k-1|0)))){T328.toast_StringI("Najpierw kup mniejsze powiększenie.",0);
 return;
 }
-if((!J_Game.pay_I(J_Props.$WC[k]))){T322.poor_();
+if((!J_Game.pay_I(J_Props.$WC[k]))){T328.poor_();
 return;
 }
 {J_World.$more=w.$wide=k;
 w.note_JString(J_Store.now_I(0),"Akwarium jest teraz szersze. Przesuwaj je palcem na boki.");
 }
-J_Store.save_Context(T322);
-T322.close_();
-T322.say_String("Akwarium jest teraz szersze. Przesuwaj je palcem na boki.");
+J_Store.save_Context(T328);
+T328.close_();
+T328.say_String("Akwarium jest teraz szersze. Przesuwaj je palcem na boki.");
 }
 })().c_());
 }
 this.head_String("Rośliny, kamienie i ozdoby");
 this.wide_StringZIOnClickListener("Sklep z wyposażeniem",false,8,new (class  extends A_Object{
-c_(){const T427=this;
+c_(){const T434=this;
 0;
 return this;}
-onClick(v){const T427=this;
-T322.catalog_I(2);
+onClick(v){const T434=this;
+T328.catalog_I(2);
 }
 })().c_());
 this.wide_StringZIOnClickListener("Ślimaki, krewetki i drobiazgi",false,8,new (class  extends A_Object{
-c_(){const T428=this;
+c_(){const T435=this;
 0;
 return this;}
-onClick(v){const T428=this;
-T322.decorate_();
+onClick(v){const T435=this;
+T328.decorate_();
 }
 })().c_());
 this.para_String("W 3D obejrzysz akwarium z każdej strony, przestawisz to, co stoi, i zmienisz piasek.");
 this.done_();
 }
 static names_ArrayList(l){let b=new A_StringBuilder();
-for(let i429=0,a429=$it(l);i429<a429.length;i429++){let q=a429[i429];{if(((b.length()>0)))b.append(", ");
+for(let i436=0,a436=$it(l);i436<a436.length;i436++){let q=a436[i436];{if(((b.length()>0)))b.append(", ");
 b.append(J_L.t_String(q));
 }
 }
 return $str(b);
 }
-packs_(){const T322=this;
+packs_(){const T328=this;
 if(((J_Store.$mode===3)))this.enter_I(0);
 if(((this.$setup!==null)))return;
 this.open_String("Pakiety startowe");
@@ -15768,20 +15981,20 @@ c.addView(this.raw_FIZString(13,(-5647397),false,((((J_L.$en?"Bought one by one:
 let bp=new A_LinearLayout_LayoutParams((-1),this.dp_F(52));
 bp.topMargin=this.dp_F(10);
 c.addView(this.button_StringZOnClickListener((J_Packs.has_I(k)?"Masz":(!can?"Wszystkie trzy już wzięte":((((J_L.$en?"Buy for ":"Kup za "))+J_Packs.$COST[k])+" 🪙"))),(can&&J_Game.can_I(J_Packs.$COST[k])),new (class  extends A_Object{
-c_(){const T430=this;
+c_(){const T437=this;
 0;
 return this;}
-onClick(v){const T430=this;
+onClick(v){const T437=this;
 if((!J_Packs.open_I(k)))return;
-if((!J_Game.can_I(J_Packs.$COST[k]))){T322.poor_();
+if((!J_Game.can_I(J_Packs.$COST[k]))){T328.poor_();
 return;
 }
-T322.ask_StringRunnable("Kupić ten pakiet? Rybki od razu wprowadzą się do akwarium.",new (class  extends A_Object{
-c_(){const T431=this;
+T328.ask_StringRunnable("Kupić ten pakiet? Rybki od razu wprowadzą się do akwarium.",new (class  extends A_Object{
+c_(){const T438=this;
 0;
 return this;}
-run(){const T431=this;
-T322.packBuy_I(k);
+run(){const T438=this;
+T328.packBuy_I(k);
 }
 })().c_());
 }
@@ -15793,7 +16006,7 @@ this.$logList.addView(c,cp);
 this.para_String("Rybka z pakietu nie odblokowuje gatunku w sklepie. Gdy na ozdobę nie ma miejsca, czeka w ekwipunku.");
 this.done_();
 }
-packBuy_I(k){const T322=this;
+packBuy_I(k){const T328=this;
 let w=J_Store.get_Context(this);
 let b;
 {b=J_Packs.buy_IWorldJ(k,w,J_Store.now_I(0));
@@ -15809,16 +16022,16 @@ this.$t.$scene.$track=false;
 this.$t.$scene.aim_FFF(1,0,0);
 this.say_String(((b>0)?"Na dużą ozdobę z pakietu nie było miejsca, więc czeka w ekwipunku.":J_L.t_String("Pakiet rozpakowany! Przywitaj nowe rybki.")));
 }
-buyCoins_(){const T322=this;
+buyCoins_(){const T328=this;
 let on=(J_Till.$pay!==null);
 this.head_String("Zdobądź monety");
 if(((on&&(J_Till.left_ContextZ(this,false)>0)))){let v=this.line_StringString("Obejrzyj film: 15 monet",("Zostało dzisiaj: "+J_Till.left_ContextZ(this,false)));
 this.sm_LinearLayoutStringIOnClickListener(v,"▶",72,new (class  extends A_Object{
-c_(){const T432=this;
+c_(){const T439=this;
 0;
 return this;}
-onClick(q){const T432=this;
-T322.video_Z(false);
+onClick(q){const T439=this;
+T328.video_Z(false);
 }
 })().c_());
 }
@@ -15827,48 +16040,48 @@ if((J_Till.useless_ContextI(this,k)))continue;
 if(((k===6)))this.head_String("Pakiety na stałe");
 let l=this.line_StringString((J_L.t_String(J_Till.$NAME[k])+(((J_Till.$COINS[k]>0)?((": "+J_Till.$COINS[k])+" 🪙"):""))),J_Till.$INFO[k]);
 this.sm_LinearLayoutStringIOnClickListener(l,"Dokup",104,new (class  extends A_Object{
-c_(){const T433=this;
+c_(){const T440=this;
 0;
 return this;}
-onClick(v){const T433=this;
-if((!on)){T322.toast_StringI("Zakupy działają w wersji ze sklepu Google Play.",1);
+onClick(v){const T440=this;
+if((!on)){T328.toast_StringI("Zakupy działają w wersji ze sklepu Google Play.",1);
 return;
 }
-if((!J_Till.$pay.buy_ActivityString(T322,J_Till.$ID[k])))T322.toast_StringI("Sklep jest teraz niedostępny. Spróbuj później.",1);
+if((!J_Till.$pay.buy_ActivityString(T328,J_Till.$ID[k])))T328.toast_StringI("Sklep jest teraz niedostępny. Spróbuj później.",1);
 }
 })().c_());
 }
 if(((J_Game.$boost>1)))this.para_String(((((J_L.$en?"Your earnings are multiplied by ":"Twój zarobek jest mnożony razy "))+(((J_Game.$boost>=2)?"2":(J_L.$en?"1.5":"1,5"))))+"."));
 this.para_String("Cenę zobaczysz w oknie Google Play, zanim cokolwiek zapłacisz. Monety można też zdobyć, grając.");
 }
-video_Z(min){const T322=this;
+video_Z(min){const T328=this;
 if((((J_Till.$pay===null)||(J_Till.left_ContextZ(this,min)<=0))))return;
 let w=((J_Store.$mode===3)?1:0);
 let ok=J_Till.$pay.video_ActivityRunnable(this,new (class  extends A_Object{
-c_(){const T434=this;
+c_(){const T441=this;
 0;
 return this;}
-run(){const T434=this;
-J_Till.bump_ContextString(T322,(min?"vmin":"vcoin"));
+run(){const T441=this;
+J_Till.bump_ContextString(T328,(min?"vmin":"vcoin"));
 if((min))J_Game.minutes_III(w,2,0);
 else J_Game.earn_I(15);
-J_Store.keep_Context(T322);
-T322.toast_StringI((min?"Masz 2 minuty więcej.":"Dostajesz 15 monet."),0);
-if(((T322.$log.getVisibility()===0))){if((min))T322.minutes_();
-else T322.shop_();
+J_Store.keep_Context(T328);
+T328.toast_StringI((min?"Masz 2 minuty więcej.":"Dostajesz 15 monet."),0);
+if(((T328.$log.getVisibility()===0))){if((min))T328.minutes_();
+else T328.shop_();
 }
 }
 })().c_());
 if((!ok))this.toast_StringI("Teraz nie ma filmu. Spróbuj za chwilę.",0);
 }
-bought_String(id){const T322=this;
+bought_String(id){const T328=this;
 let k=J_Till.find_String(id);
 if(((k<0)))return;
 this.toast_StringI(((((k===6)||(k===7))||(k===8))?"Dziękujemy! Pakiet już działa.":((k===5)?"Dziękujemy! Reklamy między ekranami zniknęły.":((J_L.t_String("Dziękujemy! Dostajesz monety:")+" ")+J_Till.$COINS[k]))),1);
 if(((this.$log.getVisibility()===0)))this.shop_();
 this.labels_();
 }
-privacyInfo_(){const T322=this;
+privacyInfo_(){const T328=this;
 this.open_String("Prywatność");
 this.para_String("Gra zapisuje postęp tylko w Twoim telefonie. Nie zakładasz konta i nie podajesz danych.");
 if((!(""==="")))this.para_String(J_Info.p_String(""));
@@ -15879,84 +16092,84 @@ this.para_String((J_L.$en?"The ranking is kept on Google Firebase, which sees yo
 this.para_String("Pogoda: za Twoją zgodą gra bierze przybliżone położenie i wysyła je bez Twoich danych do norweskiego instytutu pogody (MET Norway). Możesz zamiast tego wybrać pogodę ręcznie.");
 if(((J_Till.$pay!==null))){this.para_String("Reklamy i zakupy obsługuje Google. Reklamy nie są dobierane na podstawie Twoich zainteresowań.");
 if((J_Till.$pay.privacyForm_()))this.wide_StringZIOnClickListener("Ustawienia zgody na reklamy",false,10,new (class  extends A_Object{
-c_(){const T435=this;
+c_(){const T442=this;
 0;
 return this;}
-onClick(v){const T435=this;
-J_Till.$pay.privacy_Activity(T322);
+onClick(v){const T442=this;
+J_Till.$pay.privacy_Activity(T328);
 }
 })().c_());
 }
 this.done_();
 }
-shop_(){const T322=this;
+shop_(){const T328=this;
 let w=this.world_();
 this.open_String("Sklep");
 this.coins_();
 this.two_aStringPick([((w===0)?"✓ Akwarium":"Akwarium"),((w===1)?"✓ Terrarium":"Terrarium")],new (class  extends A_Object{
-c_(){const T436=this;
+c_(){const T443=this;
 0;
 return this;}
-on_I(k){const T436=this;
-if(((k===T322.world_())))return;
-T322.enter_I(((k===1)?3:0));
-if(((T322.$setup===null))){T322.shop_();
-T322.$log.scrollTo(0,0);
+on_I(k){const T443=this;
+if(((k===T328.world_())))return;
+T328.enter_I(((k===1)?3:0));
+if(((T328.$setup===null))){T328.shop_();
+T328.$log.scrollTo(0,0);
 }
 }
 })().c_());
 if(((w===0))){this.rebuildCard_();
 this.head_String("Pakiety");
 if(((((J_Packs.left_()>0)||J_Game.$all))))this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,33,"Pakiety startowe","Legendarna rybka i ozdoby taniej",new (class  extends A_Object{
-c_(){const T437=this;
+c_(){const T444=this;
 0;
 return this;}
-onClick(v){const T437=this;
-T322.packs_();
+onClick(v){const T444=this;
+T328.packs_();
 }
 })().c_());
 this.luxCard_I(0);
 this.head_String("Dla akwarium");
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,18,"Kup rybkę",((J_Game.$promo>0)?"Teraz za pół ceny":"48 gatunków"),new (class  extends A_Object{
-c_(){const T438=this;
+c_(){const T445=this;
 0;
 return this;}
-onClick(v){const T438=this;
-T322.close_();
-T322.addFish_();
+onClick(v){const T445=this;
+T328.close_();
+T328.addFish_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,1,"Rośliny, kamienie i ozdoby","Ponad 70 rzeczy, od 3 monet do zamku za 700",new (class  extends A_Object{
-c_(){const T439=this;
+c_(){const T446=this;
 0;
 return this;}
-onClick(v){const T439=this;
-T322.catalog_I(2);
+onClick(v){const T446=this;
+T328.catalog_I(2);
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,20,"Urządzanie akwarium","Lampy, wielkość, pokoje i drobiazgi",new (class  extends A_Object{
-c_(){const T440=this;
+c_(){const T447=this;
 0;
 return this;}
-onClick(v){const T440=this;
-T322.furnish_();
+onClick(v){const T447=this;
+T328.furnish_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,31,"Pokoje dla akwarium","Osiem miejsc z podglądem",new (class  extends A_Object{
-c_(){const T441=this;
+c_(){const T448=this;
 0;
 return this;}
-onClick(v){const T441=this;
-T322.roomShop_();
+onClick(v){const T448=this;
+T328.roomShop_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,35,"Efekty na życzenie","Meduza, zorza i fajerwerki",new (class  extends A_Object{
-c_(){const T442=this;
+c_(){const T449=this;
 0;
 return this;}
-onClick(v){const T442=this;
-T322.close_();
-T322.fishEvents_();
+onClick(v){const T449=this;
+T328.close_();
+T328.fishEvents_();
 }
 })().c_());
 }
@@ -15964,36 +16177,36 @@ else {this.head_String("Pakiety");
 this.luxCard_I(1);
 this.head_String("Dla terrarium");
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,24,"Kup mrówki","Pojedynczo albo po kilka, 32 gatunki",new (class  extends A_Object{
-c_(){const T443=this;
+c_(){const T450=this;
 0;
 return this;}
-onClick(v){const T443=this;
-T322.buyAnts_();
+onClick(v){const T450=this;
+T328.buyAnts_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,26,"Gatunki mrówek","Opisy, nowa kolonia i sprzedaż",new (class  extends A_Object{
-c_(){const T444=this;
+c_(){const T451=this;
 0;
 return this;}
-onClick(v){const T444=this;
-T322.antKinds_();
+onClick(v){const T451=this;
+T328.antKinds_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,31,"Powiększ terrarium","Bez końca: ogrody, żłobki, magazyny, kopalnie",new (class  extends A_Object{
-c_(){const T445=this;
+c_(){const T452=this;
 0;
 return this;}
-onClick(v){const T445=this;
-T322.expand_();
+onClick(v){const T452=this;
+T328.expand_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,35,"Efekty na życzenie","Deszcz, motyle i świetliki",new (class  extends A_Object{
-c_(){const T446=this;
+c_(){const T453=this;
 0;
 return this;}
-onClick(v){const T446=this;
-T322.close_();
-T322.antEvents_();
+onClick(v){const T453=this;
+T328.close_();
+T328.antEvents_();
 }
 })().c_());
 }
@@ -16002,7 +16215,7 @@ this.para_String("Monety są wspólne dla akwarium i terrarium.");
 this.income_();
 this.done_();
 }
-luxCard_I(w){const T322=this;
+luxCard_I(w){const T328=this;
 let pr=J_Game.luxCost_I(w);
 let c=new A_LinearLayout(this);
 c.setOrientation(1);
@@ -16012,25 +16225,25 @@ g.setCornerRadius(this.dp_F(22));
 g.setStroke(this.dp_F(2),(-14249));
 c.setBackground(g);
 c.addView(this.raw_FIZString(21,(-1),true,J_L.t_String(((w===0)?"Magia nocy":"Królewski dwór"))));
-for(let i447=0,a447=J_Game.$LUX[w];i447<a447.length;i447++){let k=a447[i447];{let a=this.raw_FIZString(15,(-10390),true,(J_L.t_String(J_Game.$SHOP[k])+((J_Game.has_I(k)?"  ✓":""))));
+for(let i454=0,a454=J_Game.$LUX[w];i454<a454.length;i454++){let k=a454[i454];{let a=this.raw_FIZString(15,(-10390),true,(J_L.t_String(J_Game.$SHOP[k])+((J_Game.has_I(k)?"  ✓":""))));
 a.setPadding(0,this.dp_F(8),0,0);
 c.addView(a);
 c.addView(this.raw_FIZString(13.5,(-1377281),false,J_L.t_String(J_Game.$SHOPD[k])));
 if(((J_Game.has_I(k)&&(k!==3)))){let q=k;
 let on=J_Game.fx_I(k);
 let b=this.button_StringZOnClickListener((on?"Włączone. Stuknij, żeby wyłączyć":"Wyłączone. Stuknij, żeby włączyć"),false,new (class  extends A_Object{
-c_(){const T448=this;
+c_(){const T455=this;
 0;
 return this;}
-onClick(v){const T448=this;
+onClick(v){const T455=this;
 J_Game.$off=((J_Game.$off^(1<<q))|0);
-J_Store.keep_Context(T322);
-T322.keepAt_Runnable(new (class  extends A_Object{
-c_(){const T449=this;
+J_Store.keep_Context(T328);
+T328.keepAt_Runnable(new (class  extends A_Object{
+c_(){const T456=this;
 0;
 return this;}
-run(){const T449=this;
-T322.shop_();
+run(){const T456=this;
+T328.shop_();
 }
 })().c_());
 }
@@ -16045,20 +16258,20 @@ c.addView(b,xp);
 let bp=new A_LinearLayout_LayoutParams((-1),this.dp_F(52));
 bp.topMargin=this.dp_F(12);
 c.addView(this.button_StringZOnClickListener(((pr===0)?"Masz":((((J_L.$en?"Buy for ":"Kup za "))+pr)+" 🪙")),((pr>0)&&J_Game.can_I(pr)),new (class  extends A_Object{
-c_(){const T450=this;
+c_(){const T457=this;
 0;
 return this;}
-onClick(v){const T450=this;
+onClick(v){const T457=this;
 if(((pr===0)))return;
-if((!J_Game.can_I(pr))){T322.poor_();
+if((!J_Game.can_I(pr))){T328.poor_();
 return;
 }
-T322.ask_StringRunnable((((J_L.t_String(((w===0)?"Magia nocy":"Królewski dwór"))+": ")+pr)+" 🪙?"),new (class  extends A_Object{
-c_(){const T451=this;
+T328.ask_StringRunnable((((J_L.t_String(((w===0)?"Magia nocy":"Królewski dwór"))+": ")+pr)+" 🪙?"),new (class  extends A_Object{
+c_(){const T458=this;
 0;
 return this;}
-run(){const T451=this;
-T322.luxBuy_I(w);
+run(){const T458=this;
+T328.luxBuy_I(w);
 }
 })().c_());
 }
@@ -16067,7 +16280,7 @@ let cp=new A_LinearLayout_LayoutParams((-1),(-2));
 cp.topMargin=this.dp_F(12);
 this.$logList.addView(c,cp);
 }
-luxBuy_I(w){const T322=this;
+luxBuy_I(w){const T328=this;
 let fish=((w===0)&&!J_Game.has_I(3));
 if((!J_Game.lux_I(w))){this.poor_();
 return;
@@ -16088,7 +16301,7 @@ J_Store.keep_Context(this);
 this.close_();
 this.say_String(((w===0)?"Magia nocy działa! Najładniej widać ją po zmroku.":"Królowa ma koronę, a żołnierki złote pancerze!"));
 }
-close_(){const T322=this;
+close_(){const T328=this;
 this.$log.setVisibility(8);
 if(((this.$arr!==null))){this.$arr.fill_();
 return;
@@ -16096,7 +16309,7 @@ return;
 if(((this.$start!==null)))this.$start.refresh_();
 this.labels_();
 }
-bin_Item(i){const T322=this;
+bin_Item(i){const T328=this;
 let c=J_Store.ants_Context(this);
 {if((c.$items.contains(i))){c.clean_ItemJ(i,this.now_());
 let an=this.$t.$scene.$ants;
@@ -16110,13 +16323,13 @@ let left;
 }
 if(((this.$sweepUi!==null))){if(((left===0))){this.sweepText_String("Czysto!");
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T452=this;
+c_(){const T459=this;
 0;
 return this;}
-run(){const T452=this;
-if(((T322.$sweepUi!==null))){T322.quiet_();
-T322.say_String("Góra posprzątana!");
-T322.labels_();
+run(){const T459=this;
+if(((T328.$sweepUi!==null))){T328.quiet_();
+T328.say_String("Góra posprzątana!");
+T328.labels_();
 }
 }
 })().c_(),1100);
@@ -16136,13 +16349,13 @@ this.labels_();
 }
 static mina_F(m){return ((m>0.75)?"😀":((m>0.55)?"🙂":((m>0.38)?"😐":((m>0.2)?"😟":"😭"))));
 }
-lasts_F(x){const T322=this;
+lasts_F(x){const T328=this;
 if(((x<0)))return "";
 if(((x<0.5)))return (J_L.$en?"Used up now. ":"Właśnie się kończy. ");
 let n=Math.round(x);
 return ((n>=48)?((J_L.$en?(("Lasts about "+(n/24|0))+" days. "):(("Starczy na około "+(n/24|0))+" dni. "))):(J_L.$en?(("Lasts about "+n)+" h. "):(("Starczy na około "+n)+" h. ")));
 }
-needs_(){const T322=this;
+needs_(){const T328=this;
 this.home_();
 this.drawer_Z(false);
 let ant=(J_Store.$mode===3);
@@ -16177,13 +16390,13 @@ r.setPadding(0,this.dp_F(16),0,0);
 let p=new A_LinearLayout_LayoutParams(this.dp_F(116),this.dp_F(48));
 p.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener(go[k],(v[k]<0.35),new (class  extends A_Object{
-c_(){const T453=this;
+c_(){const T460=this;
 0;
 return this;}
-onClick(w){const T453=this;
-T322.close_();
-T322.$tool=(-1);
-T322.go_String(go[q]);
+onClick(w){const T460=this;
+T328.close_();
+T328.$tool=(-1);
+T328.go_String(go[q]);
 }
 })().c_()),p);
 this.bar_FI(v[k],((v[k]>0.6)?(-7351985):((v[k]>0.35)?(-14249):(-34212))));
@@ -16205,13 +16418,14 @@ let hd;
 let dead=0;
 let pc;
 let sv;
+let so;
 {c.census_();
 n=c.$life.$ants.size();
-for(let i454=0,a454=$it(c.$life.$brood);i454<a454.length;i454++){let b=a454[i454];if(((b.$stage===0)))eg++;
+for(let i461=0,a461=$it(c.$life.$brood);i461<a461.length;i461++){let b=a461[i461];if(((b.$stage===0)))eg++;
 else if(((b.$stage===1)))la++;
 else co++;
 }
-for(let i455=0,a455=$it(c.$life.$ants);i455<a455.length;i455++){let a=a455[i455];{let g=J_Life.age_AntJF(a,this.now_(),c.$life.day_());
+for(let i462=0,a462=$it(c.$life.$ants);i462<a462.length;i462++){let a=a462[i462];{let g=J_Life.age_AntJF(a,this.now_(),c.$life.day_());
 if(($eq(g,"młoda")))yo++;
 else if(($eq(g,"stara")))ol++;
 }
@@ -16220,15 +16434,17 @@ bn=c.$born;
 dd=c.$died;
 hd=c.$hungryDead;
 pc=c.$life.pace_();
+so=c.$life.soon_();
 sv=c.$starve;
-for(let i456=0,a456=$it(c.$items);i456<a456.length;i456++){let i=a456[i456];if((((i.$type===35)&&(i.$up===0))))dead++;
+for(let i463=0,a463=$it(c.$items);i463<a463.length;i463++){let i=a463[i463];if((((i.$type===35)&&(i.$up===0))))dead++;
 }
 }
 this.head_String("Życie kolonii");
 this.para_String(((((("Mrówki: "+n)+", młode: ")+yo)+", stare: ")+ol));
 this.para_String(((((("Jaja: "+eg)+", larwy: ")+la)+", kokony: ")+co));
 this.para_String(((pc<0)?"Królowa teraz nie składa jaj: kolonia jest pełna albo brakuje jedzenia.":("Królowa składa jajo mniej więcej co "+(((pc<1)?(Math.round((pc*60))+" min"):(Math.round(pc)+" godz."))))));
-this.para_String("Jaja składa tylko królowa. Potrzebuje zapasów, larwy muszą dostać mięso, a wilgotna ziemia przyspiesza rozwój. Z jaja wykluwa się larwa, potem powstaje kokon, a z niego wychodzi robotnica. W naturze trwa to od 8 do 10 tygodni, tutaj kilka dni. Szybsze tempo przyspiesza też to.");
+if(((so>=0)))this.para_String(J_Life.when_F(so));
+this.para_String("Jaja składa tylko królowa. Potrzebuje zapasów, larwy muszą dostać mięso, a wilgotna ziemia przyspiesza rozwój. Z jaja wykluwa się larwa, potem powstaje kokon, a z niego wychodzi robotnica. W naturze trwa to od 8 do 10 tygodni, tutaj od jednego do dwóch dni. Szybsze tempo przyspiesza też to.");
 this.para_String((((("Dzisiaj urodziły się: "+bn)+", zmarły: ")+dd)+(((hd>0)?(", w tym z głodu: "+hd):""))));
 if(((sv>0.3)))this.para_String("Spiżarnia jest pusta! Po półtora dnia bez jedzenia mrówki zaczynają umierać.");
 if(((dead>0)))this.para_String((("Zmarłe czekają na górze: "+dead)+". Każda zajmuje miejsce, wyrzuć je do kosza."));
@@ -16240,7 +16456,7 @@ this.para_String(fc[$i(((Math.random()*fc.length)))]);
 this.levelLine_();
 this.done_();
 }
-tasks_(){const T322=this;
+tasks_(){const T328=this;
 this.home_();
 this.drawer_Z(false);
 let ant=(J_Store.$mode===3);
@@ -16296,11 +16512,11 @@ this.$pulseJob=false;
 this.open_String("Zadania na dziś");
 {let lf=this.rideLeft_I((ant?1:0));
 this.job_IIStringStringIIZOnClickListener((ant?2:0),(ant?24:15),(ant?"Wciel się w mrówkę":"Wciel się w rybkę"),((lf<3)?"Na dziś koniec. Możesz dokupić minuty za monety.":(("Zostało dziś: "+J_MainActivity.ms_F(lf))+". Każdy poziom daje minutę więcej.")),0,1,false,new (class  extends A_Object{
-c_(){const T457=this;
+c_(){const T464=this;
 0;
 return this;}
-onClick(v){const T457=this;
-T322.ride_AntI(null,(-1));
+onClick(v){const T464=this;
+T328.ride_AntI(null,(-1));
 }
 })().c_());
 }
@@ -16310,22 +16526,22 @@ let ok1=A_Integer.bitCount((pd&31));
 this.stars_II(ok1,5);
 for(let k=0;(k<5);k++){let id=td[k];
 this.job_IIStringStringIIZOnClickListener((ant?2:2),(ant?J_MainActivity.$QIA[id]:J_MainActivity.$QIF[id]),nm[id],nh[id],pr[id],qn[id],((((pd>>k)&1))===1),new (class  extends A_Object{
-c_(){const T458=this;
+c_(){const T465=this;
 0;
 return this;}
-onClick(v){const T458=this;
-T322.doIt_I(id);
+onClick(v){const T465=this;
+T328.doIt_I(id);
 }
 })().c_());
 }
 if(((ant?J_Store.ants_Context(this).$vet.on_():J_Store.get_Context(this).$vet.on_()))){this.head_String("Nagłe wezwanie");
 let vr=this.line_StringString((ant?"Jednej mrówce coś dolega":"Jednej rybce coś dolega"),"Sprawdź objawy i wybierz pomoc. Nagroda: do 9 monet");
 this.sm_LinearLayoutStringIOnClickListener(vr,"Zbadaj",92,new (class  extends A_Object{
-c_(){const T459=this;
+c_(){const T466=this;
 0;
 return this;}
-onClick(v){const T459=this;
-T322.vet_I((ant?1:0));
+onClick(v){const T466=this;
+T328.vet_I((ant?1:0));
 }
 })().c_());
 }
@@ -16333,11 +16549,11 @@ this.head_String("Dodatkowe zadania");
 this.stars_II(A_Integer.bitCount((bd&31)),5);
 for(let k=0;(k<5);k++){let id=bt[k];
 this.job_IIStringStringIIZOnClickListener(2,J_Bonus.$IC[bw][id],J_Bonus.$Q[bw][id],null,bp[id],J_Bonus.$N[bw][id],((((bd>>k)&1))===1),new (class  extends A_Object{
-c_(){const T460=this;
+c_(){const T467=this;
 0;
 return this;}
-onClick(v){const T460=this;
-T322.doBonus_I(id);
+onClick(v){const T467=this;
+T328.doBonus_I(id);
 }
 })().c_());
 }
@@ -16352,10 +16568,10 @@ this.done_();
 static ms_F(x){let k=Math.max(0,$i(Math.ceil(x)));
 return ((((k/60|0)+":")+((((k%60)<10)?"0":"")))+(k%60));
 }
-rideLeft_I(w){const T322=this;
+rideLeft_I(w){const T328=this;
 return (J_Ride.limit_I(w)-J_Game.ridden_I(w));
 }
-ride_AntI(who,fid){const T322=this;
+ride_AntI(who,fid){const T328=this;
 this.home_();
 this.drawer_Z(false);
 this.close_();
@@ -16379,18 +16595,18 @@ if((((this.$over!==null)&&(this.$over.getParent()===this.$root))))this.$root.rem
 J_Game.$wins.clear();
 if(((w===1))){let c=J_Store.ants_Context(this);
 let a=who;
-{if((((a===null)||!c.$life.$ants.contains(a))))for(let i461=0,a461=$it(c.$life.$ants);i461<a461.length;i461++){let q=a461[i461];if(((((!q.$soldier&&(q.$edge===0))&&(q.$it===null))&&(((a===null)||!q.$surf)))))a=q;
+{if((((a===null)||!c.$life.$ants.contains(a))))for(let i468=0,a468=$it(c.$life.$ants);i468<a468.length;i468++){let q=a468[i468];if(((((!q.$soldier&&(q.$edge===0))&&(q.$it===null))&&(((a===null)||!q.$surf)))))a=q;
 }
 c.$life.$follow=null;
 }
 let z=a;
 if(((z===null)))return;
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T462=this;
+c_(){const T469=this;
 0;
 return this;}
-run(){const T462=this;
-{T322.$t.$scene.$ride.startAnt_LifeAnt(c.$life,z);
+run(){const T469=this;
+{T328.$t.$scene.$ride.startAnt_LifeAnt(c.$life,z);
 }
 }
 })().c_());
@@ -16398,7 +16614,7 @@ run(){const T462=this;
 else {let id=fid;
 let q=J_Store.get_Context(this);
 {if(((q.byId_I(id)===null))){let b=0;
-for(let i463=0,a463=$it(q.$fish);i463<a463.length;i463++){let f=a463[i463];{let v=(((f.$sp===8)||(f.$sp===5))?0.01:f.scale_J(this.now_()));
+for(let i470=0,a470=$it(q.$fish);i470<a470.length;i470++){let f=a470[i470];{let v=(((f.$sp===8)||(f.$sp===5))?0.01:f.scale_J(this.now_()));
 if(((v>b))){b=v;
 id=f.$id;
 }
@@ -16408,11 +16624,11 @@ id=f.$id;
 }
 let z=id;
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T464=this;
+c_(){const T471=this;
 0;
 return this;}
-run(){const T464=this;
-{T322.$t.$scene.$ride.startFish_I(z);
+run(){const T471=this;
+{T328.$t.$scene.$ride.startFish_I(z);
 }
 }
 })().c_());
@@ -16432,11 +16648,11 @@ this.$rTime.setBackground(this.bg_IF((-1291307711),22));
 this.$rTime.setPadding(this.dp_F(16),this.dp_F(6),this.dp_F(16),this.dp_F(6));
 f.addView(this.$rTime,this.at_IIIIIII((-2),(-2),51,14,4,0,0));
 let ex=this.round_StringFOnClickListener("✕",20,new (class  extends A_Object{
-c_(){const T465=this;
+c_(){const T472=this;
 0;
 return this;}
-onClick(v){const T465=this;
-T322.endRide_();
+onClick(v){const T472=this;
+T328.endRide_();
 }
 })().c_());
 ex.setPadding(0,0,0,0);
@@ -16455,30 +16671,30 @@ this.$rNum=this.raw_FIZString(16,(-14249),true,"");
 this.$rPill.addView(this.$rNum);
 f.addView(this.$rPill,this.at_IIIIIII((-2),(-2),49,12,62,12,0));
 let zd=new A_ScaleGestureDetector(this,new (class  extends A_ScaleGestureDetector_SimpleOnScaleGestureListener{
-c_(){const T466=this;
+c_(){const T473=this;
 super.$c();
 return this;}
-onScale(g){const T466=this;
+onScale(g){const T473=this;
 q.zoom_F((1/Math.max(0.8,Math.min(1.25,g.getScaleFactor()))));
-T322.$t.$boost=(A_System.currentTimeMillis()+2000);
+T328.$t.$boost=(A_System.currentTimeMillis()+2000);
 return true;
 }
 })().c_());
 f.setOnTouchListener(new (class  extends A_Object{
-c_(){const T467=this;
+c_(){const T474=this;
 0;
 return this;}
-onTouch(v,e){const T467=this;
+onTouch(v,e){const T474=this;
 zd.onTouchEvent(e);
 return true;
 }
 })().c_());
 for(let i=0;(i<2);i++){let in$=(i===0);
 let z=this.round_StringFOnClickListener((in$?"+":"−"),24,new (class  extends A_Object{
-c_(){const T468=this;
+c_(){const T475=this;
 0;
 return this;}
-onClick(v){const T468=this;
+onClick(v){const T475=this;
 q.zoom_F((in$?0.84:1.19));
 }
 })().c_());
@@ -16492,10 +16708,10 @@ cl.icon_BitmapI(this.pic_I(2),14);
 cl.set_StringFZZString("Zawołaj",(-1),false,false,null);
 cl.setContentDescription(J_L.t_String("Zawołaj rybki"));
 cl.setOnClickListener(new (class  extends A_Object{
-c_(){const T469=this;
+c_(){const T476=this;
 0;
 return this;}
-onClick(v){const T469=this;
+onClick(v){const T476=this;
 if(((q.$race||q.$hunt)))return;
 q.$callT=6;
 v.performHapticFeedback(1);
@@ -16505,26 +16721,26 @@ f.addView(cl,this.at_IIIIIII(this.dp_F(76),this.dp_F(84),51,0,234,0,0));
 fl.icon_BitmapI(this.pic_I(2),9);
 fl.set_StringFZZString("Za mną",(-1),false,false,null);
 fl.setOnClickListener(new (class  extends A_Object{
-c_(){const T470=this;
+c_(){const T477=this;
 0;
 return this;}
-onClick(v){const T470=this;
+onClick(v){const T477=this;
 if(((q.$race||q.$hunt)))return;
 q.$herd=!q.$herd;
 fl.set_StringFZZString("Za mną",(-1),q.$herd,false,null);
-T322.toast_StringI((q.$herd?"Rybki płyną za Tobą.":"Rybki wracają do swoich spraw."),0);
+T328.toast_StringI((q.$herd?"Rybki płyną za Tobą.":"Rybki wracają do swoich spraw."),0);
 }
 })().c_());
 f.addView(fl,this.at_IIIIIII(this.dp_F(76),this.dp_F(84),51,0,322,0,0));
 }
 let st=new (class  extends J_Stick{
-c_Context(c){const T471=this;
+c_Context(c){const T478=this;
 super.c_Context(c);
 return this;}
-moved_(){const T471=this;
+moved_(){const T478=this;
 q.$jx=this.$jx;
 q.$jy=this.$jy;
-T322.$t.$boost=(A_System.currentTimeMillis()+4000);
+T328.$t.$boost=(A_System.currentTimeMillis()+4000);
 }
 })().c_Context(this);
 f.addView(st,this.at_IIIIIII(this.dp_F(164),this.dp_F(164),83,14,0,0,18));
@@ -16535,10 +16751,10 @@ bo.$big=(w===0);
 if(((w===0)))bo.icon_BitmapI(this.pic_I(2),18);
 bo.set_StringFZZString(go,(-1),false,false,null);
 bo.setOnTouchListener(new (class  extends A_Object{
-c_(){const T472=this;
+c_(){const T479=this;
 0;
 return this;}
-onTouch(v,e){const T472=this;
+onTouch(v,e){const T479=this;
 let a=e.getActionMasked();
 let d=((a!==1)&&(a!==3));
 q.$boost=d;
@@ -16551,24 +16767,24 @@ let mg=this.$rMaze=new J_Orb().c_Context(this);
 mg.icon_BitmapI(this.pic_I(2),((w===0)?15:10));
 mg.set_StringFZZString(((w===0)?"Wyścig":"Labirynt"),(-1),false,false,null);
 mg.setOnClickListener(new (class  extends A_Object{
-c_(){const T473=this;
+c_(){const T480=this;
 0;
 return this;}
-onClick(v){const T473=this;
-if(((q.$w===1))){if((!q.$maze))T322.mazeIntro_();
-else if((!q.$mEnd))T322.mazeHint_();
+onClick(v){const T480=this;
+if(((q.$w===1))){if((!q.$maze))T328.mazeIntro_();
+else if((!q.$mEnd))T328.mazeHint_();
 return;
 }
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T474=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T481=this;
 0;
 return this;}
-run(){const T474=this;
-{let z=J_Store.get_Context(T322);
-{let b=T322.$t.$scene.$bodies.get(q.$fish);
+run(){const T481=this;
+{let z=J_Store.get_Context(T328);
+{let b=T328.$t.$scene.$bodies.get(q.$fish);
 let g=null;
 let bd=1000000000;
-if(((b!==null)))for(let i475=0,a475=$it(z.$fish);i475<a475.length;i475++){let k=a475[i475];{let o=T322.$t.$scene.$bodies.get(k.$id);
+if(((b!==null)))for(let i482=0,a482=$it(z.$fish);i482<a482.length;i482++){let k=a482[i482];{let o=T328.$t.$scene.$bodies.get(k.$id);
 if(((((k.$id===q.$fish)||(o===null))||(J_World.$BASE[k.$sp]===8))))continue;
 let d=J_Ride.dist_BodyFFF(b,o.$x,o.$y,o.$z);
 if(((d<bd))){bd=d;
@@ -16588,29 +16804,29 @@ this.$rCoin=new J_Orb().c_Context(this);
 this.$rCoin.icon_BitmapI(this.pic_I(2),12);
 this.$rCoin.set_StringFZZString("Monety",(-1),false,false,null);
 this.$rCoin.setOnClickListener(new (class  extends A_Object{
-c_(){const T476=this;
+c_(){const T483=this;
 0;
 return this;}
-onClick(v){const T476=this;
+onClick(v){const T483=this;
 if((((q.$maze||q.$race)||q.$hunt)))return;
-if(((J_Game.huntsLeft_I(q.$w)===0)))T322.toast_StringI("Dziś zebrano już monety trzy razy. Teraz dostaniesz co piątą.",0);
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T477=this;
+if(((J_Game.huntsLeft_I(q.$w)===0)))T328.toast_StringI("Dziś zebrano już monety trzy razy. Teraz dostaniesz co piątą.",0);
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T484=this;
 0;
 return this;}
-run(){const T477=this;
-if(((q.$w===1))){let c=J_Store.ants_Context(T322);
+run(){const T484=this;
+if(((q.$w===1))){let c=J_Store.ants_Context(T328);
 {q.huntAnt_Life(c.$life);
 }
 }
-else {let z=J_Store.get_Context(T322);
-{let b=T322.$t.$scene.$bodies.get(q.$fish);
+else {let z=J_Store.get_Context(T328);
+{let b=T328.$t.$scene.$bodies.get(q.$fish);
 if(((b!==null)))q.huntFish_Body(b);
 }
 }
 }
 })().c_());
-T322.coach_IString(2,((w===1)?"Zbieraj monety! Trzymaj „Szybciej”, żeby biec":"Zbieraj monety! Trzymaj „Płyń” i skręcaj drążkiem"));
+T328.coach_IString(2,((w===1)?"Zbieraj monety! Trzymaj „Szybciej”, żeby biec":"Zbieraj monety! Trzymaj „Płyń” i skręcaj drążkiem"));
 }
 })().c_());
 f.addView(this.$rCoin,this.at_IIIIIII(this.dp_F(76),this.dp_F(84),53,0,206,2,0));
@@ -16618,10 +16834,10 @@ this.$rAct=new J_Orb().c_Context(this);
 this.$rAct.$big=true;
 this.$rAct.setVisibility(8);
 this.$rAct.setOnClickListener(new (class  extends A_Object{
-c_(){const T478=this;
+c_(){const T485=this;
 0;
 return this;}
-onClick(v){const T478=this;
+onClick(v){const T485=this;
 q.$press=true;
 v.performHapticFeedback(1);
 }
@@ -16631,7 +16847,7 @@ this.$root.addView(f,new A_FrameLayout_LayoutParams((-1),(-1)));
 this.coach_IString(2,((w===1)?"Przesuwaj drążek i idź za świecącym śladem":"Trzymaj „Płyń”, a drążkiem skręcaj"));
 this.$h.postDelayed(this.$rider,400);
 }
-mazeIntro_(){const T322=this;
+mazeIntro_(){const T328=this;
 let q=this.$t.$scene.$ride;
 if((((this.$rideUi===null)||(this.$mapView!==null))))return;
 q.$halt=true;
@@ -16660,10 +16876,10 @@ b.addView(hs,new A_LinearLayout_LayoutParams((-1),0,1));
 let z=hs;
 let zm=mm;
 hs.post(new (class  extends A_Object{
-c_(){const T479=this;
+c_(){const T486=this;
 0;
 return this;}
-run(){const T479=this;
+run(){const T486=this;
 z.scrollTo((((zm.getWidth()-z.getWidth()|0))/2|0),0);
 }
 })().c_());
@@ -16672,27 +16888,27 @@ else b.addView(mm,new A_LinearLayout_LayoutParams((-1),0,1));
 let r=new A_LinearLayout(this);
 r.setPadding(0,this.dp_F(12),0,0);
 r.addView(this.button_StringZOnClickListener("Wróć",false,new (class  extends A_Object{
-c_(){const T480=this;
+c_(){const T487=this;
 0;
 return this;}
-onClick(v){const T480=this;
-T322.closeMap_();
+onClick(v){const T487=this;
+T328.closeMap_();
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.dp_F(54),1));
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(54),2);
 p.leftMargin=this.dp_F(10);
 r.addView(this.button_StringZOnClickListener("Start labiryntu",true,new (class  extends A_Object{
-c_(){const T481=this;
+c_(){const T488=this;
 0;
 return this;}
-onClick(v){const T481=this;
-T322.closeMap_();
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T482=this;
+onClick(v){const T488=this;
+T328.closeMap_();
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T489=this;
 0;
 return this;}
-run(){const T482=this;
-let k=J_Store.ants_Context(T322);
+run(){const T489=this;
+let k=J_Store.ants_Context(T328);
 {q.startMaze_Life(k.$life);
 }
 }
@@ -16704,7 +16920,7 @@ f.addView(b,new A_FrameLayout_LayoutParams((-1),(-1)));
 this.$root.addView(f,new A_FrameLayout_LayoutParams((-1),(-1)));
 this.$mapView=f;
 }
-mazeHint_(){const T322=this;
+mazeHint_(){const T328=this;
 let q=this.$t.$scene.$ride;
 if((((((this.$rideUi===null)||(this.$mapView!==null))||!q.$maze)||q.$mEnd)))return;
 if(((q.$maps<=0))){this.toast_StringI("Nie masz już podpowiedzi. Sznurek światełek pokaże drogę, gdy długo szukasz.",0);
@@ -16727,21 +16943,21 @@ f.animate().alpha(1).setDuration(160);
 this.$root.addView(f,new A_FrameLayout_LayoutParams((-1),(-1)));
 this.$mapView=f;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T483=this;
+c_(){const T490=this;
 0;
 return this;}
-run(){const T483=this;
-if(((T322.$mapView===f)))T322.closeMap_();
+run(){const T490=this;
+if(((T328.$mapView===f)))T328.closeMap_();
 }
 })().c_(),3160);
 }
-closeMap_(){const T322=this;
+closeMap_(){const T328=this;
 if(((this.$mapView===null)))return;
 this.$root.removeView(this.$mapView);
 this.$mapView=null;
 this.$t.$scene.$ride.$halt=false;
 }
-endRide_(){const T322=this;
+endRide_(){const T328=this;
 this.closeMap_();
 this.$mzKey=(-2);
 if(((this.$rideUi===null)))return;
@@ -16760,7 +16976,7 @@ q.stop_Life(((q.$w===1)?c.$life:null));
 J_Store.save_Context(this);
 this.labels_();
 }
-stars_II(k,n){const T322=this;
+stars_II(k,n){const T328=this;
 let r=new A_LinearLayout(this);
 r.setPadding(0,this.dp_F(8),0,0);
 for(let i=0;(i<n);i++){let v=this.ico_II(2,11);
@@ -16773,7 +16989,7 @@ r.addView(v,new A_LinearLayout_LayoutParams(this.dp_F(40),this.dp_F(40)));
 }
 this.$logList.addView(r);
 }
-job_IIStringStringIIZOnClickListener(sheet,ic,name,hint,k,n,ok,l){const T322=this;
+job_IIStringStringIIZOnClickListener(sheet,ic,name,hint,k,n,ok,l){const T328=this;
 let r=new A_LinearLayout(this);
 r.setGravity(16);
 r.setPadding(this.dp_F(10),this.dp_F(8),this.dp_F(10),this.dp_F(8));
@@ -16819,7 +17035,7 @@ let p=new A_LinearLayout_LayoutParams((-1),(-2));
 p.topMargin=this.dp_F(8);
 this.$logList.addView(r,p);
 }
-doBonus_I(id){const T322=this;
+doBonus_I(id){const T328=this;
 this.close_();
 this.$tool=(-1);
 if((((id===9)||(id===12)))){this.ride_AntI(null,(-1));
@@ -16856,31 +17072,31 @@ else {this.$t.$scene.aim_FFF(2.6,0,0.1);
 this.coach_IString(0,"Rozsuń dwa palce, żeby przybliżyć");
 }
 }
-dark_Z(on){const T322=this;
+dark_Z(on){const T328=this;
 this.$night=on;
 let hr=(this.$night?((this.day_()?23:13)):(-1));
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T484=this;
+c_(){const T491=this;
 0;
 return this;}
-run(){const T484=this;
-T322.$t.$scene.$hourOverride=hr;
+run(){const T491=this;
+T328.$t.$scene.$hourOverride=hr;
 }
 })().c_());
 let w=J_Store.get_Context(this);
 if((on)){w.bonus_IIJ(4,1,this.now_());
 }
 if((on))this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T485=this;
+c_(){const T492=this;
 0;
 return this;}
-run(){const T485=this;
-if((T322.$night))T322.dark_Z(false);
+run(){const T492=this;
+if((T328.$night))T328.dark_Z(false);
 }
 })().c_(),20000);
 this.labels_();
 }
-doIt_I(id){const T322=this;
+doIt_I(id){const T328=this;
 this.close_();
 this.$tool=(-1);
 if(((J_Store.$mode===3))){if(((id===0)))this.go_String("Sprzątnij");
@@ -16909,7 +17125,7 @@ this.coach_IString(0,"Rozsuń dwa palce, żeby przybliżyć");
 }
 }
 }
-two_aStringPick(n,p){const T322=this;
+two_aStringPick(n,p){const T328=this;
 let r=null;
 for(let i=0;(i<n.length);i++){let k=i;
 if((((i%2)===0))){r=new A_LinearLayout(this);
@@ -16919,10 +17135,10 @@ this.$logList.addView(r);
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if((((i%2)===1)))q.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener(n[i],false,new (class  extends A_Object{
-c_(){const T486=this;
+c_(){const T493=this;
 0;
 return this;}
-onClick(v){const T486=this;
+onClick(v){const T493=this;
 p.on_I(k);
 }
 })().c_()),q);
@@ -16932,14 +17148,14 @@ q.leftMargin=this.dp_F(8);
 r.addView(new A_Space(this),q);
 }
 }
-fed_IView(id,v){const T322=this;
+fed_IView(id,v){const T328=this;
 if((((J_Food.of_I(id)!==null)&&(J_Game.thing_I(id)<=J_Game.lev_I(1))))){let p=this.raw_FIZString(10.5,(-14249),false,J_Food.tag_I(id));
 p.setGravity(17);
 (v).addView(p);
 }
 return v;
 }
-dropPanel_(){const T322=this;
+dropPanel_(){const T328=this;
 this.open_String("Co zrzucić?");
 this.para_String("Wybierz rzecz, a potem dotykaj miejsc na ziemi.");
 let hd=["Białko: dla larw i królowej","Cukry i skrobia: siła dla robotnic","Mieszane i nasiona: dla robotnic i larw","Rośliny: dla ogrodu grzybów","Materiały i ciężkie rzeczy"];
@@ -16965,36 +17181,36 @@ for(let g=0;(g<5);g++){this.head_String(hd[g]);
 let v=new A_ArrayList();
 for(let i=0;(i<set[g].length);i++){let id=set[g][i];
 v.add(this.fed_IView(id,this.tile_ZIStringIIOnClickListener(false,id,J_Life.big_String(J_Colony.$IT[id]),J_Game.thing_I(id),J_Game.lev_I(1),new (class  extends A_Object{
-c_(){const T487=this;
+c_(){const T494=this;
 0;
 return this;}
-onClick(x){const T487=this;
-T322.$tool=id;
-T322.close_();
-T322.say_String(("Dotknij ziemi, a spadnie tam: "+J_Colony.$IT[id]));
-T322.coach_IStringI(0,"Stuknij ziemię, a spadnie jedzenie",2);
-if(((J_Food.of_I(id)!==null))){T322.$msg=((J_L.t_String(J_Life.big_String(J_Colony.$IT[id]))+". ")+J_Food.card_I(id));
-T322.$cardAt=(A_SystemClock.uptimeMillis()+5000);
-T322.labels_();
+onClick(x){const T494=this;
+T328.$tool=id;
+T328.close_();
+T328.say_String(("Dotknij ziemi, a spadnie tam: "+J_Colony.$IT[id]));
+T328.coach_IStringI(0,"Stuknij ziemię, a spadnie jedzenie",2);
+if(((J_Food.of_I(id)!==null))){T328.$msg=((J_L.t_String(J_Life.big_String(J_Colony.$IT[id]))+". ")+J_Food.card_I(id));
+T328.$cardAt=(A_SystemClock.uptimeMillis()+5000);
+T328.labels_();
 }
 }
 })().c_())));
-for(let i488=0,a488=good;i488<a488.length;i488++){let q=a488[i488];if((((q===id)&&(J_Game.thing_I(id)<=J_Game.lev_I(1)))))this.pulse_View(v.get((v.size()-1|0)));
+for(let i495=0,a495=good;i495<a495.length;i495++){let q=a495[i495];if((((q===id)&&(J_Game.thing_I(id)<=J_Game.lev_I(1)))))this.pulse_View(v.get((v.size()-1|0)));
 }
 }
 this.grid_List(v);
 }
 this.wide_StringZIOnClickListener("Zamknij",false,24,new (class  extends A_Object{
-c_(){const T489=this;
+c_(){const T496=this;
 0;
 return this;}
-onClick(v){const T489=this;
-T322.close_();
+onClick(v){const T496=this;
+T328.close_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-antEvents_(){const T322=this;
+antEvents_(){const T328=this;
 let c=J_Store.ants_Context(this);
 this.open_String("Efekty na życzenie");
 this.coins_();
@@ -17006,20 +17222,20 @@ on=c.$force;
 if(((((left>0)&&(on>0))||(c.$offLeft>0)))){let run=((left>0)&&(on>0));
 let r=this.line_StringString(J_Colony.$EVT[(run?on:c.$offK)],(run?"Trwa teraz":"Wyłączone"));
 this.sm_LinearLayoutStringIOnClickListener(r,(run?"Wyłącz":"Włącz"),104,new (class  extends A_Object{
-c_(){const T490=this;
+c_(){const T497=this;
 0;
 return this;}
-onClick(v){const T490=this;
+onClick(v){const T497=this;
 {if((run)){c.$offK=on;
 c.$offLeft=left;
 c.$forceTo=0;
 }
 else {c.$force=c.$offK;
-c.$forceTo=(T322.now_()+c.$offLeft);
+c.$forceTo=(T328.now_()+c.$offLeft);
 c.$offLeft=0;
 }
 }
-T322.antEvents_();
+T328.antEvents_();
 }
 })().c_());
 }
@@ -17028,53 +17244,53 @@ this.para_String("Krótki pokaz w terrarium, od minuty do dwóch. W deszczu mró
 let e=[1,2,4,5,3];
 let sec=[60,90,60,120,120];
 this.shows_aStringaIaIIPick(["Deszcz","Wielki chrząszcz","Lot godowy","Motyle","Świetliki"],[1,1,1,1,1],J_Game.$SHOWC,1,new (class  extends A_Object{
-c_(){const T491=this;
+c_(){const T498=this;
 0;
 return this;}
-on_I(k){const T491=this;
-{if(((e[k]===1)))c.water_J(T322.now_());
-if(((e[k]===2)))c.quest_IIJ(12,1,T322.now_());
+on_I(k){const T498=this;
+{if(((e[k]===1)))c.water_J(T328.now_());
+if(((e[k]===2)))c.quest_IIJ(12,1,T328.now_());
 c.$offLeft=0;
 c.$force=e[k];
-c.$forceTo=(T322.now_()+$lmul($lmul(sec[k],1000),J_GLThread.$RATE[T322.$t.$speed]));
-c.note_JString(T322.now_(),J_Colony.$EVT[e[k]]);
+c.$forceTo=(T328.now_()+$lmul($lmul(sec[k],1000),J_GLThread.$RATE[T328.$t.$speed]));
+c.note_JString(T328.now_(),J_Colony.$EVT[e[k]]);
 }
 }
 })().c_());
 this.para_String("Prawdziwy deszcz i goście przychodzą też sami, za darmo.");
 this.done_();
 }
-shows_aStringaIaIIPick(n,lv,cost,w,p){const T322=this;
+shows_aStringaIaIIPick(n,lv,cost,w,p){const T328=this;
 for(let i=0;(i<n.length);i++){let k=i;
 let lk=(J_Game.lev_I(w)<lv[k]);
 let r=this.line_StringString(n[k],(lk?(((J_L.$en?"From level ":"Od poziomu "))+lv[k]):null));
 this.sm_LinearLayoutStringIOnClickListener(r,(lk?"🔒":(cost[k]+" 🪙")),104,new (class  extends A_Object{
-c_(){const T492=this;
+c_(){const T499=this;
 0;
 return this;}
-onClick(v){const T492=this;
-if((T322.locked_II(lv[k],w)))return;
-if((!J_Game.can_I(cost[k]))){T322.poor_();
+onClick(v){const T499=this;
+if((T328.locked_II(lv[k],w)))return;
+if((!J_Game.can_I(cost[k]))){T328.poor_();
 return;
 }
-T322.ask_StringRunnable((((J_L.t_String(n[k])+": ")+cost[k])+" 🪙?"),new (class  extends A_Object{
-c_(){const T493=this;
+T328.ask_StringRunnable((((J_L.t_String(n[k])+": ")+cost[k])+" 🪙?"),new (class  extends A_Object{
+c_(){const T500=this;
 0;
 return this;}
-run(){const T493=this;
-if((!J_Game.pay_I(cost[k]))){T322.poor_();
+run(){const T500=this;
+if((!J_Game.pay_I(cost[k]))){T328.poor_();
 return;
 }
 p.on_I(k);
-J_Store.save_Context(T322);
-T322.close_();
+J_Store.save_Context(T328);
+T328.close_();
 }
 })().c_());
 }
 })().c_());
 }
 }
-antIcon_IZ(k,open){const T322=this;
+antIcon_IZ(k,open){const T328=this;
 let v=new A_ImageView(this);
 if(((this.$kindPic===null))){let o=new A_BitmapFactory_Options();
 o.inScaled=false;
@@ -17091,7 +17307,7 @@ v.setAlpha(0.38);
 }
 return v;
 }
-antKinds_(){const T322=this;
+antKinds_(){const T328=this;
 let c=J_Store.ants_Context(this);
 let cur;
 let n;
@@ -17107,11 +17323,11 @@ this.para_String("Niektóre gatunki mogą mieszkać razem, a inne potrzebują os
 let v=new A_ArrayList();
 for(let i=0;(i<J_Kind.$D.length);i++){let k=i;
 let tl=this.tile_ZIStringIIOnClickListener(false,0,"",J_Kind.level_I(k),J_Game.lev_I(1),new (class  extends A_Object{
-c_(){const T494=this;
+c_(){const T501=this;
 0;
 return this;}
-onClick(x){const T494=this;
-T322.antKind_I(k);
+onClick(x){const T501=this;
+T328.antKind_I(k);
 }
 })().c_());
 let op=(J_Kind.level_I(k)<=J_Game.lev_I(1));
@@ -17137,18 +17353,18 @@ for(let i=0;(i<3);i++){let sk=sn[i];
 let sp=new A_LinearLayout_LayoutParams(0,this.dp_F(50),1);
 if(((i>0)))sp.leftMargin=this.dp_F(8);
 let sb=this.button_StringZOnClickListener((((sk+": ")+Math.imul(sk,ad[1]))+" 🪙"),false,new (class  extends A_Object{
-c_(){const T495=this;
+c_(){const T502=this;
 0;
 return this;}
-onClick(z){const T495=this;
+onClick(z){const T502=this;
 let got;
-{got=c.sellSome_IJ(sk,T322.now_());
+{got=c.sellSome_IJ(sk,T328.now_());
 }
-if(((got===0))){T322.toast_StringI("Za mało dorosłych mrówek na sprzedaż.",0);
+if(((got===0))){T328.toast_StringI("Za mało dorosłych mrówek na sprzedaż.",0);
 return;
 }
-J_Store.save_Context(T322);
-T322.antKinds_();
+J_Store.save_Context(T328);
+T328.antKinds_();
 }
 })().c_());
 sb.setAlpha((((ad[0]>=sk)&&((n-sk|0)>=12))?1:0.4));
@@ -17158,19 +17374,19 @@ this.$logList.addView(sr);
 this.head_String("Sprzedaj całe terrarium");
 this.para_String("Mrówki z całym gniazdem trafiają do nowego opiekuna, a Ty zaczynasz z darmową kolonią rudnicy. Świeża kolonia jest warta niewiele, a pełną cenę ma po dziesięciu dniach.");
 this.wide_StringZIOnClickListener(((((J_L.$en?"Sell for ":"Sprzedaj za "))+sum)+" 🪙"),false,8,new (class  extends A_Object{
-c_(){const T496=this;
+c_(){const T503=this;
 0;
 return this;}
-onClick(z){const T496=this;
-if(((sum<=0))){T322.toast_StringI("Ta kolonia jest jeszcze za młoda na sprzedaż.",1);
+onClick(z){const T503=this;
+if(((sum<=0))){T328.toast_StringI("Ta kolonia jest jeszcze za młoda na sprzedaż.",1);
 return;
 }
-T322.ask_StringRunnable("Sprzedać wszystkie mrówki razem z gniazdem?",new (class  extends A_Object{
-c_(){const T497=this;
+T328.ask_StringRunnable("Sprzedać wszystkie mrówki razem z gniazdem?",new (class  extends A_Object{
+c_(){const T504=this;
 0;
 return this;}
-run(){const T497=this;
-T322.swapAnts_IZ(0,true);
+run(){const T504=this;
+T328.swapAnts_IZ(0,true);
 }
 })().c_());
 }
@@ -17178,7 +17394,7 @@ T322.swapAnts_IZ(0,true);
 this.closeBtn_();
 this.$log.scrollTo(0,0);
 }
-buyAnts_(){const T322=this;
+buyAnts_(){const T328=this;
 let c=J_Store.ants_Context(this);
 let cur;
 let n;
@@ -17193,10 +17409,10 @@ this.head_String("Wybierz gatunek");
 let od=$z(J_Kind.$D.length,null);
 for(let i=0;(i<od.length);i++)od[i]=i;
 A_Arrays.sort(od,new (class  extends A_Object{
-c_(){const T498=this;
+c_(){const T505=this;
 0;
 return this;}
-compare(a,b){const T498=this;
+compare(a,b){const T505=this;
 return ((((a===cur)?(-1):J_Kind.level_I(a)))-(((b===cur)?(-1):J_Kind.level_I(b)))|0);
 }
 })().c_());
@@ -17205,18 +17421,18 @@ let no=new A_ArrayList();
 let fit=$z(J_Kind.$D.length,false);
 {for(let i=0;(i<fit.length);i++)fit[i]=c.fits_I(i);
 }
-for(let i499=0,a499=od;i499<a499.length;i499++){let o=a499[i499];{let k=o;
+for(let i506=0,a506=od;i506<a506.length;i506++){let o=a506[i506];{let k=o;
 let lv=((k===cur)?1:J_Kind.level_I(k));
 let pr=J_Kind.single_I(k);
 let ok=fit[k];
 let op=(!ok||(lv<=J_Game.lev_I(1)));
 let tl=this.tile_ZIStringIIOnClickListener(false,0,"",(ok?lv:1),J_Game.lev_I(1),new (class  extends A_Object{
-c_(){const T500=this;
+c_(){const T507=this;
 0;
 return this;}
-onClick(x){const T500=this;
-if((ok))T322.buyAnt_II(k,pr);
-else T322.foe_I(k);
+onClick(x){const T507=this;
+if((ok))T328.buyAnt_II(k,pr);
+else T328.foe_I(k);
 }
 })().c_());
 tl.removeViewAt(0);
@@ -17238,27 +17454,27 @@ this.para_String("Te gatunki walczyłyby z Twoją kolonią. Możesz założyć d
 this.grid_List(no);
 }
 this.wide_StringZIOnClickListener("Nowa kolonia innego gatunku",false,14,new (class  extends A_Object{
-c_(){const T501=this;
+c_(){const T508=this;
 0;
 return this;}
-onClick(x){const T501=this;
-T322.antKinds_();
+onClick(x){const T508=this;
+T328.antKinds_();
 }
 })().c_());
 this.closeBtn_();
 this.$log.scrollTo(0,0);
 }
-foe_I(k){const T322=this;
+foe_I(k){const T328=this;
 new J_Box().c_Activity(this).setTitle_CharSequence(J_Kind.name_I(k)).setMessage_CharSequence(J_L.t_String("Ten gatunek nie dogada się z mrówkami w Twoim gnieździe. Może mieć tylko własną kolonię.")).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Zobacz gatunek"),new (class  extends A_Object{
-c_(){const T502=this;
+c_(){const T509=this;
 0;
 return this;}
-onClick(d,w){const T502=this;
-T322.antKind_I(k);
+onClick(d,w){const T509=this;
+T328.antKind_I(k);
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Zamknij"),null).show_();
 }
-buyAnt_II(k,pr){const T322=this;
+buyAnt_II(k,pr){const T328=this;
 let c=J_Store.ants_Context(this);
 let n;
 {n=c.$life.$ants.size();
@@ -17268,41 +17484,41 @@ if(((room<=0))){this.toast_StringI("Kolonia jest pełna. Zdobądź wyższy pozio
 return;
 }
 this.amount_StringStringViewICostPick(J_Kind.name_I(k),(((J_L.$en?"Room in the nest: ":"Wolnych miejsc w gnieździe: "))+room),this.antIcon_IZ(k,true),room,new (class  extends A_Object{
-c_(){const T503=this;
+c_(){const T510=this;
 0;
 return this;}
-of_I(m){const T503=this;
+of_I(m){const T510=this;
 return Math.imul(m,J_Kind.single_I(k));
 }
 })().c_(),new (class  extends A_Object{
-c_(){const T504=this;
+c_(){const T511=this;
 0;
 return this;}
-on_I(q){const T504=this;
+on_I(q){const T511=this;
 let got=0;
-{for(let i=0;(i<q);i++)if((((J_Game.can_I(J_Kind.single_I(k))&&(c.invite_IJ(k,T322.now_())!==null))&&J_Game.pay_I(J_Kind.single_I(k)))))got++;
+{for(let i=0;(i<q);i++)if((((J_Game.can_I(J_Kind.single_I(k))&&(c.invite_IJ(k,T328.now_())!==null))&&J_Game.pay_I(J_Kind.single_I(k)))))got++;
 }
-J_Store.save_Context(T322);
-T322.labels_();
-T322.keepAt_Runnable(new (class  extends A_Object{
-c_(){const T505=this;
+J_Store.save_Context(T328);
+T328.labels_();
+T328.keepAt_Runnable(new (class  extends A_Object{
+c_(){const T512=this;
 0;
 return this;}
-run(){const T505=this;
-if(((pr<0)))T322.antKind_I(k);
-else T322.buyAnts_();
+run(){const T512=this;
+if(((pr<0)))T328.antKind_I(k);
+else T328.buyAnts_();
 }
 })().c_());
-T322.toast_StringI((((J_L.$en?"New ants in the nest: ":"Nowe mrówki w gnieździe: "))+got),0);
+T328.toast_StringI((((J_L.$en?"New ants in the nest: ":"Nowe mrówki w gnieździe: "))+got),0);
 }
 })().c_());
 }
-antKind_I(k){const T322=this;
+antKind_I(k){const T328=this;
 let c=J_Store.ants_Context(this);
 let sum;
 let guests=0;
 {sum=c.worth_J(this.now_());
-for(let i506=0,a506=$it(c.$life.$ants);i506<a506.length;i506++){let a=a506[i506];if(((c.$life.kindOf_Ant(a)===k)))guests++;
+for(let i513=0,a513=$it(c.$life.$ants);i513<a513.length;i513++){let a=a513[i513];if(((c.$life.kindOf_Ant(a)===k)))guests++;
 }
 }
 let q=J_Kind.$N[k];
@@ -17318,7 +17534,7 @@ im.setBackground(this.bg_IF(861390038,24));
 let ip=new A_LinearLayout_LayoutParams((-1),this.dp_F(190));
 ip.topMargin=this.dp_F(12);
 this.$logList.addView(im,ip);
-for(let i507=0,a507=J_MainActivity.rows_StringStringString(q[2],q[3],null);i507<a507.length;i507++){let r=a507[i507];{let t1=this.raw_FIZString(13,(-14249),true,r[1]);
+for(let i514=0,a514=J_MainActivity.rows_StringStringString(q[2],q[3],null);i514<a514.length;i514++){let r=a514[i514];{let t1=this.raw_FIZString(13,(-14249),true,r[1]);
 t1.setPadding(0,this.dp_F(12),0,0);
 this.$logList.addView(t1);
 this.$logList.addView(this.raw_FIZString(16,(-1),false,r[2]));
@@ -17334,34 +17550,34 @@ let one=J_Kind.single_I(k);
 let all=J_Kind.price_I(k);
 let a=this.line_StringString("Dokup mrówki",(J_L.$en?("In your colony: "+guests):("W Twojej kolonii: "+guests)));
 this.sm_LinearLayoutStringIOnClickListener(a,(one+" 🪙"),100,new (class  extends A_Object{
-c_(){const T508=this;
+c_(){const T515=this;
 0;
 return this;}
-onClick(v){const T508=this;
+onClick(v){const T515=this;
 let ft;
 {ft=c.fits_I(k);
 }
-if((!ft)){T322.toast_StringI("Ten gatunek nie dogada się z mrówkami w Twoim gnieździe. Może mieć tylko własną kolonię.",1);
+if((!ft)){T328.toast_StringI("Ten gatunek nie dogada się z mrówkami w Twoim gnieździe. Może mieć tylko własną kolonię.",1);
 return;
 }
-T322.buyAnt_II(k,(-1));
+T328.buyAnt_II(k,(-1));
 }
 })().c_());
 let b=this.line_StringString("Nowa kolonia tego gatunku",(J_L.$en?((("You sell the old one for "+sum)+". ")+(((sum>=all)?(("You get "+((sum-all|0)))+" back."):(("You pay "+((all-sum|0)))+" more.")))):((("Starą sprzedajesz za "+sum)+". ")+(((sum>=all)?(("Dostajesz "+((sum-all|0)))+"."):(("Dopłacasz "+((all-sum|0)))+"."))))));
 this.sm_LinearLayoutStringIOnClickListener(b,(all+" 🪙"),100,new (class  extends A_Object{
-c_(){const T509=this;
+c_(){const T516=this;
 0;
 return this;}
-onClick(v){const T509=this;
-if((!J_Game.can_I((all-sum|0)))){T322.poor_();
+onClick(v){const T516=this;
+if((!J_Game.can_I((all-sum|0)))){T328.poor_();
 return;
 }
-T322.ask_StringRunnable("Obecne mrówki i ich tunele znikną, a zaczniesz od sześciu robotnic nowego gatunku. Poszerzenia terrarium zostają.",new (class  extends A_Object{
-c_(){const T510=this;
+T328.ask_StringRunnable("Obecne mrówki i ich tunele znikną, a zaczniesz od sześciu robotnic nowego gatunku. Poszerzenia terrarium zostają.",new (class  extends A_Object{
+c_(){const T517=this;
 0;
 return this;}
-run(){const T510=this;
-T322.swapAnts_IZ(k,false);
+run(){const T517=this;
+T328.swapAnts_IZ(k,false);
 }
 })().c_());
 }
@@ -17373,16 +17589,16 @@ this.$logList.addView(this.raw_FIZString(16,(-1),false,((fr.length()===0)?J_L.t_
 }
 this.para_String("W naturze różne gatunki zwykle ze sobą walczą, a wspólne gniazda są rzadkie. Gra trochę to upraszcza.");
 this.wide_StringZIOnClickListener("Wróć",false,18,new (class  extends A_Object{
-c_(){const T511=this;
+c_(){const T518=this;
 0;
 return this;}
-onClick(v){const T511=this;
-T322.antKinds_();
+onClick(v){const T518=this;
+T328.antKinds_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-swapAnts_IZ(k,free){const T322=this;
+swapAnts_IZ(k,free){const T328=this;
 let c=J_Store.ants_Context(this);
 let q;
 let sum;
@@ -17405,7 +17621,7 @@ this.close_();
 if(((J_Store.$mode!==3)))this.enter_I(3);
 this.say_String((((J_L.$en?"New colony: ":"Nowa kolonia: "))+J_Kind.name_I(k)));
 }
-sellTank_(){const T322=this;
+sellTank_(){const T328=this;
 let w=J_Store.get_Context(this);
 let sum;
 {sum=w.total_J(J_Store.now_I(0));
@@ -17413,29 +17629,29 @@ let sum;
 this.head_String("Sprzedaj całe akwarium");
 this.para_String("Wszystkie rybki trafiają do nowego domu, a Ty zaczynasz z dwoma młodymi gupikami. Ozdoby, rośliny i wielkość akwarium zostają.");
 this.wide_StringZIOnClickListener(((((J_L.$en?"Sell for ":"Sprzedaj za "))+sum)+" 🪙"),false,8,new (class  extends A_Object{
-c_(){const T512=this;
+c_(){const T519=this;
 0;
 return this;}
-onClick(z){const T512=this;
-if(((sum<=0))){T322.toast_StringI("Te rybki są jeszcze za młode na sprzedaż.",1);
+onClick(z){const T519=this;
+if(((sum<=0))){T328.toast_StringI("Te rybki są jeszcze za młode na sprzedaż.",1);
 return;
 }
-T322.ask_StringRunnable("Sprzedać wszystkie rybki?",new (class  extends A_Object{
-c_(){const T513=this;
+T328.ask_StringRunnable("Sprzedać wszystkie rybki?",new (class  extends A_Object{
+c_(){const T520=this;
 0;
 return this;}
-run(){const T513=this;
+run(){const T520=this;
 {w.sellAll_J(J_Store.now_I(0));
 }
-J_Store.save_Context(T322);
-T322.close_();
-T322.say_String("Akwarium czeka na nowe rybki.");
+J_Store.save_Context(T328);
+T328.close_();
+T328.say_String("Akwarium czeka na nowe rybki.");
 }
 })().c_());
 }
 })().c_());
 }
-amount_StringStringViewICostPick(name,about,pic,max,c,go){const T322=this;
+amount_StringStringViewICostPick(name,about,pic,max,c,go){const T328=this;
 if(((max<=0))){this.toast_StringI("Brak wolnego miejsca.",0);
 return;
 }
@@ -17454,15 +17670,15 @@ sum.setGravity(17);
 let qs=[1,5,10,15];
 let qb=$z(4,null);
 let show=new (class  extends A_Object{
-c_(){const T514=this;
+c_(){const T521=this;
 0;
 return this;}
-run(){const T514=this;
+run(){const T521=this;
 num.setText((""+n[0]));
 let p=c.of_I(n[0]);
 sum.setText(((((J_Game.can_I(p)?J_L.t_String("Razem: "):J_L.t_String("Za mało monet: ")))+p)+" 🪙"));
 sum.setTextColor((J_Game.can_I(p)?(-14249):(-30094)));
-for(let i=0;(i<4);i++){qb[i].setBackground(T322.bg_IF(((qs[i]===n[0])?(-14249):1711279892),20));
+for(let i=0;(i<4);i++){qb[i].setBackground(T328.bg_IF(((qs[i]===n[0])?(-14249):1711279892),20));
 qb[i].setTextColor(((qs[i]===n[0])?(-16506325):(-1377281)));
 qb[i].setAlpha(((qs[i]<=max)?1:0.35));
 }
@@ -17472,10 +17688,10 @@ let r=new A_LinearLayout(this);
 r.setGravity(17);
 for(let i=0;(i<2);i++){let d=((i===0)?(-1):1);
 let q=this.round_StringFOnClickListener(((i===0)?"−":"+"),26,new (class  extends A_Object{
-c_(){const T515=this;
+c_(){const T522=this;
 0;
 return this;}
-onClick(v){const T515=this;
+onClick(v){const T522=this;
 n[0]=Math.max(1,Math.min(max,(n[0]+d|0)));
 show.run();
 }
@@ -17489,11 +17705,11 @@ b.addView(r);
 let g=new A_LinearLayout(this);
 for(let i=0;(i<4);i++){let k=qs[i];
 qb[i]=this.button_StringZOnClickListener((""+k),false,new (class  extends A_Object{
-c_(){const T516=this;
+c_(){const T523=this;
 0;
 return this;}
-onClick(v){const T516=this;
-if(((k>max))){T322.toast_StringI(((((J_L.$en?"There is room for ":"Zmieści się jeszcze "))+max)+"."),0);
+onClick(v){const T523=this;
+if(((k>max))){T328.toast_StringI(((((J_L.$en?"There is room for ":"Zmieści się jeszcze "))+max)+"."),0);
 n[0]=max;
 }
 else n[0]=k;
@@ -17513,24 +17729,24 @@ sp.topMargin=this.dp_F(12);
 b.addView(sum,sp);
 show.run();
 new J_Box().c_Activity(this).setTitle_CharSequence(name).setMessage_CharSequence(about).setView_View(b).check_Check(new (class  extends A_Object{
-c_(){const T517=this;
+c_(){const T524=this;
 0;
 return this;}
-ok_(){const T517=this;
+ok_(){const T524=this;
 if((J_Game.can_I(c.of_I(n[0]))))return true;
-T322.poor_();
+T328.poor_();
 return false;
 }
 })().c_()).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Kup"),new (class  extends A_Object{
-c_(){const T518=this;
+c_(){const T525=this;
 0;
 return this;}
-onClick(d,w){const T518=this;
+onClick(d,w){const T525=this;
 go.on_I(n[0]);
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Anuluj"),null).show_();
 }
-gear_I(k){const T322=this;
+gear_I(k){const T328=this;
 if(((this.$gearPic===null))){let o=new A_BitmapFactory_Options();
 o.inScaled=false;
 this.$gearPic=A_BitmapFactory.decodeResource(this.getResources(),this.getResources().getIdentifier("sklad","drawable",this.getPackageName()),o);
@@ -17539,13 +17755,13 @@ if(((this.$gearPic===null)))return null;
 let c=(this.$gearPic.getWidth()/10|0);
 return A_Bitmap.createBitmap(this.$gearPic,Math.imul((k%10),c),Math.imul((k/10|0),c),c,c);
 }
-gearView_I(k){const T322=this;
+gearView_I(k){const T328=this;
 let v=new A_ImageView(this);
 v.setImageBitmap(this.gear_I(k));
 v.setScaleType(A_ImageView_ScaleType.FIT_CENTER);
 return v;
 }
-arrange_IProp(tab,p){const T322=this;
+arrange_IProp(tab,p){const T328=this;
 if(((((this.$rideUi!==null)||(this.$arr!==null))||(this.$luckyUi!==null))))return;
 if(((J_Store.$mode===3)))this.enter_I(0);
 this.home_();
@@ -17574,7 +17790,7 @@ this.$arr.fill_();
 this.$arr.look_();
 }
 }
-arrangeEnd_(){const T322=this;
+arrangeEnd_(){const T328=this;
 if(((this.$arr===null)))return;
 this.$arr.end_();
 this.$root.removeView(this.$arr.$f);
@@ -17582,7 +17798,7 @@ this.$arr=null;
 this.$ui.setVisibility(0);
 this.labels_();
 }
-rebuildCard_(){const T322=this;
+rebuildCard_(){const T328=this;
 let c=new A_LinearLayout(this);
 c.setGravity(16);
 c.setPadding(this.dp_F(10),this.dp_F(10),this.dp_F(16),this.dp_F(10));
@@ -17599,23 +17815,23 @@ x.addView(this.raw_FIZString(14,(-12965368),false,((n>0)?(((J_L.$en?"Waiting in 
 c.addView(x,new A_LinearLayout_LayoutParams(0,(-2),1));
 c.addView(this.raw_FIZString(26,(-16506325),true,"›"));
 c.setOnClickListener(new (class  extends A_Object{
-c_(){const T519=this;
+c_(){const T526=this;
 0;
 return this;}
-onClick(v){const T519=this;
-T322.arrange_IProp(0,null);
+onClick(v){const T526=this;
+T328.arrange_IProp(0,null);
 }
 })().c_());
 let p=new A_LinearLayout_LayoutParams((-1),(-2));
 p.topMargin=this.dp_F(12);
 this.$logList.addView(c,p);
 }
-waiting_(){const T322=this;
+waiting_(){const T328=this;
 let w=J_Store.get_Context(this);
 {return (w.$boxP.size()+w.$boxG.size()|0);
 }
 }
-catalog_I(tab){const T322=this;
+catalog_I(tab){const T328=this;
 if((((tab===3)&&(this.$arr!==null)))){this.toast_StringI("Kolory i poziom piasku kupujesz tutaj, na liście po lewej.",0);
 return;
 }
@@ -17624,16 +17840,16 @@ this.open_String("Wyposażenie akwarium");
 this.coins_();
 let go=new A_LinearLayout(this);
 let gb=this.button_StringZOnClickListener("",true,new (class  extends A_Object{
-c_(){const T520=this;
+c_(){const T527=this;
 0;
 return this;}
-onClick(v){const T520=this;
-if(((T322.$arr!==null))){T322.$arr.$tab=Math.min(2,tab);
-T322.$arr.$cur=null;
-T322.$arr.mark_();
-T322.close_();
+onClick(v){const T527=this;
+if(((T328.$arr!==null))){T328.$arr.$tab=Math.min(2,tab);
+T328.$arr.$cur=null;
+T328.$arr.mark_();
+T328.close_();
 }
-else T322.arrange_IProp(tab,null);
+else T328.arrange_IProp(tab,null);
 }
 })().c_());
 gb.setText((J_L.t_String("Ustaw w akwarium 3D")+(((wt>0)?((" ("+wt)+")"):""))));
@@ -17647,35 +17863,35 @@ for(let i=0;(i<3);i++){let k=i;
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))p.leftMargin=this.dp_F(8);
 tr.addView(this.button_StringZOnClickListener(J_Arrange.$TAB[i],(i===tab),new (class  extends A_Object{
-c_(){const T521=this;
+c_(){const T528=this;
 0;
 return this;}
-onClick(v){const T521=this;
-T322.catalog_I(k);
+onClick(v){const T528=this;
+T328.catalog_I(k);
 }
 })().c_()),p);
 }
 this.$logList.addView(tr);
 let v=new A_ArrayList();
-if(((tab===2)))for(let i522=0,a522=J_Kit.$PLANT;i522<a522.length;i522++){let q=a522[i522];{let k=q;
+if(((tab===2)))for(let i529=0,a529=J_Kit.$PLANT;i529<a529.length;i529++){let q=a529[i529];{let k=q;
 v.add(this.good_IStringIIOnClickListener((49+k|0),J_Kit.$PN[k],J_Kit.$PC[k],J_Kit.$PL[k],new (class  extends A_Object{
-c_(){const T523=this;
+c_(){const T530=this;
 0;
 return this;}
-onClick(x){const T523=this;
-T322.amount_StringStringViewICostPick(J_L.t_String(J_Kit.$PN[k]),J_L.t_String(J_Kit.$PI[k]),T322.gearView_I((49+k|0)),(120-T322.boxed_Z(true)|0),new (class  extends A_Object{
-c_(){const T524=this;
+onClick(x){const T530=this;
+T328.amount_StringStringViewICostPick(J_L.t_String(J_Kit.$PN[k]),J_L.t_String(J_Kit.$PI[k]),T328.gearView_I((49+k|0)),(120-T328.boxed_Z(true)|0),new (class  extends A_Object{
+c_(){const T531=this;
 0;
 return this;}
-of_I(n){const T524=this;
+of_I(n){const T531=this;
 return Math.imul(n,J_Kit.$PC[k]);
 }
 })().c_(),new (class  extends A_Object{
-c_(){const T525=this;
+c_(){const T532=this;
 0;
 return this;}
-on_I(n){const T525=this;
-let w=J_Store.get_Context(T322);
+on_I(n){const T532=this;
+let w=J_Store.get_Context(T328);
 let got=0;
 let r=new A_Random();
 for(let i=0;((i<n)&&J_Game.pay_I(J_Kit.$PC[k]));i++){let p=new J_World_Plant().c_();
@@ -17690,7 +17906,7 @@ p.$at=(J_Store.now_I(0)-172800000);
 }
 got++;
 }
-T322.bought_II(got,tab);
+T328.bought_II(got,tab);
 }
 })().c_());
 }
@@ -17700,32 +17916,32 @@ T322.bought_II(got,tab);
 else {let od=$z(J_Props.$NAME.length,null);
 for(let i=0;(i<od.length);i++)od[i]=i;
 A_Arrays.sort(od,new (class  extends A_Object{
-c_(){const T526=this;
+c_(){const T533=this;
 0;
 return this;}
-compare(a,b){const T526=this;
+compare(a,b){const T533=this;
 return (J_Props.$COST[a]-J_Props.$COST[b]|0);
 }
 })().c_());
-for(let i527=0,a527=od;i527<a527.length;i527++){let q=a527[i527];if(((J_Kit.stone_I(q)===((tab===1))))){let k=q;
+for(let i534=0,a534=od;i534<a534.length;i534++){let q=a534[i534];if(((J_Kit.stone_I(q)===((tab===1))))){let k=q;
 v.add(this.good_IStringIIOnClickListener(k,J_Props.$NAME[k],J_Props.$COST[k],J_Props.$LEVEL[k],new (class  extends A_Object{
-c_(){const T528=this;
+c_(){const T535=this;
 0;
 return this;}
-onClick(x){const T528=this;
-T322.amount_StringStringViewICostPick(J_L.t_String(J_Props.$NAME[k]),J_L.t_String(J_Props.$INFO[k]),T322.gearView_I(k),(120-T322.boxed_Z(false)|0),new (class  extends A_Object{
-c_(){const T529=this;
+onClick(x){const T535=this;
+T328.amount_StringStringViewICostPick(J_L.t_String(J_Props.$NAME[k]),J_L.t_String(J_Props.$INFO[k]),T328.gearView_I(k),(120-T328.boxed_Z(false)|0),new (class  extends A_Object{
+c_(){const T536=this;
 0;
 return this;}
-of_I(n){const T529=this;
+of_I(n){const T536=this;
 return Math.imul(n,J_Props.$COST[k]);
 }
 })().c_(),new (class  extends A_Object{
-c_(){const T530=this;
+c_(){const T537=this;
 0;
 return this;}
-on_I(n){const T530=this;
-let w=J_Store.get_Context(T322);
+on_I(n){const T537=this;
+let w=J_Store.get_Context(T328);
 let got=0;
 let r=new A_Random();
 for(let i=0;((i<n)&&J_Game.pay_I(J_Props.$COST[k]));i++){let p=new J_Props_Prop().c_();
@@ -17736,7 +17952,7 @@ p.$rot=((tab===1)?(r.nextFloat()*6.28):0);
 got++;
 }
 if((((got>0)&&!J_Kit.stone_I(k))))J_Game.stat_II(14,got);
-T322.bought_II(got,tab);
+T328.bought_II(got,tab);
 }
 })().c_());
 }
@@ -17747,37 +17963,37 @@ T322.bought_II(got,tab);
 this.grid_List(v);
 if(((tab===0)))this.para_String("Duże budowle potrzebują miejsca. W akwarium 3D schowasz to, co stoi na drodze, nawet stałe dekoracje i skały.");
 if(((this.$arr!==null)))this.wide_StringZIOnClickListener("Wróć do akwarium 3D",true,20,new (class  extends A_Object{
-c_(){const T531=this;
+c_(){const T538=this;
 0;
 return this;}
-onClick(x){const T531=this;
-T322.close_();
+onClick(x){const T538=this;
+T328.close_();
 }
 })().c_());
 else this.closeBtn_();
 this.$log.scrollTo(0,0);
 }
-boxed_Z(plants){const T322=this;
+boxed_Z(plants){const T328=this;
 let w=J_Store.get_Context(this);
 {return (plants?w.$boxG.size():w.$boxP.size());
 }
 }
-bought_II(n,tab){const T322=this;
+bought_II(n,tab){const T328=this;
 if(((n===0))){this.poor_();
 return;
 }
 J_Store.save_Context(this);
 this.keepAt_Runnable(new (class  extends A_Object{
-c_(){const T532=this;
+c_(){const T539=this;
 0;
 return this;}
-run(){const T532=this;
-T322.catalog_I(tab);
+run(){const T539=this;
+T328.catalog_I(tab);
 }
 })().c_());
 this.toast_StringI((((J_L.$en?"In your inventory: +":"W ekwipunku: +"))+n),0);
 }
-good_IStringIIOnClickListener(ic,n,cost,lv,l){const T322=this;
+good_IStringIIOnClickListener(ic,n,cost,lv,l){const T328=this;
 let open=(J_Game.lev_I(0)>=lv);
 let t=new A_LinearLayout(this);
 t.setOrientation(1);
@@ -17795,11 +18011,11 @@ let p=this.raw_FIZString(13,(-14249),true,(open?(cost+" 🪙"):((("🔒 "+J_L.t_
 p.setGravity(17);
 t.addView(p);
 t.setOnClickListener(new (class  extends A_Object{
-c_(){const T533=this;
+c_(){const T540=this;
 0;
 return this;}
-onClick(q){const T533=this;
-if((!open)){T322.locked_II(lv,0);
+onClick(q){const T540=this;
+if((!open)){T328.locked_II(lv,0);
 return;
 }
 l.onClick(q);
@@ -17807,17 +18023,17 @@ l.onClick(q);
 })().c_());
 return t;
 }
-addFish_(){const T322=this;
+addFish_(){const T328=this;
 if(((J_Store.$mode===3)))this.enter_I(0);
 let w=J_Store.get_Context(this);
 this.open_String("Kup rybkę");
 this.coins_();
 if(((((J_Packs.left_()>0)||J_Game.$all))))this.wide_StringZIOnClickListener("Pakiety startowe",true,8,new (class  extends A_Object{
-c_(){const T534=this;
+c_(){const T541=this;
 0;
 return this;}
-onClick(v){const T534=this;
-T322.packs_();
+onClick(v){const T541=this;
+T328.packs_();
 }
 })().c_());
 this.para_String((((("Miejsca: "+w.$fish.size())+" z ")+J_World.cap_())+". Każdy poziom to więcej miejsca albo nowy gatunek. Kupujesz małe rybki, a dorosłe możesz sprzedać z zyskiem."));
@@ -17826,39 +18042,39 @@ let v=new A_ArrayList();
 let od=$z(J_World.$SP.length,null);
 for(let i=0;(i<od.length);i++)od[i]=i;
 A_Arrays.sort(od,new (class  extends A_Object{
-c_(){const T535=this;
+c_(){const T542=this;
 0;
 return this;}
-compare(a,b){const T535=this;
+compare(a,b){const T542=this;
 return (J_Game.$FISH[a]-J_Game.$FISH[b]|0);
 }
 })().c_());
-for(let i536=0,a536=od;i536<a536.length;i536++){let o=a536[i536];{let sp=o;
+for(let i543=0,a543=od;i543<a543.length;i543++){let o=a543[i543];{let sp=o;
 v.add(this.priced_ViewI(this.tile_ZIStringIIOnClickListener(true,sp,J_Life.big_String(J_World.$SP[sp]),J_Game.$FISH[sp],J_Game.lev_I(0),new (class  extends A_Object{
-c_(){const T537=this;
+c_(){const T544=this;
 0;
 return this;}
-onClick(x){const T537=this;
+onClick(x){const T544=this;
 let room;
 {room=(J_World.cap_()-w.$fish.size()|0);
 }
-if(((room<=0))){T322.toast_StringI("Brak miejsca. Zdobądź wyższy poziom albo sprzedaj dorosłą rybkę.",0);
+if(((room<=0))){T328.toast_StringI("Brak miejsca. Zdobądź wyższy poziom albo sprzedaj dorosłą rybkę.",0);
 return;
 }
-T322.amount_StringStringViewICostPick(J_Life.big_String(J_L.t_String(J_World.$SP[sp])),((((J_L.$en?"Room for ":"Wolnych miejsc: "))+room)+((J_L.$en?" more":""))),T322.icon_ZIZ(true,sp,true),room,new (class  extends A_Object{
-c_(){const T538=this;
+T328.amount_StringStringViewICostPick(J_Life.big_String(J_L.t_String(J_World.$SP[sp])),((((J_L.$en?"Room for ":"Wolnych miejsc: "))+room)+((J_L.$en?" more":""))),T328.icon_ZIZ(true,sp,true),room,new (class  extends A_Object{
+c_(){const T545=this;
 0;
 return this;}
-of_I(n){const T538=this;
+of_I(n){const T545=this;
 let half=Math.min(n,J_Game.$promo);
 let full=J_World.price_I(sp);
 return (Math.imul(half,((((full+1|0))/2|0)))+Math.imul(((n-half|0)),full)|0);
 }
 })().c_(),new (class  extends A_Object{
-c_(){const T539=this;
+c_(){const T546=this;
 0;
 return this;}
-on_I(n){const T539=this;
+on_I(n){const T546=this;
 let f=null;
 let got=0;
 {for(let i=0;(i<n);i++){let q=w.buy_IJ(sp,J_Store.now_I(0));
@@ -17867,30 +18083,30 @@ f=q;
 got++;
 }
 }
-if(((f===null))){T322.poor_();
+if(((f===null))){T328.poor_();
 return;
 }
-if(((got>1))){J_Store.save_Context(T322);
-T322.close_();
-T322.say_String((((J_L.$en?"New fish in the tank: ":"Nowe rybki w akwarium: "))+got));
+if(((got>1))){J_Store.save_Context(T328);
+T328.close_();
+T328.say_String((((J_L.$en?"New fish in the tank: ":"Nowe rybki w akwarium: "))+got));
 return;
 }
-J_Store.save_Context(T322);
-T322.close_();
-T322.info_Fish(f);
+J_Store.save_Context(T328);
+T328.close_();
+T328.info_Fish(f);
 let nid=f.$id;
-T322.$h.postDelayed(new (class  extends A_Object{
-c_(){const T540=this;
+T328.$h.postDelayed(new (class  extends A_Object{
+c_(){const T547=this;
 0;
 return this;}
-run(){const T540=this;
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T541=this;
+run(){const T547=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T548=this;
 0;
 return this;}
-run(){const T541=this;
-let b=T322.$t.$scene.$bodies.get(nid);
-if(((b!==null))){T322.$t.$scene.$fx.burst_FFFIFFFFF(b.$x,b.$y,b.$z,40,1.1,0.1,1,0.75,0.3);
+run(){const T548=this;
+let b=T328.$t.$scene.$bodies.get(nid);
+if(((b!==null))){T328.$t.$scene.$fx.burst_FFFIFFFFF(b.$x,b.$y,b.$z,40,1.1,0.1,1,0.75,0.3);
 J_Scene.cheer_BodyIIF(b,0,3,3);
 }
 }
@@ -17906,16 +18122,16 @@ J_Scene.cheer_BodyIIF(b,0,3,3);
 this.grid_List(v);
 this.sellTank_();
 this.wide_StringZIOnClickListener("Zamknij",false,24,new (class  extends A_Object{
-c_(){const T542=this;
+c_(){const T549=this;
 0;
 return this;}
-onClick(v){const T542=this;
-T322.close_();
+onClick(v){const T549=this;
+T328.close_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-decorate_(){const T322=this;
+decorate_(){const T328=this;
 let w=J_Store.get_Context(this);
 this.open_String("Dodaj do akwarium");
 this.rebuildCard_();
@@ -17923,42 +18139,42 @@ let bit=[1,2,4,8,16];
 this.head_String("Ozdoby");
 let n=["Skrzynia skarbów","Amfora","Kryształy","Muszla z perłą","Zatopiona wieża"];
 this.wide_StringZIOnClickListener("Urządzanie akwarium",true,8,new (class  extends A_Object{
-c_(){const T543=this;
+c_(){const T550=this;
 0;
 return this;}
-onClick(v){const T543=this;
-T322.furnish_();
+onClick(v){const T550=this;
+T328.furnish_();
 }
 })().c_());
 for(let i=0;(i<5);i++){let k=i;
 let r=this.line_StringString(n[i],null);
 this.sm_LinearLayoutStringIOnClickListener(r,((((w.$decor&bit[i]))!==0)?"Tak":"Nie"),72,new (class  extends A_Object{
-c_(){const T544=this;
+c_(){const T551=this;
 0;
 return this;}
-onClick(v){const T544=this;
-if((((((w.$decor&bit[k]))===0)&&T322.locked_II(J_Game.$DECOR[k],0))))return;
+onClick(v){const T551=this;
+if((((((w.$decor&bit[k]))===0)&&T328.locked_II(J_Game.$DECOR[k],0))))return;
 {w.$decor=((w.$decor^bit[k])|0);
 }
-J_Store.save_Context(T322);
-T322.decorate_();
+J_Store.save_Context(T328);
+T328.decorate_();
 }
 })().c_());
 }
 this.wide_StringZIOnClickListener("Rośliny, kamienie i większe ozdoby",false,8,new (class  extends A_Object{
-c_(){const T545=this;
+c_(){const T552=this;
 0;
 return this;}
-onClick(v){const T545=this;
-T322.catalog_I(2);
+onClick(v){const T552=this;
+T328.catalog_I(2);
 }
 })().c_());
 this.head_String("Żywe");
 this.two_aStringPick(["Ślimak","Krewetka"],new (class  extends A_Object{
-c_(){const T546=this;
+c_(){const T553=this;
 0;
 return this;}
-on_I(k){const T546=this;
+on_I(k){const T553=this;
 let x;
 {if((((k===0)&&(w.$snails<6)))){w.$snails++;
 x="Po piasku wędruje nowy ślimak.";
@@ -17966,27 +18182,27 @@ x="Po piasku wędruje nowy ślimak.";
 else if((((k===1)&&(w.$shrimps<9)))){w.$shrimps++;
 x="Pod kamieniami zamieszkała nowa krewetka.";
 }
-else {T322.toast_StringI("Więcej się nie zmieści.",0);
+else {T328.toast_StringI("Więcej się nie zmieści.",0);
 return;
 }
 w.note_JString(J_Store.now_I(0),x);
 }
-J_Store.save_Context(T322);
-T322.close_();
-T322.say_String(x);
+J_Store.save_Context(T328);
+T328.close_();
+T328.say_String(x);
 }
 })().c_());
 this.wide_StringZIOnClickListener("Zamknij",false,24,new (class  extends A_Object{
-c_(){const T547=this;
+c_(){const T554=this;
 0;
 return this;}
-onClick(v){const T547=this;
-T322.close_();
+onClick(v){const T554=this;
+T328.close_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-fishEvents_(){const T322=this;
+fishEvents_(){const T328=this;
 let w=J_Store.get_Context(this);
 this.open_String("Efekty na życzenie");
 this.coins_();
@@ -18003,33 +18219,33 @@ let cost=J_Game.$GUESTC[k];
 let lk=(!have&&(J_Game.lev_I(0)<lv));
 let r=this.line_StringString(n[k],(have?(off?"Wyłączone":(((k===2)||(k===4))?"Włączone, najlepiej widać po zmroku":"Włączone")):(lk?(((J_L.$en?"From level ":"Od poziomu "))+lv):null)));
 this.sm_LinearLayoutStringIOnClickListener(r,(have?(off?"Włącz":"Wyłącz"):(lk?"🔒":(cost+" 🪙"))),104,new (class  extends A_Object{
-c_(){const T548=this;
+c_(){const T555=this;
 0;
 return this;}
-onClick(v){const T548=this;
+onClick(v){const T555=this;
 if((have)){{w.$gOff=((w.$gOff^(1<<k))|0);
 }
-J_Store.save_Context(T322);
-T322.keepAt_Runnable(new (class  extends A_Object{
-c_(){const T549=this;
+J_Store.save_Context(T328);
+T328.keepAt_Runnable(new (class  extends A_Object{
+c_(){const T556=this;
 0;
 return this;}
-run(){const T549=this;
-T322.fishEvents_();
+run(){const T556=this;
+T328.fishEvents_();
 }
 })().c_());
 return;
 }
-if((T322.locked_II(lv,0)))return;
-if((!J_Game.can_I(cost))){T322.poor_();
+if((T328.locked_II(lv,0)))return;
+if((!J_Game.can_I(cost))){T328.poor_();
 return;
 }
-T322.ask_StringRunnable((((J_L.t_String(n[k])+": ")+cost)+" 🪙?"),new (class  extends A_Object{
-c_(){const T550=this;
+T328.ask_StringRunnable((((J_L.t_String(n[k])+": ")+cost)+" 🪙?"),new (class  extends A_Object{
+c_(){const T557=this;
 0;
 return this;}
-run(){const T550=this;
-if((!J_Game.pay_I(cost))){T322.poor_();
+run(){const T557=this;
+if((!J_Game.pay_I(cost))){T328.poor_();
 return;
 }
 {w.$gOn=((w.$gOn|(1<<k))|0);
@@ -18038,8 +18254,8 @@ if(((k<5))){w.quest_IIJ(6,1,J_Store.now_I(0));
 w.note_JString(J_Store.now_I(0),(("Gość na zaproszenie: "+J_World.$VN[(k+1|0)])+"."));
 }
 }
-J_Store.save_Context(T322);
-T322.close_();
+J_Store.save_Context(T328);
+T328.close_();
 }
 })().c_());
 }
@@ -18049,19 +18265,19 @@ if(((have&&!off)))(r.getChildAt(1)).setBackground(this.bg_IF((-12681905),24));
 this.para_String("Czasem goście przychodzą też sami, za darmo. Ich też możesz tu wyłączyć.");
 this.done_();
 }
-keepAt_Runnable(r){const T322=this;
+keepAt_Runnable(r){const T328=this;
 let y=this.$log.getScrollY();
 r.run();
 this.$log.post(new (class  extends A_Object{
-c_(){const T551=this;
+c_(){const T558=this;
 0;
 return this;}
-run(){const T551=this;
-T322.$log.scrollTo(0,y);
+run(){const T558=this;
+T328.$log.scrollTo(0,y);
 }
 })().c_());
 }
-accounts_(){const T322=this;
+accounts_(){const T328=this;
 this.open_String("Konta");
 this.para_String("Na tym telefonie możesz mieć do 3 kont. Każde ma własne akwarium, mrówki, monety i miejsce w rankingu.");
 for(let i=0;(i<3);i++)if((J_Konto.is_ContextI(this,i))){let k=i;
@@ -18072,54 +18288,54 @@ t.setText(J_L.t_String("Grasz teraz"));
 r.addView(t);
 }
 else {if((((k>0)&&!J_Konto.boss_ContextI(this,k))))this.sm_LinearLayoutStringIOnClickListener(r,"Usuń",76,new (class  extends A_Object{
-c_(){const T552=this;
+c_(){const T559=this;
 0;
 return this;}
-onClick(v){const T552=this;
-T322.ask_StringRunnable((J_L.$en?(("Delete the account "+J_Konto.nick_ContextI(T322,k))+" with its whole save? This cannot be undone."):(("Usunąć konto "+J_Konto.nick_ContextI(T322,k))+" razem z całym zapisem? Tego nie da się cofnąć.")),new (class  extends A_Object{
-c_(){const T553=this;
+onClick(v){const T559=this;
+T328.ask_StringRunnable((J_L.$en?(("Delete the account "+J_Konto.nick_ContextI(T328,k))+" with its whole save? This cannot be undone."):(("Usunąć konto "+J_Konto.nick_ContextI(T328,k))+" razem z całym zapisem? Tego nie da się cofnąć.")),new (class  extends A_Object{
+c_(){const T560=this;
 0;
 return this;}
-run(){const T553=this;
-J_Konto.remove_ContextI(T322,k);
-T322.accounts_();
+run(){const T560=this;
+J_Konto.remove_ContextI(T328,k);
+T328.accounts_();
 }
 })().c_());
 }
 })().c_());
 this.sm_LinearLayoutStringIOnClickListener(r,"Wejdź",84,new (class  extends A_Object{
-c_(){const T554=this;
+c_(){const T561=this;
 0;
 return this;}
-onClick(v){const T554=this;
-T322.switchTo_I(k);
+onClick(v){const T561=this;
+T328.switchTo_I(k);
 }
 })().c_());
 }
 }
 if(((J_Konto.spare_Context(this)>=0)))this.wide_StringZIOnClickListener("Załóż nowe konto",true,16,new (class  extends A_Object{
-c_(){const T555=this;
+c_(){const T562=this;
 0;
 return this;}
-onClick(v){const T555=this;
-let e=J_Box.field_MainActivityStringStringI(T322,J_L.t_String("Twój nick"),"",20);
-new J_Box().c_Activity(T322).setTitle_CharSequence(J_L.t_String("Nowe konto")).setMessage_CharSequence(J_L.t_String("Zacznie od zera. Do obecnego konta wrócisz w każdej chwili.")).setView_View(e).check_Check(new (class  extends A_Object{
-c_(){const T556=this;
+onClick(v){const T562=this;
+let e=J_Box.field_MainActivityStringStringI(T328,J_L.t_String("Twój nick"),"",20);
+new J_Box().c_Activity(T328).setTitle_CharSequence(J_L.t_String("Nowe konto")).setMessage_CharSequence(J_L.t_String("Zacznie od zera. Do obecnego konta wrócisz w każdej chwili.")).setView_View(e).check_Check(new (class  extends A_Object{
+c_(){const T563=this;
 0;
 return this;}
-ok_(){const T556=this;
+ok_(){const T563=this;
 if((($S.trim($str(e.getText())).length>=2)))return true;
 e.setError(J_L.t_String("Wpisz co najmniej 2 znaki"));
 e.requestFocus();
 return false;
 }
 })().c_()).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Załóż i wejdź"),new (class  extends A_Object{
-c_(){const T557=this;
+c_(){const T564=this;
 0;
 return this;}
-onClick(d,w){const T557=this;
-let k=J_Konto.add_ContextString(T322,$S.trim($str(e.getText())));
-if(((k>0)))T322.switchTo_I(k);
+onClick(d,w){const T564=this;
+let k=J_Konto.add_ContextString(T328,$S.trim($str(e.getText())));
+if(((k>0)))T328.switchTo_I(k);
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Anuluj"),null).show_();
 }
@@ -18128,83 +18344,83 @@ else this.para_String("Masz już 3 konta. Żeby założyć nowe, usuń jedno z n
 this.para_String("Zmiana konta zapisuje grę i uruchamia ją od nowa. Tapeta pokazuje to konto, na którym grasz.");
 this.closeBtn_();
 }
-switchTo_I(k){const T322=this;
+switchTo_I(k){const T328=this;
 if(((this.$fut>0)))this.home_();
 this.quiet_();
 this.toast_StringI("Zmieniam konto…",0);
 J_Konto.go_ActivityI(this,k);
 }
-boss_(){const T322=this;
+boss_(){const T328=this;
 if((!J_Konto.admin_Context(this)))return;
 this.open_String("Panel admina");
 this.para_String("Działa tylko na tym telefonie i tylko na tym koncie. Sam nick nic nikomu nie daje.");
 this.flip_IStringStringZRunnable(17,"Wszystko za darmo","Otwarte wszystkie poziomy, a zakupy za monety nic nie kosztują",J_Game.$all,new (class  extends A_Object{
-c_(){const T558=this;
+c_(){const T565=this;
 0;
 return this;}
-run(){const T558=this;
-J_Store.p_Context(T322).edit().putBoolean("adFree",!J_Game.$all).commit();
-J_Konto.rights_Context(T322);
-T322.boss_();
+run(){const T565=this;
+J_Store.p_Context(T328).edit().putBoolean("adFree",!J_Game.$all).commit();
+J_Konto.rights_Context(T328);
+T328.boss_();
 }
 })().c_());
 this.flip_IStringStringZRunnable(22,"Bez czekania","Karmienie, woda, koszyk i losowanie od razu",J_World.$now0,new (class  extends A_Object{
-c_(){const T559=this;
+c_(){const T566=this;
 0;
 return this;}
-run(){const T559=this;
-J_Store.p_Context(T322).edit().putBoolean("adWait",!J_World.$now0).commit();
-J_Konto.rights_Context(T322);
-T322.boss_();
+run(){const T566=this;
+J_Store.p_Context(T328).edit().putBoolean("adWait",!J_World.$now0).commit();
+J_Konto.rights_Context(T328);
+T328.boss_();
 }
 })().c_());
 let r=this.line_StringString("Dodaj 1000 monet",(((J_L.$en?"You have ":"Masz "))+J_Game.$pearls));
 this.sm_LinearLayoutStringIOnClickListener(r,"+1000",92,new (class  extends A_Object{
-c_(){const T560=this;
+c_(){const T567=this;
 0;
 return this;}
-onClick(v){const T560=this;
+onClick(v){const T567=this;
 J_Game.earn_I(1000);
-J_Store.keep_Context(T322);
-T322.boss_();
+J_Store.keep_Context(T328);
+T328.boss_();
 }
 })().c_());
 for(let i=0;(i<2);i++){let w=i;
 let q=this.line_StringString(((w===0)?"Poziom akwarium":"Poziom terrarium"),((((J_L.$en?"Now ":"Teraz "))+J_Game.$level[w])+((J_L.$en?". This shows in the ranking":". To widać w rankingu"))));
 this.sm_LinearLayoutStringIOnClickListener(q,"+5",92,new (class  extends A_Object{
-c_(){const T561=this;
+c_(){const T568=this;
 0;
 return this;}
-onClick(v){const T561=this;
+onClick(v){const T568=this;
 {J_Game.$level[w]=Math.min(9999,(J_Game.$level[w]+5|0));
 }
-J_Store.keep_Context(T322);
-T322.boss_();
+J_Store.keep_Context(T328);
+T328.boss_();
 }
 })().c_());
 }
 this.para_String("Pakiety za pieniądze i reklamy sprawdzisz w Sklepie: okienko testowe zamiast płatności.");
 this.wide_StringZIOnClickListener("Sklep",false,10,new (class  extends A_Object{
-c_(){const T562=this;
+c_(){const T569=this;
 0;
 return this;}
-onClick(v){const T562=this;
-T322.shop_();
+onClick(v){const T569=this;
+T328.shop_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Cofnij testowe pakiety",false,10,new (class  extends A_Object{
-c_(){const T563=this;
+c_(){const T570=this;
 0;
 return this;}
-onClick(v){const T563=this;
-J_Konto.undo_Context(T322);
-T322.toast_StringI("Pakiety cofnięte. Możesz testować jeszcze raz.",0);
-T322.boss_();
+onClick(v){const T570=this;
+J_Konto.undo_Context(T328);
+T328.toast_StringI("Pakiety cofnięte. Możesz testować jeszcze raz.",0);
+T328.boss_();
 }
 })().c_());
 this.closeBtn_();
 }
-more_(){const T322=this;
+more_(){const T328=this;
 let m=J_Store.$mode;
 this.open_String("Ustawienia");
 this.head_String("Gra");
@@ -18213,83 +18429,83 @@ for(let i=0;(i<2);i++){let en=(i===0);
 let p=new A_LinearLayout_LayoutParams(this.dp_F(94),this.dp_F(46));
 p.leftMargin=this.dp_F(6);
 lr.addView(this.button_StringZOnClickListener((en?"English":"Polski"),(en===J_L.$en),new (class  extends A_Object{
-c_(){const T564=this;
-0;
-return this;}
-onClick(v){const T564=this;
-if(((en===J_L.$en)))return;
-T322.lang_Z(en);
-T322.more_();
-T322.$log.scrollTo(0,0);
-}
-})().c_()),p);
-}
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,17,"Konta",(J_Konto.nick_ContextI(this,J_Konto.cur_Context(this))+((J_Konto.admin_Context(this)?" 👑":""))),new (class  extends A_Object{
-c_(){const T565=this;
-0;
-return this;}
-onClick(v){const T565=this;
-T322.accounts_();
-}
-})().c_());
-if((J_Konto.admin_Context(this)))this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,"Panel admina","Widzisz go tylko Ty, na tym telefonie",new (class  extends A_Object{
-c_(){const T566=this;
-0;
-return this;}
-onClick(v){const T566=this;
-T322.boss_();
-}
-})().c_());
-this.flip_IStringStringZRunnable(4,"Samouczek","Pasek u góry i mrugające przyciski, przez dwa dni od włączenia",J_Store.tutOn_(),new (class  extends A_Object{
-c_(){const T567=this;
-0;
-return this;}
-run(){const T567=this;
-J_Store.tut_ContextZ(T322,!J_Store.tutOn_());
-T322.quiet_();
-}
-})().c_());
-this.flip_IStringStringZRunnable(32,"Komentarze","Na dole ekranu: co się dzieje i dwie poprzednie rzeczy",J_Store.$talk,new (class  extends A_Object{
-c_(){const T568=this;
-0;
-return this;}
-run(){const T568=this;
-J_Store.talk_ContextZ(T322,!J_Store.$talk);
-}
-})().c_());
-this.flip_IStringStringZRunnable(14,"Chmurki nad mrówkami","Minki i znaki: co mrówka czuje i czego potrzebuje",J_Scene.$clouds,new (class  extends A_Object{
-c_(){const T569=this;
-0;
-return this;}
-run(){const T569=this;
-J_Store.bub_ContextZ(T322,!J_Scene.$clouds);
-}
-})().c_());
-this.head_String(((m===3)?"Twoje terrarium":"Twoje akwarium"));
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,((m===3)?24:18),((m===3)?"Ustawienia kolonii":"Skład i wygląd akwarium"),null,new (class  extends A_Object{
-c_(){const T570=this;
-0;
-return this;}
-onClick(v){const T570=this;
-T322.home_();
-T322.editor_();
-}
-})().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,7,"Pogoda w terrarium",J_Weather.$SET[J_Weather.$set],new (class  extends A_Object{
 c_(){const T571=this;
 0;
 return this;}
 onClick(v){const T571=this;
-T322.weather_();
+if(((en===J_L.$en)))return;
+T328.lang_Z(en);
+T328.more_();
+T328.$log.scrollTo(0,0);
 }
-})().c_());
-let hd=J_Story.held_I(m);
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,(hd?((m===3)?"Wznów terrarium":"Wznów akwarium"):((m===3)?"Zatrzymaj terrarium":"Zatrzymaj akwarium")),(hd?"Teraz trwa urlop":"Na czas urlopu: nikt nie głodnieje i nic się nie zmienia"),new (class  extends A_Object{
+})().c_()),p);
+}
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,17,"Konta",(J_Konto.nick_ContextI(this,J_Konto.cur_Context(this))+((J_Konto.admin_Context(this)?" 👑":""))),new (class  extends A_Object{
 c_(){const T572=this;
 0;
 return this;}
 onClick(v){const T572=this;
-T322.vacation_();
+T328.accounts_();
+}
+})().c_());
+if((J_Konto.admin_Context(this)))this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,"Panel admina","Widzisz go tylko Ty, na tym telefonie",new (class  extends A_Object{
+c_(){const T573=this;
+0;
+return this;}
+onClick(v){const T573=this;
+T328.boss_();
+}
+})().c_());
+this.flip_IStringStringZRunnable(4,"Samouczek","Pasek u góry i mrugające przyciski, przez dwa dni od włączenia",J_Store.tutOn_(),new (class  extends A_Object{
+c_(){const T574=this;
+0;
+return this;}
+run(){const T574=this;
+J_Store.tut_ContextZ(T328,!J_Store.tutOn_());
+T328.quiet_();
+}
+})().c_());
+this.flip_IStringStringZRunnable(32,"Komentarze","Na dole ekranu: co się dzieje i dwie poprzednie rzeczy",J_Store.$talk,new (class  extends A_Object{
+c_(){const T575=this;
+0;
+return this;}
+run(){const T575=this;
+J_Store.talk_ContextZ(T328,!J_Store.$talk);
+}
+})().c_());
+this.flip_IStringStringZRunnable(14,"Chmurki nad mrówkami","Minki i znaki: co mrówka czuje i czego potrzebuje",J_Scene.$clouds,new (class  extends A_Object{
+c_(){const T576=this;
+0;
+return this;}
+run(){const T576=this;
+J_Store.bub_ContextZ(T328,!J_Scene.$clouds);
+}
+})().c_());
+this.head_String(((m===3)?"Twoje terrarium":"Twoje akwarium"));
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,((m===3)?24:18),((m===3)?"Ustawienia kolonii":"Skład i wygląd akwarium"),null,new (class  extends A_Object{
+c_(){const T577=this;
+0;
+return this;}
+onClick(v){const T577=this;
+T328.home_();
+T328.editor_();
+}
+})().c_());
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,7,"Pogoda w terrarium",J_Weather.$SET[J_Weather.$set],new (class  extends A_Object{
+c_(){const T578=this;
+0;
+return this;}
+onClick(v){const T578=this;
+T328.weather_();
+}
+})().c_());
+let hd=J_Story.held_I(m);
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,(hd?((m===3)?"Wznów terrarium":"Wznów akwarium"):((m===3)?"Zatrzymaj terrarium":"Zatrzymaj akwarium")),(hd?"Teraz trwa urlop":"Na czas urlopu: nikt nie głodnieje i nic się nie zmienia"),new (class  extends A_Object{
+c_(){const T579=this;
+0;
+return this;}
+onClick(v){const T579=this;
+T328.vacation_();
 }
 })().c_());
 this.head_String("Podgląd przyszłości");
@@ -18301,16 +18517,16 @@ for(let i=0;(i<3);i++){let k=i;
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))p.leftMargin=this.dp_F(6);
 r.addView(this.button_StringZOnClickListener(fn[i],(this.$fut===f[i]),new (class  extends A_Object{
-c_(){const T573=this;
+c_(){const T580=this;
 0;
 return this;}
-onClick(v){const T573=this;
-T322.$t.$speed=0;
-T322.$tool=(-1);
-if(((T322.$fut!==f[k]))){T322.$fut=((k===0)?30:((k===1)?0:7));
-T322.future_();
+onClick(v){const T580=this;
+T328.$t.$speed=0;
+T328.$tool=(-1);
+if(((T328.$fut!==f[k]))){T328.$fut=((k===0)?30:((k===1)?0:7));
+T328.future_();
 }
-T322.close_();
+T328.close_();
 }
 })().c_()),p);
 }
@@ -18318,69 +18534,69 @@ this.$logList.addView(r);
 this.para_String("Podgląd niczego nie zmienia.");
 this.head_String("Obraz i bateria");
 this.flip_IStringStringZRunnable(1,"Tryb oszczędny","Mniej klatek i prostszy obraz",J_Store.$saver,new (class  extends A_Object{
-c_(){const T574=this;
+c_(){const T581=this;
 0;
 return this;}
-run(){const T574=this;
-J_Store.saver_ContextZ(T322,!J_Store.$saver);
+run(){const T581=this;
+J_Store.saver_ContextZ(T328,!J_Store.$saver);
 }
 })().c_());
 this.flip_IStringStringZRunnable(22,"Pokaż noc","Pora dnia zawsze zgadza się z zegarem telefonu, także przy szybszym tempie",this.$night,new (class  extends A_Object{
-c_(){const T575=this;
+c_(){const T582=this;
 0;
 return this;}
-run(){const T575=this;
-T322.$night=!T322.$night;
-let hr=(T322.$night?((T322.day_()?23:13)):(-1));
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T576=this;
+run(){const T582=this;
+T328.$night=!T328.$night;
+let hr=(T328.$night?((T328.day_()?23:13)):(-1));
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T583=this;
 0;
 return this;}
-run(){const T576=this;
-T322.$t.$scene.$hourOverride=hr;
+run(){const T583=this;
+T328.$t.$scene.$hourOverride=hr;
 }
 })().c_());
-if((T322.$night)){let w=J_Store.get_Context(T322);
+if((T328.$night)){let w=J_Store.get_Context(T328);
 {w.bonus_IIJ(4,1,J_Store.now_I(0));
 }
 }
-T322.close_();
+T328.close_();
 }
 })().c_());
 this.head_String("Pomoc i dane");
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,21,"Jak to się łączy","Śmieci, woda, tlen, pogoda i jedzenie",new (class  extends A_Object{
-c_(){const T577=this;
+c_(){const T584=this;
 0;
 return this;}
-onClick(v){const T577=this;
-T322.links_();
+onClick(v){const T584=this;
+T328.links_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,23,"Prywatność","Co gra zapisuje i komu to wysyła",new (class  extends A_Object{
-c_(){const T578=this;
+c_(){const T585=this;
 0;
 return this;}
-onClick(v){const T578=this;
-T322.privacyInfo_();
+onClick(v){const T585=this;
+T328.privacyInfo_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,19,"Nowa gra","Zacznij od nowa jeden świat albo całą grę",new (class  extends A_Object{
-c_(){const T579=this;
+c_(){const T586=this;
 0;
 return this;}
-onClick(v){const T579=this;
-T322.restart_();
+onClick(v){const T586=this;
+T328.restart_();
 }
 })().c_());
 let vn="";
 try{vn=this.getPackageManager().getPackageInfo(this.getPackageName(),0).versionName;
 }
-catch(x580){x580=$ex(x580);if(x580 instanceof A_Exception){let e=x580;{}
-}else throw x580;}
+catch(x587){x587=$ex(x587);if(x587 instanceof A_Exception){let e=x587;{}
+}else throw x587;}
 this.$logList.addView(this.raw_FIZString(13,(-5647397),false,(("\nAntaqua "+vn)+J_Update.now_())));
 this.closeBtn_();
 }
-future_(){const T322=this;
+future_(){const T328=this;
 this.$fut=((this.$fut===0)?7:((this.$fut===7)?30:0));
 let real=J_Store.get_Context(this);
 let v=real;
@@ -18411,19 +18627,19 @@ this.$t.$colony=c;
 }
 else this.$t.$colony=null;
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T581=this;
+c_(){const T588=this;
 0;
 return this;}
-run(){const T581=this;
-T322.$t.$scene.swap_World(q);
+run(){const T588=this;
+T328.$t.$scene.swap_World(q);
 }
 })().c_());
 this.labels_();
 }
-colony_(){const T322=this;
+colony_(){const T328=this;
 return (((this.$fut>0)&&(this.$t.$colony!==null))?this.$t.$colony:J_Store.ants_Context(this));
 }
-zoomBtn_(){const T322=this;
+zoomBtn_(){const T328=this;
 if(((this.$unzoom===null)))return;
 let z=((this.$t.$scene.$uz>1.04)||(this.$t.$scene.$outT>0.5));
 let aq=(J_Store.$mode===0);
@@ -18432,7 +18648,7 @@ this.$unzoom.setText((z?"1×":"−"));
 this.$unzoom.setTextSize((z?16:26));
 this.$unzoom.setContentDescription(J_L.t_String((z?"Zwykły widok":"Oddal akwarium")));
 }
-zoomTo_FFF(z,sx,sy){const T322=this;
+zoomTo_FFF(z,sx,sy){const T328=this;
 if(((((J_Store.$mode===0)&&!this.$t.$scene.$track)&&(z<1)))){this.$t.$scene.aim_FFF(z,0,0);
 return;
 }
@@ -18443,25 +18659,25 @@ let o=q.$uz;
 z=Math.max(1,Math.min(7,z));
 q.aim_FFF((q.$track?Math.max(1.5,z):z),((q.$ux+(fx/o))-(fx/z)),((q.$uy+(fy/o))-(fy/z)));
 }
-unit_(){const T322=this;
+unit_(){const T328=this;
 let an=this.$t.$scene.$ants;
 if((this.$t.$scene.$sweep))return ((J_Store.$mode===3)?(((an===null)||(an.$nest===null))?0:(2.9/an.reach_())):(4.1/J_Scene.reach_F(this.$t.$scene.$TW)));
 let rg=((J_Store.$mode===3)?((an===null)?0:(4.6*an.$nest.side_())):(4.2+(2*((this.$t.$scene.$TW-4.6)))));
 return ((rg<0.1)?0:Math.max(0.004,Math.min(0.8,(4.8/rg))));
 }
-gaze_F(x){const T322=this;
+gaze_F(x){const T328=this;
 let an=this.$t.$scene.$ants;
 let rc=((an===null)?0:(2.3*an.$nest.side_()));
 if(((rc<=0)))return;
 this.$t.$page=Math.max((-0.5),Math.min(0.5,((x/rc)/2)));
 J_Ants.$PAN=((rc*2)*this.$t.$page);
 }
-chase_Z(on){const T322=this;
+chase_Z(on){const T328=this;
 let q=this.$t.$scene;
 q.$track=on;
 if(((on&&(q.$uz<2.2))))q.aim_FFF(3.4,q.$ux,q.$uy);
 }
-antsList_(){const T322=this;
+antsList_(){const T328=this;
 this.home_();
 this.quiet_();
 this.drawer_Z(false);
@@ -18471,38 +18687,38 @@ this.para_String("Wybierz mrówkę, a kamera pójdzie za nią. Dwoma palcami prz
 let l;
 let d=new A_ArrayList();
 {l=new A_ArrayList(c.$life.$ants);
-for(let i582=0,a582=$it(l);i582<a582.length;i582++){let a=a582[i582];d.add(((c.$life.work_Ant(a)+"\n")+a.$doing));
+for(let i589=0,a589=$it(l);i589<a589.length;i589++){let a=a589[i589];d.add(((c.$life.work_Ant(a)+"\n")+a.$doing));
 }
 }
 for(let i=0;(i<l.size());i++){let a=l.get(i);
 let r=this.line_StringString(a.name_(),d.get(i));
 this.sm_LinearLayoutStringIOnClickListener(r,"Śledź",92,new (class  extends A_Object{
-c_(){const T583=this;
+c_(){const T590=this;
 0;
 return this;}
-onClick(v){const T583=this;
+onClick(v){const T590=this;
 {c.$life.$follow=a;
 }
-T322.chase_Z(true);
-T322.close_();
+T328.chase_Z(true);
+T328.close_();
 }
 })().c_());
 }
 this.wide_StringZIOnClickListener("Zamknij",true,24,new (class  extends A_Object{
-c_(){const T584=this;
+c_(){const T591=this;
 0;
 return this;}
-onClick(v){const T584=this;
-T322.close_();
+onClick(v){const T591=this;
+T328.close_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-noHand_(){const T322=this;
+noHand_(){const T328=this;
 this.$touchAt=A_SystemClock.uptimeMillis();
 for(let i=(this.$root.getChildCount()-1|0);(i>=0);i--)if(((this.$root.getChildAt(i) instanceof J_Coach)))this.$root.removeViewAt(i);
 }
-water_MotionEvent(e){const T322=this;
+water_MotionEvent(e){const T328=this;
 if(((((this.$rideUi!==null)||(this.$arr!==null)))))return;
 if(((e.getActionMasked()===0)))this.noHand_();
 let x=e.getX();
@@ -18540,21 +18756,21 @@ let bx=x;
 let by=y;
 let fin=(cl&&(this.$msg!==null));
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T585=this;
+c_(){const T592=this;
 0;
 return this;}
-run(){const T585=this;
-let q=T322.$t.$scene.world_FFF(bx,by,4.5);
-let e=T322.$t.$scene.$fx;
+run(){const T592=this;
+let q=T328.$t.$scene.world_FFF(bx,by,4.5);
+let e=T328.$t.$scene.$fx;
 e.$wipe=0.22;
 e.$sx=q[0];
 e.$sy=q[1];
 e.$sz=4.5;
-if((fin))for(let i=0;(i<7);i++){let g=T322.$t.$scene.world_FFF((T322.$t.$scene.$W*((0.15+(0.7*Math.random())))),(T322.$t.$scene.$HH*((0.15+(0.7*Math.random())))),3);
+if((fin))for(let i=0;(i<7);i++){let g=T328.$t.$scene.world_FFF((T328.$t.$scene.$W*((0.15+(0.7*Math.random())))),(T328.$t.$scene.$HH*((0.15+(0.7*Math.random())))),3);
 e.burst_FFFIFFFFF(g[0],g[1],3,16,0.9,0.09,0.7,0.95,1);
 }
-q=T322.$t.$scene.world_FFF(bx,by,3);
-for(let i=0;(i<2);i++)T322.$t.$scene.bubble_FFFF((q[0]+(((Math.random()-0.5))*0.3)),q[1],3,(0.02+(Math.random()*0.04)));
+q=T328.$t.$scene.world_FFF(bx,by,3);
+for(let i=0;(i<2);i++)T328.$t.$scene.bubble_FFFF((q[0]+(((Math.random()-0.5))*0.3)),q[1],3,(0.02+(Math.random()*0.04)));
 }
 })().c_());
 if(((cl&&(this.$msg!==null)))){this.quiet_();
@@ -18633,12 +18849,12 @@ cc.bonus_IIJ(4,1,this.now_());
 }
 let gg=g;
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T586=this;
+c_(){const T593=this;
 0;
 return this;}
-run(){const T586=this;
-let an=T322.$t.$scene.$ants;
-if(((an!==null)))T322.$t.$scene.$fx.play_IFFFF(3,1.6,gg[0],an.sy_FF(gg[0],gg[1]),gg[1]);
+run(){const T593=this;
+let an=T328.$t.$scene.$ants;
+if(((an!==null)))T328.$t.$scene.$fx.play_IFFFF(3,1.6,gg[0],an.sy_FF(gg[0],gg[1]),gg[1]);
 }
 })().c_());
 this.say_String(((k>0)?("Biegną sprawdzić: "+J_MainActivity.pl_IStringStringString(k,"mrówka","mrówki","mrówek")):"Teraz żadna mrówka nie jest wolna."));
@@ -18700,13 +18916,13 @@ if(((lj!==null))){this.glint_FFFIJ(at[0],at[1],at[2],34,60);
 this.$t.$boost=(A_System.currentTimeMillis()+3000);
 if(((lj[0]===1)))this.coinPop_I(1);
 if(((left===0))){this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T587=this;
+c_(){const T594=this;
 0;
 return this;}
-run(){const T587=this;
-if((((T322.$tool===105)||(T322.$tool<0)))){T322.quiet_();
-T322.say_String("Dno posprzątane! Woda dłużej będzie świeża.");
-T322.labels_();
+run(){const T594=this;
+if((((T328.$tool===105)||(T328.$tool<0)))){T328.quiet_();
+T328.say_String("Dno posprzątane! Woda dłużej będzie świeża.");
+T328.labels_();
 }
 }
 })().c_(),((this.$sweepUi!==null)?1100:0));
@@ -18733,17 +18949,17 @@ return;
 this.$msg=null;
 this.labels_();
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T588=this;
+c_(){const T595=this;
 0;
 return this;}
-run(){const T588=this;
-let q=T322.$t.$scene.world_FFF(x,y,2.5);
-for(let i=0;(i<6);i++)T322.$t.$scene.bubble_FFFF((q[0]+(((Math.random()-0.5))*0.3)),q[1],2.5,(0.02+(Math.random()*0.05)));
+run(){const T595=this;
+let q=T328.$t.$scene.world_FFF(x,y,2.5);
+for(let i=0;(i<6);i++)T328.$t.$scene.bubble_FFFF((q[0]+(((Math.random()-0.5))*0.3)),q[1],2.5,(0.02+(Math.random()*0.05)));
 }
 })().c_());
 }
 }
-antText_ColonyAnt(c,f){const T322=this;
+antText_ColonyAnt(c,f){const T328=this;
 let n=this.now_();
 let d=((Math.trunc(((n-f.$born))/86400000))|0);
 let s=((((((((((((f.name_()+", ")+c.$life.work_Ant(f))+"\nTeraz: ")+$S.toLowerCase($S.substring(f.$doing,0,1)))+$S.substring(f.$doing,1))+"\n")+(((d<1)?"Ma niecałą dobę":(((("Wiek: "+J_MainActivity.pl_IStringStringString(d,"dzień","dni","dni"))+" (")+J_Life.age_AntJF(f,n,c.$life.day_()))+")"))))+", siły ")+Math.round((f.$energy*100)))+"%, przeszła ")+Math.round((f.$dist/100)))+" m");
@@ -18751,7 +18967,7 @@ s+=((((((("\nPrzyniosła "+J_MainActivity.pl_IStringStringString(f.$loads,"ładu
 if(((f.$log.size()>1)))s+=(("\nWcześniej: "+$S.toLowerCase(f.$log.get(1)))+(((f.$log.size()>2)?("; "+$S.toLowerCase(f.$log.get(2))):"")));
 return s;
 }
-info_Fish(f){const T322=this;
+info_Fish(f){const T328=this;
 if(((((this.$fut===0)&&this.w_().$vet.on_())&&(f.$id===this.w_().$vet.$who)))){this.vet_I(0);
 return;
 }
@@ -18771,7 +18987,7 @@ this.species_IString(f.$sp,s);
 this.$cardFish=null;
 if(((this.$fut===0)))this.learn_I(f.$sp);
 }
-chronicle_(){const T322=this;
+chronicle_(){const T328=this;
 this.$logList.removeAllViews();
 let a=this.text_FIZ(28,(-1),true);
 a.setText(((J_Store.$mode===3)?"Kronika mrówek":"Kronika akwarium"));
@@ -18803,37 +19019,37 @@ this.para_String(n.$s);
 }
 this.closeBtn_();
 }
-head_String(k){const T322=this;
+head_String(k){const T328=this;
 let b=this.text_FIZ(14,(-14249),true);
 b.setText(k);
 b.setPadding(0,this.dp_F(20),0,this.dp_F(2));
 this.$logList.addView(b);
 }
-para_String(k){const T322=this;
+para_String(k){const T328=this;
 let c=this.text_FIZ(16,(-1377281),false);
 c.setText(k);
 c.setPadding(0,this.dp_F(4),0,this.dp_F(4));
 c.setLineSpacing(0,1.12);
 this.$logList.addView(c);
 }
-wide_StringZIOnClickListener(n,main,top,l){const T322=this;
+wide_StringZIOnClickListener(n,main,top,l){const T328=this;
 let p=new A_LinearLayout_LayoutParams((-1),this.dp_F(50));
 p.topMargin=this.dp_F(top);
 this.$logList.addView(this.button_StringZOnClickListener(n,main,l),p);
 }
-closeBtn_(){const T322=this;
+closeBtn_(){const T328=this;
 this.wide_StringZIOnClickListener("Zamknij",true,28,new (class  extends A_Object{
-c_(){const T589=this;
+c_(){const T596=this;
 0;
 return this;}
-onClick(v){const T589=this;
-T322.$log.setVisibility(8);
+onClick(v){const T596=this;
+T328.$log.setVisibility(8);
 }
 })().c_());
 this.$log.scrollTo(0,0);
 this.$log.setVisibility(0);
 }
-nav_LinearLayoutIStringStringOnClickListener(p,ic,a,b,l){const T322=this;
+nav_LinearLayoutIStringStringOnClickListener(p,ic,a,b,l){const T328=this;
 let r=new A_LinearLayout(this);
 r.setGravity(16);
 r.setPadding(this.dp_F(12),this.dp_F(8),this.dp_F(12),this.dp_F(8));
@@ -18859,21 +19075,21 @@ q.topMargin=this.dp_F(8);
 p.addView(r,q);
 return r;
 }
-flip_IStringStringZRunnable(ic,a,b,on,go){const T322=this;
+flip_IStringStringZRunnable(ic,a,b,on,go){const T328=this;
 let r=this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,ic,a,b,new (class  extends A_Object{
-c_(){const T590=this;
+c_(){const T597=this;
 0;
 return this;}
-onClick(v){const T590=this;
-let y=T322.$log.getScrollY();
+onClick(v){const T597=this;
+let y=T328.$log.getScrollY();
 go.run();
-if(((T322.$log.getVisibility()===0))){T322.more_();
-T322.$log.post(new (class  extends A_Object{
-c_(){const T591=this;
+if(((T328.$log.getVisibility()===0))){T328.more_();
+T328.$log.post(new (class  extends A_Object{
+c_(){const T598=this;
 0;
 return this;}
-run(){const T591=this;
-T322.$log.scrollTo(0,y);
+run(){const T598=this;
+T328.$log.scrollTo(0,y);
 }
 })().c_());
 }
@@ -18887,7 +19103,7 @@ s.setGravity(17);
 s.setBackground(this.bg_IF((on?(-14249):1090519039),18));
 g.addView(s,new A_LinearLayout_LayoutParams(this.dp_F(58),this.dp_F(36)));
 }
-line_StringString(a,b){const T322=this;
+line_StringString(a,b){const T328=this;
 let r=new A_LinearLayout(this);
 r.setGravity(16);
 r.setPadding(0,this.dp_F(8),0,0);
@@ -18904,12 +19120,12 @@ r.addView(c,new A_LinearLayout_LayoutParams(0,(-2),1));
 this.$logList.addView(r);
 return r;
 }
-sm_LinearLayoutStringIOnClickListener(r,n,w,l){const T322=this;
+sm_LinearLayoutStringIOnClickListener(r,n,w,l){const T328=this;
 let p=new A_LinearLayout_LayoutParams(this.dp_F(w),this.dp_F(48));
 p.leftMargin=this.dp_F(6);
 r.addView(this.button_StringZOnClickListener(n,false,l),p);
 }
-movie_I(w){const T322=this;
+movie_I(w){const T328=this;
 let id=this.getResources().getIdentifier(((((w===1)?"film_t_":"film_a_"))+((J_L.$en?"en":"pl"))),"raw",this.getPackageName());
 if(((id===0)))return;
 if((((this.$over!==null)&&(this.$over.getParent()===this.$root))))this.$root.removeView(this.$over);
@@ -18922,37 +19138,37 @@ v.setVideoURI(A_Uri.parse(((("android.resource://"+this.getPackageName())+"/")+i
 v.setZOrderMediaOverlay(true);
 f.addView(v,new A_FrameLayout_LayoutParams((-1),(-1),17));
 let off=new (class  extends A_Object{
-c_(){const T592=this;
+c_(){const T599=this;
 0;
 return this;}
-run(){const T592=this;
+run(){const T599=this;
 v.stopPlayback();
-T322.$root.removeView(f);
+T328.$root.removeView(f);
 }
 })().c_();
 v.setOnErrorListener(new (class  extends A_Object{
-c_(){const T593=this;
+c_(){const T600=this;
 0;
 return this;}
-onError(p,x,y){const T593=this;
+onError(p,x,y){const T600=this;
 off.run();
-T322.toast_StringI("Film nie chce się otworzyć na tym telefonie.",0);
+T328.toast_StringI("Film nie chce się otworzyć na tym telefonie.",0);
 return true;
 }
 })().c_());
 v.setOnCompletionListener(new (class  extends A_Object{
-c_(){const T594=this;
+c_(){const T601=this;
 0;
 return this;}
-onCompletion(p){const T594=this;
+onCompletion(p){const T601=this;
 off.run();
 }
 })().c_());
 let x=this.round_StringFOnClickListener("✕",20,new (class  extends A_Object{
-c_(){const T595=this;
+c_(){const T602=this;
 0;
 return this;}
-onClick(b){const T595=this;
+onClick(b){const T602=this;
 off.run();
 }
 })().c_());
@@ -18964,7 +19180,7 @@ f.addView(x,xp);
 this.$root.addView(f,new A_FrameLayout_LayoutParams((-1),(-1)));
 v.start();
 }
-vet_I(w){const T322=this;
+vet_I(w){const T328=this;
 this.home_();
 this.quiet_();
 let q=J_Store.get_Context(this);
@@ -18999,16 +19215,16 @@ res.setPadding(0,this.dp_F(10),0,0);
 let lo=A_Arrays.asList([2,3,4,5]);
 A_Collections.shuffle(lo);
 let end=[false];
-for(let i596=0,a596=$it(lo);i596<a596.length;i596++){let o=a596[i596];{let z=this.button_StringZOnClickListener("",false,null);
+for(let i603=0,a603=$it(lo);i603<a603.length;i603++){let o=a603[i603];{let z=this.button_StringZOnClickListener("",false,null);
 z.setText(J_Info.p_String(k[o]));
 z.setTextSize(16.5);
 z.setPadding(this.dp_F(14),this.dp_F(10),this.dp_F(14),this.dp_F(10));
 z.setMinHeight(this.dp_F(56));
 z.setOnClickListener(new (class  extends A_Object{
-c_(){const T597=this;
+c_(){const T604=this;
 0;
 return this;}
-onClick(b){const T597=this;
+onClick(b){const T604=this;
 if((end[0]))return;
 if(((o!==2))){v.$tries++;
 z.setEnabled(false);
@@ -19021,16 +19237,16 @@ let m;
 {m=v.heal_();
 if(((w===0))){let f=q.byId_I((v.$who|0));
 if(((f!==null)))f.$born-=14400000;
-if(((kd===1)))q.$pumpTo=Math.max(q.$pumpTo,(T322.now_()+10800000));
-q.note_JString(T322.now_(),"Rybka wraca do zdrowia. Dobra pomoc!");
+if(((kd===1)))q.$pumpTo=Math.max(q.$pumpTo,(T328.now_()+10800000));
+q.note_JString(T328.now_(),"Rybka wraca do zdrowia. Dobra pomoc!");
 }
 else {if(((kd===2)))c.$wet=Math.max(c.$wet,0.8);
 c.$life.lay_I(1);
-c.note_JString(T322.now_(),"Mrówki są już bezpieczne. Dobra pomoc!");
+c.note_JString(T328.now_(),"Mrówki są już bezpieczne. Dobra pomoc!");
 }
 }
-J_Store.save_Context(T322);
-T322.cured_aStringI(k,m);
+J_Store.save_Context(T328);
+T328.cured_aStringI(k,m);
 }
 })().c_());
 let p=new A_LinearLayout_LayoutParams((-1),(-2));
@@ -19040,16 +19256,16 @@ this.$logList.addView(z,p);
 }
 this.$logList.addView(res);
 this.wide_StringZIOnClickListener("Później",false,16,new (class  extends A_Object{
-c_(){const T598=this;
+c_(){const T605=this;
 0;
 return this;}
-onClick(b){const T598=this;
-T322.close_();
+onClick(b){const T605=this;
+T328.close_();
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-cured_aStringI(k,m){const T322=this;
+cured_aStringI(k,m){const T328=this;
 this.open_String(J_Info.p_String(k[0]));
 this.$logList.addView(this.raw_FIZString(19,(-7351985),true,((((J_L.$en?"Well done! +":"Brawo! +"))+m)+" 🪙")));
 let a=this.raw_FIZString(17.5,(-1),false,J_Info.p_String(k[6]));
@@ -19059,7 +19275,7 @@ this.$logList.addView(a);
 this.para_String("Gdy zachoruje prawdziwe zwierzę, zapytaj weterynarza albo doświadczonego hodowcę.");
 this.done_();
 }
-academy_I(w){const T322=this;
+academy_I(w){const T328=this;
 this.home_();
 this.quiet_();
 if(((J_Store.$mode===3))){let c=J_Store.ants_Context(this);
@@ -19074,11 +19290,11 @@ this.open_String("Akademia");
 let n=J_Club.count_I(w);
 this.para_String("Prawdziwa wiedza o opiece, bez zmyślania. Każda lekcja mówi też, co w grze jest uproszczone.");
 this.two_aStringPick([((w===0)?"✓ Akwarium":"Akwarium"),((w===1)?"✓ Mrówki":"Mrówki")],new (class  extends A_Object{
-c_(){const T599=this;
+c_(){const T606=this;
 0;
 return this;}
-on_I(k){const T599=this;
-T322.academy_I(k);
+on_I(k){const T606=this;
+T328.academy_I(k);
 }
 })().c_());
 this.head_String((("Zaliczone lekcje: "+n)+" z 12"));
@@ -19100,19 +19316,19 @@ let ok=J_Club.passed_I(k);
 let op=(J_Game.lev_I(w)>=lv);
 let r=this.line_StringString(((((i+1|0))+". ")+J_Info.p_String(J_Academy.$L[k][0])),(ok?"Zaliczona":(op?"12 monet i 40 punktów":("Od poziomu "+lv))));
 this.sm_LinearLayoutStringIOnClickListener(r,(ok?"✓":(op?"Czytaj":"🔒")),92,new (class  extends A_Object{
-c_(){const T600=this;
+c_(){const T607=this;
 0;
 return this;}
-onClick(v){const T600=this;
-if(((!J_Club.passed_I(k)&&T322.locked_II(lv,w))))return;
-T322.lesson_I(k);
+onClick(v){const T607=this;
+if(((!J_Club.passed_I(k)&&T328.locked_II(lv,w))))return;
+T328.lesson_I(k);
 }
 })().c_());
 }
 this.para_String("Korzystaliśmy między innymi z poradników RSPCA, bazy FishBase i publikacji naukowych. Chore zwierzę zawsze powinien zobaczyć weterynarz.");
 this.done_();
 }
-lesson_I(k){const T322=this;
+lesson_I(k){const T328=this;
 let q=J_Academy.$L[k];
 this.open_String(J_Info.p_String(q[0]));
 let a=this.raw_FIZString(17.5,(-1),false,J_Info.p_String(q[1]));
@@ -19127,11 +19343,11 @@ g.addView(this.raw_FIZString(13,(-14249),true,(J_L.$en?"In the game":"W grze")))
 g.addView(this.raw_FIZString(15.5,(-1377281),false,J_Info.p_String(q[2])));
 this.$logList.addView(g,new A_LinearLayout_LayoutParams((-1),(-2)));
 this.wide_StringZIOnClickListener("Czytaj na głos",false,14,new (class  extends A_Object{
-c_(){const T601=this;
+c_(){const T608=this;
 0;
 return this;}
-onClick(v){const T601=this;
-T322.speak_String(((((J_Info.p_String(q[0])+". ")+J_Info.p_String(q[1]))+" ")+J_Info.p_String(q[2])));
+onClick(v){const T608=this;
+T328.speak_String(((((J_Info.p_String(q[0])+". ")+J_Info.p_String(q[1]))+" ")+J_Info.p_String(q[2])));
 }
 })().c_());
 this.head_String("Sprawdź się");
@@ -19140,15 +19356,15 @@ let res=this.raw_FIZString(15,(-14249),true," ");
 let lo=A_Arrays.asList([4,5,6]);
 A_Collections.shuffle(lo);
 let end=[false];
-for(let i602=0,a602=$it(lo);i602<a602.length;i602++){let o=a602[i602];{let z=this.button_StringZOnClickListener("",false,null);
+for(let i609=0,a609=$it(lo);i609<a609.length;i609++){let o=a609[i609];{let z=this.button_StringZOnClickListener("",false,null);
 z.setText(J_Info.p_String(q[o]));
 z.setTextSize(16);
 z.setPadding(this.dp_F(14),this.dp_F(10),this.dp_F(14),this.dp_F(10));
 z.setOnClickListener(new (class  extends A_Object{
-c_(){const T603=this;
+c_(){const T610=this;
 0;
 return this;}
-onClick(v){const T603=this;
+onClick(v){const T610=this;
 if((end[0]))return;
 if(((o!==4))){z.setEnabled(false);
 z.setAlpha(0.4);
@@ -19156,17 +19372,17 @@ res.setText((J_L.$en?"Not this one. Try again.":"To nie to. Spróbuj jeszcze raz
 return;
 }
 end[0]=true;
-z.setBackground(T322.bg_IF((-10508230),24));
+z.setBackground(T328.bg_IF((-10508230),24));
 let nw=J_Club.pass_I(k);
-J_Store.keep_Context(T322);
+J_Store.keep_Context(T328);
 res.setText((((J_L.$en?"Yes! Well done!":"Tak! Brawo!"))+((nw?" +12 🪙":""))));
-T322.$h.postDelayed(new (class  extends A_Object{
-c_(){const T604=this;
+T328.$h.postDelayed(new (class  extends A_Object{
+c_(){const T611=this;
 0;
 return this;}
-run(){const T604=this;
-T322.hush_();
-if(((T322.$log.getVisibility()===0)))T322.academy_I((k/12|0));
+run(){const T611=this;
+T328.hush_();
+if(((T328.$log.getVisibility()===0)))T328.academy_I((k/12|0));
 }
 })().c_(),1500);
 }
@@ -19179,17 +19395,17 @@ this.$logList.addView(z,p);
 }
 this.$logList.addView(res);
 this.wide_StringZIOnClickListener("Wróć",false,14,new (class  extends A_Object{
-c_(){const T605=this;
+c_(){const T612=this;
 0;
 return this;}
-onClick(v){const T605=this;
-T322.hush_();
-T322.academy_I((k/12|0));
+onClick(v){const T612=this;
+T328.hush_();
+T328.academy_I((k/12|0));
 }
 })().c_());
 this.$log.scrollTo(0,0);
 }
-medals_(){const T322=this;
+medals_(){const T328=this;
 this.home_();
 this.quiet_();
 J_Club.check_();
@@ -19219,7 +19435,7 @@ this.bar_FI(((g===3)?1:Math.min(1,(v/nx))),((g===0)?(-11025194):col[(g-1|0)]));
 }
 this.done_();
 }
-restart_(){const T322=this;
+restart_(){const T328=this;
 this.open_String("Zacznij od nowa");
 this.para_String("Możesz skasować tylko jeden świat albo całą grę. Przed skasowaniem zapytam trzy razy.");
 if((J_Till.p_Context(this).getBoolean("paid",false)))this.para_String("Monety, które masz, zostaną, bo je kupowano.");
@@ -19228,32 +19444,32 @@ let d=["Rybki, ozdoby, wielkość i poziom akwarysty","Mrówki, tunele, zapasy i
 for(let i=0;(i<3);i++){let k=i;
 let r=this.line_StringString(n[i],d[i]);
 this.sm_LinearLayoutStringIOnClickListener(r,"Skasuj",92,new (class  extends A_Object{
-c_(){const T606=this;
+c_(){const T613=this;
 0;
 return this;}
-onClick(v){const T606=this;
-T322.sure_II(0,k);
+onClick(v){const T613=this;
+T328.sure_II(0,k);
 }
 })().c_());
 }
 this.closeBtn_();
 }
-sure_II(step,k){const T322=this;
+sure_II(step,k){const T328=this;
 let what=J_L.t_String(((k===0)?"akwarium":((k===1)?"terrarium":"cała gra")));
 let q=[(J_L.$en?(("Do you really want to start over: "+what)+"?"):(("Czy na pewno chcesz zacząć od nowa: "+what)+"?")),(J_L.$en?"Do you know that everything you have achieved here will be lost, and a new save will begin?":"Czy wiesz, że wszystko, co tu osiągnąłeś, przepadnie, a zapis zacznie się od nowa?"),(J_L.$en?"Last question. This cannot be undone. Delete for good?":"Ostatnie pytanie. Tego nie da się cofnąć. Skasować na zawsze?")];
 new J_Box().c_Activity(this).setTitle_CharSequence(((((J_L.$en?"Question ":"Pytanie "))+((step+1|0)))+((J_L.$en?" of 3":" z 3")))).setMessage_CharSequence(q[step]).setPositiveButton_CharSequenceOnClickListener(J_L.t_String(((step<2)?"Tak, dalej":"Tak, skasuj na zawsze")),new (class  extends A_Object{
-c_(){const T607=this;
+c_(){const T614=this;
 0;
 return this;}
-onClick(d,w){const T607=this;
-if(((step<2))){T322.sure_II((step+1|0),k);
+onClick(d,w){const T614=this;
+if(((step<2))){T328.sure_II((step+1|0),k);
 return;
 }
-T322.wipeAll_I(k);
+T328.wipeAll_I(k);
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Nie, zostaw"),null).show_();
 }
-wipeAll_I(k){const T322=this;
+wipeAll_I(k){const T328=this;
 J_Game.$keepCoins=J_Till.p_Context(this).getBoolean("paid",false);
 J_Game.reset_I(k);
 let sd=A_System.nanoTime();
@@ -19279,31 +19495,99 @@ if(((k===2)))this.chooser_();
 else this.enter_I(((k===1)?3:0));
 this.toast_StringI("Zaczynasz od nowa. Powodzenia!",1);
 }
-report_(){const T322=this;
-let c=J_Store.ants_Context(this);
-let a;
-let f;
-let n;
-{c.advance_J(J_Store.now_I(3));
-a=c.$away.slice();
-if((((a[0]<120)||J_Story.held_I(3))))return;
-A_Arrays.fill(c.$away,0);
-f=c.want_I(0);
-n=c.$life.$ants.size();
+report_(){const T328=this;
+let g=this.$gone;
+if(((((((g===null)||(this.$setup!==null))||(this.$rideUi!==null))||(this.$arr!==null))||(this.$log.getVisibility()===0))))return;
+this.$gone=null;
+let cc=J_Store.ants_Context(this);
+{cc.advance_J(J_Store.now_I(3));
+A_Arrays.fill(cc.$away,0);
 }
-if((((((this.$rideUi!==null)||(this.$arr!==null)))||(this.$log.getVisibility()===0))))return;
+let ww=J_Store.get_Context(this);
+{ww.advance_J(J_Store.now_I(0));
+}
+let mn=Math.round((((A_System.currentTimeMillis()-g.$real))/60000));
+let hr=((Math.trunc(mn/60))|0);
+let how=((hr>=48)?((hr/24|0)+((J_L.$en?" days":" dni"))):((hr>=10)?(hr+((J_L.$en?" h":" godz."))):(((hr+((J_L.$en?" h ":" godz. ")))+(mn%60))+" min")));
+let co=Math.max(0,(J_Game.$st[7]-g.$wage));
 this.open_String("Gdy Cię nie było");
-this.para_String((J_L.$en?(("You were away for "+(((a[0]+30|0))/60|0))+" h. The ants kept working."):(("Minęło "+(((a[0]+30|0))/60|0))+" godz. Mrówki pracowały dalej.")));
-let k=["Przyniesione kęsy","Nowe mrówki","Zmarłe mrówki","Gotowe nowe komnaty"];
-for(let i=0;(i<4);i++){let r=this.line_StringString(k[i],null);
-r.addView(this.raw_FIZString(20,(((i===2)&&(a[3]>0))?(-25990):(-14249)),true,(""+a[(i+1|0)])));
-}
-let r=this.line_StringString("Mrówek w kolonii",null);
-r.addView(this.raw_FIZString(20,(-14249),true,(""+n)));
-this.para_String(((f<0.35)?"Są głodne. Zrzuć im coś do jedzenia.":"Mają co jeść."));
+this.para_String(((((J_L.$en?"You were away for ":"Minęło "))+how)+((J_L.$en?".":(((hr>=10)&&(hr<48))?"":".")))));
+let p=this.line_StringString("Zarobione monety","Rybki i mrówki zarabiały dla Ciebie");
+p.addView(this.raw_FIZString(26,(-14249),true,(("+"+co)+" 🪙")));
+let f=((J_Store.$mode===3)?1:0);
+this.side_IAway(f,g);
+this.side_IAway((1-f|0),g);
 this.done_();
 }
-expand_(){const T322=this;
+side_IAway(w,g){const T328=this;
+if((J_Store.fresh_ContextI(this,w)))return;
+let md;
+let was;
+let lit;
+let lk;
+let nw;
+let v=new Float32Array(5);
+this.head_String(((w===1)?"Terrarium":"Akwarium"));
+if((J_Story.held_I(((w===1)?3:0)))){this.para_String("Trwa urlop, więc nic się tu nie zmieniło.");
+return;
+}
+if(((w===1))){let c=J_Store.ants_Context(this);
+let n;
+let b;
+let d;
+let t;
+let r;
+let so;
+{n=c.$life.$ants.size();
+b=Math.max(0,(c.$bornAll-g.$born|0));
+d=Math.max(0,(c.$diedAll-g.$died|0));
+t=Math.max(0,(c.$total-g.$total|0));
+r=Math.max(0,(J_Away.ready_Colony(c)-g.$rooms|0));
+for(let k=0;(k<5);k++)v[k]=c.want_I(k);
+md=Math.round((c.mood_()*100));
+lk=J_Away.lack_IaFZ(1,v,c.$vet.on_());
+nw=J_Away.news_ListJ(c.$notes,g.$nowA);
+so=c.$life.soon_();
+}
+was=g.$moodA;
+this.num_StringIIString("Mrówek w kolonii",n,(-1),"");
+this.num_StringIIString("Nowe mrówki",b,(-6561443),"+");
+if(((b===0)))this.hint_String(((so<0)?"Królowa nie ma teraz jaj. Potrzebuje zapasów w spiżarni.":J_Life.when_F(so)));
+if(((d>0)))this.num_StringIIString("Zmarłe mrówki",d,(-25990),"");
+if(((t>0)))this.num_StringIIString("Przyniesione kęsy",t,(-14249),"+");
+if(((r>0)))this.num_StringIIString("Gotowe nowe komnaty",r,(-14249),"+");
+}
+else {let c=J_Store.get_Context(this);
+let n;
+let b;
+{n=c.$fish.size();
+b=(Math.max(0,(J_Game.$st[5]-g.$bornF))|0);
+for(let k=0;(k<5);k++)v[k]=c.want_I(k);
+md=Math.round((c.mood_()*100));
+lk=J_Away.lack_IaFZ(0,v,c.$vet.on_());
+nw=J_Away.news_ListJ(c.$notes,g.$nowF);
+lit=c.litter_();
+}
+was=g.$moodF;
+this.num_StringIIString("Rybek w akwarium",n,(-1),"");
+if(((b>0)))this.num_StringIIString("Młode rybki",b,(-6561443),"+");
+if(((lit>g.$litter)))this.num_StringIIString("Nowe śmieci na dnie",(lit-g.$litter|0),(-25990),"+");
+}
+let l=this.line_StringString("Nastrój",((lk===null)?"Niczego im nie brakuje":lk));
+l.addView(this.raw_FIZString(18,J_Away.color_F((md/100)),true,((((((was!==md)?(was+"% → "):""))+md)+"% ")+J_MainActivity.mina_F((md/100)))));
+for(let i615=0,a615=$it(nw);i615<a615.length;i615++){let s=a615[i615];this.para_String(("• "+J_L.t_String(s)));
+}
+}
+num_StringIIString(n,k,col,pre){const T328=this;
+let r=this.line_StringString(n,null);
+r.addView(this.raw_FIZString(20,col,true,((((k>0)?pre:""))+k)));
+}
+hint_String(s){const T328=this;
+let h=this.text_FIZ(12.5,(-5647397),false);
+h.setText(s);
+this.$logList.addView(h);
+}
+expand_(){const T328=this;
 let c=J_Store.ants_Context(this);
 let e;
 let n;
@@ -19339,29 +19623,29 @@ this.para_String(((e<2)?"Teraz w głąb.":(((e%2)===0)?"Teraz w prawo.":"Teraz w
 for(let i=0;(i<5);i++){let k=i;
 let r=this.line_StringString(J_MainActivity.$WNG[i],J_MainActivity.$WNGD[i]);
 let b=this.button_StringZOnClickListener("Kop!",go,new (class  extends A_Object{
-c_(){const T608=this;
+c_(){const T616=this;
 0;
 return this;}
-onClick(v){const T608=this;
-if((T322.locked_II(lv,1)))return;
-if((!J_Game.can_I(pr))){T322.poor_();
+onClick(v){const T616=this;
+if((T328.locked_II(lv,1)))return;
+if((!J_Game.can_I(pr))){T328.poor_();
 return;
 }
-if((((e>=2)&&!hands))){T322.toast_StringI("Za mało mrówek do kopania.",0);
+if((((e>=2)&&!hands))){T328.toast_StringI("Za mało mrówek do kopania.",0);
 return;
 }
-if((((e>=2)&&!lunch))){T322.toast_StringI("Najpierw zapełnij spiżarnię.",0);
+if((((e>=2)&&!lunch))){T328.toast_StringI("Najpierw zapełnij spiżarnię.",0);
 return;
 }
 if((!J_Game.pay_I(pr)))return;
-{c.widen_JI(T322.now_(),k);
+{c.widen_JI(T328.now_(),k);
 }
-J_Store.save_Context(T322);
-T322.close_();
-T322.$t.$scene.$track=false;
-T322.$t.$scene.aim_FFF(1,0,0);
-T322.$t.$page=((e<2)?0:(((e%2)===0)?0.5:(-0.5)));
-T322.say_String(((e<2)?"Terrarium jest głębsze. Mrówki kopią nowe komnaty w głębi ziemi.":"Terrarium jest szersze. Mrówki kopią nowe komnaty z boku."));
+J_Store.save_Context(T328);
+T328.close_();
+T328.$t.$scene.$track=false;
+T328.$t.$scene.aim_FFF(1,0,0);
+T328.$t.$page=((e<2)?0:(((e%2)===0)?0.5:(-0.5)));
+T328.say_String(((e<2)?"Terrarium jest głębsze. Mrówki kopią nowe komnaty w głębi ziemi.":"Terrarium jest szersze. Mrówki kopią nowe komnaty z boku."));
 }
 })().c_());
 b.setAlpha((go?1:0.5));
@@ -19376,7 +19660,7 @@ if(((cnt[1]>0)))this.para_String((J_L.$en?(("The gardens cover "+Math.round((hv*
 this.para_String("Wskazówka: im więcej mrówek, tym więcej monet, ale też więcej jedzenia. Duża kolonia nie wyżyje z samego koszyka, więc na każde żłobki przydają się ogrody.");
 this.done_();
 }
-tale_(){const T322=this;
+tale_(){const T328=this;
 let m=this.world_();
 let w=J_Store.get_Context(this);
 let c=J_Store.ants_Context(this);
@@ -19400,17 +19684,17 @@ this.head_String("Cel");
 this.$logList.addView(this.raw_FIZString(16,(-1),false,((((J_Tale.what_I(m)+": ")+Math.min(have,g[1]))+" / ")+g[1])));
 this.bar_FI(Math.min(1,(have/g[1])),(-14249));
 if(((have>=g[1])))this.wide_StringZIOnClickListener(((((J_L.$en?"Turn the page: +":"Przewróć stronę: +"))+g[2])+" 🪙"),true,14,new (class  extends A_Object{
-c_(){const T609=this;
+c_(){const T617=this;
 0;
 return this;}
-onClick(v){const T609=this;
+onClick(v){const T617=this;
 let n;
 {n=J_Tale.claim_IWorldColony(m,w,c);
 }
-if(((n>0))){J_Store.keep_Context(T322);
-T322.coinPop_I(n);
+if(((n>0))){J_Store.keep_Context(T328);
+T328.coinPop_I(n);
 }
-T322.tale_();
+T328.tale_();
 }
 })().c_());
 else this.para_String(((((J_L.$en?"Reward: ":"Nagroda: "))+g[2])+" 🪙"));
@@ -19424,24 +19708,24 @@ this.$logList.addView(this.raw_FIZString(14,(-3151120),false,J_Tale.text_II(m,k)
 this.closeBtn_();
 this.$log.scrollTo(0,0);
 }
-open_String(n){const T322=this;
+open_String(n){const T328=this;
 this.$logList.removeAllViews();
 let a=this.text_FIZ(28,(-1),true);
 a.setText(n);
 this.$logList.addView(a);
 this.$log.setVisibility(0);
 }
-ask_StringRunnable(q,go){const T322=this;
+ask_StringRunnable(q,go){const T328=this;
 new J_Box().c_Activity(this).setMessage_CharSequence(J_L.t_String(q)).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Tak"),new (class  extends A_Object{
-c_(){const T610=this;
+c_(){const T618=this;
 0;
 return this;}
-onClick(d,w){const T610=this;
+onClick(d,w){const T618=this;
 go.run();
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Anuluj"),null).show_();
 }
-editor_(){const T322=this;
+editor_(){const T328=this;
 let m=J_Store.$mode;
 if(((m===3))){let c=J_Store.ants_Context(this);
 this.$st=c.$style;
@@ -19451,27 +19735,27 @@ this.antPanel_();
 else this.fishList_();
 this.$log.scrollTo(0,0);
 }
-pick_aStringaStringIPick(n,d,cur,p){const T322=this;
+pick_aStringaStringIPick(n,d,cur,p){const T328=this;
 for(let i=0;(i<n.length);i++){let k=i;
 let r=this.line_StringString(n[i],((d===null)?null:d[i]));
 let q=new A_LinearLayout_LayoutParams(this.dp_F(92),this.dp_F(48));
 q.leftMargin=this.dp_F(6);
 r.addView(this.button_StringZOnClickListener(((i===cur)?"Wybrane":"Wybierz"),(i===cur),new (class  extends A_Object{
-c_(){const T611=this;
+c_(){const T619=this;
 0;
 return this;}
-onClick(v){const T611=this;
+onClick(v){const T619=this;
 p.on_I(k);
 }
 })().c_()),q);
 }
 }
-locked_II(l,w){const T322=this;
+locked_II(l,w){const T328=this;
 if(((J_Game.lev_I(w)>=l)))return false;
 this.toast_StringI((("Odblokujesz to na poziomie "+l)+"."),0);
 return true;
 }
-antPanel_(){const T322=this;
+antPanel_(){const T328=this;
 let c=J_Store.ants_Context(this);
 this.open_String("Mrówki");
 this.para_String("Jedzenie zrzucasz z koszyka na dole ekranu. Koszyk napełnia się co 2 godziny. Rzeczy zbyt ciężkie mrówki odnoszą na stos, a do kosza wyrzucasz je Ty.");
@@ -19484,15 +19768,15 @@ for(let i=0;(i<5);i++){let k=i;
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))q.leftMargin=this.dp_F(6);
 dr.addView(this.button_StringZOnClickListener(en[i],(c.$every===ev[i]),new (class  extends A_Object{
-c_(){const T612=this;
+c_(){const T620=this;
 0;
 return this;}
-onClick(v){const T612=this;
+onClick(v){const T620=this;
 {c.$every=ev[k];
 c.$nextDrop=0;
 }
-J_Store.save_Context(T322);
-T322.antPanel_();
+J_Store.save_Context(T328);
+T328.antPanel_();
 }
 })().c_()),q);
 }
@@ -19503,191 +19787,191 @@ let a=this.text_FIZ(22,(-1),true);
 a.setText("Nowa kolonia");
 this.$logList.addView(a);
 this.wide_StringZIOnClickListener("Gatunki mrówek",true,10,new (class  extends A_Object{
-c_(){const T613=this;
+c_(){const T621=this;
 0;
 return this;}
-onClick(v){const T613=this;
-T322.antKinds_();
+onClick(v){const T621=this;
+T328.antKinds_();
 }
 })().c_());
 this.para_String("Tutaj zaczynasz od nowa z tym samym gatunkiem. Poziom i monety zostają.");
 this.wide_StringZIOnClickListener("Załóż nową kolonię",true,14,new (class  extends A_Object{
-c_(){const T614=this;
+c_(){const T622=this;
 0;
 return this;}
-onClick(v){const T614=this;
-T322.ask_StringRunnable("Obecna kolonia i jej tunele znikną.",new (class  extends A_Object{
-c_(){const T615=this;
+onClick(v){const T622=this;
+T328.ask_StringRunnable("Obecna kolonia i jej tunele znikną.",new (class  extends A_Object{
+c_(){const T623=this;
 0;
 return this;}
-run(){const T615=this;
+run(){const T623=this;
 let nk;
 {nk=J_Colony.found_JIColony(J_Store.now_I(3),c.kind_(),c);
 }
-J_Store.ants_ContextColony(T322,nk);
-T322.$log.setVisibility(8);
-T322.labels_();
+J_Store.ants_ContextColony(T328,nk);
+T328.$log.setVisibility(8);
+T328.labels_();
 }
 })().c_());
 }
 })().c_());
 this.wide_StringZIOnClickListener("Zamknij",false,10,new (class  extends A_Object{
-c_(){const T616=this;
+c_(){const T624=this;
 0;
 return this;}
-onClick(v){const T616=this;
-T322.$log.setVisibility(8);
+onClick(v){const T624=this;
+T328.$log.setVisibility(8);
 }
 })().c_());
 }
-changed_(){const T322=this;
+changed_(){const T328=this;
 J_Store.save_Context(this);
 this.labels_();
 this.fishList_();
 }
-fishList_(){const T322=this;
+fishList_(){const T328=this;
 let w=J_Store.get_Context(this);
 this.open_String("Akwarium");
 let n=J_Store.now_I(0);
 this.wide_StringZIOnClickListener("Stwórz nowe akwarium",true,16,new (class  extends A_Object{
-c_(){const T617=this;
+c_(){const T625=this;
 0;
 return this;}
-onClick(v){const T617=this;
-T322.builder_();
-T322.$log.scrollTo(0,0);
+onClick(v){const T625=this;
+T328.builder_();
+T328.$log.scrollTo(0,0);
 }
 })().c_());
 this.head_String("Wygląd akwarium");
 this.pick_aStringaStringIPick(J_Decor.$NAME,J_Decor.$INFO,w.$theme,new (class  extends A_Object{
-c_(){const T618=this;
+c_(){const T626=this;
 0;
 return this;}
-on_I(k){const T618=this;
-if((T322.locked_II(J_Game.$THEME[k],0)))return;
+on_I(k){const T626=this;
+if((T328.locked_II(J_Game.$THEME[k],0)))return;
 let bk;
 {w.$theme=k;
 bk=J_Kit.refit_World(w);
 }
-T322.changed_();
-if(((bk>0)))T322.toast_StringI((((J_L.$en?"Decorations that would hit the new rocks are in your inventory: ":"Ozdoby, które weszłyby w nowe skały, są w ekwipunku: "))+bk),1);
+T328.changed_();
+if(((bk>0)))T328.toast_StringI((((J_L.$en?"Decorations that would hit the new rocks are in your inventory: ":"Ozdoby, które weszłyby w nowe skały, są w ekwipunku: "))+bk),1);
 }
 })().c_());
 this.head_String("Mieszkańcy");
 let fs;
 {fs=new A_ArrayList(w.$fish);
 }
-for(let i619=0,a619=$it(fs);i619<a619.length;i619++){let f=a619[i619];{let r=this.line_StringString(f.$name,(((((J_World.$SP[f.$sp]+", ")+J_MainActivity.pl_IStringStringString($i(f.days_J(n)),"dzień","dni","dni"))+", ")+$S.format(J_L.loc_(),"%.1f",[f.cm_J(n)]))+" cm"));
+for(let i627=0,a627=$it(fs);i627<a627.length;i627++){let f=a627[i627];{let r=this.line_StringString(f.$name,(((((J_World.$SP[f.$sp]+", ")+J_MainActivity.pl_IStringStringString($i(f.days_J(n)),"dzień","dni","dni"))+", ")+$S.format(J_L.loc_(),"%.1f",[f.cm_J(n)]))+" cm"));
 this.sm_LinearLayoutStringIOnClickListener(r,"Oddaj",72,new (class  extends A_Object{
-c_(){const T620=this;
+c_(){const T628=this;
 0;
 return this;}
-onClick(v){const T620=this;
+onClick(v){const T628=this;
 {w.drop_Fish(f);
 w.note_JString(J_Store.now_I(0),(((f.$name+" (")+J_World.$SP[f.$sp])+") trafia do nowego domu."));
 }
-T322.changed_();
+T328.changed_();
 }
 })().c_());
 }
 }
 this.wide_StringZIOnClickListener("Kup rybkę",true,20,new (class  extends A_Object{
-c_(){const T621=this;
+c_(){const T629=this;
 0;
 return this;}
-onClick(v){const T621=this;
-T322.close_();
-T322.addFish_();
+onClick(v){const T629=this;
+T328.close_();
+T328.addFish_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Urządzanie akwarium",false,8,new (class  extends A_Object{
-c_(){const T622=this;
+c_(){const T630=this;
 0;
 return this;}
-onClick(v){const T622=this;
-T322.furnish_();
+onClick(v){const T630=this;
+T328.furnish_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Zamknij",true,28,new (class  extends A_Object{
-c_(){const T623=this;
+c_(){const T631=this;
 0;
 return this;}
-onClick(v){const T623=this;
-T322.$log.setVisibility(8);
+onClick(v){const T631=this;
+T328.$log.setVisibility(8);
 }
 })().c_());
 }
-builder_(){const T322=this;
+builder_(){const T328=this;
 this.open_String("Nowe akwarium");
 let sum=0;
-for(let i624=0,a624=this.$cnt;i624<a624.length;i624++){let c=a624[i624];sum=((sum+c|0)|0);
+for(let i632=0,a632=this.$cnt;i632<a632.length;i632++){let c=a632[i632];sum=((sum+c|0)|0);
 }
 let total=sum;
 this.para_String("Zaczynasz od siedmiu młodych rybek. Monety i poziom zostają.");
 this.head_String("Zasady");
 let a=this.line_StringString("Rozmnażanie","Pary składają ikrę i mają młode");
 this.sm_LinearLayoutStringIOnClickListener(a,((((this.$flags&1))===0)?"Tak":"Nie"),72,new (class  extends A_Object{
-c_(){const T625=this;
+c_(){const T633=this;
 0;
 return this;}
-onClick(v){const T625=this;
-T322.$flags=((T322.$flags^1)|0);
-T322.builder_();
+onClick(v){const T633=this;
+T328.$flags=((T328.$flags^1)|0);
+T328.builder_();
 }
 })().c_());
 let b=this.line_StringString("Nowi przybysze","Co jakiś czas wprowadzają się nowe gatunki");
 this.sm_LinearLayoutStringIOnClickListener(b,((((this.$flags&2))===0)?"Tak":"Nie"),72,new (class  extends A_Object{
-c_(){const T626=this;
+c_(){const T634=this;
 0;
 return this;}
-onClick(v){const T626=this;
-T322.$flags=((T322.$flags^2)|0);
-T322.builder_();
+onClick(v){const T634=this;
+T328.$flags=((T328.$flags^2)|0);
+T328.builder_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Stwórz akwarium",true,28,new (class  extends A_Object{
-c_(){const T627=this;
+c_(){const T635=this;
 0;
 return this;}
-onClick(v){const T627=this;
-if(((total===0))){T322.toast_StringI("Dodaj przynajmniej jedną rybkę.",0);
+onClick(v){const T635=this;
+if(((total===0))){T328.toast_StringI("Dodaj przynajmniej jedną rybkę.",0);
 return;
 }
-T322.ask_StringRunnable("Obecne akwarium i jego rybki znikną.",new (class  extends A_Object{
-c_(){const T628=this;
+T328.ask_StringRunnable("Obecne akwarium i jego rybki znikną.",new (class  extends A_Object{
+c_(){const T636=this;
 0;
 return this;}
-run(){const T628=this;
+run(){const T636=this;
 let n=J_Store.now_I(0);
-let q=J_World.custom_JJaIaIII(n,($lmul(n,31)+7),T322.$cnt,T322.$ages,30,T322.$flags);
-q.inherit_World(J_Store.get_Context(T322));
-J_Store.replace_ContextWorld(T322,q);
-T322.$t.$scene.$w=q;
-T322.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T629=this;
+let q=J_World.custom_JJaIaIII(n,($lmul(n,31)+7),T328.$cnt,T328.$ages,30,T328.$flags);
+q.inherit_World(J_Store.get_Context(T328));
+J_Store.replace_ContextWorld(T328,q);
+T328.$t.$scene.$w=q;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T637=this;
 0;
 return this;}
-run(){const T629=this;
-T322.$t.$scene.swap_World(q);
+run(){const T637=this;
+T328.$t.$scene.swap_World(q);
 }
 })().c_());
-T322.$log.setVisibility(8);
-T322.labels_();
+T328.$log.setVisibility(8);
+T328.labels_();
 }
 })().c_());
 }
 })().c_());
 this.wide_StringZIOnClickListener("Wróć",false,10,new (class  extends A_Object{
-c_(){const T630=this;
+c_(){const T638=this;
 0;
 return this;}
-onClick(v){const T630=this;
-T322.fishList_();
-T322.$log.scrollTo(0,0);
+onClick(v){const T638=this;
+T328.fishList_();
+T328.$log.scrollTo(0,0);
 }
 })().c_());
 }
-onNewIntent(i){const T322=this;
+onNewIntent(i){const T328=this;
 super.onNewIntent(i);
 if((i.getBooleanExtra("walls",false))){if(((this.$intro!==null)))this.$goWalls=true;
 else if((((this.$rideUi===null)&&(this.$arr===null)))){this.drawer_Z(false);
@@ -19701,7 +19985,7 @@ return;
 }
 if((((this.$rideUi===null)&&(this.$arr===null))))this.enter_I(m);
 }
-chooser_(){const T322=this;
+chooser_(){const T328=this;
 if((((this.$start!==null)||(((this.$rideUi!==null)||(this.$arr!==null))))))return;
 this.home_();
 this.quiet_();
@@ -19712,14 +19996,14 @@ this.$start=new J_Start().c_MainActivity(this);
 this.$start.pad_II((this.$insT+this.dp_F(16)|0),(this.$insB+this.dp_F(14)|0));
 this.$root.addView(this.$start,this.$root.indexOfChild(this.$log),new A_FrameLayout_LayoutParams((-1),(-1)));
 }
-enter_I(m){const T322=this;
+enter_I(m){const T328=this;
 this.step_I(m);
 let w=((m===3)?1:0);
 if((J_Store.fresh_ContextI(this,w))){this.$setup=new J_Setup().c_MainActivityI(this,w);
 this.$setup.show_();
 }
 }
-step_I(m){const T322=this;
+step_I(m){const T328=this;
 this.home_();
 this.quiet_();
 this.$t.$speed=0;
@@ -19730,30 +20014,30 @@ this.labels_();
 if(((this.$start!==null))){let z=this.$start;
 this.$start=null;
 z.animate().alpha(0).scaleX(1.08).scaleY(1.08).setDuration(320).withEndAction(new (class  extends A_Object{
-c_(){const T631=this;
+c_(){const T639=this;
 0;
 return this;}
-run(){const T631=this;
-T322.$root.removeView(z);
+run(){const T639=this;
+T328.$root.removeView(z);
 }
 })().c_());
 }
-if(((m===3)))this.report_();
+if((!J_Store.fresh_ContextI(this,((m===3)?1:0))))this.report_();
 if(((((m===3)&&!this.$asked)&&!J_Store.p_Context(this).getBoolean("wAsk",false)))){this.$asked=true;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T632=this;
+c_(){const T640=this;
 0;
 return this;}
-run(){const T632=this;
-if((((((((J_Store.$mode===3)&&(T322.$start===null))&&(T322.$rideUi===null))&&(T322.$arr===null))&&T322.$shown)&&(T322.$log.getVisibility()!==0)))){J_Store.p_Context(T322).edit().putBoolean("wAsk",true).apply();
-T322.sky_();
+run(){const T640=this;
+if((((((((J_Store.$mode===3)&&(T328.$start===null))&&(T328.$rideUi===null))&&(T328.$arr===null))&&T328.$shown)&&(T328.$log.getVisibility()!==0)))){J_Store.p_Context(T328).edit().putBoolean("wAsk",true).apply();
+T328.sky_();
 }
-else T322.$asked=false;
+else T328.$asked=false;
 }
 })().c_(),900);
 }
 }
-sky_(){const T322=this;
+sky_(){const T328=this;
 if((((this.$over!==null)&&(this.$over.getParent()===this.$root))))this.$root.removeView(this.$over);
 let f=new A_FrameLayout(this);
 f.setBackgroundColor((-1291707870));
@@ -19779,23 +20063,23 @@ a.setText("Gdy u Ciebie pada, w terrarium też spadnie deszcz albo śnieg, a mr�
 b.addView(a);
 let bt=new A_LinearLayout(this);
 bt.addView(this.button_StringZOnClickListener("Nie teraz",false,new (class  extends A_Object{
-c_(){const T633=this;
+c_(){const T641=this;
 0;
 return this;}
-onClick(v){const T633=this;
-T322.$root.removeView(f);
-T322.labels_();
+onClick(v){const T641=this;
+T328.$root.removeView(f);
+T328.labels_();
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.dp_F(52),1));
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(52),1);
 p.leftMargin=this.dp_F(8);
 bt.addView(this.button_StringZOnClickListener("Tak, włącz",true,new (class  extends A_Object{
-c_(){const T634=this;
+c_(){const T642=this;
 0;
 return this;}
-onClick(v){const T634=this;
-T322.$root.removeView(f);
-T322.auto_();
+onClick(v){const T642=this;
+T328.$root.removeView(f);
+T328.auto_();
 }
 })().c_()),p);
 p=new A_LinearLayout_LayoutParams((-1),(-2));
@@ -19806,7 +20090,7 @@ fp.setMargins(this.dp_F(22),0,this.dp_F(22),0);
 f.addView(b,fp);
 this.$root.addView(f,new A_FrameLayout_LayoutParams((-1),(-1)));
 }
-auto_(){const T322=this;
+auto_(){const T328=this;
 if((J_Net.allowed_Context(this))){J_Weather.$set=0;
 J_Store.weather_Context(this);
 J_Net.locate_Context(this);
@@ -19815,7 +20099,7 @@ this.say_String("Pobieram pogodę dla Twojej okolicy.");
 }
 else this.requestPermissions(["android.permission.ACCESS_COARSE_LOCATION"],7);
 }
-onRequestPermissionsResult(c,p,g){const T322=this;
+onRequestPermissionsResult(c,p,g){const T328=this;
 if((((c===9)&&false))){let ok=J_Alarm.allowed_Context(this);
 J_Store.p_Context(this).edit().putBoolean("nOn",ok).apply();
 J_Alarm.plan_Context(this);
@@ -19826,23 +20110,23 @@ if(((c!==7)))return;
 if((J_Net.allowed_Context(this)))this.auto_();
 else this.say_String("Bez zgody na położenie nie pobiorę pogody. Możesz ją wybrać ręcznie w menu: Ustawienia, Pogoda.");
 }
-weather_(){const T322=this;
+weather_(){const T328=this;
 this.open_String("Pogoda w terrarium");
 let d=J_Weather.deg_Z($eq(A_Locale.getDefault().getCountry(),"US"));
 this.para_String(((J_Weather.$set===0)?(J_Weather.fresh_()?((("Teraz: "+J_L.t_String(J_MainActivity.$WN[J_Weather.$kind]))+", ")+d):((J_Net.$why.length>0)?J_Net.$why:"Czekam na pierwszą pogodę.")):("Teraz ustawione ręcznie: "+J_L.t_String(J_Weather.$SET[J_Weather.$set]))));
 for(let i=0;(i<5);i++){let k=i;
 this.wide_StringZIOnClickListener(J_Weather.$SET[i],(J_Weather.$set===i),8,new (class  extends A_Object{
-c_(){const T635=this;
+c_(){const T643=this;
 0;
 return this;}
-onClick(v){const T635=this;
-if(((k===0))){T322.close_();
-T322.auto_();
+onClick(v){const T643=this;
+if(((k===0))){T328.close_();
+T328.auto_();
 return;
 }
 J_Weather.$set=k;
-J_Store.weather_Context(T322);
-T322.weather_();
+J_Store.weather_Context(T328);
+T328.weather_();
 }
 })().c_());
 }
@@ -19850,17 +20134,17 @@ this.para_String("W deszczu i na śniegu mrówki siedzą w gnieździe. Wychodzą
 this.para_String("Pogoda: MET Norway (api.met.no, CC BY 4.0). Odświeża się co 40 minut.");
 this.done_();
 }
-mine_(){const T322=this;
+mine_(){const T328=this;
 return false;
 }
-choosePic_(){const T322=this;
+choosePic_(){const T328=this;
 try{this.startActivityForResult(new A_Intent("android.intent.action.GET_CONTENT").setType("image/*").addCategory("android.intent.category.OPENABLE"),8);
 }
-catch(x636){x636=$ex(x636);if(x636 instanceof A_RuntimeException){let e=x636;{this.toast_StringI("Telefon nie otworzył zdjęć.",0);
+catch(x644){x644=$ex(x644);if(x644 instanceof A_RuntimeException){let e=x644;{this.toast_StringI("Telefon nie otworzył zdjęć.",0);
 }
-}else throw x636;}
+}else throw x644;}
 }
-links_(){const T322=this;
+links_(){const T328=this;
 this.open_String("Jak to się łączy");
 this.head_String("W akwarium");
 this.para_String("Śmieci na dnie psują wodę i zajmują miejsce. Gdy dno jest pełne, nie da się karmić.");
@@ -19875,26 +20159,26 @@ this.para_String("Larwy bez mięsa rosną wolniej, a wtedy przybywa mniej mrówe
 this.para_String("Deszcz nawilża ziemię, ale zatrzymuje mrówki w gnieździe. Mróz je spowalnia.");
 this.done_();
 }
-photo_String(n){const T322=this;
+photo_String(n){const T328=this;
 let o=new A_BitmapFactory_Options();
 o.inScaled=false;
 let id=this.getResources().getIdentifier(n,"drawable",this.getPackageName());
 return ((id===0)?null:A_BitmapFactory.decodeResource(this.getResources(),id,o));
 }
-antPic_I(k){const T322=this;
+antPic_I(k){const T328=this;
 this.antIcon_IZ(0,true);
 let c=((this.$kindPic===null)?0:(this.$kindPic.getWidth()/6|0));
 return ((c===0)?null:A_Bitmap.createBitmap(this.$kindPic,Math.imul((k%6),c),Math.imul((k/6|0),c),c,c));
 }
-prizePic_PrizeZ(p,big){const T322=this;
+prizePic_PrizeZ(p,big){const T328=this;
 return ((p.$kind===0)?this.photo_String(("monety"+(((p.$id<=10)?0:((p.$id<=40)?1:((p.$id<100)?2:3)))))):((p.$kind===1)?(big?this.photo_String(("ryba"+p.$id)):this.cell_II(0,p.$id)):((p.$kind===2)?this.antPic_I(p.$id):this.cell_II(2,6))));
 }
-draws_(){const T322=this;
+draws_(){const T328=this;
 this.open_String("Historia losowań");
 let n=J_Lucky.$hist.size();
 let sum=0;
 let an=0;
-for(let i637=0,a637=$it(J_Lucky.$hist);i637<a637.length;i637++){let q=a637[i637];if(((q[1]===0)))sum=((sum+(q[2]|0)|0)|0);
+for(let i645=0,a645=$it(J_Lucky.$hist);i645<a645.length;i645++){let q=a645[i645];if(((q[1]===0)))sum=((sum+(q[2]|0)|0)|0);
 else if(((q[1]!==3)))an++;
 }
 if(((n===0)))this.para_String("Jeszcze nic tu nie ma. Zakręć bębnem, a nagroda pojawi się na liście.");
@@ -19922,12 +20206,12 @@ this.$logList.addView(r,p);
 }
 this.done_();
 }
-closeLucky_(){const T322=this;
+closeLucky_(){const T328=this;
 if(((this.$luckyUi!==null)))this.$root.removeView(this.$luckyUi);
 this.$luckyUi=null;
 this.labels_();
 }
-lucky_(){const T322=this;
+lucky_(){const T328=this;
 if(((((this.$luckyUi!==null)||(((this.$rideUi!==null)||(this.$arr!==null))))||(this.$fut!==0))))return;
 this.home_();
 this.quiet_();
@@ -19962,13 +20246,13 @@ let go=$z(1,null);
 let od=this.raw_FIZString(12.5,(-5647397),false,"");
 let won=$z(1,null);
 d[0]=new (class  extends J_Drum{
-c_ContextaPrizeaBitmap(c,reel,art){const T638=this;
+c_ContextaPrizeaBitmap(c,reel,art){const T646=this;
 super.c_ContextaPrizeaBitmap(c,reel,art);
 return this;}
-click_(){const T638=this;
+click_(){const T646=this;
 this.performHapticFeedback(4);
 }
-stopped_(){const T638=this;
+stopped_(){const T646=this;
 this.performHapticFeedback(0);
 let p=won[0];
 h1.setText(J_Lucky.name_Prize(p));
@@ -19985,25 +20269,25 @@ od.setText((J_L.$en?"Coins are the most common prize. Legendary animals are the 
 od.setGravity(17);
 let can=J_Lucky.ready_();
 go[0]=this.button_StringZOnClickListener((can?"Losuj!":"Zamknij"),true,new (class  extends A_Object{
-c_(){const T639=this;
+c_(){const T647=this;
 0;
 return this;}
-onClick(v){const T639=this;
-if((((won[0]!==null)||!J_Lucky.ready_()))){T322.closeLucky_();
+onClick(v){const T647=this;
+if((((won[0]!==null)||!J_Lucky.ready_()))){T328.closeLucky_();
 return;
 }
 let p=J_Lucky.roll_IRandom(w,rn);
 won[0]=p;
-let q=J_Store.get_Context(T322);
-let c=J_Store.ants_Context(T322);
+let q=J_Store.get_Context(T328);
+let c=J_Store.ants_Context(T328);
 {{J_Lucky.give_PrizeWorldColonyJ(p,q,c,J_Store.now_I(((w===1)?3:0)));
 }
 }
-J_Store.save_Context(T322);
-J_Store.keep_Context(T322);
+J_Store.save_Context(T328);
+J_Store.keep_Context(T328);
 go[0].setEnabled(false);
 go[0].setAlpha(0.45);
-d[0].spin_IPrizeBitmap(rn.nextInt(12),p,T322.prizePic_PrizeZ(p,true));
+d[0].spin_IPrizeBitmap(rn.nextInt(12),p,T328.prizePic_PrizeZ(p,true));
 }
 })().c_());
 go[0].setTextSize(20);
@@ -20012,13 +20296,13 @@ h2.setText((J_L.$en?(((("Next draw in "+Math.trunc(ms/3600000))+" h ")+Math.trun
 }
 b.addView(od);
 {let hb=this.button_StringZOnClickListener("Historia losowań",false,new (class  extends A_Object{
-c_(){const T640=this;
+c_(){const T648=this;
 0;
 return this;}
-onClick(v){const T640=this;
+onClick(v){const T648=this;
 if((((won[0]!==null)&&!d[0].$done)))return;
-T322.closeLucky_();
-T322.draws_();
+T328.closeLucky_();
+T328.draws_();
 }
 })().c_());
 hb.setTextSize(14);
@@ -20031,11 +20315,11 @@ gp.topMargin=this.dp_F(12);
 b.addView(go[0],gp);
 f.addView(b,new A_FrameLayout_LayoutParams((-1),(-1)));
 let x=this.round_StringFOnClickListener("✕",18,new (class  extends A_Object{
-c_(){const T641=this;
+c_(){const T649=this;
 0;
 return this;}
-onClick(v){const T641=this;
-T322.closeLucky_();
+onClick(v){const T649=this;
+T328.closeLucky_();
 }
 })().c_());
 x.setPadding(0,0,0,0);
@@ -20046,7 +20330,7 @@ f.addView(x,xp);
 this.$root.addView(f,new A_FrameLayout_LayoutParams((-1),(-1)));
 this.$luckyUi=f;
 }
-pulse_View(v){const T322=this;
+pulse_View(v){const T328=this;
 if((!J_Store.tutOn_()))return;
 let a=A_ObjectAnimator.ofPropertyValuesHolder(v,[A_PropertyValuesHolder.ofFloat("alpha",[1,0.45]),A_PropertyValuesHolder.ofFloat("scaleX",[1,0.95]),A_PropertyValuesHolder.ofFloat("scaleY",[1,0.95])]);
 a.setDuration(520);
@@ -20054,7 +20338,7 @@ a.setRepeatCount((-1));
 a.setRepeatMode(2);
 a.start();
 }
-tutor_I(m){const T322=this;
+tutor_I(m){const T328=this;
 if(((J_Store.$tut&&(A_System.currentTimeMillis()>J_Store.$tutTo)))){J_Store.$tut=false;
 J_Store.tutKeep_Context(this);
 this.say_String("Samouczek trwał dwa dni i właśnie się skończył. Włączysz go znowu: menu, Ustawienia, Samouczek.");
@@ -20140,10 +20424,10 @@ this.$tutText.setText(x);
 this.$tipAt=(go?(-1):b);
 for(let i=0;(i<7);i++)this.$dock[i].blink_Z((i===b));
 }
-world_(){const T322=this;
+world_(){const T328=this;
 return ((J_Store.$mode===3)?1:0);
 }
-tourBack_(){const T322=this;
+tourBack_(){const T328=this;
 if(((((((((((this.$tourAsked||(this.$start!==null))||(this.$intro!==null))||(this.$setup!==null))||(this.$luckyUi!==null))||(((this.$rideUi!==null)||(this.$arr!==null))))||(this.$log.getVisibility()===0))||this.opened_())||!J_Store.tutOn_())||J_Story.held_I(J_Store.$mode))))return;
 let w=this.world_();
 this.$tourAsked=true;
@@ -20153,34 +20437,34 @@ J_Store.tutKeep_Context(this);
 let fin=(J_Guide.step_I(w)===null);
 let nw=(J_Store.$tour[w]===0);
 let again=new (class  extends A_Object{
-c_(){const T642=this;
+c_(){const T650=this;
 0;
 return this;}
-run(){const T642=this;
+run(){const T650=this;
 J_Store.$tour[w]=J_Store.$tour[2]=0;
 J_Store.$tutTo=Math.max(J_Store.$tutTo,(A_System.currentTimeMillis()+86400000));
-J_Store.tutKeep_Context(T322);
-T322.quiet_();
-T322.labels_();
+J_Store.tutKeep_Context(T328);
+T328.quiet_();
+T328.labels_();
 }
 })().c_();
 let b=new J_Box().c_Activity(this).setTitle_CharSequence(J_L.t_String((fin?"Powtórzyć samouczek?":"Kontynuować samouczek?"))).setMessage_CharSequence((J_L.t_String(((w===1)?"Oprowadzę Cię po terrarium krok po kroku.":"Oprowadzę Cię po akwarium krok po kroku."))+((fin?"":(((("\n"+((J_L.$en?"Step ":"Krok ")))+((J_Guide.at_I(w)+1|0)))+" / ")+J_Guide.all_I(w))))));
 let ag=new (class  extends A_Object{
-c_(){const T643=this;
+c_(){const T651=this;
 0;
 return this;}
-onClick(d,k){const T643=this;
+onClick(d,k){const T651=this;
 again.run();
 }
 })().c_();
 let off=new (class  extends A_Object{
-c_(){const T644=this;
+c_(){const T652=this;
 0;
 return this;}
-onClick(d,k){const T644=this;
-J_Store.tut_ContextZ(T322,false);
-T322.quiet_();
-T322.say_String("Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.");
+onClick(d,k){const T652=this;
+J_Store.tut_ContextZ(T328,false);
+T328.quiet_();
+T328.say_String("Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.");
 }
 })().c_();
 if((fin))b.setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Powtórz"),ag).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Nie teraz"),null);
@@ -20189,23 +20473,23 @@ if((!nw))b.setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Od począ
 }
 b.setNeutralButton_CharSequenceOnClickListener(J_L.t_String("Wyłącz samouczek"),off).show_();
 }
-tourOn_(){const T322=this;
+tourOn_(){const T328=this;
 return (((J_Store.tutOn_()&&(this.$tool<0))&&(this.$chore===null))&&(J_Guide.step_I(this.world_())!==null));
 }
-tourStep_(){const T322=this;
+tourStep_(){const T328=this;
 return J_Guide.step_I(this.world_());
 }
-stepView_I(k){const T322=this;
-return ((k<7)?this.$dock[k]:((k===10)?this.$purse:((k===11)?this.$quests:((k===12)?this.$hnd:((k===13)?this.$bGift:((k===20)?this.$pill[((J_Store.$mode===3)?0:1)]:(((k>=30)&&(k<45))?this.$act[(k-30|0)]:((k===50)?this.$tempoBox:((k===52)?this.$rowWall:this.$rowSet)))))))));
+stepView_I(k){const T328=this;
+return ((k<7)?this.$dock[k]:((k===10)?this.$purse:((k===11)?this.$mood:((k===12)?this.$hnd:((k===13)?this.$bGift:((k===20)?this.$pill[((J_Store.$mode===3)?0:1)]:(((k>=30)&&(k<45))?this.$act[(k-30|0)]:((k===50)?this.$tempoBox:((k===52)?this.$rowWall:this.$rowSet)))))))));
 }
-tourView_(){const T322=this;
+tourView_(){const T328=this;
 if((((((((((!J_Store.tutOn_()||(((this.$rideUi!==null)||(this.$arr!==null))))||(this.$start!==null))||(this.$intro!==null))||(this.$luckyUi!==null))||(this.$log.getVisibility()===0))||(this.$mapView!==null))||(this.$tryBar!==null))||(this.$fut!==0))))return null;
 if((!this.tourOn_()))return (((((this.$tool<0)&&(this.$chore===null))&&!this.opened_())&&(this.$tipAt>=0))?((this.$tipAt===7)?this.$bLamp:((this.$tipAt===8)?this.$purse:this.$dock[this.$tipAt])):null);
 let k=this.tourStep_()[0];
 if(((k<20)))return (this.opened_()?null:this.stepView_I(k));
 return (this.opened_()?this.stepView_I(k):this.$hnd);
 }
-tourNext_(){const T322=this;
+tourNext_(){const T328=this;
 if((!this.tourOn_()))return;
 let k=this.tourStep_()[0];
 if((((k>=20)&&!this.opened_()))){this.drawer_Z(true);
@@ -20216,7 +20500,7 @@ return;
 if(((k===12)))this.drawer_Z(true);
 this.tourGo_II(this.world_(),k);
 }
-tourGo_II(w,k){const T322=this;
+tourGo_II(w,k){const T328=this;
 let s=J_Guide.step_I(w);
 if((((s===null)||(s[0]!==k))))return;
 let part=J_Guide.part_I(w);
@@ -20245,7 +20529,7 @@ this.labels_();
 this.tourShow_();
 if(((pay>0)))this.coinPop_I(pay);
 }
-coinPop_I(n){const T322=this;
+coinPop_I(n){const T328=this;
 let v=this.raw_FIZString(((n>=15)?34:25),(-14249),true,(("+"+n)+" 🪙"));
 v.setShadowLayer(this.dp_F(6),0,this.dp_F(2),(-536864736));
 v.setGravity(17);
@@ -20255,59 +20539,59 @@ this.$root.addView(v,p);
 v.setScaleX(0.3);
 v.setScaleY(0.3);
 v.animate().scaleX(1).scaleY(1).setDuration(260).setInterpolator(new A_OvershootInterpolator(2.4)).withEndAction(new (class  extends A_Object{
-c_(){const T645=this;
+c_(){const T653=this;
 0;
 return this;}
-run(){const T645=this;
-v.animate().translationY((-T322.dp_F(70))).alpha(0).setStartDelay(450).setDuration(600).withEndAction(new (class  extends A_Object{
-c_(){const T646=this;
+run(){const T653=this;
+v.animate().translationY((-T328.dp_F(70))).alpha(0).setStartDelay(450).setDuration(600).withEndAction(new (class  extends A_Object{
+c_(){const T654=this;
 0;
 return this;}
-run(){const T646=this;
-T322.$root.removeView(v);
+run(){const T654=this;
+T328.$root.removeView(v);
 }
 })().c_());
 }
 })().c_());
 v.performHapticFeedback(1);
 }
-tourShow_(){const T322=this;
+tourShow_(){const T328=this;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T647=this;
+c_(){const T655=this;
 0;
 return this;}
-run(){const T647=this;
-if(((!T322.tourOn_()||!T322.opened_())))return;
-let v=T322.stepView_I(T322.tourStep_()[0]);
+run(){const T655=this;
+if(((!T328.tourOn_()||!T328.opened_())))return;
+let v=T328.stepView_I(T328.tourStep_()[0]);
 let y=0;
-for(let q=v;((q!==null)&&(q!==T322.$drawerBox));q=((q.getParent() instanceof A_View)?q.getParent():null))y=((y+q.getTop()|0)|0);
-T322.$side.smoothScrollTo(0,Math.max(0,(y-T322.dp_F(150)|0)));
+for(let q=v;((q!==null)&&(q!==T328.$drawerBox));q=((q.getParent() instanceof A_View)?q.getParent():null))y=((y+q.getTop()|0)|0);
+T328.$side.smoothScrollTo(0,Math.max(0,(y-T328.dp_F(150)|0)));
 }
 })().c_(),260);
 }
-tutOff_(){const T322=this;
+tutOff_(){const T328=this;
 new J_Box().c_Activity(this).setTitle_CharSequence(J_L.t_String("Wyłączyć samouczek?")).setMessage_CharSequence(J_L.t_String("Możesz go ukryć do jutra albo wyłączyć na stałe. Włączysz go ponownie w ustawieniach: menu, Ustawienia, Samouczek.")).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Wyłącz na stałe"),new (class  extends A_Object{
-c_(){const T648=this;
+c_(){const T656=this;
 0;
 return this;}
-onClick(d,k){const T648=this;
-J_Store.tut_ContextZ(T322,false);
-T322.quiet_();
-T322.say_String("Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.");
+onClick(d,k){const T656=this;
+J_Store.tut_ContextZ(T328,false);
+T328.quiet_();
+T328.say_String("Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.");
 }
 })().c_()).setNeutralButton_CharSequenceOnClickListener(J_L.t_String("Ukryj do jutra"),new (class  extends A_Object{
-c_(){const T649=this;
+c_(){const T657=this;
 0;
 return this;}
-onClick(d,k){const T649=this;
+onClick(d,k){const T657=this;
 J_Store.$tutHid=J_World.midnight_J(((J_World.real_()+86400000)+3600000));
-J_Store.tutKeep_Context(T322);
-T322.quiet_();
-T322.labels_();
+J_Store.tutKeep_Context(T328);
+T328.quiet_();
+T328.labels_();
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Zostaw"),null).show_();
 }
-spots_I(k){const T322=this;
+spots_I(k){const T328=this;
 if(((k===0)))return null;
 if(((k===6))){let z=this.$chore;
 return ((((z===null)||(z.$fx>=0))||(z.$prog>0))?$z(0,null):[[z.cx_(),z.cy_()]]);
@@ -20315,7 +20599,7 @@ return ((((z===null)||(z.$fx>=0))||(z.$prog>0))?$z(0,null):[[z.cx_(),z.cy_()]]);
 let s=this.$t.$scene;
 let o=new A_ArrayList();
 try{if(((k===5))){let w=this.w_();
-{for(let i650=0,a650=$it(w.$junk);i650<a650.length;i650++){let j=a650[i650];if(((j[5]===0))){let p=s.screen_FFF(j[1],(s.jy_aF(j)+0.1),j[2]);
+{for(let i658=0,a658=$it(w.$junk);i658<a658.length;i658++){let j=a658[i658];if(((j[5]===0))){let p=s.screen_FFF(j[1],(s.jy_aF(j)+0.1),j[2]);
 if(((p!==null)))o.add(p);
 }
 }
@@ -20324,7 +20608,7 @@ if(((p!==null)))o.add(p);
 else if(((k===4))){let b=s.$bodies.get(this.$spId);
 let p=((b===null)?null:s.screen_FFF(b.$x,b.$y,b.$z));
 if(((((((p===null)||(p[1]<(s.$HH*0.16)))||(p[1]>(s.$HH*0.78)))||(p[0]<(s.$W*0.08)))||(p[0]>(s.$W*0.92))))){let bd=1000000000;
-for(let i651=0,a651=$it(s.$bodies.entrySet());i651<a651.length;i651++){let e=a651[i651];{let q=s.screen_FFF(e.getValue().$x,e.getValue().$y,e.getValue().$z);
+for(let i659=0,a659=$it(s.$bodies.entrySet());i659<a659.length;i659++){let e=a659[i659];{let q=s.screen_FFF(e.getValue().$x,e.getValue().$y,e.getValue().$z);
 if(((q===null)))continue;
 let d=$hy((q[0]-(s.$W*0.5)),(q[1]-(s.$HH*0.45)));
 if(((d<bd))){bd=d;
@@ -20339,14 +20623,14 @@ if(((p!==null)))o.add(p);
 else {let an=s.$ants;
 let c=this.colony_();
 if((((an===null)||(an.$nest===null))))return $z(0,null);
-{if(((k===1))){for(let i652=0,a652=$it(c.$items);i652<a652.length;i652++){let i=a652[i652];if(((((i.$up===0)&&(i.$drop<=0))&&i.heavy_()))){let p=s.screen_FFF(i.$x,(an.sy_FF(i.$x,i.$z)+(i.rad_()*0.3)),i.$z);
+{if(((k===1))){for(let i660=0,a660=$it(c.$items);i660<a660.length;i660++){let i=a660[i660];if(((((i.$up===0)&&(i.$drop<=0))&&i.heavy_()))){let p=s.screen_FFF(i.$x,(an.sy_FF(i.$x,i.$z)+(i.rad_()*0.3)),i.$z);
 if(((p!==null)))o.add(p);
 }
 }
 }
 else if(((k===3))){let p=an.spot_I(this.$spId);
 if(((((p===null)||(p[1]<(s.$HH*0.14)))||(p[1]>(s.$HH*0.78))))){this.$spId=(-1);
-for(let i653=0,a653=$it(c.$life.$ants);i653<a653.length;i653++){let a=a653[i653];{let q=an.spot_I(a.$id);
+for(let i661=0,a661=$it(c.$life.$ants);i661<a661.length;i661++){let a=a661[i661];{let q=an.spot_I(a.$id);
 if(((((((q!==null)&&(q[1]>(s.$HH*0.16)))&&(q[1]<(s.$HH*0.7)))&&(q[0]>(s.$W*0.1)))&&(q[0]<(s.$W*0.8))))){this.$spId=a.$id;
 p=q;
 break;
@@ -20362,7 +20646,7 @@ let bd=(-1);
 for(let i=(-6);(i<=6);i++){let x=(i*0.25);
 let z=(-0.95);
 let d=9;
-for(let i654=0,a654=$it(c.$items);i654<a654.length;i654++){let q=a654[i654];if(((q.$up===0)))d=Math.min(d,$hy((q.$x-x),(q.$z-z)));
+for(let i662=0,a662=$it(c.$items);i662<a662.length;i662++){let q=a662[i662];if(((q.$up===0)))d=Math.min(d,$hy((q.$x-x),(q.$z-z)));
 }
 d-=(Math.abs(x)*0.1);
 if(((d>bd))){bd=d;
@@ -20376,11 +20660,11 @@ if(((p!==null)))o.add(p);
 }
 }
 }
-catch(x655){x655=$ex(x655);if(x655 instanceof A_RuntimeException){let e=x655;{}
-}else throw x655;}
+catch(x663){x663=$ex(x663);if(x663 instanceof A_RuntimeException){let e=x663;{}
+}else throw x663;}
 return o.toArray($z(0,null));
 }
-onBackPressed(){const T322=this;
+onBackPressed(){const T328=this;
 if((((this.$arr!==null)&&(this.$log.getVisibility()!==0)))){if((this.$arr.$moving))this.$arr.cancel_();
 else this.arrangeEnd_();
 return;
@@ -20423,19 +20707,24 @@ else this.labels_();
 else if(((this.$start!==null)))super.onBackPressed();
 else this.chooser_();
 }
-free_(){const T322=this;
+free_(){const T328=this;
 return (((this.$shown&&(this.$intro===null))&&(J_Box.$open===0))&&((((((this.$start!==null)&&(this.$setup===null))&&(this.$rideUi===null))&&(this.$arr===null))||this.calm_())));
 }
-calm_(){const T322=this;
+calm_(){const T328=this;
 return ((((((((((this.$shown&&(this.$start===null))&&(this.$intro===null))&&(this.$setup===null))&&(this.$rideUi===null))&&(this.$arr===null))&&(this.$luckyUi===null))&&(this.$sweepUi===null))&&(this.$tool<0))&&!this.opened_())&&(this.$log.getVisibility()!==0));
 }
-onStop(){const T322=this;
+onStop(){const T328=this;
 super.onStop();
 J_Update.leave_Activity(this);
 }
-onResume(){const T322=this;
+onResume(){const T328=this;
 super.onResume();
 this.$shown=true;
+if(((this.$gone===null))){let g=J_Away.load_SharedPreferences(J_Store.p_Context(this));
+if((((g!==null)&&((A_System.currentTimeMillis()-g.$real)>=3600000)))){this.$gone=g;
+J_Store.p_Context(this).edit().remove("away").apply();
+}
+}
 J_Update.resume_Activity(this);
 J_Rank.start_Context(this);
 if((((this.$tourAway>0)&&((A_System.currentTimeMillis()-this.$tourAway)>600000))))this.$tourAsked=false;
@@ -20452,11 +20741,11 @@ J_Net.refresh_ContextZ(this,false);
 }
 this.$mineAt=0;
 if(((this.$start!==null)))this.$start.refresh_();
-else if((((this.$intro===null)&&(J_Store.$mode===3))))this.report_();
+else if(((this.$intro===null)))this.report_();
 if((((this.$intro===null)||this.$intro.$ready)))this.$t.visible_Z(true);
 this.$h.post(this.$loop);
 }
-onPause(){const T322=this;
+onPause(){const T328=this;
 J_Rank.stop_Context(this);
 this.endTry_();
 this.$shown=false;
@@ -20473,38 +20762,39 @@ if(((this.$intro!==null)))this.$intro.end_();
 this.$h.removeCallbacks(this.$loop);
 this.$t.visible_Z(false);
 J_Store.tick_ContextZ(this,true);
+(((this.$gone!==null)?this.$gone:J_Away.take_Context(this))).save_SharedPreferences(J_Store.p_Context(this));
 super.onPause();
 }
-onDestroy(){const T322=this;
+onDestroy(){const T328=this;
 this.$t.quit_();
 if(((this.$tts!==null)))this.$tts.shutdown();
 super.onDestroy();
 }
-surfaceCreated(s){const T322=this;
+surfaceCreated(s){const T328=this;
 }
-surfaceChanged(s,f,a,b){const T322=this;
+surfaceChanged(s,f,a,b){const T328=this;
 this.$t.surface_SurfaceHolderII(s,a,b);
 }
-surfaceDestroyed(s){const T322=this;
+surfaceDestroyed(s){const T328=this;
 this.$t.gone_();
 }
 }
 class J_MainActivity_T extends A_TextView{
 $raw=null;
-c_Context(c){const T656=this;
+c_Context(c){const T664=this;
 super.$c(c);
 return this;}
-setText(s,b){const T656=this;
+setText(s,b){const T664=this;
 this.$raw=s;
 super.setText(((s===null)?null:J_L.t_String($str(s))),b);
 }
 }
 class J_MainActivity_B extends A_Button{
 $raw=null;
-c_Context(c){const T657=this;
+c_Context(c){const T665=this;
 super.$c(c);
 return this;}
-setText(s,b){const T657=this;
+setText(s,b){const T665=this;
 this.$raw=s;
 super.setText(((s===null)?null:J_L.t_String($str(s))),b);
 }
@@ -20530,7 +20820,7 @@ $up=false;
 $p=null;
 $dn=0;
 $t0=0;
-$i660(){const T660=this;
+$i668(){const T668=this;
 this.$room=new A_ArrayList();
 this.$way=new A_ArrayList();
 this.$name=new A_ArrayList();
@@ -20538,9 +20828,9 @@ this.$goal=new A_HashSet();
 this.$p=new A_Paint(3);
 this.$t0=A_SystemClock.uptimeMillis();
 }
-c_ContextLifeAntIZ(c,l,me,g,labels){const T660=this;
+c_ContextLifeAntIZ(c,l,me,g,labels){const T668=this;
 super.$c(c);
-this.$i660();
+this.$i668();
 this.$labels=labels;
 this.$dn=this.getResources().getDisplayMetrics().density;
 let n=l.$n;
@@ -20555,7 +20845,7 @@ this.$name.add(J_L.t_String(J_Nest.$NAME[k]));
 this.$y0=Math.min(this.$y0,((q[1]-q[3])-0.45));
 if((((g===(-2))?(i===l.queen_()):((g>=0)&&(k===g)))))this.$goal.add((this.$room.size()-1|0));
 }
-for(let i661=0,a661=$it(n.$edges);i661<a661.length;i661++){let e=a661[i661];if(((n.tun_EdgeF(e,l.$d)>=0.95)))this.$way.add(e.$p);
+for(let i669=0,a669=$it(n.$edges);i669<a669.length;i669++){let e=a669[i669];if(((n.tun_EdgeF(e,l.$d)>=0.95)))this.$way.add(e.$p);
 }
 this.$up=(g===(-1));
 if(((me!==null))){this.$top=me.$surf;
@@ -20564,15 +20854,15 @@ this.$ay=(me.$surf?8.29:me.$y);
 }
 this.setContentDescription(J_L.t_String("Mapa mrowiska"));
 return this;}
-want_I(w){const T660=this;
+want_I(w){const T668=this;
 return Math.max(w,Math.round(((((this.$x1-this.$x0))*68)*this.$dn)));
 }
-onMeasure(a,b){const T660=this;
+onMeasure(a,b){const T668=this;
 let w=A_View_MeasureSpec.getSize(a);
 if(((A_View_MeasureSpec.getMode(a)===0)))w=this.want_I(0);
 this.setMeasuredDimension(w,((A_View_MeasureSpec.getMode(b)===1073741824)?A_View_MeasureSpec.getSize(b):Math.round(((w*((this.$y1-this.$y0)))/((this.$x1-this.$x0))))));
 }
-onDraw(c){const T660=this;
+onDraw(c){const T668=this;
 let W=this.getWidth();
 let H=this.getHeight();
 let k=Math.min((W/((this.$x1-this.$x0))),(H/((this.$y1-this.$y0))));
@@ -20597,7 +20887,7 @@ this.$p.setStrokeCap(A_Paint_Cap.ROUND);
 this.$p.setStrokeJoin(A_Paint_Join.ROUND);
 this.$p.setStrokeWidth((0.17*k));
 this.$p.setColor((-13755377));
-for(let i662=0,a662=$it(this.$way);i662<a662.length;i662++){let e=a662[i662];{let q=new A_Path();
+for(let i670=0,a670=$it(this.$way);i670<a670.length;i670++){let e=a670[i670];{let q=new A_Path();
 for(let i=0;(i<e.length);i++){let x=(ox+(e[i][0]*k));
 let y=(oy+(((this.$y1-e[i][1]))*k));
 if(((i===0)))q.moveTo(x,y);
@@ -20636,7 +20926,7 @@ let x=(ox+(q[0]*k));
 let y=(oy+(((this.$y1-q[1]))*k));
 this.text_CanvasStringFFFF(c,this.$name.get(i),x,y,Math.max((1*k),(60*this.$dn)),(this.$labels?10.5:15));
 }
-if((this.$up)){for(let i663=0,a663=J_Nest.$EX;i663<a663.length;i663++){let e=a663[i663];{this.$p.setStyle(A_Paint_Style.STROKE);
+if((this.$up)){for(let i671=0,a671=J_Nest.$EX;i671<a671.length;i671++){let e=a671[i671];{this.$p.setStyle(A_Paint_Style.STROKE);
 this.$p.setStrokeWidth((4*this.$dn));
 this.$p.setColor((-1));
 c.drawCircle((ox+(e*k)),g,(((9+(6*pul)))*this.$dn),this.$p);
@@ -20656,7 +20946,7 @@ this.postInvalidateOnAnimation();
 }
 c.restore();
 }
-text_CanvasStringFFFF(c,s,x,y,w,sp){const T660=this;
+text_CanvasStringFFFF(c,s,x,y,w,sp){const T668=this;
 this.$p.setTextSize((sp*this.getResources().getDisplayMetrics().scaledDensity));
 let a=s;
 let b=null;
@@ -20684,29 +20974,29 @@ $edges=null;
 $adj=null;
 $ext=0;
 $YB=0;
-$i664(){const T664=this;
+$i672(){const T672=this;
 this.$nodes=new A_ArrayList();
 this.$edges=new A_ArrayList();
 this.$adj=new A_ArrayList();
 this.$YB=(-0.75);
 }
-sw_(){const T664=this;
+sw_(){const T672=this;
 return (2.62+(2.3*this.side_()));
 }
-down_(){const T664=this;
+down_(){const T672=this;
 return Math.min(2,this.$ext);
 }
-side_(){const T664=this;
+side_(){const T672=this;
 return ((this.$ext>2)?(((this.$ext-1|0))/2|0):0);
 }
 static slow_I(e){return (1+(0.1*Math.max(0,(e-2|0))));
 }
-c_JI(seed,style){const T664=this;
+c_JI(seed,style){const T672=this;
 this.c_JIIaFaI(seed,style,0,null,null);
 return this;}
-c_JIIaFaI(seed,style,ext,days,wing){const T664=this;
+c_JIIaFaI(seed,style,ext,days,wing){const T672=this;
 0;
-this.$i664();
+this.$i672();
 this.$style=style;
 let r=new A_Random(($lmul(seed,7919)+style));
 for(let i=0;(i<3);i++)this.node_aF([J_Nest.$EX[i],8.17,0,0,0,[(-9),9,17][i]]);
@@ -20730,10 +21020,10 @@ for(let i=0;(i<4);i++){first.get(i)[2]*=((i===0)?0.92:0.84);
 first.get(i)[3]*=0.92;
 }
 A_Collections.sort(c,new (class  extends A_Object{
-c_(){const T665=this;
+c_(){const T673=this;
 0;
 return this;}
-compare(a,b){const T665=this;
+compare(a,b){const T673=this;
 return A_Float.compare(a[4],b[4]);
 }
 })().c_());
@@ -20741,9 +21031,9 @@ c.addAll(0,first);
 let n=c.size();
 let sp=((style===3)?0.8:1);
 let pl=new A_ArrayList();
-for(let i666=0,a666=J_Nest.$PLAN[style];i666<a666.length;i666++){let k=a666[i666];pl.add(k);
+for(let i674=0,a674=J_Nest.$PLAN[style];i674<a674.length;i674++){let k=a674[i674];pl.add(k);
 }
-for(let i667=0,a667=[1,2,7,3];i667<a667.length;i667++){let k=a667[i667];pl.removeO(k);
+for(let i675=0,a675=[1,2,7,3];i675<a675.length;i675++){let k=a675[i675];pl.removeO(k);
 }
 pl.addAll(0,A_Arrays.asList([1,2,7,3]));
 while(((pl.size()<n)))pl.add(7);
@@ -20861,31 +21151,31 @@ if(((best>=0)))this.edge_IIFRandom(best,i,(this.$nodes.get(i)[5]+1.5),q);
 }
 }
 return this;}
-swell_IF(i,f){const T664=this;
+swell_IF(i,f){const T672=this;
 if((((i<3)||(i>=this.$nodes.size()))))return;
 let q=this.$nodes.get(i);
 let lim=Math.max(q[2],((2.4+(((this.side_()>0)?((2.3*this.side_())+0.5):0)))-Math.abs(q[0])));
 q[2]=Math.min(lim,(q[2]*f));
 q[3]=Math.min(0.36,(q[3]*f));
 }
-detour_IIF(a,b,day){const T664=this;
+detour_IIF(a,b,day){const T672=this;
 if(((((((a<3)||(b<3))||(a>=this.$nodes.size()))||(b>=this.$nodes.size()))||(this.link_II(a,b)>=0))))return false;
 this.edge_IIFRandom(a,b,day,new A_Random((Math.imul(a,991)+b|0)));
 return true;
 }
-node_aF(v){const T664=this;
+node_aF(v){const T672=this;
 this.$nodes.add(v);
 this.$adj.add(new A_ArrayList());
 return (this.$nodes.size()-1|0);
 }
-link_II(a,b){const T664=this;
-for(let i668=0,a668=$it(this.$adj.get(a));i668<a668.length;i668++){let e=a668[i668];if((((this.$edges.get(e).$a===b)||(this.$edges.get(e).$b===b))))return e;
+link_II(a,b){const T672=this;
+for(let i676=0,a676=$it(this.$adj.get(a));i676<a676.length;i676++){let e=a676[i676];if((((this.$edges.get(e).$a===b)||(this.$edges.get(e).$b===b))))return e;
 }
 return (-1);
 }
-cross_aFaFIIArrayListI(a,b,ia,ib,c,k){const T664=this;
+cross_aFaFIIArrayListI(a,b,ia,ib,c,k){const T672=this;
 let n=0;
-for(let i669=0,a669=$it(c);i669<a669.length;i669++){let q=a669[i669];{if(((($hy((q[0]-a[0]),(q[1]-a[1]))<0.02)||($hy((q[0]-b[0]),(q[1]-b[1]))<0.02))))continue;
+for(let i677=0,a677=$it(c);i677<a677.length;i677++){let q=a677[i677];{if(((($hy((q[0]-a[0]),(q[1]-a[1]))<0.02)||($hy((q[0]-b[0]),(q[1]-b[1]))<0.02))))continue;
 for(let s=1;(s<16);s++){let t=(s/16);
 let x=(a[0]+(((b[0]-a[0]))*t));
 let y=(a[1]+(((b[1]-a[1]))*t));
@@ -20899,7 +21189,7 @@ break;
 }
 return n;
 }
-edge_IIFRandom(a,b,day,r){const T664=this;
+edge_IIFRandom(a,b,day,r){const T672=this;
 let e=new J_Nest_Edge().c_();
 e.$a=a;
 e.$b=b;
@@ -20961,20 +21251,20 @@ return h;
 }
 static cl_F(v){return ((v<0)?0:((v>1)?1:v));
 }
-tun_EdgeF(e,d){const T664=this;
+tun_EdgeF(e,d){const T672=this;
 return J_Nest.cl_F((((d-e.$day))/0.9));
 }
-cham_IF(i,d){const T664=this;
+cham_IF(i,d){const T672=this;
 let a=J_Nest.cl_F(((((d-this.$nodes.get(i)[5])-0.75))/1));
 return ((a*a)*((3-(2*a))));
 }
-ready_IF(i,d){const T664=this;
+ready_IF(i,d){const T672=this;
 return (d>=(this.$nodes.get(i)[5]+(((i<3)?0.9:1.7))));
 }
-kind_I(i){const T664=this;
+kind_I(i){const T672=this;
 return $i(this.$nodes.get(i)[4]);
 }
-path_IIF(from,to,d){const T664=this;
+path_IIF(from,to,d){const T672=this;
 let open=this.ready_IF(to,d);
 let n=this.$nodes.size();
 let ds=new Float32Array(n);
@@ -20986,7 +21276,7 @@ while(true){let u=(-1);
 for(let i=0;(i<n);i++)if((((!dn[i]&&(ds[i]<100000000))&&(((u<0)||(ds[i]<ds[u]))))))u=i;
 if((((u<0)||(u===to))))break;
 dn[u]=true;
-for(let i670=0,a670=$it(this.$adj.get(u));i670<a670.length;i670++){let ei=a670[i670];{let e=this.$edges.get(ei);
+for(let i678=0,a678=$it(this.$adj.get(u));i678<a678.length;i678++){let ei=a678[i678];{let e=this.$edges.get(ei);
 let v=((e.$a===u)?e.$b:e.$a);
 if((((this.tun_EdgeF(e,d)<0.999)&&((((v!==to)||open)||(e.$day>(this.$nodes.get(to)[5]+0.01)))))))continue;
 let c=((ds[u]+e.$len)+((((this.kind_I(v)===0)&&(v!==to))?60:0)));
@@ -21013,12 +21303,12 @@ $b=0;
 $day=0;
 $p=null;
 $len=0;
-c_(){const T671=this;
+c_(){const T679=this;
 0;
 return this;}
 }
 class J_Net extends A_Object{
-c_(){const T672=this;
+c_(){const T680=this;
 0;
 return this;}
 static allowed_Context(c){return (c.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION")===0);
@@ -21027,10 +21317,10 @@ static locate_Context(c){let n=A_System.currentTimeMillis();
 if(((!J_Net.allowed_Context(c)||((n-J_Net.$placed)<21600000))))return;
 J_Net.$placed=n;
 J_Web.place_Place(new (class  extends A_Object{
-c_(){const T673=this;
+c_(){const T681=this;
 0;
 return this;}
-at_DD(a,b){const T673=this;
+at_DD(a,b){const T681=this;
 J_Weather.$lat=(Math.round((a*100))/100);
 J_Weather.$lon=(Math.round((b*100))/100);
 J_Net.refresh_ContextZ(c,true);
@@ -21043,10 +21333,10 @@ J_Net.$busy=true;
 J_Net.$tried=n;
 let c=c0;
 J_Web.call_StringStringStringDone("GET",((("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+$ds((Math.round((J_Weather.$lat*100))/100)))+"&lon=")+$ds((Math.round((J_Weather.$lon*100))/100))),null,new (class  extends A_Object{
-c_(){const T674=this;
+c_(){const T682=this;
 0;
 return this;}
-done_IString(k,s){const T674=this;
+done_IString(k,s){const T682=this;
 J_Net.$busy=false;
 if((((k!==200)&&(k!==203)))){J_Net.$why=((k===0)?"Nie udało się pobrać pogody. Sprawdź internet.":("Serwer pogody odpowiedział: "+k));
 return;
@@ -21074,10 +21364,10 @@ J_Weather.settle_();
 J_Net.$why="";
 J_Store.weather_Context(c);
 }
-catch(x675){x675=$ex(x675);if(x675 instanceof A_Exception){let e=x675;{J_Net.$why="Nie udało się pobrać pogody. Sprawdź internet.";
+catch(x683){x683=$ex(x683);if(x683 instanceof A_Exception){let e=x683;{J_Net.$why="Nie udało się pobrać pogody. Sprawdź internet.";
 A_Log.w("Akwarium","pogoda",e);
 }
-}else throw x675;}
+}else throw x683;}
 }
 })().c_());
 }
@@ -21091,22 +21381,22 @@ $thanks=0;
 $heralds=0;
 $seen=0;
 $flash=null;
-$i676(){const T676=this;
+$i684(){const T684=this;
 this.$flash=new A_ArrayList();
 }
-c_Life(l){const T676=this;
+c_Life(l){const T684=this;
 0;
-this.$i676();
+this.$i684();
 this.$l=l;
 this.$prev=(-1);
 return this;}
 static meat_I(t){return (((t===4)||(t===10))||(t===29));
 }
-hungry_(){const T676=this;
+hungry_(){const T684=this;
 return (this.$l.$c.want_I(1)<0.5);
 }
-meat_Z(known){const T676=this;
-for(let i677=0,a677=$it(this.$l.$c.$items);i677<a677.length;i677++){let i=a677[i677];if((((J_News.meat_I(i.$type)&&J_News.ok_Item(i))&&((i.$st!==0)===known))))return i;
+meat_Z(known){const T684=this;
+for(let i685=0,a685=$it(this.$l.$c.$items);i685<a685.length;i685++){let i=a685[i685];if((((J_News.meat_I(i.$type)&&J_News.ok_Item(i))&&((i.$st!==0)===known))))return i;
 }
 return null;
 }
@@ -21114,13 +21404,13 @@ static ok_Item(i){return (((((i!==null)&&(i.$up===0))&&(i.$drop<=0))&&(i.$amt>0)
 }
 static calm_Ant(a){return ((!(((a.$task===11)&&(a.$step===3)))&&(a.$task!==4))&&(a.$task!==14));
 }
-mine_Ant(a){const T676=this;
+mine_Ant(a){const T684=this;
 return (((this.$l.$ride!==null)&&this.$l.$ride.$on)&&(a===this.$l.$me));
 }
-valid_Ant(a){const T676=this;
+valid_Ant(a){const T684=this;
 return ((a.$nk===0)?(J_News.ok_Item(a.$ni)&&this.$l.$c.$items.contains(a.$ni)):((a.$nk===1)?(this.$l.$ev===1):((a.$nk===2)?(this.$l.$ev!==1):((a.$nk===3)?(this.$l.$ev===2):((a.$nk===4)&&(this.$l.$c.$pan.full_()<0.2))))));
 }
-learn_AntIItemF(a,k,i,t){const T676=this;
+learn_AntIItemF(a,k,i,t){const T684=this;
 a.$nk=k;
 a.$ni=i;
 a.$nT=t;
@@ -21128,14 +21418,14 @@ a.$told=0;
 }
 static knows_AntIItem(a,k,i){return ((a.$nk===k)&&(a.$ni===i));
 }
-sym_IItem(k,i){const T676=this;
+sym_IItem(k,i){const T684=this;
 return ((k===0)?(100+i.$type|0):((k===1)?5:((k===2)?3:((k===3)?104:101))));
 }
-tell_IItem(k,i){const T676=this;
+tell_IItem(k,i){const T684=this;
 return ((k===0)?((((J_News.meat_I(i.$type)&&this.hungry_())?"Woła: jest mięso dla larw! Na górze leży: ":"Opowiada, co leży na górze: "))+J_Colony.$IT[i.$type]):((k===1)?"Ostrzega towarzyszkę: na górze pada":((k===2)?"Przynosi dobrą wieść: już nie pada":((k===3)?"Bije na alarm: chrząszcz przy wejściu!":"Mówi, że w spiżarni kończy się jedzenie"))));
 }
-tick_F(dt){const T676=this;
-for(let i678=0,a678=$it(this.$l.$ants);i678<a678.length;i678++){let a=a678[i678];{if(((a.$chat>0)))a.$chat-=dt;
+tick_F(dt){const T684=this;
+for(let i686=0,a686=$it(this.$l.$ants);i686<a686.length;i686++){let a=a686[i686];{if(((a.$chat>0)))a.$chat-=dt;
 if(((a.$nT>0)))a.$nT-=dt;
 if((((a.$re>0)&&((a.$re-=dt)<=0))))this.answer_Ant(a);
 }
@@ -21159,14 +21449,14 @@ else if(((e!==1)))this.spy_AntFZ(a,q,h);
 }
 else if(((((((a.$task===22)&&(a.$edge===0))&&(a.$nT<=0))&&(a.$nk!==4))&&(this.$l.$c.$pan.full_()<0.12))))this.learn_AntIItemF(a,4,null,50);
 }
-for(let i679=0,a679=$it(this.$l.$c.$items);i679<a679.length;i679++){let i=a679[i679];{if(((i.$glow>0)))i.$glow-=q;
+for(let i687=0,a687=$it(this.$l.$c.$items);i687<a687.length;i687++){let i=a687[i687];{if(((i.$glow>0)))i.$glow-=q;
 if(((((e!==1)&&(i.$st===1))&&i.$team.isEmpty())))i.$lost+=(q*3);
 }
 }
 if(((e!==1))){let b=this.$l.blocker_();
 if(((b!==null))){let w=null;
 let wd=1.6;
-for(let i680=0,a680=$it(this.$l.$ants);i680<a680.length;i680++){let a=a680[i680];if(((((a.$surf&&(a.$it===null))&&!this.mine_Ant(a))&&((this.$l.spare_Ant(a)||(a.$task===10)))))){let g=$hy((a.$x-b.$x),(a.$z-b.$z));
+for(let i688=0,a688=$it(this.$l.$ants);i688<a688.length;i688++){let a=a688[i688];if(((((a.$surf&&(a.$it===null))&&!this.mine_Ant(a))&&((this.$l.spare_Ant(a)||(a.$task===10)))))){let g=$hy((a.$x-b.$x),(a.$z-b.$z));
 if(((g<wd))){wd=g;
 w=a;
 }
@@ -21182,7 +21472,7 @@ continue;
 }
 let b=null;
 let bd=(((((a.$nk===0)&&(a.$ni!==null))&&J_News.meat_I(a.$ni.$type))&&h)?0.52:0.36);
-for(let i681=0,a681=$it(this.$l.$ants);i681<a681.length;i681++){let o=a681[i681];{if((((((((((o===a)||o.$surf)||(o.$chat>0))||(o.$re>0))||J_News.knows_AntIItem(o,a.$nk,a.$ni))||!J_News.calm_Ant(o))||this.mine_Ant(o))||!(((((a.$edge===0)&&(o.$edge===0))&&(a.$node===o.$node))||(Math.abs(a.$edge)===Math.abs(o.$edge)))))))continue;
+for(let i689=0,a689=$it(this.$l.$ants);i689<a689.length;i689++){let o=a689[i689];{if((((((((((o===a)||o.$surf)||(o.$chat>0))||(o.$re>0))||J_News.knows_AntIItem(o,a.$nk,a.$ni))||!J_News.calm_Ant(o))||this.mine_Ant(o))||!(((((a.$edge===0)&&(o.$edge===0))&&(a.$node===o.$node))||(Math.abs(a.$edge)===Math.abs(o.$edge)))))))continue;
 let g=$hy((o.$x-a.$x),(o.$y-a.$y));
 if(((g<bd))){bd=g;
 b=o;
@@ -21192,9 +21482,9 @@ b=o;
 if(((b!==null)))this.chat_AntAntF(a,b,0.8);
 }
 }
-spy_AntFZ(a,q,h){const T676=this;
+spy_AntFZ(a,q,h){const T684=this;
 if(((((a.$task===4)||(a.$task===3))||(a.$task===14))))return;
-for(let i682=0,a682=$it(this.$l.$c.$items);i682<a682.length;i682++){let i=a682[i682];{if((((((!J_News.ok_Item(i)||i.heavy_())||(i.$type===5))||(i.$type===6))||J_News.knows_AntIItem(a,0,i))))continue;
+for(let i690=0,a690=$it(this.$l.$c.$items);i690<a690.length;i690++){let i=a690[i690];{if((((((!J_News.ok_Item(i)||i.heavy_())||(i.$type===5))||(i.$type===6))||J_News.knows_AntIItem(a,0,i))))continue;
 let m=(J_News.meat_I(i.$type)&&h);
 if(((($hy((i.$x-a.$x),(i.$z-a.$z))>(i.rad_()+((m?1.9:((this.$l.$c.want_I(0)<0.5)?1.3:0.8)))))||(this.$l.$rn.nextFloat()>(q*((m?2.6:1.4)))))))continue;
 if(((((((i.$st===0)&&i.$team.isEmpty())&&(a.$it===null))&&(a.$carry<0))&&((((a.$task===1)||this.$l.spare_Ant(a))||(a.$task===10)))))){this.$l.idle_Ant(a);
@@ -21205,7 +21495,7 @@ return;
 }
 }
 }
-found_AntItem(a,i){const T676=this;
+found_AntItem(a,i){const T684=this;
 i.$st=1;
 i.$team.add(a);
 a.$it=i;
@@ -21219,7 +21509,7 @@ this.$l.emo_AntIIF(a,1,2,2);
 this.learn_AntIItemF(a,0,i,120);
 this.$l.rim_AntItemF(a,i,0.02);
 }
-chat_AntAntF(a,b,late){const T676=this;
+chat_AntAntF(a,b,late){const T684=this;
 this.$chats++;
 a.$told++;
 a.$chat=1.6;
@@ -21233,7 +21523,7 @@ b.$re=late;
 b.$from=a.name_();
 if((((b.$edge===0)&&(b.$wait<late))))b.$wait=late;
 }
-answer_Ant(a){const T676=this;
+answer_Ant(a){const T684=this;
 if((((!this.valid_Ant(a)||this.mine_Ant(a))||a.$surf)))return;
 let c=this.$l.$c;
 let i=a.$ni;
@@ -21291,23 +21581,23 @@ this.$l.wander_Ant(a);
 }
 }
 }
-going_Item(i){const T676=this;
+going_Item(i){const T684=this;
 let k=0;
-for(let i683=0,a683=$it(this.$l.$ants);i683<a683.length;i683++){let a=a683[i683];if(((((a.$task===1)&&a.$toSurf)&&(a.$ni===i))))k++;
+for(let i691=0,a691=$it(this.$l.$ants);i691<a691.length;i691++){let a=a691[i691];if(((((a.$task===1)&&a.$toSurf)&&(a.$ni===i))))k++;
 }
 return k;
 }
-announce_AntItem(a,i){const T676=this;
+announce_AntItem(a,i){const T684=this;
 this.learn_AntIItemF(a,0,i,90);
 let k=0;
-for(let i684=0,a684=$it(this.$l.$ants);i684<a684.length;i684++){let o=a684[i684];if(((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&!J_News.knows_AntIItem(o,0,i))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<9))))this.chat_AntAntF(a,o,(0.6+(0.25*k++)));
+for(let i692=0,a692=$it(this.$l.$ants);i692<a692.length;i692++){let o=a692[i692];if(((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&!J_News.knows_AntIItem(o,0,i))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<9))))this.chat_AntAntF(a,o,(0.6+(0.25*k++)));
 }
 if((((!J_News.meat_I(i.$type)||!this.hungry_())||(this.$l.count_I(23)>0))))return;
 let nb=this.$l.near_II(3,3);
 if(((nb<0)))return;
 let g=null;
 let bd=1000000000;
-for(let i685=0,a685=$it(this.$l.$ants);i685<a685.length;i685++){let o=a685[i685];if(((((((((o!==a)&&!o.$surf)&&!o.$soldier)&&(o.$it===null))&&(o.$br===null))&&this.$l.spare_Ant(o))&&!this.mine_Ant(o)))){let e=$hy((o.$x-a.$x),(o.$y-a.$y));
+for(let i693=0,a693=$it(this.$l.$ants);i693<a693.length;i693++){let o=a693[i693];if(((((((((o!==a)&&!o.$surf)&&!o.$soldier)&&(o.$it===null))&&(o.$br===null))&&this.$l.spare_Ant(o))&&!this.mine_Ant(o)))){let e=$hy((o.$x-a.$x),(o.$y-a.$y));
 if(((e<bd))){bd=e;
 g=o;
 }
@@ -21322,7 +21612,7 @@ this.$l.goNode_AntI(g,nb);
 this.$heralds++;
 }
 }
-deliver_Ant(a){const T676=this;
+deliver_Ant(a){const T684=this;
 if(((a.$step===2))){a.$step=0;
 if((((((a.$nk===0)&&this.valid_Ant(a))&&(a.$told<30))&&(this.$l.$rn.nextFloat()<0.75)))){a.say_String("Biegnie z wieścią do następnej komnaty");
 this.$l.goNode_AntI(a,this.$l.crowd_Ant(a));
@@ -21331,7 +21621,7 @@ return;
 }
 if(((a.$step===0))){a.$step=1;
 if((((a.$nk===0)&&this.valid_Ant(a)))){let k=0;
-for(let i686=0,a686=$it(this.$l.$ants);i686<a686.length;i686++){let o=a686[i686];if((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<7))))this.chat_AntAntF(a,o,(0.5+(0.3*k++)));
+for(let i694=0,a694=$it(this.$l.$ants);i694<a694.length;i694++){let o=a694[i694];if((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<7))))this.chat_AntAntF(a,o,(0.5+(0.3*k++)));
 }
 a.say_String("Mówi nianiom: idzie mięso dla larw!");
 this.$l.emo_AntIIF(a,0,(100+a.$ni.$type|0),3);
@@ -21343,25 +21633,25 @@ return;
 }
 this.$l.idle_Ant(a);
 }
-goal_(){const T676=this;
+goal_(){const T684=this;
 let b=(this.hungry_()?this.meat_Z(false):null);
-if(((b===null)))for(let i687=0,a687=$it(this.$l.$c.$items);i687<a687.length;i687++){let i=a687[i687];if(((((i.$tip&&(i.$st===0))&&J_News.ok_Item(i))&&!i.heavy_())))b=i;
+if(((b===null)))for(let i695=0,a695=$it(this.$l.$c.$items);i695<a695.length;i695++){let i=a695[i695];if(((((i.$tip&&(i.$st===0))&&J_News.ok_Item(i))&&!i.heavy_())))b=i;
 }
 return b;
 }
-left_(){const T676=this;
+left_(){const T684=this;
 return J_World.rest_JJ(this.$l.$c.$flyAt,3600000);
 }
-flyer_(){const T676=this;
-for(let i688=0,a688=$it(this.$l.$ants);i688<a688.length;i688++){let a=a688[i688];if(((a.$task===24)))return a;
+flyer_(){const T684=this;
+for(let i696=0,a696=$it(this.$l.$ants);i696<a696.length;i696++){let a=a696[i696];if(((a.$task===24)))return a;
 }
 return null;
 }
-launch_(){const T676=this;
+launch_(){const T684=this;
 if((((this.$l.$ev===1)||(this.flyer_()!==null))))return null;
 let b=null;
 let bs=1000000000;
-for(let i689=0,a689=$it(this.$l.$ants);i689<a689.length;i689++){let a=a689[i689];{if((((((((this.mine_Ant(a)||a.$soldier)||(a.$it!==null))||(a.$br!==null))||(a.$carry>=0))||a.$dig)||((a.$task===11)&&(a.$step===3)))))continue;
+for(let i697=0,a697=$it(this.$l.$ants);i697<a697.length;i697++){let a=a697[i697];{if((((((((this.mine_Ant(a)||a.$soldier)||(a.$it!==null))||(a.$br!==null))||(a.$carry>=0))||a.$dig)||((a.$task===11)&&(a.$step===3)))))continue;
 let s=(a.$surf?0:(2+((8.15-a.$y))));
 if(((s<bs))){bs=s;
 b=a;
@@ -21401,11 +21691,11 @@ this.$l.$c.note_JString(this.$l.$now,(b.name_()+" dostała skrzydła i sprawdza 
 this.$flash.add([b.$x,b.$z,0]);
 return b;
 }
-value_Item(i){const T676=this;
+value_Item(i){const T684=this;
 let v=(J_News.meat_I(i.$type)?(this.hungry_()?100:30):(J_Pantry.edible_I(i.$type)?((this.$l.$c.want_I(0)<0.5)?60:25):5));
 return ((v+(((i.$st===0)?40:0))|0)+Math.min(15,(i.$amt/2|0))|0);
 }
-fly_AntF(a,dt){const T676=this;
+fly_AntF(a,dt){const T684=this;
 a.$timer-=dt;
 a.$wait=0;
 a.$busy=true;
@@ -21416,7 +21706,7 @@ if(((a.$step===0))){let t=(10-a.$timer);
 x=(2.05*Math.sin(((t*1.26)+((((a.$id%2)===0)?0:3.14)))));
 z=((-0.78)+(0.52*Math.sin((t*2.3))));
 h=(0.8+(0.1*Math.sin((t*3.1))));
-for(let i690=0,a690=$it(this.$l.$c.$items);i690<a690.length;i690++){let i=a690[i690];if(((((((((!i.$tip&&(i.$up===0))&&(i.$drop<=0))&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(i.$amt>0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<0.62)))){i.$tip=true;
+for(let i698=0,a698=$it(this.$l.$c.$items);i698<a698.length;i698++){let i=a698[i698];if(((((((((!i.$tip&&(i.$up===0))&&(i.$drop<=0))&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(i.$amt>0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<0.62)))){i.$tip=true;
 i.$glow=6;
 this.$seen++;
 this.$flash.add([i.$x,i.$z,1]);
@@ -21425,7 +21715,7 @@ a.say_String(("Widzi z powietrza: "+J_Colony.$IT[i.$type]));
 }
 }
 if(((a.$timer<=0))){let b=null;
-for(let i691=0,a691=$it(this.$l.$c.$items);i691<a691.length;i691++){let i=a691[i691];if((((((J_News.ok_Item(i)&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(((b===null)||(this.value_Item(i)>this.value_Item(b)))))))b=i;
+for(let i699=0,a699=$it(this.$l.$c.$items);i699<a699.length;i699++){let i=a699[i699];if((((((J_News.ok_Item(i)&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(((b===null)||(this.value_Item(i)>this.value_Item(b)))))))b=i;
 }
 a.$step=1;
 a.$timer=3;
@@ -21462,7 +21752,7 @@ a.$hs=true;
 }
 a.$alt+=(((h-a.$alt))*Math.min(1,(dt*(((a.$step===0)?2.2:3.5)))));
 }
-land_Ant(a){const T676=this;
+land_Ant(a){const T684=this;
 a.$wing=false;
 a.$alt=0;
 this.$flash.add([a.$x,a.$z,0]);
@@ -21500,27 +21790,27 @@ $dn=0;
 $press=0;
 $big=false;
 $blink=false;
-$i692(){const T692=this;
+$i700(){const T700=this;
 this.$cut=new A_Rect();
 this.$name="";
 this.$val=(-1);
 this.$shown=(-1);
 this.$p=new A_Paint(3);
 }
-c_Context(c){const T692=this;
+c_Context(c){const T700=this;
 super.$c(c);
-this.$i692();
+this.$i700();
 this.$dn=this.getResources().getDisplayMetrics().density;
 this.setClickable(true);
 this.$p.setTypeface(A_Typeface.create("sans-serif-medium",0));
 return this;}
-icon_BitmapI(b,k){const T692=this;
+icon_BitmapI(b,k){const T700=this;
 this.$pic=b;
 if(((b!==null))){let c=(b.getWidth()/6|0);
 this.$cut.set(Math.imul((k%6),c),Math.imul((k/6|0),c),(Math.imul((k%6),c)+c|0),(Math.imul((k/6|0),c)+c|0));
 }
 }
-set_StringFZZString(n,v,on,off,badge){const T692=this;
+set_StringFZZString(n,v,on,off,badge){const T700=this;
 if(((((($eq(n,this.$name)&&(Math.abs((v-this.$val))<0.004))&&(on===this.$on))&&(off===this.$off))&&(((badge===null)?(this.$badge===null):$eq(badge,this.$badge))))))return;
 this.$name=n;
 this.$val=v;
@@ -21531,20 +21821,20 @@ this.$badge=badge;
 this.setContentDescription((J_L.t_String(n)+(((v>=0)?((" "+Math.round((v*100)))+"%"):""))));
 this.invalidate();
 }
-blink_Z(v){const T692=this;
+blink_Z(v){const T700=this;
 if(((v!==this.$blink))){this.$blink=v;
 this.invalidate();
 }
 }
 static col_F(v){return ((v>0.6)?(-7351985):((v>0.35)?(-14249):(-38062)));
 }
-onTouchEvent(e){const T692=this;
+onTouchEvent(e){const T700=this;
 let a=e.getActionMasked();
 this.$press=(((a===0)||(a===2))?1:0);
 this.invalidate();
 return super.onTouchEvent(e);
 }
-onDraw(g){const T692=this;
+onDraw(g){const T700=this;
 let R=Math.min((this.getWidth()*0.46),(((this.$big?46:30))*this.$dn));
 let cx=(this.getWidth()/2);
 let cy=(R+(5*this.$dn));
@@ -21603,7 +21893,7 @@ if(((low||this.$blink)))this.postInvalidateDelayed(33);
 }
 }
 class J_Packs extends A_Object{
-c_(){const T693=this;
+c_(){const T701=this;
 0;
 return this;}
 static left_(){return Math.max(0,(3-A_Integer.bitCount(J_Packs.$taken)|0));
@@ -21613,7 +21903,7 @@ static has_I(k){return ((((J_Packs.$taken>>k)&1))===1);
 static open_I(k){return (!J_Packs.has_I(k)&&(((J_Packs.left_()>0)||J_Game.$all)));
 }
 static count_I(k){let n=0;
-for(let i694=0,a694=J_Packs.$FISH[k];i694<a694.length;i694++){let f=a694[i694];n=((n+f[1]|0)|0);
+for(let i702=0,a702=J_Packs.$FISH[k];i702<a702.length;i702++){let f=a702[i702];n=((n+f[1]|0)|0);
 }
 return n;
 }
@@ -21622,13 +21912,13 @@ for(let k=0;(k<J_Packs.$COST.length);k++)if((J_Packs.has_I(k)))n=((n+J_Packs.cou
 return n;
 }
 static value_I(k){let v=J_Props.$COST[J_Packs.$PROP[k]];
-for(let i695=0,a695=J_Packs.$FISH[k];i695<a695.length;i695++){let f=a695[i695];v=((v+Math.imul(J_World.price_I(f[0]),f[1])|0)|0);
+for(let i703=0,a703=J_Packs.$FISH[k];i703<a703.length;i703++){let f=a703[i703];v=((v+Math.imul(J_World.price_I(f[0]),f[1])|0)|0);
 }
 return v;
 }
 static buy_IWorldJ(k,w,now){if(((!J_Packs.open_I(k)||!J_Game.pay_I(J_Packs.$COST[k]))))return (-1);
 J_Packs.$taken=((J_Packs.$taken|(1<<k))|0);
-for(let i696=0,a696=J_Packs.$FISH[k];i696<a696.length;i696++){let f=a696[i696];for(let i=0;(i<f[1]);i++)w.add_IIJI(f[0],1,now,i);
+for(let i704=0,a704=J_Packs.$FISH[k];i704<a704.length;i704++){let f=a704[i704];for(let i=0;(i<f[1]);i++)w.add_IIJI(f[0],1,now,i);
 }
 w.$decor=((w.$decor|J_Packs.$DECOR[k])|0);
 if(((k===0)))w.$snails=Math.min(5,(w.$snails+2|0));
@@ -21664,33 +21954,33 @@ $open=null;
 $any=false;
 $meat=false;
 $out=null;
-$i697(){const T697=this;
+$i705(){const T705=this;
 this.$bins=new A_TreeMap();
 this.$rn=new A_Random(5);
 this.$open=$z(16,false);
 this.$out=new Float32Array(3);
 }
-c_Colony(c){const T697=this;
+c_Colony(c){const T705=this;
 0;
-this.$i697();
+this.$i705();
 this.$c=c;
 return this;}
-nd_I(i){const T697=this;
+nd_I(i){const T705=this;
 return this.$c.$nest.$nodes.get(i);
 }
 static edible_I(type){return (((type>=0)&&(type<=30))&&((((type<5)||((type>6)&&(type<15)))||(type>22))));
 }
-larder_I(i){const T697=this;
+larder_I(i){const T705=this;
 let k=this.$c.$nest.kind_I(i);
 return (((((i===3)||(k===2))||(k===5))||(k===6))||(k===4));
 }
-ready_I(i){const T697=this;
+ready_I(i){const T705=this;
 return (this.larder_I(i)&&this.$c.$nest.ready_IF(i,this.$c.$life.$d));
 }
-cap_I(i){const T697=this;
+cap_I(i){const T705=this;
 return ((i===3)?16:Math.round(((Math.min(54,(this.nd_I(i)[2]*95))*((J_Game.lv_II(1,11)?1.3:1)))*(((this.$c.$nest.kind_I(i)===4)?0.55:1)))));
 }
-bin_I(i){const T697=this;
+bin_I(i){const T705=this;
 let b=this.$bins.get(i);
 if(((b===null))){b=new J_Pantry_Bin().c_();
 b.$node=i;
@@ -21698,22 +21988,22 @@ this.$bins.put(i,b);
 }
 return b;
 }
-size_I(i){const T697=this;
+size_I(i){const T705=this;
 let b=this.$bins.get(i);
 return ((b===null)?0:b.$bits.size());
 }
-count_(){const T697=this;
+count_(){const T705=this;
 let n=0;
-for(let i698=0,a698=$it(this.$bins.values());i698<a698.length;i698++){let b=a698[i698];n=((n+b.$bits.size()|0)|0);
+for(let i706=0,a706=$it(this.$bins.values());i706<a706.length;i706++){let b=a706[i706];n=((n+b.$bits.size()|0)|0);
 }
 return n;
 }
-room_(){const T697=this;
+room_(){const T705=this;
 let n=0;
 for(let i=3;(i<this.$c.$nest.$nodes.size());i++)if((this.ready_I(i)))n=((n+this.cap_I(i)|0)|0);
 return Math.max(1,n);
 }
-full_(){const T697=this;
+full_(){const T705=this;
 return Math.min(1,(this.count_()/this.room_()));
 }
 static home_I(type){{switch((J_Colony.$CAT[type])){
@@ -21723,13 +22013,13 @@ case 4: return 6;
 default: return 5;
 }}
 }
-coming_IAnt(i,me){const T697=this;
+coming_IAnt(i,me){const T705=this;
 let k=0;
-for(let i699=0,a699=$it(this.$c.$life.$ants);i699<a699.length;i699++){let a=a699[i699];if((((((a!==me)&&(a.$goal===i))&&J_Pantry.edible_I(a.$carry))&&(((((a.$task===2)||(a.$task===12))||(a.$task===16))||(a.$task===13))))))k++;
+for(let i707=0,a707=$it(this.$c.$life.$ants);i707<a707.length;i707++){let a=a707[i707];if((((((a!==me)&&(a.$goal===i))&&J_Pantry.edible_I(a.$carry))&&(((((a.$task===2)||(a.$task===12))||(a.$task===16))||(a.$task===13))))))k++;
 }
 return k;
 }
-look_(){const T697=this;
+look_(){const T705=this;
 A_Arrays.fill(this.$open,false);
 this.$any=false;
 for(let i=3;(i<this.$c.$nest.$nodes.size());i++)if(((this.larder_I(i)&&this.free_IAnt(i,null)))){let k=this.$c.$nest.kind_I(i);
@@ -21739,16 +22029,16 @@ if(((k!==4)))this.$any=true;
 this.$meat=false;
 for(let i=3;((i<this.$c.$nest.$nodes.size())&&!this.$meat);i++)if((((this.larder_I(i)&&(this.$c.$nest.kind_I(i)!==4))&&this.free_IAntI(i,null,4))))this.$meat=true;
 }
-fits_I(type){const T697=this;
+fits_I(type){const T705=this;
 return ((this.$any||(J_Food.meat_I(type)&&this.$meat))||((J_Colony.$CAT[type]===0)&&this.$open[4]));
 }
-free_IAntI(i,me,type){const T697=this;
+free_IAntI(i,me,type){const T705=this;
 return (J_Food.meat_I(type)?(((this.ready_I(i)&&((this.size_I(i)+this.coming_IAnt(i,me)|0)<(this.cap_I(i)*1.22)))&&(this.$c.$stock[4]<((((this.$c.$pop*0.2)+3))*1.6)))||this.free_IAnt(i,me)):this.free_IAnt(i,me));
 }
-free_IAnt(i,me){const T697=this;
+free_IAnt(i,me){const T705=this;
 return (this.ready_I(i)&&((this.size_I(i)+this.coming_IAnt(i,me)|0)<this.cap_I(i)));
 }
-choose_IIAnt(type,from,me){const T697=this;
+choose_IIAnt(type,from,me){const T705=this;
 let h=J_Pantry.home_I(type);
 let b=(-1);
 let bs=1000000000;
@@ -21764,12 +22054,12 @@ return b;
 }
 static like_II(type,pref){return ((pref===4)?(J_Food.meat_I(type)||(type===9)):((pref===3)?J_Food.work_I(type):(J_Colony.$CAT[type]===pref)));
 }
-nearest_II(from,pref){const T697=this;
+nearest_II(from,pref){const T705=this;
 let b=(-1);
 let bs=1000000000;
-for(let i700=0,a700=$it(this.$bins.values());i700<a700.length;i700++){let q=a700[i700];{if(((q.$bits.isEmpty()||!this.ready_I(q.$node))))continue;
+for(let i708=0,a708=$it(this.$bins.values());i708<a708.length;i708++){let q=a708[i708];{if(((q.$bits.isEmpty()||!this.ready_I(q.$node))))continue;
 let ok=(pref<0);
-if((!ok))for(let i701=0,a701=$it(q.$bits);i701<a701.length;i701++){let t=a701[i701];if((J_Pantry.like_II(t.$type,pref))){ok=true;
+if((!ok))for(let i709=0,a709=$it(q.$bits);i709<a709.length;i709++){let t=a709[i709];if((J_Pantry.like_II(t.$type,pref))){ok=true;
 break;
 }
 }
@@ -21781,13 +22071,13 @@ b=q.$node;
 }
 return b;
 }
-floor_IF(i,x){const T697=this;
+floor_IF(i,x){const T705=this;
 let u=(((x-this.nd_I(i)[0]))/this.nd_I(i)[2]);
 return ((this.nd_I(i)[1]-((this.nd_I(i)[3]*0.74)*Math.sqrt(Math.max(0,(1-(u*u))))))+0.004);
 }
 static rad_I(t){return (((t===0)||(t===14))?0.024:(((t===1)||(t===12))?0.021:0.026));
 }
-add_IIFFZ(type,node,x,y,fall){const T697=this;
+add_IIFFZ(type,node,x,y,fall){const T705=this;
 if((!J_Pantry.edible_I(type)))return;
 let b=this.bin_I(node);
 let t=new J_Pantry_Bit().c_();
@@ -21795,7 +22085,7 @@ t.$type=type;
 t.$r=J_Pantry.rad_I(type);
 t.$rot=(this.$rn.nextFloat()*6.28);
 let k=new Int32Array(3);
-for(let i702=0,a702=$it(b.$bits);i702<a702.length;i702++){let q=a702[i702];k[q.$row]++;
+for(let i710=0,a710=$it(b.$bits);i710<a710.length;i710++){let q=a710[i710];k[q.$row]++;
 }
 let r0=this.$rn.nextInt(3);
 t.$row=r0;
@@ -21821,25 +22111,25 @@ b.$bits.add(t);
 this.wake_Bin(b);
 this.$c.$stock[J_Colony.$CAT[type]]+=0.35;
 }
-top_BinBitF(b,t,x){const T697=this;
+top_BinBitF(b,t,x){const T705=this;
 let y=(this.floor_IF(b.$node,x)+t.$r);
-for(let i703=0,a703=$it(b.$bits);i703<a703.length;i703++){let q=a703[i703];if((((q!==t)&&(q.$row===t.$row)))){let d=Math.abs((q.$x-x));
+for(let i711=0,a711=$it(b.$bits);i711<a711.length;i711++){let q=a711[i711];if((((q!==t)&&(q.$row===t.$row)))){let d=Math.abs((q.$x-x));
 let R=(q.$r+t.$r);
 if(((d<R)))y=Math.max(y,(q.$y+Math.sqrt(((R*R)-(d*d)))));
 }
 }
 return y;
 }
-wake_Bin(b){const T697=this;
+wake_Bin(b){const T705=this;
 b.$calm=0;
 b.$age=0;
 }
-bite_IFFII(node,x,share,pref,who){const T697=this;
+bite_IFFII(node,x,share,pref,who){const T705=this;
 let b=this.$bins.get(node);
 if((((b===null)||b.$bits.isEmpty())))return (-1);
 let m=null;
 let bs=(-1000000000);
-for(let i704=0,a704=$it(b.$bits);i704<a704.length;i704++){let t=a704[i704];{let s=((((t.$y*6)-(Math.abs((t.$x-x))*1.5))+(((1-t.$amt))*2))+((J_Pantry.like_II(t.$type,pref)?3:0)));
+for(let i712=0,a712=$it(b.$bits);i712<a712.length;i712++){let t=a712[i712];{let s=((((t.$y*6)-(Math.abs((t.$x-x))*1.5))+(((1-t.$amt))*2))+((J_Pantry.like_II(t.$type,pref)?3:0)));
 if(((s>bs))){bs=s;
 m=t;
 }
@@ -21859,11 +22149,11 @@ this.$debt=Math.max((-1),(this.$debt-(e*0.35)));
 }
 return m.$type;
 }
-step_F(dt){const T697=this;
+step_F(dt){const T705=this;
 if((((this.$tick-=dt)<=0))){this.$tick=0.5;
 this.look_();
 }
-for(let i705=0,a705=$it(this.$bins.values());i705<a705.length;i705++){let b=a705[i705];{for(let i706=0,a706=$it(b.$bits);i706<a706.length;i706++){let t=a706[i706];if(((t.$grow<1)))t.$grow=Math.min(1,(t.$grow+(dt*1.6)));
+for(let i713=0,a713=$it(this.$bins.values());i713<a713.length;i713++){let b=a713[i713];{for(let i714=0,a714=$it(b.$bits);i714<a714.length;i714++){let t=a714[i714];if(((t.$grow<1)))t.$grow=Math.min(1,(t.$grow+(dt*1.6)));
 }
 if((((b.$calm>0.4)||b.$bits.isEmpty())))continue;
 b.$age+=dt;
@@ -21872,7 +22162,7 @@ let h=(dt/n);
 let mv=0;
 let X=this.nd_I(b.$node)[0];
 let rx=(this.nd_I(b.$node)[2]*0.86);
-for(let s=0;(s<n);s++){for(let i707=0,a707=$it(b.$bits);i707<a707.length;i707++){let t=a707[i707];{let vx=(((t.$x-t.$px))*0.965);
+for(let s=0;(s<n);s++){for(let i715=0,a715=$it(b.$bits);i715<a715.length;i715++){let t=a715[i715];{let vx=(((t.$x-t.$px))*0.965);
 let vy=(((t.$y-t.$py))*0.985);
 t.$px=t.$x;
 t.$py=t.$y;
@@ -21901,7 +22191,7 @@ v.$x+=(dx*k);
 v.$y+=(dy*k);
 }
 }
-for(let i708=0,a708=$it(b.$bits);i708<a708.length;i708++){let t=a708[i708];{t.$x=Math.max((X-rx),Math.min((X+rx),t.$x));
+for(let i716=0,a716=$it(b.$bits);i716<a716.length;i716++){let t=a716[i716];{t.$x=Math.max((X-rx),Math.min((X+rx),t.$x));
 let f=(this.floor_IF(b.$node,t.$x)+J_Pantry.size_Bit(t));
 if(((t.$y<f))){t.$y=f;
 t.$px+=(((t.$x-t.$px))*0.16);
@@ -21912,7 +22202,7 @@ t.$x-=(g*6.0E-4);
 }
 }
 }
-for(let i709=0,a709=$it(b.$bits);i709<a709.length;i709++){let t=a709[i709];mv=Math.max(mv,(Math.abs((t.$x-t.$px))+Math.abs((t.$y-t.$py))));
+for(let i717=0,a717=$it(b.$bits);i717<a717.length;i717++){let t=a717[i717];mv=Math.max(mv,(Math.abs((t.$x-t.$px))+Math.abs((t.$y-t.$py))));
 }
 if((((mv<0.0012)||(b.$age>5))))b.$calm+=dt;
 else b.$calm=0;
@@ -21923,19 +22213,19 @@ static scale_Bit(t){return (((0.52+(0.48*t.$amt)))*t.$grow);
 }
 static size_Bit(t){return (t.$r*((0.52+(0.48*t.$amt))));
 }
-sum_I(cat){const T697=this;
+sum_I(cat){const T705=this;
 let s=0;
-for(let i710=0,a710=$it(this.$bins.values());i710<a710.length;i710++){let b=a710[i710];for(let i711=0,a711=$it(b.$bits);i711<a711.length;i711++){let t=a711[i711];if(((J_Colony.$CAT[t.$type]===cat)))s+=t.$amt;
+for(let i718=0,a718=$it(this.$bins.values());i718<a718.length;i718++){let b=a718[i718];for(let i719=0,a719=$it(b.$bits);i719<a719.length;i719++){let t=a719[i719];if(((J_Colony.$CAT[t.$type]===cat)))s+=t.$amt;
 }
 }
 return (s*0.35);
 }
-sync_(){const T697=this;
-for(let i712=0,a712=J_Pantry.$FOOD;i712<a712.length;i712++){let k=a712[i712];{let want=this.$c.$stock[k];
+sync_(){const T705=this;
+for(let i720=0,a720=J_Pantry.$FOOD;i720<a720.length;i720++){let k=a720[i720];{let want=this.$c.$stock[k];
 let have=this.sum_I(k);
 let df=(want-have);
 if(((df<(-0.001)))){let e=((-df)/0.35);
-for(let i713=0,a713=$it(this.$bins.values());i713<a713.length;i713++){let b=a713[i713];for(let i=(b.$bits.size()-1|0);((i>=0)&&(e>0.001));i--){let t=b.$bits.get(i);
+for(let i721=0,a721=$it(this.$bins.values());i721<a721.length;i721++){let b=a721[i721];for(let i=(b.$bits.size()-1|0);((i>=0)&&(e>0.001));i--){let t=b.$bits.get(i);
 if(((J_Colony.$CAT[t.$type]!==k)))continue;
 let g=Math.min(t.$amt,e);
 t.$amt-=g;
@@ -21955,14 +22245,14 @@ this.$c.$stock[k]=this.sum_I(k);
 }
 }
 }
-kinds_I(node){const T697=this;
+kinds_I(node){const T705=this;
 let k=new Int32Array(31);
-for(let i714=0,a714=$it(this.$bins.values());i714<a714.length;i714++){let b=a714[i714];if((((node<0)||(b.$node===node))))for(let i715=0,a715=$it(b.$bits);i715<a715.length;i715++){let t=a715[i715];k[t.$type]++;
+for(let i722=0,a722=$it(this.$bins.values());i722<a722.length;i722++){let b=a722[i722];if((((node<0)||(b.$node===node))))for(let i723=0,a723=$it(b.$bits);i723<a723.length;i723++){let t=a723[i723];k[t.$type]++;
 }
 }
 return k;
 }
-list_I(node){const T697=this;
+list_I(node){const T705=this;
 let k=this.kinds_I(node);
 let s=new A_StringBuilder();
 for(let n=0;(n<4);n++){let m=0;
@@ -21973,13 +22263,13 @@ k[m]=0;
 }
 return $str(s);
 }
-save_StringBuilder(b){const T697=this;
+save_StringBuilder(b){const T705=this;
 b.append(((((((((("\nP|"+this.$in)+"|")+$fs(this.$out[0]))+"|")+$fs(this.$out[1]))+"|")+$fs(this.$out[2]))+"|")+$fs(this.$debt)));
-for(let i716=0,a716=$it(this.$bins.values());i716<a716.length;i716++){let q=a716[i716];for(let i717=0,a717=$it(q.$bits);i717<a717.length;i717++){let t=a717[i717];b.append("|").append(q.$node).append(",").append(t.$type).append(",").append(Math.round((t.$amt*100))).append(",").append(t.$row).append(",").append(Math.round((((t.$x-this.nd_I(q.$node)[0]))*1000))).append(",").append(Math.round((((t.$y-this.nd_I(q.$node)[1]))*1000)));
+for(let i724=0,a724=$it(this.$bins.values());i724<a724.length;i724++){let q=a724[i724];for(let i725=0,a725=$it(q.$bits);i725<a725.length;i725++){let t=a725[i725];b.append("|").append(q.$node).append(",").append(t.$type).append(",").append(Math.round((t.$amt*100))).append(",").append(t.$row).append(",").append(Math.round((((t.$x-this.nd_I(q.$node)[0]))*1000))).append(",").append(Math.round((((t.$y-this.nd_I(q.$node)[1]))*1000)));
 }
 }
 }
-load_aString(a){const T697=this;
+load_aString(a){const T705=this;
 this.$in=A_Integer.parseInt(a[1]);
 for(let i=0;(i<3);i++)this.$out[i]=A_Float.parseFloat(a[(2+i|0)]);
 this.$debt=A_Float.parseFloat(a[5]);
@@ -22008,13 +22298,13 @@ $py=0;
 $r=0;
 $rot=0;
 $grow=0;
-$i718(){const T718=this;
+$i726(){const T726=this;
 this.$amt=1;
 this.$grow=1;
 }
-c_(){const T718=this;
+c_(){const T726=this;
 0;
-this.$i718();
+this.$i726();
 return this;}
 }
 class J_Pantry_Bin extends A_Object{
@@ -22022,12 +22312,12 @@ $node=0;
 $bits=null;
 $calm=0;
 $age=0;
-$i719(){const T719=this;
+$i727(){const T727=this;
 this.$bits=new A_ArrayList();
 }
-c_(){const T719=this;
+c_(){const T727=this;
 0;
-this.$i719();
+this.$i727();
 return this;}
 }
 class J_Play extends A_Object{
@@ -22069,25 +22359,25 @@ $ax=0;
 $ay=0;
 $adx=0;
 $ady=0;
-$i720(){const T720=this;
+$i728(){const T728=this;
 this.$sx=new Float32Array(5);
 this.$sy=new Float32Array(5);
 this.$spots=new A_ArrayList();
 this.$tap=(-9999);
 }
-c_Scene(s){const T720=this;
+c_Scene(s){const T728=this;
 0;
-this.$i720();
+this.$i728();
 this.$s=s;
 return this;}
-clear_(){const T720=this;
+clear_(){const T728=this;
 this.$n=0;
 this.$spots.clear();
 this.$act=0;
 this.$actT=0;
 this.$on=false;
 }
-go_IFFFFFString(k,t,x,y,dx,dy,name){const T720=this;
+go_IFFFFFString(k,t,x,y,dx,dy,name){const T728=this;
 this.$act=k;
 this.$actT=t;
 this.$ax=x;
@@ -22098,7 +22388,7 @@ this.$back=true;
 this.$did=name;
 if(((k!==5)))this.$spots.clear();
 }
-touch_IIaFaFJ(a,cnt,X,Y,now){const T720=this;
+touch_IIaFaFJ(a,cnt,X,Y,now){const T728=this;
 this.$on=true;
 let W=Math.max(1,this.$s.$W);
 cnt=Math.min(5,cnt);
@@ -22181,7 +22471,7 @@ for(let i=0;(i<cnt);i++){this.$sx[i]=X[i];
 this.$sy[i]=Y[i];
 }
 }
-aim_BodyFFFFFF(b,x,y,z,v,dt,ease){const T720=this;
+aim_BodyFFFFFF(b,x,y,z,v,dt,ease){const T728=this;
 let T=(this.$s.$TW-0.35);
 x=J_Scene.cl_FFF(x,(-T),T);
 z=J_Scene.cl_FFF(z,(-4.4),2.7);
@@ -22201,7 +22491,7 @@ b.$hold=0;
 b.$prey=(-1);
 b.$scare=0;
 }
-step_WorldF(w,dt){const T720=this;
+step_WorldF(w,dt){const T728=this;
 this.$clock+=dt;
 this.$kiss=Math.max(0,(this.$kiss-dt));
 let r=this.$s.$ride;
@@ -22226,7 +22516,7 @@ let c=new Int32Array(k);
 let j=0;
 let near=null;
 let nd=1000000000;
-for(let i721=0,a721=$it(w.$fish);i721<a721.length;i721++){let f=a721[i721];{let b=this.$s.$bodies.get(f.$id);
+for(let i729=0,a729=$it(w.$fish);i729<a729.length;i729++){let f=a729[i729];{let b=this.$s.$bodies.get(f.$id);
 if((((((b===null)||b.$stuck)||(J_World.$BASE[f.$sp]===8))||(b.$st===14))))continue;
 let h=(j++%k);
 let i=c[h]++;
@@ -22270,13 +22560,13 @@ if((((this.$act===0)&&(this.$still>1.2))))this.$did="Buziak!";
 if(((this.$act===5)))for(let i=0;(i<9);i++)this.$s.bubble_FFFF((near.$x+(((this.$s.$rn.nextFloat()-0.5))*0.6)),near.$y,near.$z,(0.02+(this.$s.$rn.nextFloat()*0.05)));
 }
 if(((((this.$act===3)&&(this.$actT>2.4))&&((this.$actT-dt)<=2.4)))){let m=0;
-for(let i722=0,a722=$it(w.$fish);i722<a722.length;i722++){let f=a722[i722];{let b=this.$s.$bodies.get(f.$id);
+for(let i730=0,a730=$it(w.$fish);i730<a730.length;i730++){let f=a730[i730];{let b=this.$s.$bodies.get(f.$id);
 if((((b!==null)&&(m++<5))))J_Scene.cheer_BodyIIF(b,0,3,2);
 }
 }
 }
 }
-follow_WorldRideF(w,r,dt){const T720=this;
+follow_WorldRideF(w,r,dt){const T728=this;
 let p=this.$s.$bodies.get(r.$fish);
 if(((p===null)))return;
 let me=w.byId_I(r.$fish);
@@ -22288,7 +22578,7 @@ let i=0;
 let best=1000000000;
 let near=null;
 let call=(r.$callT>0);
-for(let i723=0,a723=$it(w.$fish);i723<a723.length;i723++){let f=a723[i723];{if((((f.$id===r.$fish)||(i>=((call?16:12))))))continue;
+for(let i731=0,a731=$it(w.$fish);i731<a731.length;i731++){let f=a731[i731];{if((((f.$id===r.$fish)||(i>=((call?16:12))))))continue;
 let b=this.$s.$bodies.get(f.$id);
 if((((((b===null)||b.$stuck)||(J_World.$BASE[f.$sp]===8))||(b.$st===14))))continue;
 let hu=J_Scene.hue_I((f.$id+41|0));
@@ -22323,9 +22613,9 @@ if(((((near!==null)&&(best<0.7))&&(this.$kiss<=0)))){this.$kiss=(call?0.7:5);
 J_Scene.cheer_BodyIIF(near,0,3,2);
 }
 }
-points_(){const T720=this;
+points_(){const T728=this;
 if(((!this.$on||this.$s.$ride.$on)))return;
-for(let i724=0,a724=$it(this.$spots);i724<a724.length;i724++){let q=a724[i724];{let g=this.$s.world_FFF(q[0],q[1],1.8);
+for(let i732=0,a732=$it(this.$spots);i732<a732.length;i732++){let q=a732[i732];{let g=this.$s.world_FFF(q[0],q[1],1.8);
 let k=(Math.min(1,q[2])*((0.35+(0.15*Math.sin((this.$clock*5))))));
 this.$s.pt_FFFFFFFFF(g[0],g[1],g[2],0.55,(0.9*k),(0.62*k),(0.22*k),1,0);
 this.$s.pt_FFFFFFFFF(g[0],g[1],g[2],0.16,(1.2*k),(1*k),(0.6*k),1,0);
@@ -22369,7 +22659,7 @@ $aoK=0;
 $bloom=0;
 $sat=0;
 $con=0;
-$i725(){const T725=this;
+$i733(){const T733=this;
 this.$o=new Int32Array(1);
 this.$fade=1;
 this.$focus=11;
@@ -22400,9 +22690,9 @@ return z[0];
 static ok_String(n){let st=A_GLES20.glCheckFramebufferStatus(36160);
 if(((st!==36053)))throw new A_RuntimeException(((("fbo "+n)+" ")+st));
 }
-c_SceneII(sc,W,HH){const T725=this;
+c_SceneII(sc,W,HH){const T733=this;
 0;
-this.$i725();
+this.$i733();
 this.$s=sc;
 this.$w=W;
 this.$h=HH;
@@ -22449,16 +22739,16 @@ this.$pC=new J_Scene_Prog().c_StringStringStringaI("attribute vec2 aP;varying ve
 finally{A_GLES20.glBindFramebuffer(36160,this.$o[0]);
 }
 return this;}
-free_(){const T725=this;
+free_(){const T733=this;
 A_GLES20.glDeleteTextures(6,[this.$col,this.$dep,this.$hf,this.$ao,this.$b1,this.$b2],0);
 A_GLES20.glDeleteRenderbuffers(2,[this.$msC,this.$msD],0);
 A_GLES20.glDeleteFramebuffers(6,[this.$msFb,this.$rsFb,this.$hfFb,this.$aoFb,this.$b1Fb,this.$b2Fb],0);
 }
-begin_(){const T725=this;
+begin_(){const T733=this;
 A_GLES20.glGetIntegerv(36006,this.$o,0);
 A_GLES20.glBindFramebuffer(36160,this.$msFb);
 }
-go_ProgIII(p,fb,W,H){const T725=this;
+go_ProgIII(p,fb,W,H){const T733=this;
 A_GLES20.glBindFramebuffer(36160,fb);
 A_GLES20.glViewport(0,0,W,H);
 this.$s.$cur=p;
@@ -22468,14 +22758,14 @@ else A_GLES20.glDisableVertexAttribArray(i);
 A_GLES20.glBindBuffer(34962,this.$s.$quad);
 this.$s.ptr_();
 }
-t_II(u,id){const T725=this;
+t_II(u,id){const T733=this;
 A_GLES20.glActiveTexture((33984+u|0));
 A_GLES20.glBindTexture(3553,id);
 }
-quad_(){const T725=this;
+quad_(){const T733=this;
 A_GLES20.glDrawArrays(5,0,4);
 }
-end_Z(lite){const T725=this;
+end_Z(lite){const T733=this;
 A_GLES20.glBindFramebuffer(36008,this.$msFb);
 A_GLES20.glBindFramebuffer(36009,this.$rsFb);
 A_GLES30.glBlitFramebuffer(0,0,this.$w,this.$h,0,0,this.$w,this.$h,16384,9728);
@@ -22543,14 +22833,14 @@ for(let i=3;(i>=0);i--)this.t_II(i,0);
 A_GLES20.glEnable(2929);
 A_GLES20.glDepthMask(true);
 }
-lens_Prog(p){const T725=this;
+lens_Prog(p){const T733=this;
 p.f_StringF("uFo",this.$focus);
 p.f_StringF("uRa",this.$range);
 p.f_StringF("uBl",this.$blur);
 }
 }
 class J_Props extends A_Object{
-c_(){const T726=this;
+c_(){const T734=this;
 0;
 return this;}
 static more_IaString(k,a){let r=A_Arrays.copyOf(a,(a.length+J_Kit.$D.length|0));
@@ -22570,7 +22860,7 @@ A_System.arraycopy(b,0,r,a.length,b.length);
 return r;
 }
 static high_I(t){let h=((t===1)?1.6:0.1);
-for(let i727=0,a727=J_Props.$WALL[t];i727<a727.length;i727++){let q=a727[i727];h=Math.max(h,q[4]);
+for(let i735=0,a735=J_Props.$WALL[t];i735<a735.length;i735++){let q=a735[i735];h=Math.max(h,q[4]);
 }
 return h;
 }
@@ -22609,7 +22899,7 @@ if((((b===null)||(c.size()<b.size()))))b=c;
 }
 return b;
 }
-static push_WorldBodyF(w,b,r){for(let i728=0,a728=$it(w.$props);i728<a728.length;i728++){let p=a728[i728];{let dx=(b.$x-p.$x);
+static push_WorldBodyF(w,b,r){for(let i736=0,a736=$it(w.$props);i736<a736.length;i736++){let p=a736[i736];{let dx=(b.$x-p.$x);
 let dz=(b.$z-p.$z);
 let Rq=(J_Props.$RAD[p.$type]+0.9);
 if((((((dx*dx)+(dz*dz))>(Rq*Rq))||(J_Props.$RAD[p.$type]<0.2))))continue;
@@ -22629,7 +22919,7 @@ z=((z/d)*t);
 }
 }
 }
-else for(let i729=0,a729=J_Props.$WALL[p.$type];i729<a729.length;i729++){let q=a729[i729];{let ax=Math.max(q[0],Math.min(q[3],x));
+else for(let i737=0,a737=J_Props.$WALL[p.$type];i737<a737.length;i737++){let q=a737[i737];{let ax=Math.max(q[0],Math.min(q[3],x));
 let ay=Math.max(q[1],Math.min(q[4],y));
 let az=Math.max(q[2],Math.min(q[5],z));
 let ex=(x-ax);
@@ -22739,7 +23029,7 @@ c[i]=J_Props.p_aD([((-Math.cos(a))*0.92),((-0.05)+(Math.sin(a)*1.92)),(0.06*Math
 g.tube_aaDDDIIDDaDaDDD(c,0.34,0.34,70,26,0.2,4,J_Props.p_aD([0.42,0.4,0.36]),J_Props.p_aD([0.5,0.48,0.42]),0,1);
 break;
 }
-case 5: for(let i730=0,a730=w;i730<a730.length;i730++){let q=a730[i730];{let x=(((q[0]+q[3]))/2);
+case 5: for(let i738=0,a738=w;i738<a738.length;i738++){let q=a738[i738];{let x=(((q[0]+q[3]))/2);
 let z=(((q[2]+q[5]))/2);
 g.tube_aaDDDIIDDaDaDDD(J_Geo.c_aaD([J_Props.p_aD([x,0,z]),J_Props.p_aD([x,(q[4]*0.5),z]),J_Props.p_aD([x,(q[4]-0.1),z])]),0.15,0.125,30,18,0.05,x,J_Props.p_aD([0.7,0.67,0.6]),J_Props.p_aD([0.74,0.71,0.64]),0,1);
 g.box_DDDDDDaDD((x-0.2),0,(z-0.2),(x+0.2),0.1,(z+0.2),J_Props.p_aD([0.66,0.63,0.56]),0);
@@ -22821,14 +23111,14 @@ $sink=0;
 $kx=0;
 $kz=0;
 $ky=0;
-$i731(){const T731=this;
+$i739(){const T739=this;
 this.$kx=1000000000;
 }
-c_(){const T731=this;
+c_(){const T739=this;
 0;
-this.$i731();
+this.$i739();
 return this;}
-y_(){const T731=this;
+y_(){const T739=this;
 if((((this.$kx!==this.$x)||(this.$kz!==this.$z)))){let r=(J_Props.$RAD[this.$type]*0.72);
 let m=J_Geo.floor0_DD(this.$x,this.$z);
 for(let i=0;(i<8);i++)m=Math.min(m,J_Geo.floor0_DD((this.$x+(Math.cos((i*0.7854))*r)),(this.$z+(Math.sin((i*0.7854))*r))));
@@ -22840,7 +23130,7 @@ return (((this.$ky+J_Geo.$lift)-0.02)-this.$sink);
 }
 }
 class J_Rank extends A_Object{
-c_(){const T732=this;
+c_(){const T740=this;
 0;
 return this;}
 static drop_String(id){if(((!J_Rank.$on||(id.length!==24))))return;
@@ -22859,10 +23149,10 @@ return;
 J_Rank.$at=n;
 let c=c0.getApplicationContext();
 J_Web.call_StringStringStringDone("GET",("https://raw.githubusercontent.com/gusman111-lang/antaqua/main/ranking.json?t="+Math.trunc(A_System.currentTimeMillis()/600000)),null,new (class  extends A_Object{
-c_(){const T733=this;
+c_(){const T741=this;
 0;
 return this;}
-done_IString(k,s){const T733=this;
+done_IString(k,s){const T741=this;
 if(((k===404))){J_Rank.$on=false;
 return;
 }
@@ -22873,10 +23163,10 @@ try{J_Rank.$base=J_Rank.check_String(new A_JSONObject(s).getString("adres"));
 J_Rank.$on=true;
 J_Rank.send_ContextZ(c,true);
 }
-catch(x734){x734=$ex(x734);if(x734 instanceof A_Exception){let e=x734;{J_Rank.$at=0;
+catch(x742){x742=$ex(x742);if(x742 instanceof A_Exception){let e=x742;{J_Rank.$at=0;
 A_Log.w("Akwarium","ranking",e);
 }
-}else throw x734;}
+}else throw x742;}
 }
 })().c_());
 }
@@ -22902,20 +23192,20 @@ if((((((J_Rank.$on&&!J_Rank.$asked)&&!J_Rank.p_Context(a).getBoolean("pytany",fa
 static join_MainActivityRunnable(a,then){J_Rank.$asked=true;
 let e=J_Box.field_MainActivityStringStringI(a,J_L.t_String("Twój nick"),J_Rank.p_Context(a).getString("nick",""),20);
 new J_Box().c_Activity(a).setTitle_CharSequence(J_L.t_String("Wpisz swój nick")).setMessage_CharSequence(J_Info.p_String("Trwa test gry. Testerzy i autor zobaczą Twój nick, poziomy, liczbę mrówek, czas gry, wersję oraz daty dołączenia i ostatniej gry.\n\nWpisz pseudonim, nie nazwisko. Możesz się wypisać w każdej chwili.|The game is being tested. Testers and the author will see your nickname, levels, number of ants, play time, version, and the dates you joined and last played.\n\nUse a nickname, not your real name. You can leave at any time.")).setView_View(e).setCancelable_Z(false).check_Check(new (class  extends A_Object{
-c_(){const T735=this;
+c_(){const T743=this;
 0;
 return this;}
-ok_(){const T735=this;
+ok_(){const T743=this;
 if((($S.trim($str(e.getText())).length>=2)))return true;
 e.setError(J_L.t_String("Wpisz co najmniej 2 znaki"));
 e.requestFocus();
 return false;
 }
 })().c_()).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Dołącz"),new (class  extends A_Object{
-c_(){const T736=this;
+c_(){const T744=this;
 0;
 return this;}
-onClick(d,k){const T736=this;
+onClick(d,k){const T744=this;
 let s=J_Rank.p_Context(a);
 let x=s.edit().putBoolean("pytany",true).putBoolean("jest",true).putString("nick",$S.trim($str(e.getText())));
 if(((s.getString("id","")==="")))x.putString("id",J_Rank.id_()).putLong("od",A_System.currentTimeMillis());
@@ -22925,10 +23215,10 @@ J_Rank.send_ContextZ(a,true);
 if(((then!==null)))then.run();
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Nie, dziękuję"),new (class  extends A_Object{
-c_(){const T737=this;
+c_(){const T745=this;
 0;
 return this;}
-onClick(d,k){const T737=this;
+onClick(d,k){const T745=this;
 J_Rank.p_Context(a).edit().putBoolean("pytany",true).apply();
 }
 })().c_()).show_();
@@ -22936,7 +23226,7 @@ J_Rank.p_Context(a).edit().putBoolean("pytany",true).apply();
 static id_(){let b=new Int8Array(12);
 new A_SecureRandom().nextBytes(b);
 let s=new A_StringBuilder();
-for(let i738=0,a738=b;i738<a738.length;i738++){let x=a738[i738];s.append($S.format("%02x",[(x&255)]));
+for(let i746=0,a746=b;i746<a746.length;i746++){let x=a746[i746];s.append($S.format("%02x",[(x&255)]));
 }
 return $str(s);
 }
@@ -22950,24 +23240,24 @@ let u=(((J_Rank.$base+"/gracze/")+s.getString("id",""))+".json");
 let b;
 try{b=J_Rank.row_StringIIIJJString(s.getString("nick","?"),J_Game.$level[0],J_Game.$level[1],J_Game.ants_(),Math.trunc(s.getLong("czas",0)/60000),s.getLong("od",n),J_Rank.ver_Context(c));
 }
-catch(x739){x739=$ex(x739);if(x739 instanceof A_JSONException){let e=x739;{J_Rank.$busy=false;
+catch(x747){x747=$ex(x747);if(x747 instanceof A_JSONException){let e=x747;{J_Rank.$busy=false;
 return;
 }
-}else throw x739;}
+}else throw x747;}
 J_Web.call_StringStringStringDone("PUT",u,b,new (class  extends A_Object{
-c_(){const T740=this;
+c_(){const T748=this;
 0;
 return this;}
-done_IString(k,s){const T740=this;
+done_IString(k,s){const T748=this;
 J_Rank.$busy=false;
 }
 })().c_());
 }
 static ver_Context(c){try{return (""+c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionName);
 }
-catch(x741){x741=$ex(x741);if(x741 instanceof A_Exception){let e=x741;{return "?";
+catch(x749){x749=$ex(x749);if(x749 instanceof A_Exception){let e=x749;{return "?";
 }
-}else throw x741;}
+}else throw x749;}
 }
 static row_StringIIIJJString(nick,a,m,ants,min,from,v){return $str(new A_JSONObject().put("n",nick).put("a",a).put("m",m).put("i",ants).put("c",min).put("s",from).put("w",v).put("t",new A_JSONObject().put(".sv","timestamp")));
 }
@@ -22991,10 +23281,10 @@ q.$t=x.optLong("t");
 l.add(q);
 }
 A_Collections.sort(l,new (class  extends A_Object{
-c_(){const T742=this;
+c_(){const T750=this;
 0;
 return this;}
-compare(x,y){const T742=this;
+compare(x,y){const T750=this;
 let d=(((y.$a+y.$m|0)-x.$a|0)-x.$m|0);
 return ((d!==0)?d:((x.$c!==y.$c)?(((y.$c>x.$c)?1:(-1))):$S.compareToIgnoreCase(x.$n,y.$n)));
 }
@@ -23013,21 +23303,21 @@ let me=a.$logList.getChildAt(0);
 let my=J_Rank.p_Context(a).getString("id","-");
 J_Rank.send_ContextZ(a,true);
 new A_Handler().postDelayed(new (class  extends A_Object{
-c_(){const T743=this;
+c_(){const T751=this;
 0;
 return this;}
-run(){const T743=this;
+run(){const T751=this;
 J_Web.call_StringStringStringDone("GET",(J_Rank.$base+"/gracze.json"),null,new (class  extends A_Object{
-c_(){const T744=this;
+c_(){const T752=this;
 0;
 return this;}
-done_IString(k,s){const T744=this;
+done_IString(k,s){const T752=this;
 let l=null;
 try{if(((k===200)))l=J_Rank.read_String(s);
 }
-catch(x745){x745=$ex(x745);if(x745 instanceof A_Exception){let e=x745;{A_Log.w("Akwarium","ranking",e);
+catch(x753){x753=$ex(x753);if(x753 instanceof A_Exception){let e=x753;{A_Log.w("Akwarium","ranking",e);
 }
-}else throw x745;}
+}else throw x753;}
 if((((a.$logList.getChildAt(0)!==me)||(a.$log.getVisibility()!==0))))return;
 J_Rank.table_MainActivityListString(a,l,my);
 }
@@ -23039,50 +23329,50 @@ static table_MainActivityListString(a,l,my){a.open_String("Ranking testerów");
 if(((l===null)))a.para_String("Nie udało się pobrać rankingu. Sprawdź internet i spróbuj ponownie.");
 else {let now=A_System.currentTimeMillis();
 let d=0;
-for(let i746=0,a746=$it(l);i746<a746.length;i746++){let q=a746[i746];if((((now-q.$t)<86400000)))d++;
+for(let i754=0,a754=$it(l);i754<a754.length;i754++){let q=a754[i754];if((((now-q.$t)<86400000)))d++;
 }
 a.$logList.addView(a.raw_FIZString(16,(-14249),true,(((J_L.$en?((("Joined: "+l.size())+". Played in the last 24 hours: ")+d):((("Dołączyło: "+l.size())+". Grało w ostatniej dobie: ")+d)))+"\n")));
 let n=0;
-for(let i747=0,a747=$it(l);i747<a747.length;i747++){let q=a747[i747];{if(((++n>200)))break;
+for(let i755=0,a755=$it(l);i755<a755.length;i755++){let q=a755[i755];{if(((++n>200)))break;
 a.$logList.addView(a.raw_FIZString(18,($eq(q.$id,my)?(-14249):(-1)),true,((n+". ")+q.$n)));
 a.$logList.addView(a.raw_FIZString(14,(-3151120),false,(((((((((((J_L.$en?(((((("Aquarium: level "+q.$a)+" · Ants: level ")+q.$m)+"\nRoom for ")+q.$i)+" ants · Played: "):(((((("Akwarium: poziom "+q.$a)+" · Mrówki: poziom ")+q.$m)+"\nMiejsce na ")+q.$i)+" mrówek · Czas gry: ")))+J_Rank.time_J(q.$c))+"\n")+((J_L.$en?"Joined: ":"Dołączył(a): ")))+A_DateFormat.getDateInstance(3).format(new A_Date(q.$s)))+" · ")+J_Rank.ago_JJ(q.$t,now))+" · v")+q.$w)+"\n")));
 }
 }
 }
 let again=new (class  extends A_Object{
-c_(){const T748=this;
+c_(){const T756=this;
 0;
 return this;}
-run(){const T748=this;
+run(){const T756=this;
 J_Rank.show_MainActivity(a);
 }
 })().c_();
 a.wide_StringZIOnClickListener("Odśwież",false,10,new (class  extends A_Object{
-c_(){const T749=this;
+c_(){const T757=this;
 0;
 return this;}
-onClick(v){const T749=this;
+onClick(v){const T757=this;
 J_Rank.show_MainActivity(a);
 }
 })().c_());
 a.wide_StringZIOnClickListener((J_Rank.in_Context(a)?"Zmień pseudonim":"Dołącz do rankingu"),false,10,new (class  extends A_Object{
-c_(){const T750=this;
+c_(){const T758=this;
 0;
 return this;}
-onClick(v){const T750=this;
+onClick(v){const T758=this;
 J_Rank.join_MainActivityRunnable(a,again);
 }
 })().c_());
 if((J_Rank.in_Context(a)))a.wide_StringZIOnClickListener("Wypisz mnie i usuń moje dane",false,10,new (class  extends A_Object{
-c_(){const T751=this;
+c_(){const T759=this;
 0;
 return this;}
-onClick(v){const T751=this;
+onClick(v){const T759=this;
 a.ask_StringRunnable("Wypisać Cię z rankingu i usunąć Twój wiersz?",new (class  extends A_Object{
-c_(){const T752=this;
+c_(){const T760=this;
 0;
 return this;}
-run(){const T752=this;
+run(){const T760=this;
 J_Rank.leave_MainActivityRunnable(a,again);
 }
 })().c_());
@@ -23093,10 +23383,10 @@ a.closeBtn_();
 static leave_MainActivityRunnable(a,then){let u=(((J_Rank.$base+"/gracze/")+J_Rank.p_Context(a).getString("id",""))+".json");
 J_Rank.p_Context(a).edit().putBoolean("jest",false).commit();
 J_Web.call_StringStringStringDone("DELETE",u,null,new (class  extends A_Object{
-c_(){const T753=this;
+c_(){const T761=this;
 0;
 return this;}
-done_IString(k,s){const T753=this;
+done_IString(k,s){const T761=this;
 let ok=(k===200);
 if((ok))J_Rank.p_Context(a).edit().remove("id").remove("nick").commit();
 else {J_Rank.p_Context(a).edit().putBoolean("jest",true).commit();
@@ -23117,7 +23407,7 @@ $i=0;
 $c=0;
 $s=0;
 $t=0;
-c_(){const T754=this;
+c_(){const T762=this;
 0;
 return this;}
 }
@@ -23226,7 +23516,7 @@ $sandT=0;
 $mLawn=null;
 $mTuft=null;
 $roofW=0;
-$i755(){const T755=this;
+$i763(){const T763=this;
 this.$fish=(-1);
 this.$rn=new A_Random();
 this.$trail=new A_ArrayList();
@@ -23243,14 +23533,14 @@ this.$bk=1;
 this.$sandT=(-1);
 this.$roofW=(-1);
 }
-c_Scene(s){const T755=this;
+c_Scene(s){const T763=this;
 0;
-this.$i755();
+this.$i763();
 this.$s=s;
 return this;}
 static limit_I(w){return (Math.imul(Math.min(30,(4+J_Game.$level[w]|0)),60)+J_Game.more_I(w)|0);
 }
-start_I(w){const T755=this;
+start_I(w){const T763=this;
 this.$w=w;
 this.$herd=false;
 this.$callT=0;
@@ -23288,7 +23578,7 @@ this.$s.$fx.$kind=0;
 this.$s.$uz=1;
 this.$s.$ux=this.$s.$uy=0;
 }
-startFish_I(id){const T755=this;
+startFish_I(id){const T763=this;
 this.start_I(0);
 this.$fish=id;
 let b=this.$s.$bodies.get(id);
@@ -23299,7 +23589,7 @@ this.$yaw=Math.atan2(b.$fz,b.$fx);
 this.$pitch=0;
 this.$on=true;
 }
-startAnt_LifeAnt(l,a){const T755=this;
+startAnt_LifeAnt(l,a){const T763=this;
 if(((a.$carry>=0))){if((J_Pantry.edible_I(a.$carry)))l.$c.stored_IJ(a.$carry,l.$now);
 a.$carry=(-1);
 }
@@ -23321,7 +23611,7 @@ l.$me=a;
 l.$ride=this;
 this.$on=true;
 }
-stop_Life(l){const T755=this;
+stop_Life(l){const T763=this;
 if((!this.$on))return;
 if(((this.$hunt&&!this.$hEnd)))this.payHunt_();
 this.$hunt=false;
@@ -23364,12 +23654,12 @@ this.$ant=null;
 this.$fish=(-1);
 this.$s.aim_FFF(1,0,0);
 }
-push_FF(x,y){const T755=this;
+push_FF(x,y){const T763=this;
 this.$jx=x;
 this.$jy=y;
 this.$raw=true;
 }
-tick_F(dt){const T755=this;
+tick_F(dt){const T763=this;
 if((this.$halt)){this.$jx=this.$jy=0;
 this.$boost=this.$press=false;
 return;
@@ -23381,7 +23671,7 @@ J_Game.ride_IF(this.$w,dt);
 this.$pulse+=dt;
 if(((this.$cool>0)))this.$cool-=dt;
 }
-did_I(need){const T755=this;
+did_I(need){const T763=this;
 if((((this.$step>=J_Ride.$GOAL[this.$w].length)||(this.$step!==need))))return;
 this.$got++;
 if(((this.$got>=J_Ride.$NEED[this.$w][this.$step]))){J_Game.win_StringIII(J_Ride.$GOAL[this.$w][this.$step],1,1,8);
@@ -23392,7 +23682,7 @@ this.$got=0;
 this.$ring=null;
 }
 }
-near_LifeFF(l,x,y){const T755=this;
+near_LifeFF(l,x,y){const T763=this;
 let o=null;
 let bd=1000000000;
 for(let i=0;(i<l.$n.$edges.size());i++){let e=l.$n.$edges.get(i);
@@ -23416,7 +23706,7 @@ o=[(i+1|0),(((k+u))/14),X,Y,d,(dx/q),(dy/q)];
 }
 return o;
 }
-fit_LifeFF(l,x,y){const T755=this;
+fit_LifeFF(l,x,y){const T763=this;
 let bx=x;
 let by=y;
 let bd=1000000000;
@@ -23465,7 +23755,7 @@ by=(Y+((((y-Y))/d)*w));
 }
 return [bx,by];
 }
-guide_LifeAntF(l,a,want){const T755=this;
+guide_LifeAntF(l,a,want){const T763=this;
 let room=(l.inRoom_FF(a.$x,a.$y)>=0);
 let c=Math.cos(want);
 let n=Math.sin(want);
@@ -23501,7 +23791,7 @@ bw=Math.atan2(dy,dx);
 }
 return bw;
 }
-drive_LifeAntF(l,a,dt){const T755=this;
+drive_LifeAntF(l,a,dt){const T763=this;
 a.$energy=Math.max(0.5,a.$energy);
 a.$task=15;
 a.$busy=false;
@@ -23528,7 +23818,7 @@ let Y=((Math.sin(a.$hd)*this.$sp)*dt);
 a.$ph+=0;
 if((a.$surf)){let x=J_Scene.cl_FFF((a.$x+X),(0.06-l.$n.sw_()),(l.$n.sw_()-0.06));
 let z=J_Scene.cl_FFF((a.$z+Y),(-3.2),(-0.05));
-for(let i756=0,a756=$it(l.$c.$items);i756<a756.length;i756++){let i=a756[i756];{if(((((i.$drop<0.02)||(i.$drop>0.2))||(i.$up>0))))continue;
+for(let i764=0,a764=$it(l.$c.$items);i764<a764.length;i764++){let i=a764[i764];{if(((((i.$drop<0.02)||(i.$drop>0.2))||(i.$up>0))))continue;
 let R=((i.rad_()*0.92)+0.055);
 let dx=(x-i.$x);
 let dz=(z-i.$z);
@@ -23601,24 +23891,24 @@ if((this.$press)){this.$press=false;
 this.use_LifeAnt(l,a);
 }
 }
-larva_LifeAnt(l,a){const T755=this;
-for(let i757=0,a757=$it(l.$brood);i757<a757.length;i757++){let b=a757[i757];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
+larva_LifeAnt(l,a){const T763=this;
+for(let i765=0,a765=$it(l.$brood);i765<a765.length;i765++){let b=a765[i765];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
 if((($hy(((q[0]+(b.$ox*q[2]))-a.$x),((q[1]+(b.$oy*q[3]))-a.$y))<0.22)))return b;
 }
 }
 return null;
 }
-food_LifeAnt(l,a){const T755=this;
-for(let i758=0,a758=$it(l.$c.$items);i758<a758.length;i758++){let i=a758[i758];if((((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0))&&(i.$up===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.17)))))return i;
+food_LifeAnt(l,a){const T763=this;
+for(let i766=0,a766=$it(l.$c.$items);i766<a766.length;i766++){let i=a766[i766];if((((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0))&&(i.$up===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.17)))))return i;
 }
 return null;
 }
-junk_LifeAnt(l,a){const T755=this;
-for(let i759=0,a759=$it(l.$c.$items);i759<a759.length;i759++){let i=a759[i759];if(((((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0))&&(i.$sink===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.22)))))return i;
+junk_LifeAnt(l,a){const T763=this;
+for(let i767=0,a767=$it(l.$c.$items);i767<a767.length;i767++){let i=a767[i767];if(((((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0))&&(i.$sink===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.22)))))return i;
 }
 return null;
 }
-face_LifeAnt(l,a){const T755=this;
+face_LifeAnt(l,a){const T763=this;
 if(((a.$surf||(l.inRoom_FF(a.$x,a.$y)>=0))))return false;
 let t=this.near_LifeFF(l,a.$x,a.$y);
 if(((t===null)))return false;
@@ -23626,9 +23916,9 @@ let e=l.$n.$edges.get(($i(t[0])-1|0));
 let f=l.$n.tun_EdgeF(e,l.$d);
 return ((f<1)&&((((f-t[1]))*e.$len)<0.16));
 }
-pull_LifeItemF(l,i,dt){const T755=this;
+pull_LifeItemF(l,i,dt){const T763=this;
 let k=0;
-for(let i760=0,a760=$it(i.$team);i760<a760.length;i760++){let o=a760[i760];if((((o.$surf&&(o.$task===4))&&($hy((o.$x-i.$x),(o.$z-i.$z))<(i.rad_()+0.22)))))k++;
+for(let i768=0,a768=$it(i.$team);i768<a768.length;i768++){let o=a768[i768];if((((o.$surf&&(o.$task===4))&&($hy((o.$x-i.$x),(o.$z-i.$z))<(i.rad_()+0.22)))))k++;
 }
 this.$here=k;
 i.$here=k;
@@ -23637,7 +23927,7 @@ if(((i.$st!==4))){i.$st=2;
 if((((k>=this.$want)||((i.$wait>14)&&(k>=2))))){i.$st=4;
 i.$lifters=k;
 i.$path.clear();
-for(let i761=0,a761=$it(i.$team);i761<a761.length;i761++){let o=a761[i761];{o.$lifts++;
+for(let i769=0,a769=$it(i.$team);i769<a769.length;i769++){let o=a769[i769];{o.$lifts++;
 l.emo_AntIIF(o,0,3,2.5);
 o.say_String(("Niesie razem z graczem: "+J_Colony.$IT[i.$type]));
 }
@@ -23661,10 +23951,10 @@ i.$z=J_Scene.cl_FFF((i.$z+((dz/d)*v)),(-3),(-0.12));
 if(((v>0.002)))i.$rot+=(J_Scene.ang_F(((-Math.atan2(dz,dx))-i.$rot))*Math.min(1,(dt*0.8)));
 }
 }
-pal_LifeAnt(l,a){const T755=this;
+pal_LifeAnt(l,a){const T763=this;
 let b=null;
 let bd=0.3;
-for(let i762=0,a762=$it(l.$ants);i762<a762.length;i762++){let o=a762[i762];if(((((o!==a)&&(o.$surf===a.$surf))&&!this.$met.contains(o.$id)))){let d=$hy((o.$x-a.$x),(a.$surf?(o.$z-a.$z):(o.$y-a.$y)));
+for(let i770=0,a770=$it(l.$ants);i770<a770.length;i770++){let o=a770[i770];if(((((o!==a)&&(o.$surf===a.$surf))&&!this.$met.contains(o.$id)))){let d=$hy((o.$x-a.$x),(a.$surf?(o.$z-a.$z):(o.$y-a.$y)));
 if(((d<bd))){bd=d;
 b=o;
 }
@@ -23672,7 +23962,7 @@ b=o;
 }
 return b;
 }
-find_LifeAnt(l,a){const T755=this;
+find_LifeAnt(l,a){const T763=this;
 if(((this.$haul!==null)))return ((this.$haul.$st!==4)?0:((Math.abs(this.$haul.$x)>1.55)?10:11));
 if((((a.$surf&&(a.$carry<0))&&(this.junk_LifeAnt(l,a)!==null))))return 9;
 if((this.face_LifeAnt(l,a)))return 12;
@@ -23686,11 +23976,11 @@ if(((q&&(this.$step<=2))))return 4;
 if((((a.$surf&&(a.$carry<0))&&(this.food_LifeAnt(l,a)!==null))))return 1;
 if((((((n>=0)&&(a.$carry<0))&&(l.$c.$pan.size_I(n)>0))&&(this.$step!==4))))return 6;
 if(((this.pal_LifeAnt(l,a)!==null)))return 7;
-if(((a.$surf&&(a.$carry>=0))))for(let i763=0,a763=$it(l.$c.$items);i763<a763.length;i763++){let i=a763[i763];if(((((J_Pantry.edible_I(i.$type)&&(i.$amt>3))&&(i.$drop<=0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.2)))))return 9;
+if(((a.$surf&&(a.$carry>=0))))for(let i771=0,a771=$it(l.$c.$items);i771<a771.length;i771++){let i=a771[i771];if(((((J_Pantry.edible_I(i.$type)&&(i.$amt>3))&&(i.$drop<=0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.2)))))return 9;
 }
 return (q?4:0);
 }
-use_LifeAnt(l,a){const T755=this;
+use_LifeAnt(l,a){const T763=this;
 {switch((this.$act)){
 case 1: {let i=this.food_LifeAnt(l,a);
 if(((i===null)))return;
@@ -23748,7 +24038,7 @@ l.emo_AntIIF(a,1,1,3);
 this.$s.$fx.play_IFFFF(3,1.6,a.$x,((l.$c.$nest===null)?8.15:this.$ground),a.$z);
 return;
 }
-for(let i764=0,a764=$it(l.$c.$items);i764<a764.length;i764++){let f=a764[i764];if((((J_Pantry.edible_I(f.$type)&&(f.$amt>3))&&($hy((f.$x-a.$x),(f.$z-a.$z))<(f.rad_()+0.2))))){f.$st=6;
+for(let i772=0,a772=$it(l.$c.$items);i772<a772.length;i772++){let f=a772[i772];if((((J_Pantry.edible_I(f.$type)&&(f.$amt>3))&&($hy((f.$x-a.$x),(f.$z-a.$z))<(f.rad_()+0.2))))){f.$st=6;
 f.$smell=8;
 l.call_AntItemI(a,f,6);
 l.emo_AntIIF(a,1,1,3);
@@ -23803,11 +24093,11 @@ break;
 }
 }}
 }
-aim_LifeAnt(l,a){const T755=this;
+aim_LifeAnt(l,a){const T763=this;
 if((this.$hunt)){if(((this.$hEnd||(this.$hSlow<5))))return null;
 let c=null;
 let bd=1000000000;
-for(let i765=0,a765=this.$coin;i765<a765.length;i765++){let q=a765[i765];if(((q[4]>0))){let d=($hy((q[0]-a.$x),((((q[3]===1)?9.15:q[1]))-((a.$surf?9.15:a.$y))))+(((((q[3]===1))!==a.$surf)?3:0)));
+for(let i773=0,a773=this.$coin;i773<a773.length;i773++){let q=a773[i773];if(((q[4]>0))){let d=($hy((q[0]-a.$x),((((q[3]===1)?9.15:q[1]))-((a.$surf?9.15:a.$y))))+(((((q[3]===1))!==a.$surf)?3:0)));
 if(((d<bd))){bd=d;
 c=q;
 }
@@ -23819,7 +24109,7 @@ if((this.$maze))return ((this.$mEnd||!this.$help)?null:this.mazeAim_Life(l));
 if(((this.$haul!==null)))return ((this.$haul.$st===4)?[1,((((this.$haul.$x<0)?(-1):1))*((l.$n.sw_()-0.55))),(-0.95),(-1)]:null);
 if(((this.$step===5))){let b=null;
 let bd=1000000000;
-for(let i766=0,a766=$it(l.$c.$items);i766<a766.length;i766++){let i=a766[i766];if(((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
+for(let i774=0,a774=$it(l.$c.$items);i774<a774.length;i774++){let i=a774[i774];if(((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
 if(((d<bd))){bd=d;
 b=i;
 }
@@ -23833,7 +24123,7 @@ return [1,b.$x,b.$z,(-1)];
 }
 if(((this.$step===0))){let b=null;
 let bd=1000000000;
-for(let i767=0,a767=$it(l.$c.$items);i767<a767.length;i767++){let i=a767[i767];if((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
+for(let i775=0,a775=$it(l.$c.$items);i775<a775.length;i775++){let i=a775[i775];if((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
 if(((d<bd))){bd=d;
 b=i;
 }
@@ -23855,7 +24145,7 @@ if(((this.$step===2)))return [0,l.$qx,l.$qy,l.queen_()];
 if(((this.$step===3))){if(((a.$carry<0))){let f=l.$c.$pan.nearest_II(l.queen_(),4);
 return ((f<0)?null:[0,l.nd_I(f)[0],l.nd_I(f)[1],f]);
 }
-for(let i768=0,a768=$it(l.$brood);i768<a768.length;i768++){let b=a768[i768];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
+for(let i776=0,a776=$it(l.$brood);i776<a776.length;i776++){let b=a776[i776];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
 return [0,(q[0]+(b.$ox*q[2])),(q[1]+(b.$oy*q[3])),b.$node];
 }
 }
@@ -23864,7 +24154,7 @@ this.$got=0;
 }
 return null;
 }
-route_LifeAnt(l,a){const T755=this;
+route_LifeAnt(l,a){const T763=this;
 this.$trail.clear();
 this.$rest=0.16;
 let g=this.aim_LifeAnt(l,a);
@@ -23878,7 +24168,7 @@ gz=(-0.13000001);
 let p=l.plan_FFFFItem(a.$x,a.$z,gx,gz,null);
 let x=a.$x;
 let z=a.$z;
-for(let i769=0,a769=$it(p);i769<a769.length;i769++){let q=a769[i769];{this.seg_FFFFI(x,z,q[0],q[1],1);
+for(let i777=0,a777=$it(p);i777<a777.length;i777++){let q=a777[i777];{this.seg_FFFFI(x,z,q[0],q[1],1);
 x=q[0];
 z=q[1];
 }
@@ -23913,7 +24203,7 @@ y=e.$p[i][1];
 }
 }
 let in$=(n>=0);
-for(let i770=0,a770=$it(w);i770<a770.length;i770++){let c=a770[i770];{let e=l.$n.$edges.get((Math.abs(c)-1|0));
+for(let i778=0,a778=$it(w);i778<a778.length;i778++){let c=a778[i778];{let e=l.$n.$edges.get((Math.abs(c)-1|0));
 for(let i=0;(i<=14);i++){let q=e.$p[((c>0)?i:(14-i|0))];
 if((in$)){let m=l.nd_I(n);
 let U=(((q[0]-m[0]))/m[2]);
@@ -23930,7 +24220,7 @@ if(((this.$trail.size()>70)))return;
 }
 if(((g[0]===0)))this.seg_FFFFI(x,y,g[1],g[2],0);
 }
-gate_LifeIF(l,node,x){const T755=this;
+gate_LifeIF(l,node,x){const T763=this;
 let b=0;
 let bd=1000000000;
 for(let e=0;(e<3);e++){if(((J_Nest.open_IF(e,l.$d)<0.9)))continue;
@@ -23943,7 +24233,7 @@ b=e;
 }
 return b;
 }
-seg_FFFFI(x,y,X,Y,surf){const T755=this;
+seg_FFFFI(x,y,X,Y,surf){const T763=this;
 let L=$hy((X-x),(Y-y));
 let d=0.09;
 while((((this.$rest<=L)&&(this.$trail.size()<80)))){let u=(this.$rest/Math.max(1.0E-5,L));
@@ -23952,7 +24242,7 @@ this.$rest+=d;
 }
 this.$rest-=L;
 }
-startRace_FishBody(f,b){const T755=this;
+startRace_FishBody(f,b){const T763=this;
 if(((((f===null)||this.$race)||this.$hunt)))return;
 let o=this.$s.$bodies.get(f.$id);
 if(((o===null)))return;
@@ -23986,13 +24276,13 @@ this.$raceT=0;
 this.$race=true;
 J_Scene.cheer_BodyIIF(o,0,1,2);
 }
-ring_IaFaF(i,q,p){const T755=this;
+ring_IaFaF(i,q,p){const T763=this;
 let dx=(q[0]-p[0]);
 let dz=(q[2]-p[2]);
 let l=($hy(dx,dz)+0.01);
 this.$gate[i]=[q[0],q[1],q[2],(dx/l),(dz/l)];
 }
-rivalSwim_BodyFF(b,sc,dt){const T755=this;
+rivalSwim_BodyFF(b,sc,dt){const T763=this;
 let v=((this.$cd>0)?0:(1.36*((((this.$his-this.$my|0)>=2)?0.72:((this.$his>this.$my)?0.92:(((this.$my-this.$his|0)>=2)?1.22:1.06))))));
 if(((this.$his>=this.$gate.length)))v=0.3;
 let t=this.$gate[Math.min(this.$his,(this.$gate.length-1|0))];
@@ -24029,7 +24319,7 @@ this.$s.$fx.burst_FFFIFFFFF(t[0],t[1],t[2],14,0.7,0.05,0.6,0.8,1);
 if((((this.$his===this.$gate.length)&&(this.$place===0))))this.finish_IBody(2,b);
 }
 }
-finish_IBody(p,b){const T755=this;
+finish_IBody(p,b){const T763=this;
 this.$place=p;
 this.$endT=4;
 if(((p===1))){this.$won=J_Game.prize_II(0,8);
@@ -24039,7 +24329,7 @@ J_Scene.cheer_BodyIIF(b,0,3,3);
 }
 else this.$won=0;
 }
-racing_BodyF(b,dt){const T755=this;
+racing_BodyF(b,dt){const T763=this;
 if(((this.$cd>0)))this.$cd-=dt;
 else if(((this.$place===0)))this.$raceT+=dt;
 if((((this.$place!==0)&&((this.$endT-=dt)<=0)))){this.$race=false;
@@ -24056,10 +24346,10 @@ if(((J_Ride.dist_BodyFFF(b,g[0],g[1],g[2])<0.95))){this.$s.$fx.burst_FFFIFFFFF(g
 if(((++this.$my>=this.$gate.length)))this.finish_IBody(1,b);
 }
 }
-goalNow_(){const T755=this;
+goalNow_(){const T763=this;
 return ((this.$goals===null)?(-9):this.$goals[Math.min(this.$mi,(this.$goals.length-1|0))]);
 }
-begin_(){const T755=this;
+begin_(){const T763=this;
 this.$hunt=true;
 this.$hEnd=false;
 this.$hT=60;
@@ -24069,7 +24359,7 @@ this.$trail.clear();
 this.$tr=0;
 this.$won=0;
 }
-huntFish_Body(b){const T755=this;
+huntFish_Body(b){const T763=this;
 if(((this.$hunt||this.$race)))return;
 this.$coin=$z(20,null);
 for(let i=0;(i<20);i++){let best=null;
@@ -24086,7 +24376,7 @@ this.$coin[i]=[best[0],best[1],best[2],0,1,0];
 this.$old.clear();
 this.begin_();
 }
-huntAnt_Life(l){const T755=this;
+huntAnt_Life(l){const T763=this;
 if((((this.$hunt||this.$maze)||(this.$ant===null))))return;
 let c=new A_ArrayList();
 for(let i=3;(i<l.$n.$nodes.size());i++)if((l.ready_I(i))){let q=l.nd_I(i);
@@ -24109,7 +24399,7 @@ let bs=1000000000;
 for(let k=0;(k<14);k++){let q=c.get(this.$rn.nextInt(c.size()));
 let d=$hy((q[0]-ox),(q[1]-oy));
 let m=9;
-for(let i771=0,a771=$it(o);i771<a771.length;i771++){let z=a771[i771];if(((z[3]===0)))m=Math.min(m,$hy((z[0]-q[0]),(z[1]-q[1])));
+for(let i779=0,a779=$it(o);i779<a779.length;i779++){let z=a779[i779];if(((z[3]===0)))m=Math.min(m,$hy((z[0]-q[0]),(z[1]-q[1])));
 }
 let s0=(d+(((m<0.28)?20:0)));
 if(((s0<bs))){bs=s0;
@@ -24122,7 +24412,7 @@ if(((bs<20)))o.add(b);
 this.$coin=o.toArray($z(0,null));
 this.begin_();
 }
-hunting_FFFZF(x,y,z,surf,dt){const T755=this;
+hunting_FFFZF(x,y,z,surf,dt){const T763=this;
 if(((this.$halt||!this.$hunt)))return;
 if((this.$hEnd)){if((((this.$hEndT-=dt)<=0))){this.$hunt=false;
 this.$coin=null;
@@ -24134,7 +24424,7 @@ this.$hT-=dt;
 this.$hSlow+=dt;
 let b=((this.$w===0)?this.$s.$bodies.get(this.$fish):null);
 let left=0;
-for(let i772=0,a772=this.$coin;i772<a772.length;i772++){let c=a772[i772];{if(((c[4]<=0)))continue;
+for(let i780=0,a780=this.$coin;i780<a780.length;i780++){let c=a780[i780];{if(((c[4]<=0)))continue;
 left++;
 let hit=((this.$w===0)?(((Math.pow((c[0]-x),2)+Math.pow((c[1]-y),2))+Math.pow((c[2]-z),2))<0.52):((((c[3]===1))===surf)&&($hy((c[0]-x),(((surf?c[2]:c[1]))-y))<0.19)));
 if((!hit))continue;
@@ -24151,7 +24441,7 @@ else this.$s.$fx.burst_FFFIFFFFF(c[0],(surf?(this.$ground+0.12):c[1]),(surf?c[2]
 }
 if((((this.$hT<=0)||(left===0))))this.payHunt_();
 }
-payHunt_(){const T755=this;
+payHunt_(){const T763=this;
 if(((!this.$hunt||this.$hEnd)))return;
 this.$hEnd=true;
 this.$hEndT=5;
@@ -24172,7 +24462,7 @@ q.ball_DDDDDDIIDDDaDD(0,0,0,0.95,0.95,0.085,12,32,0,1,0,c,4);
 q.ball_DDDDDDIIDDDaDD(0,0,0,0.42,0.42,0.16,10,20,0,1,0,h,4);
 return J_Scene.up_Geo(q);
 }
-coins_Ants(g){const T755=this;
+coins_Ants(g){const T763=this;
 if((((!this.$hunt||(this.$coin===null))||this.$hEnd)))return;
 if(((this.$mCoin===null)))this.$mCoin=J_Ride.coinMesh_();
 let q=this.$s.$S;
@@ -24207,7 +24497,7 @@ this.$s.el_II(0,this.$mCoin.$n);
 }
 q.f_StringF("uLight",1);
 }
-startMaze_Life(l){const T755=this;
+startMaze_Life(l){const T763=this;
 if(((this.$maze||this.$hunt)))return;
 let k=new A_ArrayList();
 for(let i=3;(i<l.$n.$nodes.size());i++)if(((l.ready_I(i)&&(i!==l.queen_())))){let q=l.$n.kind_I(i);
@@ -24230,11 +24520,11 @@ this.$maze=true;
 this.$trail.clear();
 this.$tr=0;
 }
-mazeText_Life(l){const T755=this;
+mazeText_Life(l){const T763=this;
 let g=this.$goals[Math.min(this.$mi,(this.$goals.length-1|0))];
 return ((this.$mi===0)?"Najpierw wyjdź na górę":((g===(-1))?"Wróć na górę":((g===(-2))?"Znajdź królową":(J_L.t_String("Znajdź: ")+J_L.t_String(J_Nest.$NAME[g])))));
 }
-mazing_LifeAntF(l,a,dt){const T755=this;
+mazing_LifeAntF(l,a,dt){const T763=this;
 if((this.$halt))return;
 this.$gT+=dt;
 if(((this.$mi>0)))this.$mT+=dt;
@@ -24257,7 +24547,7 @@ this.$won=J_Game.prize_II(1,8);
 l.$c.bonus_IIJ(9,1,l.$now);
 }
 }
-mazeAim_Life(l){const T755=this;
+mazeAim_Life(l){const T763=this;
 let g=this.$goals[this.$mi];
 if(((g===(-1))))return [1,((l.$me===null)?0:l.$me.$x),(-0.7),(-1)];
 let b=l.queen_();
@@ -24271,7 +24561,7 @@ b=i;
 }
 return ((b<0)?null:[0,l.nd_I(b)[0],l.nd_I(b)[1],b]);
 }
-spot_BodyFZ(b,min,floor){const T755=this;
+spot_BodyFZ(b,min,floor){const T763=this;
 let best=null;
 let bs=(-1000000000);
 for(let q=0;(q<50);q++){let X=(((this.$rn.nextFloat()-0.5))*(((2*this.$s.$TW)-0.6)));
@@ -24279,14 +24569,14 @@ let Z=((-4.2)+(this.$rn.nextFloat()*6.9));
 let f=J_Geo.floor_DD(X,Z);
 let Y=(floor?(f+0.3):((f+1)+(this.$rn.nextFloat()*(((8.6-f)-1)))));
 let in$=false;
-for(let i773=0,a773=this.$s.$rk;i773<a773.length;i773++){let r=a773[i773];if(((((Math.pow((((X-r[0]))/((r[3]+0.5))),2)+Math.pow((((Z-r[2]))/((r[5]+0.5))),2))<1)&&(Y<(((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55))+r[4])+0.5)))))in$=true;
+for(let i781=0,a781=this.$s.$rk;i781<a781.length;i781++){let r=a781[i781];if(((((Math.pow((((X-r[0]))/((r[3]+0.5))),2)+Math.pow((((Z-r[2]))/((r[5]+0.5))),2))<1)&&(Y<(((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55))+r[4])+0.5)))))in$=true;
 }
 if((in$))continue;
 let d=J_Ride.dist_BodyFFF(b,X,Y,Z);
 let m=(((Math.min(d,6.5)*1.2)+(((d<min)?(-20):0)))+(this.$rn.nextFloat()*2));
-for(let i774=0,a774=$it(this.$s.$w.$props);i774<a774.length;i774++){let p=a774[i774];if(((($hy((p.$x-X),(p.$z-Z))<(J_Props.$RAD[p.$type]+0.3))&&(Y<(J_Geo.floor_DD(p.$x,p.$z)+4)))))m-=30;
+for(let i782=0,a782=$it(this.$s.$w.$props);i782<a782.length;i782++){let p=a782[i782];if(((($hy((p.$x-X),(p.$z-Z))<(J_Props.$RAD[p.$type]+0.3))&&(Y<(J_Geo.floor_DD(p.$x,p.$z)+4)))))m-=30;
 }
-for(let i775=0,a775=$it(this.$old);i775<a775.length;i775++){let o=a775[i775];m-=(3/((0.4+Math.sqrt((((((o[0]-X))*((o[0]-X)))+(((o[1]-Y))*((o[1]-Y))))+(((o[2]-Z))*((o[2]-Z))))))));
+for(let i783=0,a783=$it(this.$old);i783<a783.length;i783++){let o=a783[i783];m-=(3/((0.4+Math.sqrt((((((o[0]-X))*((o[0]-X)))+(((o[1]-Y))*((o[1]-Y))))+(((o[2]-Z))*((o[2]-Z))))))));
 }
 if(((m>bs))){bs=m;
 best=[X,Y,Z];
@@ -24299,11 +24589,11 @@ return best;
 }
 static dist_BodyFFF(b,x,y,z){return Math.sqrt((((((x-b.$x))*((x-b.$x)))+(((y-b.$y))*((y-b.$y))))+(((z-b.$z))*((z-b.$z)))));
 }
-target_Body(b){const T755=this;
+target_Body(b){const T763=this;
 if((this.$hunt)){if(((this.$hEnd||(this.$coin===null))))return null;
 let c=null;
 let m=1000000000;
-for(let i776=0,a776=this.$coin;i776<a776.length;i776++){let q=a776[i776];if(((q[4]>0))){let d=J_Ride.dist_BodyFFF(b,q[0],q[1],q[2]);
+for(let i784=0,a784=this.$coin;i784<a784.length;i784++){let q=a784[i784];if(((q[4]>0))){let d=J_Ride.dist_BodyFFF(b,q[0],q[1],q[2]);
 if(((d<m))){m=d;
 c=q;
 }
@@ -24318,14 +24608,14 @@ if(((this.$step===5)))return this.$fly;
 if(((this.$step===6)))return (this.$holds?this.$nest:this.$shell);
 let t=null;
 let bd=1000000000;
-if(((((this.$step===1)&&(this.$crumb!==null))||((this.$step===4)&&(this.$pops!==null)))))for(let i777=0,a777=((this.$step===1)?this.$crumb:this.$pops);i777<a777.length;i777++){let f=a777[i777];{if(((f[4]<=0)))continue;
+if(((((this.$step===1)&&(this.$crumb!==null))||((this.$step===4)&&(this.$pops!==null)))))for(let i785=0,a785=((this.$step===1)?this.$crumb:this.$pops);i785<a785.length;i785++){let f=a785[i785];{if(((f[4]<=0)))continue;
 let d=J_Ride.dist_BodyFFF(b,f[0],f[1],f[2]);
 if(((d<bd))){bd=d;
 t=f;
 }
 }
 }
-if(((this.$step===2)))for(let i778=0,a778=$it(this.$s.$w.$fish);i778<a778.length;i778++){let f=a778[i778];{let o=this.$s.$bodies.get(f.$id);
+if(((this.$step===2)))for(let i786=0,a786=$it(this.$s.$w.$fish);i786<a786.length;i786++){let f=a786[i786];{let o=this.$s.$bodies.get(f.$id);
 if(((((o===null)||(o===b))||this.$met.contains(f.$id))))continue;
 let d=J_Ride.dist_BodyFFF(b,o.$x,o.$y,o.$z);
 if(((d<bd))){bd=d;
@@ -24335,13 +24625,13 @@ t=[o.$x,o.$y,o.$z];
 }
 return t;
 }
-games_BodyFFFFF(b,sc,nx,ny,nz,dt){const T755=this;
+games_BodyFFFFF(b,sc,nx,ny,nz,dt){const T763=this;
 if(((this.$step===4))){if(((this.$pops===null))){this.$pops=$z(7,null);
 for(let i=0;(i<7);i++){let q=this.spot_BodyFZ(b,2,false);
 this.$pops[i]=[q[0],q[1],q[2],(this.$rn.nextFloat()*6),1];
 }
 }
-for(let i779=0,a779=this.$pops;i779<a779.length;i779++){let p=a779[i779];{p[1]+=(dt*0.42);
+for(let i787=0,a787=this.$pops;i787<a787.length;i787++){let p=a787[i787];{p[1]+=(dt*0.42);
 p[0]+=((dt*0.22)*Math.sin(((this.$pulse*1.3)+p[3])));
 if((((p[1]>9.3)||(p[4]<=0)))){let q=this.spot_BodyFZ(b,3,true);
 p[0]=q[0];
@@ -24401,7 +24691,7 @@ this.did_I(6);
 }
 }
 }
-swim_WorldBodyFF(w,b,sc,dt){const T755=this;
+swim_WorldBodyFF(w,b,sc,dt){const T763=this;
 let v=(((0.95+(0.25*sc)))*1.55);
 let m=Math.min(1,$hy(this.$jx,this.$jy));
 let ex=(this.$jx*((0.35+(0.65*Math.abs(this.$jx)))));
@@ -24436,7 +24726,7 @@ this.$s.$fx.burst_FFFIFFFFF((b.$x+((b.$fx*sc)*0.4)),b.$y,(b.$z+((b.$fz*sc)*0.4))
 this.$knock-=dt;
 }
 J_Props.push_WorldBodyF(w,b,0.2);
-for(let i780=0,a780=this.$s.$rk;i780<a780.length;i780++){let r=a780[i780];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
+for(let i788=0,a788=this.$s.$rk;i788<a788.length;i788++){let r=a788[i788];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
 let X=((((b.$x-r[0]))/((r[3]+(sc*0.1)))));
 let Y=((((b.$y-ry))/((r[4]+(sc*0.1)))));
 let Z=((((b.$z-r[2]))/((r[5]+(sc*0.1)))));
@@ -24487,7 +24777,7 @@ for(let q=0;(q<5);q++){let z=this.spot_BodyFZ(b,2.4,false);
 this.$crumb[q]=[z[0],z[1],z[2],(this.$rn.nextFloat()*6),1];
 }
 }
-for(let i781=0,a781=this.$crumb;i781<a781.length;i781++){let f=a781[i781];if(((((f[4]>0)&&(this.$step===1))&&(((Math.pow((f[0]-nx),2)+Math.pow((f[1]-ny),2))+Math.pow((f[2]-nz),2))<Math.pow((0.34+(sc*0.28)),2))))){f[4]=0;
+for(let i789=0,a789=this.$crumb;i789<a789.length;i789++){let f=a789[i789];if(((((f[4]>0)&&(this.$step===1))&&(((Math.pow((f[0]-nx),2)+Math.pow((f[1]-ny),2))+Math.pow((f[2]-nz),2))<Math.pow((0.34+(sc*0.28)),2))))){f[4]=0;
 this.$s.$fx.burst_FFFIFFFFF(f[0],f[1],f[2],34,0.9,0.07,1,0.66,0.2);
 J_Scene.cheer_BodyIIF(b,0,7,1.6);
 this.did_I(1);
@@ -24503,7 +24793,7 @@ J_Scene.cheer_BodyIIF(b,0,7,1.4);
 this.games_BodyFFFFF(b,sc,nx,ny,nz,dt);
 let pal=null;
 let bd=(0.75+(sc*0.5));
-for(let i782=0,a782=$it(w.$fish);i782<a782.length;i782++){let f=a782[i782];{let o=this.$s.$bodies.get(f.$id);
+for(let i790=0,a790=$it(w.$fish);i790<a790.length;i790++){let f=a790[i790];{let o=this.$s.$bodies.get(f.$id);
 if(((((o===null)||(o===b))||this.$met.contains(f.$id))))continue;
 let d=Math.sqrt((((((o.$x-b.$x))*((o.$x-b.$x)))+(((o.$y-b.$y))*((o.$y-b.$y))))+(((o.$z-b.$z))*((o.$z-b.$z)))));
 if(((d<bd))){bd=d;
@@ -24514,7 +24804,7 @@ pal=f;
 let run=null;
 if(((pal!==null)))this.$act=7;
 else {bd=(1+(sc*0.5));
-for(let i783=0,a783=$it(w.$fish);i783<a783.length;i783++){let f=a783[i783];{let o=this.$s.$bodies.get(f.$id);
+for(let i791=0,a791=$it(w.$fish);i791<a791.length;i791++){let f=a791[i791];{let o=this.$s.$bodies.get(f.$id);
 if(((((o===null)||(o===b))||!this.$met.contains(f.$id))))continue;
 let d=J_Ride.dist_BodyFFF(b,o.$x,o.$y,o.$z);
 if(((d<bd))){bd=d;
@@ -24545,14 +24835,14 @@ this.$pearl=null;
 }
 }
 }
-hoop_Body(b){const T755=this;
+hoop_Body(b){const T763=this;
 let q=this.spot_BodyFZ(b,3.2,false);
 let dx=(q[0]-b.$x);
 let dz=(q[2]-b.$z);
 let l=($hy(dx,dz)+0.01);
 this.$ring=[q[0],J_Scene.cl_FFF(q[1],2.2,8.5),q[2],(dx/l),(dz/l)];
 }
-look_FFFFFFF(tx,ty,tz,gx,gy,gz,dt){const T755=this;
+look_FFFFFFF(tx,ty,tz,gx,gy,gz,dt){const T763=this;
 this.$k=Math.min(1,(this.$k+(dt*0.8)));
 let q=Math.min(1,(dt*((2.2+(3.2*this.$k)))));
 if((((this.$away<=0)&&(this.$k<=dt)))){this.$px=this.$s.$ex;
@@ -24573,7 +24863,7 @@ this.$az+=(((gz-this.$az))*e);
 this.$s.$lens=0;
 this.$s.eye_FFFFFF(this.$px,this.$py,this.$pz,this.$ax,this.$ay,this.$az);
 }
-clear_FF(x,z){const T755=this;
+clear_FF(x,z){const T763=this;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return 1;
 let dx=(b.$x-this.$px);
@@ -24583,8 +24873,8 @@ let u=J_Scene.cl_FFF(((((((x-this.$px))*dx)+(((z-this.$pz))*dz)))/l),(-0.15),0.8
 let d=$hy(((x-this.$px)-(dx*u)),((z-this.$pz)-(dz*u)));
 return J_Scene.cl_FFF((((d-0.45))/0.75),0,1);
 }
-seen_FFFBody(X,Y,Z,b){const T755=this;
-for(let i784=0,a784=this.$s.$rk;i784<a784.length;i784++){let r=a784[i784];if(((r[3]>0.33))){let ry=(J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55));
+seen_FFFBody(X,Y,Z,b){const T763=this;
+for(let i792=0,a792=this.$s.$rk;i792<a792.length;i792++){let r=a792[i792];if(((r[3]>0.33))){let ry=(J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55));
 for(let i=0;(i<=10);i++){let u=((i/10)*0.9);
 let m=((0.45*((1-u)))+0.1);
 let x=((((X+(((b.$x-X))*u))-r[0]))/((r[3]+m)));
@@ -24595,7 +24885,7 @@ if((((((x*x)+(y*y))+(z*z))<1)))return false;
 }
 }
 if((((this.$s.$theme===0)&&!J_Ride.free_FFFBodyDDDD(X,Y,Z,b,(-2.35),(-2.2),1,2.3))))return false;
-for(let i785=0,a785=$it(this.$s.$w.$props);i785<a785.length;i785++){let p=a785[i785];if(((((((p.$type>=2)&&(p.$type!==3))&&(p.$type!==5))&&($hy((b.$x-p.$x),(b.$z-p.$z))>(J_Props.$RAD[p.$type]*0.75)))&&!J_Ride.free_FFFBodyDDDD(X,Y,Z,b,p.$x,p.$z,(J_Props.$RAD[p.$type]*0.75),((p.$type===8)?4.4:((p.$type===7)?4.2:2.6))))))return false;
+for(let i793=0,a793=$it(this.$s.$w.$props);i793<a793.length;i793++){let p=a793[i793];if(((((((p.$type>=2)&&(p.$type!==3))&&(p.$type!==5))&&($hy((b.$x-p.$x),(b.$z-p.$z))>(J_Props.$RAD[p.$type]*0.75)))&&!J_Ride.free_FFFBodyDDDD(X,Y,Z,b,p.$x,p.$z,(J_Props.$RAD[p.$type]*0.75),((p.$type===8)?4.4:((p.$type===7)?4.2:2.6))))))return false;
 }
 return ((((((this.$s.$w.$decor&16))===0)||(this.$s.$theme===2))||(this.$s.$theme===4))||J_Ride.free_FFFBodyDDDD(X,Y,Z,b,J_Scene.$TX[this.$s.$theme],(-5),0.85,4.4));
 }
@@ -24605,19 +24895,19 @@ if(((((Y+(((b.$y-Y))*u))<top)&&($hy(((X+(((b.$x-X))*u))-x),((Z+(((b.$z-Z))*u))-z
 }
 return true;
 }
-inside_Body(b){const T755=this;
-for(let i786=0,a786=$it(this.$s.$w.$props);i786<a786.length;i786++){let p=a786[i786];if(((((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))&&($hy((b.$x-p.$x),(b.$z-p.$z))<(J_Props.$RAD[p.$type]*0.72)))&&(b.$y<(J_Geo.floor_DD(p.$x,p.$z)+(((p.$type===7)?3.3:((p.$type===9)?1:1.9))))))))return true;
+inside_Body(b){const T763=this;
+for(let i794=0,a794=$it(this.$s.$w.$props);i794<a794.length;i794++){let p=a794[i794];if(((((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))&&($hy((b.$x-p.$x),(b.$z-p.$z))<(J_Props.$RAD[p.$type]*0.72)))&&(b.$y<(J_Geo.floor_DD(p.$x,p.$z)+(((p.$type===7)?3.3:((p.$type===9)?1:1.9))))))))return true;
 }
 return false;
 }
-zoom_F(k){const T755=this;
+zoom_F(k){const T763=this;
 this.$zm=J_Scene.cl_FFF((this.$zm*k),0.65,1.9);
 }
-fishCam_F(dt){const T755=this;
+fishCam_F(dt){const T763=this;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return;
 let sc=0.8;
-for(let i787=0,a787=$it(this.$s.$w.$fish);i787<a787.length;i787++){let f=a787[i787];if(((f.$id===this.$fish)))sc=f.scale_J(this.$s.$nowMs);
+for(let i795=0,a795=$it(this.$s.$w.$fish);i795<a795.length;i795++){let f=a795[i795];if(((f.$id===this.$fish)))sc=f.scale_J(this.$s.$nowMs);
 }
 let d=(((3+(sc*2.2)))*this.$zm);
 let h=(((0.8+(sc*0.55)))*((0.45+(0.55*this.$zm))));
@@ -24647,7 +24937,7 @@ let Z=J_Scene.cl_FFF((b.$z-(fz*d)),(-7),7.5);
 let Y=Math.max((J_Geo.floor_DD(J_Scene.cl_FFF(X,((-this.$s.$TW)-2),(this.$s.$TW+2)),J_Scene.cl_FFF(Z,(-6.5),6))+0.55),(((b.$y+h)+this.$up0)-((this.$pitch*0.4)*d)));
 this.look_FFFFFFF(X,Math.min(10.4,Y),Z,(b.$x+(fx*1.4)),((b.$y+(this.$pitch*0.9))+0.05),(b.$z+(fz*1.4)),dt);
 }
-upv_FFFF(x,y,z,dt){const T755=this;
+upv_FFFF(x,y,z,dt){const T763=this;
 let q=Math.min(1,(dt*3.2));
 this.$ux+=(((x-this.$ux))*q);
 this.$uy+=(((y-this.$uy))*q);
@@ -24657,7 +24947,7 @@ this.$s.$upx=(this.$ux/l);
 this.$s.$upy=(this.$uy/l);
 this.$s.$upz=(this.$uz/l);
 }
-antCam_AntsF(g,dt){const T755=this;
+antCam_AntsF(g,dt){const T763=this;
 let a=this.$ant;
 if(((a===null)))return;
 let p=g.$pose.get(a.$id);
@@ -24696,7 +24986,7 @@ d=(dd-(0.42*hk));
 this.look_FFFFFFF((p.$x-(c*d)),(p.$y-(n*d)),(base+this.$hi),(p.$x+(c*((0.34-(0.16*hk))))),(p.$y+(n*((0.34-(0.16*hk))))),(p.$z+0.05),dt);
 }
 }
-meshes_(){const T755=this;
+meshes_(){const T763=this;
 if(((this.$mRing!==null)))return;
 let g=new J_Geo().c_I(10);
 let r=$z(49,null);
@@ -24722,7 +25012,7 @@ g.ball_DDDDDDIIDDDaDD(0.09,0.07,0.02,0.07,0.06,0.07,9,12,0.2,3,2,J_Geo.p_aD([1,0
 g.ball_DDDDDDIIDDDaDD((-0.08),(-0.05),0.06,0.07,0.07,0.06,9,12,0.2,3,7,J_Geo.p_aD([0.95,0.48,0.14]),9);
 this.$mCrumb=J_Scene.up_Geo(g);
 }
-glass_(){const T755=this;
+glass_(){const T763=this;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return;
 let X=(this.$s.$TW+0.45);
@@ -24782,7 +25072,7 @@ A_GLES20.glDepthMask(true);
 A_GLES20.glDisable(3042);
 this.$s.$S.f_StringF("uLight",2.2);
 }
-solids_(){const T755=this;
+solids_(){const T763=this;
 if(((!this.$on||(this.$w!==0))))return;
 this.meshes_();
 if((((this.$mSand===null)||(this.$sandT!==(((this.$s.$theme+Math.imul(10,this.$s.$wide)|0)+Math.imul(1000,this.$s.$sandOn)|0)+Math.imul(100000,this.$s.$liftOn)|0))))){J_Scene.kill_Mesh(this.$mSand);
@@ -24831,9 +25121,9 @@ q.f_StringFFF("uS",c,c,c);
 this.$s.bind_Mesh(this.$mRing);
 this.$s.el_II(0,this.$mRing.$n);
 }
-if((((this.$crumb!==null)&&(this.$step===1))))for(let i788=0,a788=this.$crumb;i788<a788.length;i788++){let f=a788[i788];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mCrumb,f[0],(f[1]+(0.06*Math.sin(((this.$pulse*2)+f[3])))),f[2],((this.$pulse*0.8)+f[3]),0,(1+(0.06*Math.sin(((this.$pulse*5)+f[3])))),0,2.4);
+if((((this.$crumb!==null)&&(this.$step===1))))for(let i796=0,a796=this.$crumb;i796<a796.length;i796++){let f=a796[i796];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mCrumb,f[0],(f[1]+(0.06*Math.sin(((this.$pulse*2)+f[3])))),f[2],((this.$pulse*0.8)+f[3]),0,(1+(0.06*Math.sin(((this.$pulse*5)+f[3])))),0,2.4);
 }
-if((((this.$pops!==null)&&(this.$step===4))))for(let i789=0,a789=this.$pops;i789<a789.length;i789++){let f=a789[i789];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mPop,f[0],f[1],f[2],(this.$pulse+f[3]),0,(1+(0.07*Math.sin(((this.$pulse*4)+f[3])))),0,1.5);
+if((((this.$pops!==null)&&(this.$step===4))))for(let i797=0,a797=this.$pops;i797<a797.length;i797++){let f=a797[i797];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mPop,f[0],f[1],f[2],(this.$pulse+f[3]),0,(1+(0.07*Math.sin(((this.$pulse*4)+f[3])))),0,1.5);
 }
 if((((this.$shell!==null)&&(this.$step===6))))this.$s.solid_MeshFFFFFFFF(this.$mPearl,this.$shell[0],(this.$shell[1]-0.12),this.$shell[2],this.$pulse,0,(this.$holds?0.62:1.1),0,2.2);
 if(((((this.$nest!==null)&&(this.$step===6))&&this.$holds))){let q=this.$s.$S;
@@ -24852,7 +25142,7 @@ this.$s.el_II(0,this.$mRing.$n);
 if((((this.$pearl!==null)&&(this.$step===3))))this.$s.solid_MeshFFFFFFFF(this.$mPearl,this.$pearl[0],(this.$pearl[1]-0.16),this.$pearl[2],this.$pulse,0,1.2,0,2.2);
 this.$s.$S.f_StringF("uLight",1);
 }
-horizon_(){const T755=this;
+horizon_(){const T763=this;
 if(((this.$uz>0.5))){let ex=(this.$ax-this.$px);
 let ey=(this.$ay-this.$py);
 let k=($hy(ex,ey)+1.0E-4);
@@ -24873,7 +25163,7 @@ let Y=8.75;
 let W=((((v[3]*X)+(v[7]*Y))+(v[11]*Z))+v[15]);
 return ((W<0.1)?0:((((((v[1]*X)+(v[5]*Y))+(v[9]*Z))+v[13]))/W));
 }
-lawn_Ants(g){const T755=this;
+lawn_Ants(g){const T763=this;
 if(((((this.$uy<0.55)||(this.$ant===null))||!this.$ant.$surf)))return;
 if(((this.$mLawn===null))){let q=new J_Geo().c_I(10);
 let n=48;
@@ -24908,7 +25198,7 @@ q.tube_aaDDDIIDDaDaDDD(J_Geo.c_aaD([J_Geo.p_aD([x,(y-0.05),z]),J_Geo.p_aD([(x+((
 }
 return J_Scene.up_Geo(q);
 }
-roof_Ants(g){const T755=this;
+roof_Ants(g){const T763=this;
 if(((this.$on&&(this.$w===1)))){this.lawn_Ants(g);
 this.coins_Ants(g);
 }
@@ -24921,7 +25211,7 @@ let B=(g.$nest.$YB+0.03);
 let T=8.129999;
 let R=34;
 let r=[[(-R),(B-R),(-X),(T+R)],[X,(B-R),R,(T+R)],[(-X),(B-R),X,B],[(-X),T,X,(T+R)]];
-for(let i790=0,a790=r;i790<a790.length;i790++){let k=a790[i790];{let b=q.$nv;
+for(let i798=0,a798=r;i798<a798.length;i798++){let k=a798[i798];{let b=q.$nv;
 let nx=22;
 let ny=30;
 for(let i=0;(i<=ny);i++)for(let m=0;(m<=nx);m++){let u=(m/nx);
@@ -24944,9 +25234,9 @@ this.$mRoof=J_Scene.up_Geo(q);
 }
 this.$s.solid_MeshFFFFFFFF(this.$mRoof,0,0,0,0,0,1,0,1);
 }
-points_Ants(g){const T755=this;
+points_Ants(g){const T763=this;
 if((!this.$on))return;
-if((((this.$w===1)&&(g!==null)))){if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i791=0,a791=this.$coin;i791<a791.length;i791++){let c=a791[i791];if(((c[4]>0))){let u=(c[3]===1);
+if((((this.$w===1)&&(g!==null)))){if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i799=0,a799=this.$coin;i799<a799.length;i799++){let c=a799[i799];if(((c[4]>0))){let u=(c[3]===1);
 this.$s.pt_FFFFFFFFF(c[0],(u?(g.sy_FF(c[0],c[2])+0.09):c[1]),(u?c[2]:(g.wall_FF(c[0],c[1])+0.1)),0.2,0.62,0.44,0.09,1,0);
 }
 }
@@ -24963,9 +25253,9 @@ return;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return;
 let t=this.target_Body(b);
-if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i792=0,a792=this.$coin;i792<a792.length;i792++){let f=a792[i792];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.6,0.42,0.3,0.06,1,0);
+if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i800=0,a800=this.$coin;i800<a800.length;i800++){let f=a800[i800];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.6,0.42,0.3,0.06,1,0);
 }
-if((((!this.$hunt&&(this.$step===1))&&(this.$crumb!==null))))for(let i793=0,a793=this.$crumb;i793<a793.length;i793++){let f=a793[i793];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.55,0.42,0.24,0.06,1,0);
+if((((!this.$hunt&&(this.$step===1))&&(this.$crumb!==null))))for(let i801=0,a801=this.$crumb;i801<a801.length;i801++){let f=a801[i801];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.55,0.42,0.24,0.06,1,0);
 }
 if((((!this.$hunt&&(this.$step===5))&&(this.$fly!==null)))){this.$s.pt_FFFFFFFFF(this.$fly[0],this.$fly[1],this.$fly[2],(1.1+(0.2*Math.sin((this.$pulse*7)))),0.55,0.48,0.12,1,0);
 this.$s.pt_FFFFFFFFF(this.$fly[0],this.$fly[1],this.$fly[2],0.32,1.4,1.3,0.8,1,0);
@@ -24984,7 +25274,7 @@ this.$s.pt_FFFFFFFFF((b.$x+(dx*u)),(b.$y+(dy*u)),(b.$z+(dz*u)),0.075,(1*a),(0.75
 }
 }
 class J_Room extends A_Object{
-c_(){const T794=this;
+c_(){const T802=this;
 0;
 return this;}
 static rgb_I(c){return [((((c>>16)&255))/255),((((c>>8)&255))/255),(((c&255))/255)];
@@ -25177,7 +25467,7 @@ $rooms=false;
 $mLamp=null;
 $mTube=null;
 $lampK=0;
-$i795(){const T795=this;
+$i803(){const T803=this;
 this.$rn=new A_Random();
 this.$lp=new Float32Array(16);
 this.$swarm=14;
@@ -25248,24 +25538,24 @@ this.$pics=J_Scene.$any;
 this.$roomOn=(-1);
 this.$lampK=(-1);
 }
-emote_(){const T795=this;
+emote_(){const T803=this;
 if(((this.$em===null)))this.$em=new J_Emote().c_Scene(this);
 return this.$em;
 }
-c_World(w){const T795=this;
+c_World(w){const T803=this;
 0;
-this.$i795();
+this.$i803();
 this.$w=w;
 if(((w!==null))){this.$fresh=w.$fresh;
 this.$murk=w.$dirt;
 }
-for(let i796=0,a796=this.$mote;i796<a796.length;i796++){let m=a796[i796];{m[0]=((this.$rn.nextFloat()*12)-6);
+for(let i804=0,a804=this.$mote;i804<a804.length;i804++){let m=a804[i804];{m[0]=((this.$rn.nextFloat()*12)-6);
 m[1]=(this.$rn.nextFloat()*11);
 m[2]=((this.$rn.nextFloat()*9)-5);
 m[3]=(this.$rn.nextFloat()*6.28);
 }
 }
-for(let i797=0,a797=this.$bub;i797<a797.length;i797++){let b=a797[i797];b[1]=99;
+for(let i805=0,a805=this.$bub;i805<a805.length;i805++){let b=a805[i805];b[1]=99;
 }
 return this;}
 static buf_IBufferI(t,b,bytes){let i=new Int32Array(1);
@@ -25288,7 +25578,7 @@ m.$vb=J_Scene.buf_IBufferI(34962,f,Math.imul(Math.imul(g.$nv,g.$st),4));
 m.$ib=J_Scene.buf_IBufferI(34963,s,Math.imul(g.$ni,2));
 return m;
 }
-create_(){const T795=this;
+create_(){const T803=this;
 this.$pT=null;
 A_Arrays.fill(this.$prop,null);
 this.$mLamp=this.$mTube=null;
@@ -25361,19 +25651,19 @@ let i=new Int32Array(1);
 A_GLES20.glGenBuffers(1,i,0);
 this.$ptb=i[0];
 }
-size_II(a,b){const T795=this;
+size_II(a,b){const T803=this;
 this.$W=Math.max(1,a);
 this.$HH=Math.max(1,b);
 this.$asp=(this.$W/this.$HH);
 }
-half_F(z){const T795=this;
+half_F(z){const T803=this;
 return (((((((this.$mode===0)?(14+this.$out):11))-z))*0.4663)*Math.max(0.4,Math.min(1.1,this.$asp)));
 }
 static cl_FFF(v,a,b){return ((v<a)?a:((v>b)?b:v));
 }
 static hue_I(i){return (J_Geo.hash_III(i,7,3));
 }
-shadow_FFFFFF(x,y,z,a,b,c){const T795=this;
+shadow_FFFFFF(x,y,z,a,b,c){const T803=this;
 let Lz=J_Geo.nz_aD(J_Geo.p_aD([0.25,1,0.35]));
 let Lx=J_Geo.nz_aD(J_Geo.x_aDaD(J_Geo.p_aD([0,0,1]),Lz));
 let Ly=J_Geo.x_aDaD(Lz,Lx);
@@ -25384,7 +25674,7 @@ this.$lp[(12+i|0)]=(((-((((M[i][0]*x)+(M[i][1]*y))+(M[i][2]*z))))/rg[i]));
 }
 this.$lp[15]=1;
 }
-flush_(){const T795=this;
+flush_(){const T803=this;
 this.$pb.position(0);
 this.use_ProgF(this.$pQ,0);
 A_GLES20.glEnable(3042);
@@ -25394,10 +25684,10 @@ A_GLES20.glBufferData(34962,Math.imul(this.$np,36),this.$pb,35048);
 this.ptr_();
 A_GLES20.glDrawArrays(0,0,this.$np);
 }
-light_F(h){const T795=this;
+light_F(h){const T803=this;
 this.light_aaFF(J_Scene.$KEY,h);
 }
-light_aaFF(KEY,h){const T795=this;
+light_aaFF(KEY,h){const T803=this;
 let i=0;
 while((((i<(KEY.length-2|0))&&(KEY[(i+1|0)][0]<h))))i++;
 let a=KEY[i];
@@ -25411,7 +25701,7 @@ this.$amb[k]=(a[(10+k|0)]+(((b[(10+k|0)]-a[(10+k|0)]))*t));
 }
 this.$night=(a[13]+(((b[13]-a[13]))*t));
 }
-use_ProgF(p,aur){const T795=this;
+use_ProgF(p,aur){const T803=this;
 this.$cur=p;
 A_GLES20.glUseProgram(p.$id);
 for(let i=0;(i<7);i++)if(((i<p.$sz.length)))A_GLES20.glEnableVertexAttribArray(i);
@@ -25434,27 +25724,27 @@ p.f_StringFF("uRes",this.$W,this.$HH);
 p.f_StringF("uAur",aur);
 if(((!this.$depth&&(((p===this.$pS)||(p===this.$pP))))))this.box_Prog(p);
 }
-bind_Mesh(m){const T795=this;
+bind_Mesh(m){const T803=this;
 A_GLES20.glBindBuffer(34962,m.$vb);
 A_GLES20.glBindBuffer(34963,m.$ib);
 this.ptr_();
 }
-ptr_(){const T795=this;
+ptr_(){const T803=this;
 let s=0;
 let o=0;
-for(let i798=0,a798=this.$cur.$sz;i798<a798.length;i798++){let k=a798[i798];s=((s+k|0)|0);
+for(let i806=0,a806=this.$cur.$sz;i806<a806.length;i806++){let k=a806[i806];s=((s+k|0)|0);
 }
 for(let i=0;(i<this.$cur.$sz.length);i++){A_GLES20.glVertexAttribPointer(i,this.$cur.$sz[i],5126,false,Math.imul(s,4),Math.imul(o,4));
 o=((o+this.$cur.$sz[i]|0)|0);
 }
 }
-el32_I(n){const T795=this;
+el32_I(n){const T803=this;
 A_GLES20.glDrawElements(4,n,5125,0);
 }
-el_II(a,b){const T795=this;
+el_II(a,b){const T803=this;
 A_GLES20.glDrawElements(4,(b-a|0),5123,Math.imul(a,2));
 }
-solid_MeshFFFFFFFF(m,x,y,z,yaw,pitch,s,moss,light){const T795=this;
+solid_MeshFFFFFFFF(m,x,y,z,yaw,pitch,s,moss,light){const T803=this;
 let c=Math.cos(yaw);
 let d=Math.sin(yaw);
 let e=Math.cos(pitch);
@@ -25471,19 +25761,19 @@ this.el_II(0,m.$n);
 }
 static reach_F(tw){return (2*Math.max(0.6,(tw-1.5)));
 }
-tiles_TestZ(t,home){const T795=this;
+tiles_TestZ(t,home){const T803=this;
 this.$tlT=t;
 this.$tlHome=home;
 this.$bad=(((t===null)||home)?new A_HashSet():t.$keys);
 this.$tlUp=true;
 }
-warn_Object(key){const T795=this;
+warn_Object(key){const T803=this;
 let on=((!this.$depth&&(this.$edK>0.3))&&this.$bad.contains(key));
 if(((on!==this.$warned))){this.$warned=on;
 this.$cur.f_StringF("uBad",(on?1:0));
 }
 }
-warnOn_Prog(p){const T795=this;
+warnOn_Prog(p){const T803=this;
 let t=this.$tlT;
 if(((((this.$depth||(t===null))||(t.$f===null))||(this.$edK<0.3))))return;
 let f=t.$f;
@@ -25492,7 +25782,7 @@ let b=(((f.$b0+f.$b1))/2);
 A_GLES20.glUniform4f(p.l_String("uFo"),((f.$x+(a*f.$c))+(b*f.$s)),((f.$z-(a*f.$s))+(b*f.$c)),((((f.$a1-f.$a0))/2)+0.05),((((f.$b1-f.$b0))/2)+0.05));
 A_GLES20.glUniform4f(p.l_String("uFr"),f.$c,f.$s,0,0);
 }
-tileDraw_(){const T795=this;
+tileDraw_(){const T803=this;
 let t=this.$tlT;
 if(((t===null)))return;
 if(((this.$pT===null))){this.$pT=new J_Scene_Prog().c_StringStringStringaI("attribute vec3 aP;attribute vec4 aC;uniform mat4 uVP;varying vec4 vC;void main(){vC=aC;gl_Position=uVP*vec4(aP,1.);}","precision mediump float;varying vec4 vC;uniform float uA;void main(){gl_FragColor=vec4(vC.rgb,vC.a*uA);}","aP,aC",[3,4]);
@@ -25516,7 +25806,7 @@ let f=A_ByteBuffer.allocateDirect(Math.imul(Math.imul(Math.imul(Math.max(1,n),6)
 let q=[0,1,2,0,2,3];
 let k=[[(-h),(-h)],[h,(-h)],[h,h],[(-h),h]];
 for(let i=0;(i<n);i++){let ok=(this.$tlHome||(t.$tile[(Math.imul(i,3)+2|0)]>0));
-for(let i799=0,a799=q;i799<a799.length;i799++){let v=a799[i799];{let x=((t.$tile[Math.imul(i,3)]+(k[v][0]*c))+(k[v][1]*d));
+for(let i807=0,a807=q;i807<a807.length;i807++){let v=a807[i807];{let x=((t.$tile[Math.imul(i,3)]+(k[v][0]*c))+(k[v][1]*d));
 let z=((t.$tile[(Math.imul(i,3)+1|0)]-(k[v][0]*d))+(k[v][1]*c));
 f.put(x).put((J_Geo.floor_DD(x,z)+0.05)).put(z).put((ok?0.12:1)).put((ok?0.92:0.1)).put((ok?0.3:0.06)).put((ok?0.62:0.88));
 }
@@ -25537,16 +25827,16 @@ this.$pT.f_StringF("uA",0.42);
 A_GLES20.glDrawArrays(4,0,this.$tlN);
 A_GLES20.glEnable(2929);
 }
-glow_(){const T795=this;
+glow_(){const T803=this;
 return (1.45+(0.3*Math.sin((this.$time*5))));
 }
-lit_II(kind,id){const T795=this;
+lit_II(kind,id){const T803=this;
 return (((this.$selKind===kind)&&(this.$selId===id))?this.glow_():1);
 }
-puff_II(kind,id){const T795=this;
+puff_II(kind,id){const T803=this;
 return (((this.$selKind===kind)&&(this.$selId===id))?(1+(0.05*((this.glow_()-1)))):1);
 }
-orbit_FFFFFF(yaw,pit,dist,x,y,z){const T795=this;
+orbit_FFFFFF(yaw,pit,dist,x,y,z){const T803=this;
 this.$eYaw=yaw;
 this.$ePit=J_Scene.cl_FFF(pit,0.04,1.52);
 this.$eDist=J_Scene.cl_FFF(dist,2.6,Math.max((24+(this.$TW*2.6)),(this.fit_()*1.5)));
@@ -25554,18 +25844,18 @@ this.$eX=J_Scene.cl_FFF(x,(-this.$TW),this.$TW);
 this.$eY=J_Scene.cl_FFF(y,0,7);
 this.$eZ=J_Scene.cl_FFF(z,(-5),3.6);
 }
-fit_(){const T795=this;
+fit_(){const T803=this;
 return ((((this.$TW+0.75))/((0.4663*J_Scene.cl_FFF(this.$asp,0.3,1.1))))+4.6);
 }
-front_(){const T795=this;
+front_(){const T803=this;
 this.orbit_FFFFFF(0,0.13,Math.min(((((this.fit_()-4.6))*1.36)+4.6),54),0,3,(-0.8));
 }
-aside_(){const T795=this;
+aside_(){const T803=this;
 let o=(this.$sideK*J_Scene.smooth_F(this.$edK));
 for(let i=0;(i<4);i++)this.$vp[Math.imul(i,4)]+=(o*this.$vp[(Math.imul(i,4)+3|0)]);
 for(let i=0;(i<3);i++)this.$rz[i]-=(this.$rx[i]*o);
 }
-begin_(){const T795=this;
+begin_(){const T803=this;
 this.$kYaw=0;
 this.$kPit=0.16;
 this.$kDist=13;
@@ -25575,7 +25865,7 @@ this.$kZ=(-0.8);
 this.front_();
 this.$edit=true;
 }
-ray_FF(sx,sy){const T795=this;
+ray_FF(sx,sy){const T803=this;
 let nx=(((sx/this.$W)*2)-1);
 let ny=(1-((sy/this.$HH)*2));
 let x=((this.$rz[0]+(this.$rx[0]*nx))+(this.$ry[0]*ny));
@@ -25584,7 +25874,7 @@ let z=((this.$rz[2]+(this.$rx[2]*nx))+(this.$ry[2]*ny));
 let l=Math.sqrt((((x*x)+(y*y))+(z*z)));
 return [this.$ex,this.$ey,this.$ez,(x/l),(y/l),(z/l)];
 }
-sandAt_FF(sx,sy){const T795=this;
+sandAt_FF(sx,sy){const T803=this;
 let nx=(((sx/this.$W)*2)-1);
 let ny=(1-((sy/this.$HH)*2));
 let dx=((this.$rz[0]+(this.$rx[0]*nx))+(this.$ry[0]*ny));
@@ -25598,7 +25888,7 @@ if(((y<(-3))))return null;
 }
 return null;
 }
-model_(){const T795=this;
+model_(){const T803=this;
 let X=(this.$TW+0.5);
 let B=(-1.05);
 if(((this.$skirt===null))){let g=new J_Geo().c_I(10);
@@ -25639,7 +25929,7 @@ this.$glass=J_Scene.up_Geo(g);
 this.solid_MeshFFFFFFFF(this.$skirt,0,0,0,0,0,1,0,1);
 this.solid_MeshFFFFFFFF(this.$glass,0,0,0,0,0,1,0,1.6);
 }
-ringDraw_(){const T795=this;
+ringDraw_(){const T803=this;
 let r=this.$ring;
 if(((r===null)))return;
 let ok=(r[3]>0);
@@ -25650,7 +25940,7 @@ let z=(r[1]+(Math.sin(a)*r[2]));
 this.pt_FFFFFFFFF(x,(J_Geo.floor_DD(x,z)+0.06),z,0.075,(ok?0.1:1),(ok?1:0.12),(ok?0.35:0.08),1,0);
 }
 }
-camera_(){const T795=this;
+camera_(){const T803=this;
 if((((this.$edK<=0)&&!this.$ride.$on)))this.$near=0.25;
 if(((this.$edK>0))){let q=Math.min(1,(this.$dtL*9));
 let g=J_Scene.smooth_F(this.$edK);
@@ -25678,7 +25968,7 @@ let k=J_Scene.smooth_F(this.$sw);
 let a=(1-k);
 this.eye_FFFFFF(((this.$cx*a)+(this.$swx*k)),((((this.$cy+0.45))*a)+(9.7*k)),((14*a)+(0.15*k)),(((this.$cx*0.8)*a)+(this.$swx*k)),((((5.05+(((this.$cy-5))*0.4)))*a)+(0.3*k)),(((-1)*a)-(0.95*k)));
 }
-eye_FFFFFF(px,py,pz,ax,ay,az){const T795=this;
+eye_FFFFFF(px,py,pz,ax,ay,az){const T803=this;
 this.$ex=px;
 this.$ey=py;
 this.$ez=pz;
@@ -25707,7 +25997,7 @@ this.$vp[(Math.imul(i,4)+2|0)]=(((r2[i]*A)+(((i===3)?B:0))));
 this.$vp[(Math.imul(i,4)+3|0)]=(-r2[i]);
 }
 }
-loupe_FFF(z,x,y){const T795=this;
+loupe_FFF(z,x,y){const T803=this;
 if(((z<1.003)))return;
 let m=(1-(1/z));
 x=J_Scene.cl_FFF(x,(-m),m);
@@ -25720,13 +26010,13 @@ for(let i=0;(i<4);i++){this.$vp[Math.imul(i,4)]=(z*((this.$vp[Math.imul(i,4)]-(x
 this.$vp[(Math.imul(i,4)+1|0)]=(z*((this.$vp[(Math.imul(i,4)+1|0)]-(y*this.$vp[(Math.imul(i,4)+3|0)]))));
 }
 }
-farOut_(){const T795=this;
+farOut_(){const T803=this;
 return Math.min(32,(13+(((this.$TW-4.6))*2.6)));
 }
-zoom_(){const T795=this;
+zoom_(){const T803=this;
 return ((this.$uz>1.003)?this.$uz:(1/((1+(this.$outT/12)))));
 }
-aim_FFF(z,x,y){const T795=this;
+aim_FFF(z,x,y){const T803=this;
 this.$outT=((((z<0.985)&&(this.$mode===0))&&!this.$ride.$on)?Math.min(this.farOut_(),((((1/Math.max(0.24,z))-1))*12)):0);
 z=J_Scene.cl_FFF(z,1,7);
 if(((z<1.04))){this.$uz=1;
@@ -25738,7 +26028,7 @@ this.$uz=z;
 this.$ux=J_Scene.cl_FFF(x,(-m),m);
 this.$uy=J_Scene.cl_FFF(y,(-m),m);
 }
-world_FFF(sx,sy,z){const T795=this;
+world_FFF(sx,sy,z){const T803=this;
 let nx=(((sx/this.$W)*2)-1);
 let ny=(1-((sy/this.$HH)*2));
 let a=[(this.$vp[0]-(nx*this.$vp[3])),(this.$vp[4]-(nx*this.$vp[7])),(((-((this.$vp[8]-(nx*this.$vp[11]))))*z)-((this.$vp[12]-(nx*this.$vp[15]))))];
@@ -25746,7 +26036,7 @@ let b=[(this.$vp[1]-(ny*this.$vp[3])),(this.$vp[5]-(ny*this.$vp[7])),(((-((this.
 let d=((a[0]*b[1])-(a[1]*b[0]));
 return [(((((a[2]*b[1])-(a[1]*b[2])))/d)),(((((a[0]*b[2])-(a[2]*b[0])))/d)),z];
 }
-touch_FFZ(sx,sy,feed){const T795=this;
+touch_FFZ(sx,sy,feed){const T803=this;
 if(((this.$mode===3))){let k=this.$col;
 if((((feed&&(this.$ants!==null))&&(k!==null))))return;
 }
@@ -25754,7 +26044,7 @@ let p=this.world_FFF(sx,sy,1);
 this.$tgx=p[0];
 this.$tgy=p[1];
 this.$tgz=p[2];
-if(((!feed&&!this.$stroke))){for(let i800=0,a800=$it(this.$bodies.values());i800<a800.length;i800++){let b=a800[i800];{let ex=(b.$x-p[0]);
+if(((!feed&&!this.$stroke))){for(let i808=0,a808=$it(this.$bodies.values());i808<a808.length;i808++){let b=a808[i808];{let ex=(b.$x-p[0]);
 let ey=(b.$y-p[1]);
 let e=$hy(ex,ey);
 if((((e<1)&&!b.$stuck))){b.$scare=(0.5+(this.$rn.nextFloat()*0.5));
@@ -25769,16 +26059,16 @@ this.$tga=(feed?0:1);
 if((feed)){for(let i=0;((i<6)&&(this.$food.size()<40));i++)this.$food.add([(p[0]+(((this.$rn.nextFloat()-0.5))*0.6)),(p[1]+(((this.$rn.nextFloat()-0.5))*0.3)),((p[2]+(this.$rn.nextFloat()*1.2))-0.8),(this.$rn.nextFloat()*6),0]);
 {this.$w.feed_J(this.$nowMs);
 let k=0;
-for(let i801=0,a801=$it(this.$bodies.values());i801<a801.length;i801++){let b=a801[i801];if((((b.$et<=0)&&(k++<3))))J_Scene.cheer_BodyIIF(b,0,((k===1)?3:7),2.6);
+for(let i809=0,a809=$it(this.$bodies.values());i809<a809.length;i809++){let b=a809[i809];if((((b.$et<=0)&&(k++<3))))J_Scene.cheer_BodyIIF(b,0,((k===1)?3:7),2.6);
 }
 }
 }
 }
-pick_FF(sx,sy){const T795=this;
+pick_FF(sx,sy){const T803=this;
 let best=(-1);
 let bd=1000000000;
 if(((this.$mode>0)))return (-1);
-{for(let i802=0,a802=$it(this.$w.$fish);i802<a802.length;i802++){let f=a802[i802];{let b=this.$bodies.get(f.$id);
+{for(let i810=0,a810=$it(this.$w.$fish);i810<a810.length;i810++){let f=a810[i810];{let b=this.$bodies.get(f.$id);
 if(((b===null)))continue;
 let q=((((this.$vp[3]*b.$x)+(this.$vp[7]*b.$y))+(this.$vp[11]*b.$z))+this.$vp[15]);
 let X=((((((((((this.$vp[0]*b.$x)+(this.$vp[4]*b.$y))+(this.$vp[8]*b.$z))+this.$vp[12]))/q)*0.5)+0.5))*this.$W);
@@ -25793,26 +26083,26 @@ best=f.$id;
 }
 return best;
 }
-home_WorldBodyFishF(w,b,f,s){const T795=this;
+home_WorldBodyFishF(w,b,f,s){const T803=this;
 let sp=J_World.$BASE[f.$sp];
 let key=((Math.imul(w.$plants.size(),100)+Math.imul(w.$props.size(),10)|0)+this.$theme|0);
 if(((b.$hk===key)))return;
 b.$hk=key;
 let l=new A_ArrayList();
 let up=((sp===5)?(0.08+(s*0.12)):(0.3+(s*0.38)));
-for(let i803=0,a803=$it(w.$props);i803<a803.length;i803++){let p=a803[i803];if((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))){let y=((J_Geo.floor_DD(p.$x,p.$z)+up)+0.12);
+for(let i811=0,a811=$it(w.$props);i811<a811.length;i811++){let p=a811[i811];if((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))){let y=((J_Geo.floor_DD(p.$x,p.$z)+up)+0.12);
 if(((s<0.95))){l.add([p.$x,y,p.$z]);
 l.add([p.$x,y,p.$z]);
 }
 l.add([(p.$x+(J_Props.$RAD[p.$type]*1.15)),y,(p.$z+0.35)]);
 }
 }
-for(let i804=0,a804=this.$rk;i804<a804.length;i804++){let r=a804[i804];if((((r[3]>0.33)&&(r[2]>(-4.2)))))for(let k=(-1);(k<=1);k=((k+2|0)|0)){let x=((r[0]+(k*(((r[3]*1.05)+(s*0.5))))));
+for(let i812=0,a812=this.$rk;i812<a812.length;i812++){let r=a812[i812];if((((r[3]>0.33)&&(r[2]>(-4.2)))))for(let k=(-1);(k<=1);k=((k+2|0)|0)){let x=((r[0]+(k*(((r[3]*1.05)+(s*0.5))))));
 let z=Math.min(1.6,((r[2]+(r[5]*0.7))+0.25));
 if(((Math.abs(x)<(this.$TW-0.3))))l.add([x,(J_Geo.floor_DD(x,z)+up),z]);
 }
 }
-if(((((sp!==5)&&(sp!==6))&&(sp!==4))))for(let i805=0,a805=$it(w.$plants);i805<a805.length;i805++){let p=a805[i805];if((((p.$z>(-4.2))&&(p.$type!==3)))){let x=(p.$x+(((J_Scene.hue_I((f.$id+p.$seed|0))>0.5)?0.28:(-0.28))));
+if(((((sp!==5)&&(sp!==6))&&(sp!==4))))for(let i813=0,a813=$it(w.$plants);i813<a813.length;i813++){let p=a813[i813];if((((p.$z>(-4.2))&&(p.$type!==3)))){let x=(p.$x+(((J_Scene.hue_I((f.$id+p.$seed|0))>0.5)?0.28:(-0.28))));
 let z=Math.min(1.8,((p.$z+0.28)+(s*0.2)));
 let h=((((sp===3)||(sp===12))||(sp===0))?1.6:0.8);
 l.add([x,((J_Geo.floor_DD(x,z)+up)+(h*((0.4+(0.6*J_Scene.hue_I((f.$id+3|0))))))),z]);
@@ -25824,7 +26114,7 @@ b.$hx=(q[0]+(((J_Scene.hue_I((f.$id+21|0))-0.5))*0.3));
 b.$hy=q[1];
 b.$hz=q[2];
 }
-dig_BodyF(b,s){const T795=this;
+dig_BodyF(b,s){const T803=this;
 b.$st=13;
 let a=(this.$rn.nextFloat()*6.283);
 let r=(0.25+(this.$rn.nextFloat()*0.7));
@@ -25834,7 +26124,7 @@ b.$ty=((J_Geo.floor_DD(b.$tx,b.$tz)+0.16)+(s*0.3));
 b.$hold=(1+(this.$rn.nextFloat()*2.2));
 b.$t=12;
 }
-hide_WorldBodyFishFF(w,b,f,s,t){const T795=this;
+hide_WorldBodyFishFF(w,b,f,s,t){const T803=this;
 this.home_WorldBodyFishF(w,b,f,s);
 b.$st=14;
 b.$tx=b.$hx;
@@ -25845,7 +26135,7 @@ b.$t=(14+t);
 }
 static shoals_I(sp){return (J_Breed.group_I(sp)===4);
 }
-newTarget_WorldBodyFishFF(w,b,f,s,gr){const T795=this;
+newTarget_WorldBodyFishFF(w,b,f,s,gr){const T803=this;
 if((((b.$st===13)&&(--b.$hops>0)))){this.dig_BodyF(b,s);
 return;
 }
@@ -25896,7 +26186,7 @@ b.$hold=(2+(this.$rn.nextFloat()*4));
 b.$t=16;
 return;
 }
-for(let i806=0,a806=$it(w.$eggs);i806<a806.length;i806++){let e=a806[i806];if((((((((e.$ma===f.$id)||(e.$pa===f.$id)))&&!J_Breed.carried_I(e.$sp))&&(J_Breed.type_I(e.$sp)!==1))&&(this.$rn.nextFloat()<0.8)))){b.$st=6;
+for(let i814=0,a814=$it(w.$eggs);i814<a814.length;i814++){let e=a814[i814];if((((((((e.$ma===f.$id)||(e.$pa===f.$id)))&&!J_Breed.carried_I(e.$sp))&&(J_Breed.type_I(e.$sp)!==1))&&(this.$rn.nextFloat()<0.8)))){b.$st=6;
 b.$tx=(e.$x+(((this.$rn.nextFloat()-0.5))*0.9));
 b.$tz=Math.min(far,((e.$z+0.25)+(this.$rn.nextFloat()*0.4)));
 b.$ty=Math.max(((J_Geo.floor_DD(b.$tx,b.$tz)+0.3)+(s*0.4)),((e.$y+0.2)+(s*0.2)));
@@ -25907,7 +26197,7 @@ return;
 }
 if((J_Scene.shoals_I(f.$sp))){let L=null;
 let n=0;
-for(let i807=0,a807=$it(w.$fish);i807<a807.length;i807++){let k=a807[i807];if((((k.$sp===f.$sp)&&(this.$bodies.get(k.$id)!==null)))){n++;
+for(let i815=0,a815=$it(w.$fish);i815<a815.length;i815++){let k=a815[i815];if((((k.$sp===f.$sp)&&(this.$bodies.get(k.$id)!==null)))){n++;
 if((((L===null)||(k.$id<L.$id))))L=k;
 }
 }
@@ -25922,7 +26212,7 @@ return;
 }
 }
 if((((((f.$male&&!J_Scene.shoals_I(f.$sp))&&(f.grow_J(this.$nowMs)>0.9))&&(w.mood_()>0.5))&&(this.$rn.nextFloat()<0.1)))){let o=null;
-for(let i808=0,a808=$it(w.$fish);i808<a808.length;i808++){let k=a808[i808];{let z=this.$bodies.get(k.$id);
+for(let i816=0,a816=$it(w.$fish);i816<a816.length;i816++){let k=a816[i816];{let z=this.$bodies.get(k.$id);
 if(((((((((k.$sp===f.$sp)&&!k.$male)&&(z!==null))&&!z.$stuck)&&(z.$scare<=0))&&(k.grow_J(this.$nowMs)>0.9))&&($hy((z.$x-b.$x),(z.$y-b.$y))<4)))){o=k;
 break;
 }
@@ -25966,7 +26256,7 @@ return;
 }
 if(((((((((sp===6)&&(q<0.34))||((sp===3)&&(q<0.12)))||((sp===14)&&(q<0.25)))||((sp===7)&&(q<0.14))))&&(w.$fish.size()>1)))){let o=null;
 let bd=9;
-for(let i809=0,a809=$it(w.$fish);i809<a809.length;i809++){let k=a809[i809];{let z=this.$bodies.get(k.$id);
+for(let i817=0,a817=$it(w.$fish);i817<a817.length;i817++){let k=a817[i817];{let z=this.$bodies.get(k.$id);
 if(((((k===f)||(z===null))||(k.$sp===8))))continue;
 let e=$hy((z.$x-b.$x),(z.$y-b.$y));
 if(((e<bd))){bd=e;
@@ -26013,7 +26303,7 @@ b.$t=14;
 }
 else if((((q>0.66)&&(q<0.84))))b.$hold=(1.5+(this.$rn.nextFloat()*4));
 }
-puff_FFFI(x,y,z,n){const T795=this;
+puff_FFFI(x,y,z,n){const T803=this;
 for(let i=0;((i<n)&&(this.$sparks.size()<420));i++){let s=new J_Scene_Spark().c_();
 s.$ty=4;
 s.$x=x;
@@ -26031,7 +26321,7 @@ static ang_F(a){while(((a>3.141592653589793)))a-=6.283185307179586;
 while(((a<(-3.141592653589793))))a+=6.283185307179586;
 return a;
 }
-glass_WorldBodyFishFF(w,b,F,s,dt){const T795=this;
+glass_WorldBodyFishFF(w,b,F,s,dt){const T803=this;
 b.$rest-=dt;
 if((b.$stuck)){let gz=3.7;
 if(((b.$st===11)))gz=b.$tz;
@@ -26092,7 +26382,7 @@ b.$fy=(Math.abs(b.$fy)+0.5);
 b.$vx=b.$vy=b.$vz=b.$u=0;
 }
 }
-move_WorldBodyFishFFFF(w,b,F,s,gr,dt,slow){const T795=this;
+move_WorldBodyFishFFFF(w,b,F,s,gr,dt,slow){const T803=this;
 let sp=J_World.$BASE[F.$sp];
 let id=F.$id;
 if(((sp===8))){this.glass_WorldBodyFishFF(w,b,F,s,dt);
@@ -26218,7 +26508,7 @@ else v=(base*1.2);
 let kx=(dx/((d+1.0E-4)));
 let ky=(dy/((d+1.0E-4)));
 let kz=(dz/((d+1.0E-4)));
-if((((b.$st!==4)||(b.$scare>0))))for(let i810=0,a810=$it(this.$bodies.values());i810<a810.length;i810++){let o=a810[i810];if((((o!==b)&&!o.$stuck))){let ex=(b.$x-o.$x);
+if((((b.$st!==4)||(b.$scare>0))))for(let i818=0,a818=$it(this.$bodies.values());i818<a818.length;i818++){let o=a818[i818];if((((o!==b)&&!o.$stuck))){let ex=(b.$x-o.$x);
 let ey=(b.$y-o.$y);
 let ez=(b.$z-o.$z);
 let e=(Math.sqrt((((ex*ex)+(ey*ey))+(ez*ez)))+0.01);
@@ -26230,7 +26520,7 @@ kz+=(ez*p);
 }
 }
 }
-for(let i811=0,a811=this.$rk;i811<a811.length;i811++){let r=a811[i811];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
+for(let i819=0,a819=this.$rk;i819<a819.length;i819++){let r=a819[i819];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
 let ex=((((b.$x-r[0]))/((r[3]+(s*0.45)))));
 let ey=((((b.$y-ry))/((r[4]+(s*0.35)))));
 let ez=((((b.$z-r[2]))/((r[5]+(s*0.45)))));
@@ -26282,7 +26572,7 @@ let amp=(still?((b.$st===12)?0.06:0.16):(hurry?1.25:(0.22+(0.62*beat))));
 b.$am+=(((amp-b.$am))*Math.min(1,(dt*4)));
 b.$ph+=((dt*((still?((b.$st===12)?1.1:2.4):(((2.8+(beat*5.2))+(b.$u*4.5))+((hurry?7:0))))))/sz);
 }
-fishDraw_MeshBodyFZ(m,b,s,fins){const T795=this;
+fishDraw_MeshBodyFZ(m,b,s,fins){const T803=this;
 let f=[b.$fx,b.$fy,b.$fz];
 let r=J_Geo.nz_aD(J_Geo.x_aDaD(f,((b.$up!==null)?J_Geo.p_aD([b.$up[0],b.$up[1],b.$up[2]]):J_Geo.p_aD([0,1,0]))));
 let u=J_Geo.x_aDaD(r,f);
@@ -26301,7 +26591,7 @@ else this.el_II(0,m.$split);
 }
 static sq_F(c){return (c*c);
 }
-look_Fish(f){const T795=this;
+look_Fish(f){const T803=this;
 let p=this.$X;
 let c=f.$c;
 p.f_StringFFF("uA",J_Scene.sq_F(c[0]),J_Scene.sq_F(c[1]),J_Scene.sq_F(c[2]));
@@ -26317,12 +26607,12 @@ p.f_StringF("uYg",J_Scene.cl_FFF(Math.max((1.25-(g*1.6)),(((bq!==null)&&(bq.$st=
 p.f_StringF("uFn",(((f.$fin*((0.55+(0.45*g))))*(((f.$sp===0)?(1+(((f.giant_J(this.$nowMs)-1))*0.1)):1)))*((((f.$sp===0)&&!f.$male)?0.62:(((f.$sp===3)&&!f.$male)?0.6:1)))));
 p.f_StringF("uFinP",1);
 }
-pt_FFFFFFFFF(x,y,z,s,r,g,b,a,ty){const T795=this;
+pt_FFFFFFFFF(x,y,z,s,r,g,b,a,ty){const T803=this;
 if(((this.$np>=2590)))return;
 this.$pb.put(x).put(y).put(z).put(r).put(g).put(b).put(a).put(s).put(ty);
 this.$np++;
 }
-burst_FFFIFF(x,y,z,n,h,v){const T795=this;
+burst_FFFIFF(x,y,z,n,h,v){const T803=this;
 for(let i=0;((i<n)&&(this.$sparks.size()<420));i++){let s=new J_Scene_Spark().c_();
 let a=(this.$rn.nextDouble()*6.283);
 let c=((this.$rn.nextDouble()*2)-1);
@@ -26343,8 +26633,8 @@ s.$s=(0.05+(this.$rn.nextFloat()*0.045));
 this.$sparks.add(s);
 }
 }
-bubble_FFFF(x,y,z,r){const T795=this;
-for(let i812=0,a812=this.$bub;i812<a812.length;i812++){let b=a812[i812];if(((b[1]>11.5))){b[0]=x;
+bubble_FFFF(x,y,z,r){const T803=this;
+for(let i820=0,a820=this.$bub;i820<a820.length;i820++){let b=a820[i820];if(((b[1]>11.5))){b[0]=x;
 b[1]=y;
 b[2]=z;
 b[3]=r;
@@ -26353,15 +26643,15 @@ return;
 }
 }
 }
-draw_FJFF(dt,now,tx,ty){const T795=this;
+draw_FJFF(dt,now,tx,ty){const T803=this;
 if(((((this.$es3&&!this.$postBad)&&(this.$W>8))&&((((this.$post===null)||(this.$post.$w!==this.$W))||(this.$post.$h!==this.$HH)))))){if(((this.$post!==null)))this.$post.free_();
 this.$post=null;
 try{this.$post=new J_Post().c_SceneII(this,this.$W,this.$HH);
 }
-catch(x813){x813=$ex(x813);if(x813 instanceof A_RuntimeException){let e=x813;{this.$postBad=true;
+catch(x821){x821=$ex(x821);if(x821 instanceof A_RuntimeException){let e=x821;{this.$postBad=true;
 A_System.err.println(("post: "+e.getMessage()));
 }
-}else throw x813;}
+}else throw x821;}
 }
 let p=(((this.$post!==null)&&!this.$postBad)&&(this.$W>8));
 if((p)){let q=J_Scene.$LOOK[this.$mode];
@@ -26390,7 +26680,7 @@ this.draw0_FJFF(dt,now,tx,ty);
 if((p)){this.$post.end_Z(this.$lite);
 }
 }
-draw0_FJFF(dt,now,tx,ty){const T795=this;
+draw0_FJFF(dt,now,tx,ty){const T803=this;
 dt=J_Scene.cl_FFF(dt,0,0.1);
 this.$time+=dt;
 this.$nowMs=now;
@@ -26451,7 +26741,7 @@ let q=this.$w;
 }
 static kill_Mesh(m){if(((m!==null)))A_GLES20.glDeleteBuffers(2,[m.$vb,m.$ib],0);
 }
-theme_I(t){const T795=this;
+theme_I(t){const T803=this;
 t=Math.max(0,Math.min((J_Decor.$NAME.length-1|0),t));
 this.$theme=t;
 if(((this.$w===null))){this.$rk=J_Decor.$ROCK[t];
@@ -26467,14 +26757,14 @@ this.$TW=J_Props.$HALF[wd];
 if((this.$dry))return;
 let all=((t!==this.$built)||(wd!==this.$wide));
 let pk=0;
-for(let i814=0,a814=this.$rk;i814<a814.length;i814++){let r=a814[i814];if(((r.length<7)))pk+=((r[0]*3.1)+(r[2]*7.7));
+for(let i822=0,a822=this.$rk;i822<a822.length;i822++){let r=a822[i822];if(((r.length<7)))pk+=((r[0]*3.1)+(r[2]*7.7));
 }
 let peb=(all||((this.$edK<0.5)&&(Math.abs((pk-this.$pebAt))>0.001)));
-if((all)){for(let i815=0,a815=this.$deco;i815<a815.length;i815++){let m=a815[i815];J_Scene.kill_Mesh(m);
+if((all)){for(let i823=0,a823=this.$deco;i823<a823.length;i823++){let m=a823[i823];J_Scene.kill_Mesh(m);
 }
-for(let i816=0,a816=this.$stone;i816<a816.length;i816++){let m=a816[i816];J_Scene.kill_Mesh(m);
+for(let i824=0,a824=this.$stone;i824<a824.length;i824++){let m=a824[i824];J_Scene.kill_Mesh(m);
 }
-for(let i817=0,a817=this.$part;i817<a817.length;i817++){let m=a817[i817];J_Scene.kill_Mesh(m);
+for(let i825=0,a825=this.$part;i825<a825.length;i825++){let m=a825[i825];J_Scene.kill_Mesh(m);
 }
 this.$part=$z(J_Decor.$PART[t].length,null);
 for(let i=0;(i<this.$part.length);i++){let q=J_Decor.part_II(t,i);
@@ -26505,7 +26795,7 @@ this.$wide=wd;
 this.$sandOn=sc;
 this.$liftOn=lf;
 }
-swap_World(n){const T795=this;
+swap_World(n){const T803=this;
 this.$fresh=n.$fresh;
 this.$murk=n.$dirt;
 this.$w=n;
@@ -26514,7 +26804,7 @@ this.$food.clear();
 this.$shoal.clear();
 this.$giant=null;
 }
-frame_WorldFJ(w,dt,now){const T795=this;
+frame_WorldFJ(w,dt,now){const T803=this;
 let aur=(w.vis_I(5)?(0.05+(this.$night*0.3)):0);
 this.$gust=(1+(0.5*Math.pow((0.5+(0.5*Math.sin((this.$time*0.071)))),6)));
 if((!this.$dry))this.roomLoad_();
@@ -26566,7 +26856,7 @@ this.$P=this.$dP;
 this.$X=this.$dX;
 this.opaque_WorldJF(w,now,0);
 this.use_ProgF(this.$X,0);
-for(let i818=0,a818=$it(this.$ord);i818<a818.length;i818++){let o=a818[i818];{let f=o[0];
+for(let i826=0,a826=$it(this.$ord);i826<a826.length;i826++){let o=a826[i826];{let f=o[0];
 this.look_Fish(f);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],false);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],true);
@@ -26582,7 +26872,7 @@ A_GLES20.glViewport(0,0,this.$W,this.$HH);
 this.reset_FFF(0,0,0);
 this.use_ProgF(this.$X,aur);
 if((!bare))this.guests_WorldFZ(w,0,false);
-for(let i819=0,a819=$it(this.$ord);i819<a819.length;i819++){let o=a819[i819];{let f=o[0];
+for(let i827=0,a827=$it(this.$ord);i827<a827.length;i827++){let o=a827[i827];{let f=o[0];
 this.look_Fish(f);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],false);
 }
@@ -26596,7 +26886,7 @@ A_GLES20.glDepthMask(true);
 A_GLES20.glEnable(3042);
 A_GLES20.glBlendFunc(770,771);
 if((!bare))this.guests_WorldFZ(w,0,true);
-for(let i820=0,a820=$it(this.$ord);i820<a820.length;i820++){let o=a820[i820];{let f=o[0];
+for(let i828=0,a828=$it(this.$ord);i828<a828.length;i828++){let o=a828[i828];{let f=o[0];
 this.look_Fish(f);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],true);
 }
@@ -26640,8 +26930,8 @@ A_GLES20.glDepthMask(true);
 A_GLES20.glEnable(2929);
 }
 }
-feel_WorldF(w,dt){const T795=this;
-for(let i821=0,a821=$it(this.$bodies.values());i821<a821.length;i821++){let b=a821[i821];if(((b.$et>0))){b.$et-=dt;
+feel_WorldF(w,dt){const T803=this;
+for(let i829=0,a829=$it(this.$bodies.values());i829<a829.length;i829++){let b=a829[i829];if(((b.$et>0))){b.$et-=dt;
 b.$ea=Math.min(1,(b.$ea+(dt*5)));
 }
 }
@@ -26657,7 +26947,7 @@ if(((this.$night>0.8)))J_Scene.cheer_BodyIIF(b,(-1),4,3);
 else if((((w.want_I(k)<0.38)&&(this.$rn.nextFloat()<0.75))))J_Scene.cheer_BodyIIF(b,2,J_Scene.$NICON[k],3.4);
 else J_Scene.cheer_BodyIIF(b,((m>0.6)?0:((m>0.38)?1:2)),(((m>0.6)&&(this.$rn.nextFloat()<0.35))?3:(-1)),2.8);
 }
-quick_I(k){const T795=this;
+quick_I(k){const T803=this;
 if(((this.$mode===0))){if(((k===1))){let q=this.world_FFF((this.$W*0.5),(this.$HH*0.17),2);
 this.$fx.play_IFFFF(11,2.4,q[0],q[1],2);
 let p=this.world_FFF((this.$W*0.45),(this.$HH*0.3),1);
@@ -26667,7 +26957,7 @@ else if(((k===2)))this.$fx.play_IFFFF(12,3,0,0,0);
 }
 else if(((k===3)))this.$fx.play_IFFFF(1,3.6,0,0,0);
 }
-litter_WorldF(w,dt){const T795=this;
+litter_WorldF(w,dt){const T803=this;
 if((w.$junk.isEmpty()))return;
 if(((this.$mJunk===null))){this.$mJunk=$z(6,null);
 let rd=[0.8,0.14,0.12];
@@ -26721,10 +27011,10 @@ this.solid_MeshFFFFFFFF(this.$mJunk[$i(j[0])],x,y,j[2],(j[3]+(sw*this.$time)),tl
 if((((j[4]>0.1)&&(this.$rn.nextFloat()<(dt*5)))))this.bubble_FFFF(x,(y+0.1),j[2],(0.012+(this.$rn.nextFloat()*0.02)));
 }
 }
-jy_aF(j){const T795=this;
+jy_aF(j){const T803=this;
 return (((J_Geo.floor_DD(j[1],j[2])+0.02)+j[4])+((j[5]*j[5])*9));
 }
-screen_FFF(x,y,z){const T795=this;
+screen_FFF(x,y,z){const T803=this;
 let v=this.$vp;
 let q=((((v[3]*x)+(v[7]*y))+(v[11]*z))+v[15]);
 if(((q<0.05)))return null;
@@ -26732,10 +27022,10 @@ let a=((((((((((v[0]*x)+(v[4]*y))+(v[8]*z))+v[12]))/q)*0.5)+0.5))*this.$W);
 let b=(((0.5-(((((((v[1]*x)+(v[5]*y))+(v[9]*z))+v[13]))/q)*0.5)))*this.$HH);
 return (((((a<0)||(b<0))||(a>this.$W))||(b>this.$HH))?null:[a,b]);
 }
-litterAt_WorldFF(w,sx,sy){const T795=this;
+litterAt_WorldFF(w,sx,sy){const T803=this;
 let b=null;
 let bd=(this.$W*0.1);
-for(let i822=0,a822=$it(w.$junk);i822<a822.length;i822++){let j=a822[i822];{if(((j[5]>0)))continue;
+for(let i830=0,a830=$it(w.$junk);i830<a830.length;i830++){let j=a830[i830];{if(((j[5]>0)))continue;
 let p=this.screen_FFF(j[1],(this.jy_aF(j)+0.08),j[2]);
 if(((p===null)))continue;
 let d=$hy((p[0]-sx),(p[1]-sy));
@@ -26746,7 +27036,7 @@ b=j;
 }
 return b;
 }
-plain_(){const T795=this;
+plain_(){const T803=this;
 this.$S.f_StringF("uMoss",0);
 this.$S.f_StringF("uLight",1);
 this.$S.f_StringF("uFlap",0);
@@ -26761,9 +27051,9 @@ b.$sym=sym;
 b.$et=t;
 b.$ea=0;
 }
-moods_WorldJ(w,now){const T795=this;
+moods_WorldJ(w,now){const T803=this;
 let any=w.$vet.on_();
-for(let i823=0,a823=$it(this.$bodies.values());i823<a823.length;i823++){let b=a823[i823];any=!!(any|(b.$et>0));
+for(let i831=0,a831=$it(this.$bodies.values());i831<a831.length;i831++){let b=a831[i831];any=!!(any|(b.$et>0));
 }
 if((!any))return;
 A_GLES20.glDisable(3042);
@@ -26784,7 +27074,7 @@ let k=((3.6/Math.pow(this.$gz,0.5))*((1+(0.06*Math.sin((this.$time*4))))));
 this.emote_().draw_FFFFIIMeshF((b.$x+(0.1*k)),((b.$y+(sz*0.38))+(0.2*k)),Math.min((b.$z+0.9),5),k,2,9,null,1);
 }
 }
-for(let i824=0,a824=$it(w.$fish);i824<a824.length;i824++){let f=a824[i824];{let b=this.$bodies.get(f.$id);
+for(let i832=0,a832=$it(w.$fish);i832<a832.length;i832++){let f=a832[i832];{let b=this.$bodies.get(f.$id);
 if((((b===null)||(b.$et<=0))))continue;
 let sz=f.scale_J(now);
 let k=Math.min(b.$ea,Math.min(1,(b.$et*3)));
@@ -26793,7 +27083,7 @@ if(((k>0.05)))this.emote_().draw_FFFFIIMeshF(((b.$x+((0.25*k)*0.5))+(sz*0.2)),((
 }
 }
 }
-reset_FFF(r,g,b){const T795=this;
+reset_FFF(r,g,b){const T803=this;
 A_GLES20.glDisable(3042);
 A_GLES20.glDepthMask(true);
 A_GLES20.glEnable(2929);
@@ -26802,7 +27092,7 @@ A_GLES20.glDisable(2884);
 A_GLES20.glClearColor(r,g,b,1);
 A_GLES20.glClear(16640);
 }
-roomLoad_(){const T795=this;
+roomLoad_(){const T803=this;
 let k=((J_Scene.$roomTry>=0)?J_Scene.$roomTry:J_Scene.$room);
 if(((((this.$pics===null)||(k===this.$roomOn))||(this.$roomFail>3))))return;
 if(((this.$roomTex===0))){let z=new Int32Array(1);
@@ -26821,7 +27111,7 @@ this.$rooms=true;
 }
 else this.$roomFail++;
 }
-box_Prog(p){const T795=this;
+box_Prog(p){const T803=this;
 let X=(this.$TW+0.51);
 if((((this.$edK>0.4)&&(this.$mode===0)))){p.f_StringFFF("uBx",X,(-5.21),3.81);
 return;
@@ -26829,7 +27119,7 @@ return;
 if(((this.$rooms&&(this.$mode===0))))p.f_StringFFF("uBx",X,(-5.21),((this.$ride.$on||(this.$out>0.03))?3.81:99));
 else p.f_StringFFF("uBx",0,0,0);
 }
-back_FF(aur,ray){const T795=this;
+back_FF(aur,ray){const T803=this;
 this.use_ProgF(this.$pB,aur);
 this.$pB.f_StringF("uRo",(((this.$edK>0.4)&&(this.$mode===0))?(-1):(this.$rooms?1:0)));
 A_GLES20.glUniform1i(this.$pB.l_String("uRm"),1);
@@ -26851,7 +27141,7 @@ this.$pB.f_StringF("uPx",((-this.$cx)*0.035));
 this.$pB.f_StringF("uRay",ray);
 A_GLES20.glDrawArrays(5,0,4);
 }
-leaf_MeshIFFFFFFF(m,type,x,y,z,rot,g,mx,sd){const T795=this;
+leaf_MeshIFFFFFFF(m,type,x,y,z,rot,g,mx,sd){const T803=this;
 if(((this.$ride.$on&&(this.$ride.$w===0)))){let cl=this.$ride.clear_FF(x,z);
 if(((cl<0.06)))return;
 g*=cl;
@@ -26868,7 +27158,7 @@ this.$P.f_StringF("uSd",sd);
 this.bind_Mesh(m);
 this.el_II(0,m.$n);
 }
-pm_II(type,v){const T795=this;
+pm_II(type,v){const T803=this;
 let key=(Math.imul(type,10)+v|0);
 let m=this.$plants.get(key);
 if(((m===null)))this.$plants.put(key,m=J_Scene.up_Geo(((type>10)?J_Kit.leaf_II(type,v):J_Geo.plant_II(type,v))));
@@ -26878,7 +27168,7 @@ static low_DDD(x,z,r){let m=J_Geo.floor0_DD(x,z);
 for(let i=0;(i<8);i++)m=Math.min(m,J_Geo.floor0_DD((x+(Math.cos((i*0.7854))*r)),(z+(Math.sin((i*0.7854))*r))));
 return m;
 }
-opaque_WorldJF(w,now,aur){const T795=this;
+opaque_WorldJF(w,now,aur){const T803=this;
 let age=w.day_J(now);
 let moss=J_Scene.cl_FFF((0.3+(age/40)),0,1);
 this.use_ProgF(this.$S,aur);
@@ -26896,7 +27186,7 @@ if(((this.$part[i]!==null))){let m=w.at_II(9,i);
 let rt=((this.$theme===0)&&(i===1));
 this.solid_MeshFFFFFFFF(this.$part[i],m[0],((J_Scene.low_DDD(m[0],m[1],(rt?0.5:0.62))+J_Geo.$lift)+((rt?0.02:0.05))),m[1],m[2],0,1,(rt?ms:dm),this.lit_II(6,i));
 }
-else for(let i825=0,a825=this.$deco;i825<a825.length;i825++){let q=a825[i825];this.solid_MeshFFFFFFFF(q,0,J_Geo.$lift,0,0,0,1,((this.$theme===1)?0:dm),this.lit_II(6,i));
+else for(let i833=0,a833=this.$deco;i833<a833.length;i833++){let q=a833[i833];this.solid_MeshFFFFFFFF(q,0,J_Geo.$lift,0,0,0,1,((this.$theme===1)?0:dm),this.lit_II(6,i));
 }
 }
 }
@@ -26987,17 +27277,17 @@ this.warn_Object((3000+i|0));
 this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),($i(f[3])%3)),$i(f[0]),m[0],(J_Geo.floor_DD(m[0],m[1])-0.04),m[1],m[2],((this.$theme===1)?(0.45+(0.55*gg)):gg),(f[4]*this.puff_II(3,i)),f[1]);
 }
 }
-for(let i826=0,a826=$it(w.$plants);i826<a826.length;i826++){let p=a826[i826];if(((w.seen_Plant(p)&&((p.$own||!this.hides_WorldPlant(w,p)))))){this.warn_Object(p);
+for(let i834=0,a834=$it(w.$plants);i834<a834.length;i834++){let p=a834[i834];if(((w.seen_Plant(p)&&((p.$own||!this.hides_WorldPlant(w,p)))))){this.warn_Object(p);
 this.leaf_MeshIFFFFFFF(this.pm_II(p.$type,(p.$seed%3)),p.$type,p.$x,(J_Geo.floor_DD(p.$x,p.$z)-0.03),p.$z,p.$rot,p.g_J(now),((p.$max*J_Kit.$PS[p.$type])*(((this.$sel===p)?(1+(0.05*((this.glow_()-1)))):1))),(p.$seed%6.28));
 }
 }
-if((((this.$theme!==1)&&(this.$edK<0.5))))for(let i827=0,a827=J_Scene.$FAR;i827<a827.length;i827++){let f=a827[i827];this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),1),$i(f[0]),f[1],(J_Geo.floor_DD(f[1],f[2])-0.05),f[2],f[1],f[3],f[4],f[1]);
+if((((this.$theme!==1)&&(this.$edK<0.5))))for(let i835=0,a835=J_Scene.$FAR;i835<a835.length;i835++){let f=a835[i835];this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),1),$i(f[0]),f[1],(J_Geo.floor_DD(f[1],f[2])-0.05),f[2],f[1],f[3],f[4],f[1]);
 }
 {let G=w.wilds_();
 for(let i=0;(i<G.length);i++)if((!w.gone_II(2,i))){let f=G[i];
 let m=w.at_II(2,i);
 let in$=false;
-for(let i828=0,a828=$it(w.$props);i828<a828.length;i828++){let p=a828[i828];in$=!!(in$|(($hy((p.$x-m[0]),(p.$z-m[1]))<(J_Props.$RAD[p.$type]*0.9))&&!w.$moved.containsKey(w.key_II(2,i))));
+for(let i836=0,a836=$it(w.$props);i836<a836.length;i836++){let p=a836[i836];in$=!!(in$|(($hy((p.$x-m[0]),(p.$z-m[1]))<(J_Props.$RAD[p.$type]*0.9))&&!w.$moved.containsKey(w.key_II(2,i))));
 }
 if((!in$))this.warn_Object((4000+i|0));
 if((!in$))this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),(i%3)),$i(f[0]),m[0],(J_Geo.floor_DD(m[0],m[1])-0.04),m[1],m[2],0.8,(f[4]*this.puff_II(4,i)),i);
@@ -27011,15 +27301,15 @@ if((((this.$rk.length>0)&&(w.$sand===0))))this.solid_MeshFFFFFFFF(this.$pebbles,
 this.solid_MeshFFFFFFFF(this.$ground,0,J_Geo.$lift,0,0,0,1,((w.$sand===0)?moss:0),1);
 if(((!this.$depth&&(((this.$edK>0.01)||(this.$out>0.03))))))this.model_();
 }
-hides_WorldPlant(w,p){const T795=this;
+hides_WorldPlant(w,p){const T803=this;
 if((((p.$type===3)||w.bald_())))return false;
-for(let i829=0,a829=this.$rk;i829<a829.length;i829++){let q=a829[i829];if(((((q.length>6)&&(Math.abs((p.$x-q[0]))<((q[3]*(((p.$type===4)?0.5:1.05)))+0.15)))&&(p.$z>(q[2]-0.6)))))return true;
+for(let i837=0,a837=this.$rk;i837<a837.length;i837++){let q=a837[i837];if(((((q.length>6)&&(Math.abs((p.$x-q[0]))<((q[3]*(((p.$type===4)?0.5:1.05)))+0.15)))&&(p.$z>(q[2]-0.6)))))return true;
 }
 return false;
 }
-life_WorldFJ(w,dt,now){const T795=this;
+life_WorldFJ(w,dt,now){const T803=this;
 let slow=(1-(this.$night*0.5));
-for(let i830=0,a830=$it(this.$bodies.values());i830<a830.length;i830++){let b=a830[i830];b.$seen=false;
+for(let i838=0,a838=$it(this.$bodies.values());i838<a838.length;i838++){let b=a838[i838];b.$seen=false;
 }
 this.$ord.clear();
 let lead=null;
@@ -27033,7 +27323,7 @@ let Y=(4.5+(this.$rn.nextFloat()*3));
 let Z=((-1.5)+(this.$rn.nextFloat()*2));
 for(let i=0;((i<26)&&(this.$food.size()<46));i++)this.$food.add([(X+(this.$rn.nextGaussian()*0.5)),(Y+(this.$rn.nextGaussian()*0.4)),(Z+(this.$rn.nextGaussian()*0.4)),(this.$rn.nextFloat()*6),0,1]);
 }
-for(let i831=0,a831=$it(w.$fish);i831<a831.length;i831++){let f=a831[i831];{let b=this.$bodies.get(f.$id);
+for(let i839=0,a839=$it(w.$fish);i839<a839.length;i839++){let f=a839[i839];{let b=this.$bodies.get(f.$id);
 let s=f.scale_J(now);
 let g=f.grow_J(now);
 if(((b===null))){b=new J_Scene_Body().c_();
@@ -27103,17 +27393,17 @@ if(((this.$rn.nextFloat()<(dt*0.015))))this.bubble_FFFF((b.$x+((b.$fx*s)*0.5)),b
 }
 for(let i=this.$bodies.values().iterator();i.hasNext();)if((!i.next().$seen))i.remove();
 A_Collections.sort(this.$ord,new (class  extends A_Object{
-c_(){const T832=this;
+c_(){const T840=this;
 0;
 return this;}
-compare(a,b){const T832=this;
+compare(a,b){const T840=this;
 return A_Float.compare((a[1]).$z,(b[1]).$z);
 }
 })().c_());
 this.$X=this.$pX;
 this.guestsMove_WorldF(w,dt);
 }
-lampDraw_(){const T795=this;
+lampDraw_(){const T803=this;
 let k=this.$w.$lamp;
 if((((this.$mLamp===null)||(this.$lampK!==k)))){J_Scene.kill_Mesh(this.$mLamp);
 J_Scene.kill_Mesh(this.$mTube);
@@ -27144,7 +27434,7 @@ this.solid_MeshFFFFFFFF(this.$mLamp,x,y,z,0,0,1,0,1);
 this.solid_MeshFFFFFFFF(this.$mTube,x,y,z,0,0,1,0,(0.25+((b*b)*(((k===0)?3.2:4.2)))));
 this.$S.f_StringF("uLight",1);
 }
-pumpDraw_(){const T795=this;
+pumpDraw_(){const T803=this;
 if(((this.$mPump===null))){let g=new J_Geo().c_I(10);
 let gr=[0.36,0.4,0.44];
 let hs=[0.16,0.24,0.26];
@@ -27162,7 +27452,7 @@ this.solid_MeshFFFFFFFF(this.$mPump,2.15,(J_Geo.floor_DD(2.15,0.55)-0.01),0.55,0
 }
 static smooth_F(t){return ((t*t)*((3-(2*t))));
 }
-guestsMove_WorldF(w,dt){const T795=this;
+guestsMove_WorldF(w,dt){const T803=this;
 if((w.vis_I(2))){if((this.$shoal.isEmpty()))for(let i=0;(i<44);i++){let b=new J_Scene_Body().c_();
 b.$tx=(((this.$rn.nextFloat()-0.5))*3.8);
 b.$ty=(((this.$rn.nextFloat()-0.5))*2);
@@ -27175,7 +27465,7 @@ let t=(this.$time*0.085);
 let Xs=(Math.sin(t)*5.2);
 let Y=(6.1+(1.4*Math.sin((t*1.7))));
 let v=((Math.cos(t)>=0)?1:(-1));
-for(let i833=0,a833=$it(this.$shoal);i833<a833.length;i833++){let b=a833[i833];{b.$x=((Xs+b.$tx)+(0.2*Math.sin(((this.$time*0.7)+(b.$ty*4)))));
+for(let i841=0,a841=$it(this.$shoal);i841<a841.length;i841++){let b=a841[i841];{b.$x=((Xs+b.$tx)+(0.2*Math.sin(((this.$time*0.7)+(b.$ty*4)))));
 b.$y=((Y+b.$ty)+(0.12*Math.sin(((this.$time*1.3)+(b.$tx*3)))));
 b.$z=((-2.6)+b.$tz);
 b.$bd+=(((v-b.$bd))*Math.min(1,(dt*2)));
@@ -27206,7 +27496,7 @@ b.$ph+=(dt*2.3);
 }
 else this.$giant=null;
 }
-guests_WorldFZ(w,dt,fins){const T795=this;
+guests_WorldFZ(w,dt,fins){const T803=this;
 let p=this.$X;
 p.f_StringF("uFinP",1);
 p.f_StringF("uYg",0);
@@ -27216,7 +27506,7 @@ p.f_StringFFF("uB",0.62,0.66,0.66);
 p.f_StringFFF("uC",0.45,0.52,0.54);
 p.f_StringF("uPat",6);
 p.f_StringF("uGl",0);
-for(let i834=0,a834=$it(this.$shoal);i834<a834.length;i834++){let b=a834[i834];{p.f_StringF("uSd",b.$tx);
+for(let i842=0,a842=$it(this.$shoal);i842<a842.length;i842++){let b=a842[i842];{p.f_StringF("uSd",b.$tx);
 let q=b.$bd;
 b.$bd=0;
 this.fishDraw_MeshBodyFZ(this.$fm[1],b,0.5,fins);
@@ -27234,7 +27524,7 @@ p.f_StringF("uFn",1.25);
 this.fishDraw_MeshBodyFZ(this.$fm[4],this.$giant,2.3,fins);
 }
 }
-points_WorldFJ(w,dt,now){const T795=this;
+points_WorldFJ(w,dt,now){const T803=this;
 this.$np=0;
 this.$pb.clear();
 if(((this.$edK>0.5))){this.ringDraw_();
@@ -27261,7 +27551,7 @@ let y=((J_Scene.hue_I((i+400|0))*10)+(Math.sin(((t*2)+Math.imul(i,3)))*0.5));
 let a=(((0.2+(this.$night*0.8)))*Math.pow((0.5+(0.5*Math.sin(((this.$time*((0.6+J_Scene.hue_I(i))))+i)))),3));
 this.pt_FFFFFFFFF(x,y,((J_Scene.hue_I((i+600|0))*7)-5),(0.022+(0.02*J_Scene.hue_I((i+5|0)))),(0.15*a),(0.85*a),a,1,0);
 }
-for(let i835=0,a835=$it(w.$fish);i835<a835.length;i835++){let f=a835[i835];if(((f.$glow&&(this.$night>0.2)))){let b=this.$bodies.get(f.$id);
+for(let i843=0,a843=$it(w.$fish);i843<a843.length;i843++){let f=a843[i843];if(((f.$glow&&(this.$night>0.2)))){let b=this.$bodies.get(f.$id);
 if(((b!==null)))this.pt_FFFFFFFFF(b.$x,b.$y,(b.$z-0.05),(f.scale_J(now)*1.5),((J_Scene.sq_F(f.$c[6])*0.22)*this.$night),((J_Scene.sq_F(f.$c[7])*0.22)*this.$night),((J_Scene.sq_F(f.$c[8])*0.22)*this.$night),1,0);
 }
 }
@@ -27280,14 +27570,14 @@ this.pt_FFFFFFFFF(gX,(J_Geo.floor_DD(gX,gZ)+q[1]),gZ,q[3],(0.42*this.$night),(0.
 if((((((w.$decor&4))!==0)&&(this.$theme===0)))){this.pt_FFFFFFFFF(0.05,1.2,(-2.3),1.5,(0.05*this.$night),(0.12*this.$night),(0.28*this.$night),1,0);
 this.pt_FFFFFFFFF(1.95,1.3,(-2.4),1.3,(0.08*this.$night),(0.08*this.$night),(0.26*this.$night),1,0);
 }
-for(let i836=0,a836=$it(w.$props);i836<a836.length;i836++){let q=a836[i836];if(((q.$type===3))){let y=(q.y_()+2.2);
+for(let i844=0,a844=$it(w.$props);i844<a844.length;i844++){let q=a844[i844];if(((q.$type===3))){let y=(q.y_()+2.2);
 let k=(0.12+(0.55*this.$night));
 this.pt_FFFFFFFFF(q.$x,y,(q.$z+0.05),2.6,(0.6*k),(0.42*k),(0.16*k),1,0);
 this.pt_FFFFFFFFF(q.$x,y,(q.$z+0.1),0.8,(1*k),(0.8*k),(0.4*k),1,0);
 }
 }
 if(((((((w.$decor&16))!==0)&&(this.$theme!==2))&&(this.$theme!==4))))this.pt_FFFFFFFFF(w.at_II(3,3)[0],3,(w.at_II(3,3)[1]+0.6),2.4,(0.16*this.$night),(0.08*this.$night),(0.02*this.$night),1,0);
-for(let i837=0,a837=$it(w.$eggs);i837<a837.length;i837++){let e=a837[i837];if((!J_Breed.carried_I(e.$sp)))for(let i=0;(i<22);i++){let a=(i*2.4);
+for(let i845=0,a845=$it(w.$eggs);i845<a845.length;i845++){let e=a845[i845];if((!J_Breed.carried_I(e.$sp)))for(let i=0;(i<22);i++){let a=(i*2.4);
 let R=(0.033*Math.sqrt(i));
 let gl=(0.55+(0.45*((this.$sun[1]/1.9))));
 if((e.$gold))this.pt_FFFFFFFFF((e.$x+((Math.cos(a)*R))),(e.$y+((Math.sin(a)*R))),(e.$z+0.3),0.0066,(1*gl),(0.74*gl),(0.22*gl),0.95,2);
@@ -27310,7 +27600,7 @@ this.pt_FFFFFFFFF(f[0],f[1],f[2],0.0055,((0.75*dim)*1.5),((0.62*dim)*1.5),((0.5*
 else this.pt_FFFFFFFFF(f[0],f[1],f[2],0.0105,((0.75*dim)*1.5),((0.42*dim)*1.5),((0.18*dim)*1.5),1,3);
 }
 if(((this.$rn.nextFloat()<(dt*0.8))))this.bubble_FFFF(((-2)+(this.$rn.nextFloat()*0.08)),0.9,(-1.3),(0.012+(this.$rn.nextFloat()*0.025)));
-for(let i838=0,a838=this.$bub;i838<a838.length;i838++){let b=a838[i838];if(((b[1]<=11.5))){b[1]+=(dt*((0.75+(b[3]*9))));
+for(let i846=0,a846=this.$bub;i846<a846.length;i846++){let b=a846[i846];if(((b[1]<=11.5))){b[1]+=(dt*((0.75+(b[3]*9))));
 let x=(b[0]+(0.06*Math.sin((((this.$time*3)+b[4])+(b[1]*2)))));
 this.pt_FFFFFFFFF(x,b[1],b[2],(b[3]*0.95),(((0.55*dim)*1.6)+0.05),(((0.8*dim)*1.6)+0.05),(((0.9*dim)*1.6)+0.08),0.85,1);
 }
@@ -27349,12 +27639,12 @@ class J_Scene_Prog extends A_Object{
 $id=0;
 $u=null;
 $sz=null;
-$i839(){const T839=this;
+$i847(){const T847=this;
 this.$u=new A_HashMap();
 }
-c_StringStringStringaI(v,f,at,sizes){const T839=this;
+c_StringStringStringaI(v,f,at,sizes){const T847=this;
 0;
-this.$i839();
+this.$i847();
 this.$sz=sizes;
 this.$id=A_GLES20.glCreateProgram();
 A_GLES20.glAttachShader(this.$id,J_Scene_Prog.sh_IString(35633,v));
@@ -27374,21 +27664,21 @@ A_GLES20.glGetShaderiv(h,35713,r,0);
 if(((r[0]===0)))throw new A_RuntimeException(("shader "+A_GLES20.glGetShaderInfoLog(h)));
 return h;
 }
-l_String(n){const T839=this;
+l_String(n){const T847=this;
 let i=this.$u.get(n);
 if(((i===null)))this.$u.put(n,i=A_GLES20.glGetUniformLocation(this.$id,n));
 return i;
 }
-f_StringF(n,a){const T839=this;
+f_StringF(n,a){const T847=this;
 A_GLES20.glUniform1f(this.l_String(n),a);
 }
-f_StringFF(n,a,b){const T839=this;
+f_StringFF(n,a,b){const T847=this;
 A_GLES20.glUniform2f(this.l_String(n),a,b);
 }
-f_StringFFF(n,a,b,c){const T839=this;
+f_StringFFF(n,a,b,c){const T847=this;
 A_GLES20.glUniform3f(this.l_String(n),a,b,c);
 }
-f_StringaF(n,c){const T839=this;
+f_StringaF(n,c){const T847=this;
 A_GLES20.glUniform3f(this.l_String(n),c[0],c[1],c[2]);
 }
 }
@@ -27398,7 +27688,7 @@ $ib=0;
 $n=0;
 $split=0;
 $st=0;
-c_(){const T840=this;
+c_(){const T848=this;
 0;
 return this;}
 }
@@ -27445,16 +27735,16 @@ $face=0;
 $sym=0;
 $et=0;
 $ea=0;
-$i841(){const T841=this;
+$i849(){const T849=this;
 this.$fx=1;
 this.$prey=(-1);
 this.$hk=(-1);
 this.$face=(-1);
 this.$sym=(-1);
 }
-c_(){const T841=this;
+c_(){const T849=this;
 0;
-this.$i841();
+this.$i849();
 return this;}
 }
 class J_Scene_Spark extends A_Object{
@@ -27471,7 +27761,7 @@ $r=0;
 $g=0;
 $b=0;
 $s=0;
-c_(){const T842=this;
+c_(){const T850=this;
 0;
 return this;}
 }
@@ -27485,32 +27775,32 @@ $room=0;
 $theme=0;
 $kind=0;
 $n=null;
-$i844(){const T844=this;
+$i852(){const T852=this;
 this.$n=new Int32Array(48);
 }
-c_MainActivityI(a,w){const T844=this;
+c_MainActivityI(a,w){const T852=this;
 0;
-this.$i844();
+this.$i852();
 this.$a=a;
 this.$w=w;
 this.$n[0]=4;
 return this;}
-steps_(){const T844=this;
+steps_(){const T852=this;
 return ((this.$w===1)?2:4);
 }
-sum_(){const T844=this;
+sum_(){const T852=this;
 let s=0;
-for(let i845=0,a845=this.$n;i845<a845.length;i845++){let q=a845[i845];s=((s+q|0)|0);
+for(let i853=0,a853=this.$n;i853<a853.length;i853++){let q=a853[i853];s=((s+q|0)|0);
 }
 return s;
 }
-kinds_(){const T844=this;
+kinds_(){const T852=this;
 let s=0;
-for(let i846=0,a846=this.$n;i846<a846.length;i846++){let q=a846[i846];if(((q>0)))s++;
+for(let i854=0,a854=this.$n;i854<a854.length;i854++){let q=a854[i854];if(((q>0)))s++;
 }
 return s;
 }
-back_(){const T844=this;
+back_(){const T852=this;
 if(((this.$step>0))){this.$step--;
 this.show_();
 }
@@ -27519,7 +27809,7 @@ this.$a.close_();
 this.$a.chooser_();
 }
 }
-show_(){const T844=this;
+show_(){const T852=this;
 let t=((this.$w===1)?["Jakie mrówki zamieszkają?","Zaczynamy!"]:["Gdzie stanie akwarium?","Jaki wystrój wybierasz?","Kto zamieszka w wodzie?","Zaczynamy!"]);
 this.$a.open_String(t[this.$step]);
 this.$a.$logList.addView(this.$a.raw_FIZString(14,(-14249),true,(((((J_L.$en?"New game, step ":"Nowa gra, krok "))+((this.$step+1|0)))+((J_L.$en?" of ":" z ")))+this.steps_())));
@@ -27533,27 +27823,27 @@ else this.last_();
 let r=new A_LinearLayout(this.$a);
 r.setPadding(0,this.$a.dp_F(24),0,0);
 r.addView(this.$a.button_StringZOnClickListener("Wróć",false,new (class  extends A_Object{
-c_(){const T847=this;
+c_(){const T855=this;
 0;
 return this;}
-onClick(v){const T847=this;
-T844.back_();
+onClick(v){const T855=this;
+T852.back_();
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.$a.dp_F(56),1));
 let p=new A_LinearLayout_LayoutParams(0,this.$a.dp_F(56),2);
 p.leftMargin=this.$a.dp_F(10);
 r.addView(this.$a.button_StringZOnClickListener(((this.$step===(this.steps_()-1|0))?"Zaczynamy":"Dalej"),true,new (class  extends A_Object{
-c_(){const T848=this;
+c_(){const T856=this;
 0;
 return this;}
-onClick(v){const T848=this;
-T844.next_();
+onClick(v){const T856=this;
+T852.next_();
 }
 })().c_()),p);
 this.$a.$logList.addView(r);
 this.$a.$log.scrollTo(0,0);
 }
-next_(){const T844=this;
+next_(){const T852=this;
 if(((((this.$w===0)&&(this.$step===2))&&(this.sum_()===0)))){this.$a.toast_StringI("Wybierz przynajmniej jedną rybkę.",0);
 return;
 }
@@ -27564,7 +27854,7 @@ return;
 if(((this.$w===1)))this.startAnts_();
 else this.startFish_();
 }
-card_ViewIStringStringZZRunnable(pic,h,name,sub,on,open,r){const T844=this;
+card_ViewIStringStringZZRunnable(pic,h,name,sub,on,open,r){const T852=this;
 let c=new A_LinearLayout(this.$a);
 c.setOrientation(1);
 c.setPadding(this.$a.dp_F(6),this.$a.dp_F(6),this.$a.dp_F(6),this.$a.dp_F(9));
@@ -27583,16 +27873,16 @@ let s=this.$a.raw_FIZString(12,(open?(-14249):(-5647397)),false,sub);
 s.setGravity(17);
 c.addView(s);
 c.setOnClickListener(new (class  extends A_Object{
-c_(){const T849=this;
+c_(){const T857=this;
 0;
 return this;}
-onClick(v){const T849=this;
+onClick(v){const T857=this;
 r.run();
 }
 })().c_());
 return c;
 }
-photo_StringZ(res,half){const T844=this;
+photo_StringZ(res,half){const T852=this;
 let v=new A_ImageView(this.$a);
 v.setScaleType(A_ImageView_ScaleType.CENTER_CROP);
 let id=this.$a.getResources().getIdentifier(res,"drawable",this.$a.getPackageName());
@@ -27604,17 +27894,17 @@ let b=A_BitmapFactory.decodeResource(this.$a.getResources(),id,o);
 if((((b!==null)&&half)))b=A_Bitmap.createBitmap(b,0,0,b.getHeight(),((Math.imul(b.getHeight(),3)/4|0)+(b.getHeight()/8|0)|0));
 v.setImageBitmap(b);
 v.setOutlineProvider(new (class  extends A_ViewOutlineProvider{
-c_(){const T850=this;
+c_(){const T858=this;
 super.$c();
 return this;}
-getOutline(q,l){const T850=this;
-l.setRoundRect(0,0,q.getWidth(),q.getHeight(),T844.$a.dp_F(13));
+getOutline(q,l){const T858=this;
+l.setRoundRect(0,0,q.getWidth(),q.getHeight(),T852.$a.dp_F(13));
 }
 })().c_());
 v.setClipToOutline(true);
 return v;
 }
-pairs_ArrayList(v){const T844=this;
+pairs_ArrayList(v){const T852=this;
 for(let i=0;(i<v.size());i=((i+2|0)|0)){let r=new A_LinearLayout(this.$a);
 r.setPadding(0,this.$a.dp_F(10),0,0);
 for(let k=0;(k<2);k++){let p=new A_LinearLayout_LayoutParams(0,(-1),1);
@@ -27626,50 +27916,50 @@ this.$a.$logList.addView(r);
 }
 static p_StringString(pl,en){return (J_L.$en?en:pl);
 }
-later_String(s){const T844=this;
+later_String(s){const T852=this;
 this.$a.toast_StringI(s,0);
 }
-rooms_(){const T844=this;
+rooms_(){const T852=this;
 this.$a.para_String("Dwa miejsca są za darmo. Resztę kupisz później w sklepie i możesz przenosić akwarium, kiedy chcesz.");
 let v=new A_ArrayList();
 for(let i=0;(i<J_Room.$NAME.length);i++){let k=i;
 let f=((k<2)||J_Room.has_I(k));
 v.add(this.card_ViewIStringStringZZRunnable(this.photo_StringZ(("pokoj"+k),true),112,J_L.t_String(J_Room.$NAME[k]),(f?J_Setup.p_StringString("za darmo","free"):(("🔒 "+J_Room.$COST[k])+" 🪙")),(this.$room===k),f,new (class  extends A_Object{
-c_(){const T851=this;
+c_(){const T859=this;
 0;
 return this;}
-run(){const T851=this;
-if((!f)){T844.later_String("Ten pokój kupisz później za monety.");
+run(){const T859=this;
+if((!f)){T852.later_String("Ten pokój kupisz później za monety.");
 return;
 }
-T844.$room=k;
-T844.keep_();
+T852.$room=k;
+T852.keep_();
 }
 })().c_()));
 }
 this.pairs_ArrayList(v);
 }
-themes_(){const T844=this;
+themes_(){const T852=this;
 this.$a.para_String("Dwa wystroje są za darmo, następne odblokujesz z poziomami. Akwarium na start mieści się na jednym ekranie, a większe kupisz za monety.");
 let v=new A_ArrayList();
 for(let i=0;(i<J_Decor.$NAME.length);i++){let k=i;
 let f=((k<2)||(J_Game.lev_I(0)>=J_Game.$THEME[k]));
 v.add(this.card_ViewIStringStringZZRunnable(this.photo_StringZ(("motyw"+k),false),128,J_L.t_String(J_Decor.$NAME[k]),(f?J_Setup.p_StringString("za darmo","free"):(("🔒 "+J_Setup.p_StringString("poziom ","level "))+J_Game.$THEME[k])),(this.$theme===k),f,new (class  extends A_Object{
-c_(){const T852=this;
+c_(){const T860=this;
 0;
 return this;}
-run(){const T852=this;
-if((!f)){T844.later_String("Ten wystrój odblokujesz na wyższym poziomie.");
+run(){const T860=this;
+if((!f)){T852.later_String("Ten wystrój odblokujesz na wyższym poziomie.");
 return;
 }
-T844.$theme=k;
-T844.keep_();
+T852.$theme=k;
+T852.keep_();
 }
 })().c_()));
 }
 this.pairs_ArrayList(v);
 }
-fish_(){const T844=this;
+fish_(){const T852=this;
 this.$a.para_String("Wybierz do dwóch gatunków i razem do sześciu rybek. To prezent na start, następne kupisz za monety.");
 this.$a.para_String("Młode będą tylko wtedy, gdy w akwarium są samiec i samica tego samego gatunku, czyli co najmniej dwie rybki.");
 this.$a.$logList.addView(this.$a.raw_FIZString(18,(-14249),true,(((J_Setup.p_StringString("Wybrane: ","Chosen: ")+this.sum_())+J_Setup.p_StringString(" z "," of "))+6)));
@@ -27687,20 +27977,20 @@ c.addView(this.$a.raw_FIZString(12,(-5647397),false,J_Info.p_String(J_Info.$FISH
 r.addView(c,new A_LinearLayout_LayoutParams(0,(-2),1));
 for(let d=(-1);(d<=1);d=((d+2|0)|0)){let q=d;
 let b=this.$a.round_StringFOnClickListener(((d<0)?"−":"+"),22,new (class  extends A_Object{
-c_(){const T853=this;
+c_(){const T861=this;
 0;
 return this;}
-onClick(v){const T853=this;
-if(((q<0))){if(((T844.$n[k]>0)))T844.$n[k]--;
+onClick(v){const T861=this;
+if(((q<0))){if(((T852.$n[k]>0)))T852.$n[k]--;
 }
-else if((((T844.$n[k]===0)&&(T844.kinds_()>=2)))){T844.later_String("Na start wybierasz dwa gatunki. Najpierw odejmij inny.");
+else if((((T852.$n[k]===0)&&(T852.kinds_()>=2)))){T852.later_String("Na start wybierasz dwa gatunki. Najpierw odejmij inny.");
 return;
 }
-else if(((T844.sum_()>=6))){T844.later_String("Na start możesz mieć sześć rybek.");
+else if(((T852.sum_()>=6))){T852.later_String("Na start możesz mieć sześć rybek.");
 return;
 }
-else T844.$n[k]++;
-T844.keep_();
+else T852.$n[k]++;
+T852.keep_();
 }
 })().c_());
 b.setPadding(0,0,0,0);
@@ -27715,24 +28005,24 @@ p.topMargin=this.$a.dp_F(10);
 this.$a.$logList.addView(r,p);
 }
 }
-ants_(){const T844=this;
+ants_(){const T852=this;
 this.$a.para_String("Dwa gatunki są za darmo. Następne odblokujesz z poziomami, a później możesz założyć nową kolonię albo dokupić pojedyncze mrówki.");
 let v=new A_ArrayList();
-for(let i854=0,a854=[0,3,1,5,4,2];i854<a854.length;i854++){let k=a854[i854];{let q=k;
+for(let i862=0,a862=[0,3,1,5,4,2];i862<a862.length;i862++){let k=a862[i862];{let q=k;
 let own=false;
-for(let i855=0,a855=J_Setup.$ANTS;i855<a855.length;i855++){let z=a855[i855];own=!!(own|(z===k));
+for(let i863=0,a863=J_Setup.$ANTS;i863<a863.length;i863++){let z=a863[i863];own=!!(own|(z===k));
 }
 let f=own;
 v.add(this.card_ViewIStringStringZZRunnable(this.$a.antIcon_IZ(k,true),104,J_Kind.name_I(k),(f?J_Setup.p_StringString("za darmo","free"):(("🔒 "+J_Setup.p_StringString("poziom ","level "))+J_Kind.level_I(k))),(this.$kind===k),f,new (class  extends A_Object{
-c_(){const T856=this;
+c_(){const T864=this;
 0;
 return this;}
-run(){const T856=this;
-if((!f)){T844.later_String("Ten gatunek odblokujesz na wyższym poziomie.");
+run(){const T864=this;
+if((!f)){T852.later_String("Ten gatunek odblokujesz na wyższym poziomie.");
 return;
 }
-T844.$kind=q;
-T844.keep_();
+T852.$kind=q;
+T852.keep_();
 }
 })().c_()));
 }
@@ -27740,19 +28030,19 @@ T844.keep_();
 this.pairs_ArrayList(v);
 this.$a.para_String(("💡 "+J_Info.p_String(J_Kind.$N[this.$kind][4])));
 }
-keep_(){const T844=this;
+keep_(){const T852=this;
 let y=this.$a.$log.getScrollY();
 this.show_();
 this.$a.$log.post(new (class  extends A_Object{
-c_(){const T857=this;
+c_(){const T865=this;
 0;
 return this;}
-run(){const T857=this;
-T844.$a.$log.scrollTo(0,y);
+run(){const T865=this;
+T852.$a.$log.scrollTo(0,y);
 }
 })().c_());
 }
-row_ViewStringString(i,x,y){const T844=this;
+row_ViewStringString(i,x,y){const T852=this;
 let r=new A_LinearLayout(this.$a);
 r.setGravity(16);
 r.setPadding(0,this.$a.dp_F(12),0,0);
@@ -27765,7 +28055,7 @@ c.addView(this.$a.raw_FIZString(18,(-1),true,y));
 r.addView(c,new A_LinearLayout_LayoutParams(0,(-2),1));
 this.$a.$logList.addView(r);
 }
-last_(){const T844=this;
+last_(){const T852=this;
 if(((this.$w===1))){this.row_ViewStringString(this.$a.antIcon_IZ(this.$kind,true),J_Setup.p_StringString("Gatunek","Species"),J_Kind.name_I(this.$kind));
 this.$a.para_String("Kolonia zaczyna od królowej i sześciu robotnic. Same nie zdobędą dość jedzenia, więc zrzucaj im coś kilka razy dziennie.");
 this.$a.para_String("Mięso daje nowe mrówki, a słodkie siłę do pracy. Im więcej mrówek, tym szybciej wpadają monety.");
@@ -27778,7 +28068,7 @@ this.$a.para_String("Karm rybki kilka razy dziennie, włączaj pompkę i dbaj o 
 if((((this.$w===0)&&(J_Game.$promo>0))))this.$a.para_String("Trzy pierwsze rybki w sklepie kupisz za pół ceny.");
 this.$a.para_String("Samouczek na górze ekranu pokaże, gdzie co jest. Za każdy krok dostajesz monety, a na koniec darmową rybkę.");
 }
-done_I(m){const T844=this;
+done_I(m){const T852=this;
 this.$a.$setup=null;
 J_Store.p_Context(this.$a).edit().putBoolean(("new"+this.$w),false).putLong(((this.$w===1)?"bAs":"bFs"),(-1)).apply();
 J_Store.save_Context(this.$a);
@@ -27790,7 +28080,7 @@ this.$a.close_();
 if(((J_Store.$mode!==m)))this.$a.enter_I(m);
 this.$a.labels_();
 }
-startFish_(){const T844=this;
+startFish_(){const T852=this;
 J_Game.$homes=((J_Game.$homes|(1<<this.$room))|0);
 J_Scene.$roomTry=(-1);
 J_Scene.$room=this.$room;
@@ -27801,25 +28091,25 @@ q.$theme=this.$theme;
 J_Store.replace_ContextWorld(this.$a,q);
 this.done_I(0);
 }
-startAnts_(){const T844=this;
+startAnts_(){const T852=this;
 let c=J_Colony.create_JIIII(J_Store.now_I(3),30,5,J_Kind.style_I(this.$kind),1);
 c.$kind=this.$kind;
 c.$seed=Math.abs((Math.trunc(A_System.nanoTime()/1000)%100000));
 c.$nest=new J_Nest().c_JI(c.$seed,c.$style);
 c.$life.$n=c.$nest;
-for(let i858=0,a858=$it(c.$life.$ants);i858<a858.length;i858++){let q=a858[i858];c.$life.look_Ant(q);
+for(let i866=0,a866=$it(c.$life.$ants);i866<a866.length;i866++){let q=a866[i866];c.$life.look_Ant(q);
 }
 J_Store.ants_ContextColony(this.$a,c);
 this.done_I(3);
 }
 }
 class J_Shaders extends A_Object{
-c_(){const T859=this;
+c_(){const T867=this;
 0;
 return this;}
 }
 class J_Sky extends A_Object{
-c_(){const T860=this;
+c_(){const T868=this;
 0;
 return this;}
 }
@@ -27834,7 +28124,7 @@ $lng=null;
 $how=null;
 $tools=null;
 $film=null;
-$i861(){const T861=this;
+$i869(){const T869=this;
 this.$live=$z(2,null);
 this.$tag=$z(2,null);
 this.$card=$z(2,null);
@@ -27842,9 +28132,9 @@ this.$lng=$z(2,null);
 this.$how=$z(2,null);
 this.$film=$z(2,null);
 }
-c_MainActivity(a){const T861=this;
+c_MainActivity(a){const T869=this;
 super.$c(a);
-this.$i861();
+this.$i869();
 this.$a=a;
 this.setClickable(true);
 this.setBackground(new A_GradientDrawable(A_GradientDrawable_Orientation.TOP_BOTTOM,[(-15902104),(-16438731),(-13952496)]));
@@ -27856,10 +28146,10 @@ let lg=new A_LinearLayout(a);
 lg.setBackground(a.bg_IF(1090519039,24));
 for(let i=0;(i<2);i++){let en=(i===0);
 this.$lng[i]=a.button_StringZOnClickListener((en?"English":"Polski"),false,new (class  extends A_Object{
-c_(){const T862=this;
+c_(){const T870=this;
 0;
 return this;}
-onClick(v){const T862=this;
+onClick(v){const T870=this;
 a.lang_Z(en);
 }
 })().c_());
@@ -27913,10 +28203,10 @@ c.addView(this.$tag[i],tp);
 c.setForeground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),null,a.bg_IF((-1),28)));
 c.setContentDescription(J_L.t_String(J_Start.$NAME[i]));
 let fm=a.button_StringZOnClickListener(("▶ "+J_L.t_String("Zobacz film")),false,new (class  extends A_Object{
-c_(){const T863=this;
+c_(){const T871=this;
 0;
 return this;}
-onClick(v){const T863=this;
+onClick(v){const T871=this;
 a.movie_I(((m===3)?1:0));
 }
 })().c_());
@@ -27927,10 +28217,10 @@ let fp=new A_FrameLayout_LayoutParams((-2),a.dp_F(44),51);
 fp.setMargins(a.dp_F(12),a.dp_F(10),0,0);
 c.addView(fm,fp);
 c.setOnClickListener(new (class  extends A_Object{
-c_(){const T864=this;
+c_(){const T872=this;
 0;
 return this;}
-onClick(v){const T864=this;
+onClick(v){const T872=this;
 a.enter_I(m);
 }
 })().c_());
@@ -27944,17 +28234,17 @@ this.$card[i].setTranslationY(a.dp_F(60));
 this.$card[i].animate().alpha(1).translationY(0).setStartDelay((120+Math.imul(i,140)|0)).setDuration(480).setInterpolator(new A_DecelerateInterpolator(1.8));
 }
 return this;}
-pad_II(t,b){const T861=this;
+pad_II(t,b){const T869=this;
 this.$box.setPadding(this.$a.dp_F(18),t,this.$a.dp_F(18),b);
 }
-refresh_(){const T861=this;
+refresh_(){const T869=this;
 if(((this.$purse!==null)))this.$a.money_TextView(this.$purse);
 for(let i=0;(i<2);i++){let on=(((i===0))===J_L.$en);
 this.$lng[i].setTextColor((on?(-16506325):(-1377281)));
 this.$lng[i].setBackground(this.$a.bg_IF((on?(-14249):0),24));
 this.$lng[i].setSelected(on);
 }
-for(let i865=0,a865=this.$film;i865<a865.length;i865++){let b=a865[i865];if(((b!==null)))b.setText(("▶ "+J_L.t_String("Zobacz film")));
+for(let i873=0,a873=this.$film;i873<a873.length;i873++){let b=a873[i873];if(((b!==null)))b.setText(("▶ "+J_L.t_String("Zobacz film")));
 }
 let w=J_Store.get_Context(this.$a);
 let x;
@@ -27979,18 +28269,18 @@ $jy=0;
 $held=false;
 $p=null;
 $dn=0;
-$i866(){const T866=this;
+$i874(){const T874=this;
 this.$p=new A_Paint(1);
 }
-c_Context(c){const T866=this;
+c_Context(c){const T874=this;
 super.$c(c);
-this.$i866();
+this.$i874();
 this.$dn=this.getResources().getDisplayMetrics().density;
 this.setContentDescription(J_L.t_String("Drążek"));
 return this;}
-moved_(){const T866=this;
+moved_(){const T874=this;
 }
-onTouchEvent(e){const T866=this;
+onTouchEvent(e){const T874=this;
 let a=e.getActionMasked();
 if((((a===1)||(a===3)))){this.$jx=this.$jy=0;
 this.$held=false;
@@ -28010,7 +28300,7 @@ this.moved_();
 this.invalidate();
 return true;
 }
-onDraw(g){const T866=this;
+onDraw(g){const T874=this;
 let cx=(this.getWidth()/2);
 let cy=(this.getHeight()/2);
 let R=(this.getWidth()*0.46);
@@ -28045,7 +28335,7 @@ g.drawCircle(x,y,(r*0.55),this.$p);
 }
 }
 class J_Store extends A_Object{
-c_(){const T867=this;
+c_(){const T875=this;
 0;
 return this;}
 static p_Context(c){return c.getApplicationContext().getSharedPreferences(("cfg"+J_Konto.x_Context(c)),0);
@@ -28138,7 +28428,7 @@ static solo_ContextZ(c,v){J_Store.p_Context(c).edit().putBoolean("solo",v).apply
 }
 static polish_Context(c){return J_Store.polish_StringStringString(J_Web.langs_(),"",A_TimeZone.getDefault().getID());
 }
-static polish_StringStringString(all,sim,zone){for(let i868=0,a868=$S.split($S.replaceAll(all,"[\\[\\] ]",""),",");i868<a868.length;i868++){let s=a868[i868];if((((($eq(s,"pl")||$S.startsWith(s,"pl_"))||$S.startsWith(s,"pl-"))||$S.matches(s,"[a-z]+[_-]PL.*"))))return true;
+static polish_StringStringString(all,sim,zone){for(let i876=0,a876=$S.split($S.replaceAll(all,"[\\[\\] ]",""),",");i876<a876.length;i876++){let s=a876[i876];if((((($eq(s,"pl")||$S.startsWith(s,"pl_"))||$S.startsWith(s,"pl-"))||$S.matches(s,"[a-z]+[_-]PL.*"))))return true;
 }
 return (($S.equalsIgnoreCase("pl",sim)||$eq("Europe/Warsaw",zone))||$eq("Poland",zone));
 }
@@ -28201,9 +28491,9 @@ if((f.exists()))f.renameTo(b);
 t.renameTo(f);
 J_Store.$saved=A_System.currentTimeMillis();
 }
-catch(x869){x869=$ex(x869);if(x869 instanceof A_IOException){let e=x869;{A_Log.w("Akwarium",e);
+catch(x877){x877=$ex(x877);if(x877 instanceof A_IOException){let e=x877;{A_Log.w("Akwarium",e);
 }
-}else throw x869;}
+}else throw x877;}
 }
 static replace_ContextWorld(c,w){J_Store.$world=w;
 J_Store.save_Context(c);
@@ -28239,13 +28529,13 @@ i.readFully(b);
 i.close();
 return $S.make(b,"UTF-8");
 }
-catch(x870){x870=$ex(x870);if(x870 instanceof A_IOException){let e=x870;{return null;
+catch(x878){x878=$ex(x878);if(x878 instanceof A_IOException){let e=x878;{return null;
 }
-}else throw x870;}
+}else throw x878;}
 }
 }
 class J_Story extends A_Object{
-c_(){const T871=this;
+c_(){const T879=this;
 0;
 return this;}
 static held_I(m){return ((((m===3)?J_Story.$hA:J_Story.$hF))>0);
@@ -28296,7 +28586,7 @@ static age_JJ(start,now){return Math.max(0,(((now-start))/86400000));
 }
 }
 class J_Tale extends A_Object{
-c_(){const T872=this;
+c_(){const T880=this;
 0;
 return this;}
 static goal_I(w){let i=J_Tale.$at[w];
@@ -28319,7 +28609,7 @@ case 2: return (J_Game.$st[8]|0);
 case 3: return (J_Game.$st[5]|0);
 case 4: return w.$lamp;
 case 5: {let b=0;
-for(let i873=0,a873=$it(w.$fish);i873<a873.length;i873++){let f=a873[i873];b=$lor(b,$lshl(1,f.$sp));
+for(let i881=0,a881=$it(w.$fish);i881<a881.length;i881++){let f=a881[i881];b=$lor(b,$lshl(1,f.$sp));
 }
 return A_Long.bitCount(b);
 }
@@ -28329,7 +28619,7 @@ case 8: return w.$wide;
 case 9: return (J_Game.$st[14]|0);
 case 10: return (J_Game.$st[6]|0);
 case 11: {let n=0;
-for(let i874=0,a874=$it(w.$fish);i874<a874.length;i874++){let f=a874[i874];if(((J_Game.$FISH[f.$sp]>=20)))n++;
+for(let i882=0,a882=$it(w.$fish);i882<a882.length;i882++){let f=a882[i882];if(((J_Game.$FISH[f.$sp]>=20)))n++;
 }
 return n;
 }
@@ -28361,7 +28651,7 @@ return n;
 }
 }
 class J_Till extends A_Object{
-c_(){const T875=this;
+c_(){const T883=this;
 0;
 return this;}
 static boost_Context(c){return ((J_Till.owned_ContextI(c,8)||J_Till.owned_ContextI(c,7))?2:(J_Till.owned_ContextI(c,6)?1.5:1));
@@ -28433,7 +28723,7 @@ static left_ContextZ(c,min){return Math.max(0,(((min?3:5))-J_Till.count_ContextS
 class J_Till_Pay extends A_Object{
 }
 class J_Update extends A_Object{
-c_(){const T877=this;
+c_(){const T885=this;
 0;
 return this;}
 static now_(){return " (iPhone)";
@@ -28454,43 +28744,43 @@ $cured=0;
 $who=0;
 $at=0;
 $day=0;
-$i878(){const T878=this;
+$i886(){const T886=this;
 this.$kind=(-1);
 this.$last=(-1);
 }
-c_I(w){const T878=this;
+c_I(w){const T886=this;
 0;
-this.$i878();
+this.$i886();
 this.$w=w;
 return this;}
-on_(){const T878=this;
+on_(){const T886=this;
 return (this.$kind>=0);
 }
-due_RandomI(r,age){const T878=this;
+due_RandomI(r,age){const T886=this;
 let d=J_World.today_();
 if((((this.on_()||(d===this.$day))||(age<3))))return false;
 this.$day=d;
 return (r.nextFloat()<0.6);
 }
-start_IJ(k,id){const T878=this;
+start_IJ(k,id){const T886=this;
 this.$kind=k;
 this.$last=k;
 this.$who=id;
 this.$at=J_World.real_();
 this.$tries=0;
 }
-pick_RandomI(r,hint){const T878=this;
+pick_RandomI(r,hint){const T886=this;
 let n=J_Vet.$C[this.$w].length;
 let k=(((hint>=0)&&(hint!==this.$last))?hint:r.nextInt(n));
 return ((k===this.$last)?(((k+1|0))%n):k);
 }
-late_(){const T878=this;
+late_(){const T886=this;
 return (this.on_()&&((J_World.real_()-this.$at)>172800000));
 }
-end_(){const T878=this;
+end_(){const T886=this;
 this.$kind=(-1);
 }
-heal_(){const T878=this;
+heal_(){const T886=this;
 let c=Math.max(2,(9-Math.imul(2,this.$tries)|0));
 this.$kind=(-1);
 this.$cured++;
@@ -28499,10 +28789,10 @@ J_Game.xp_II(this.$w,25);
 J_Game.stat_II(16,1);
 return c;
 }
-save_(){const T878=this;
+save_(){const T886=this;
 return ((((((((((((("\nV|"+this.$kind)+"|")+this.$last)+"|")+this.$tries)+"|")+this.$cured)+"|")+this.$who)+"|")+this.$at)+"|")+this.$day);
 }
-load_aString(a){const T878=this;
+load_aString(a){const T886=this;
 this.$kind=A_Integer.parseInt(a[1]);
 this.$last=A_Integer.parseInt(a[2]);
 this.$tries=A_Integer.parseInt(a[3]);
@@ -28514,7 +28804,7 @@ if(((this.$kind>=J_Vet.$C[this.$w].length)))this.$kind=(-1);
 }
 }
 class J_Weather extends A_Object{
-c_(){const T879=this;
+c_(){const T887=this;
 0;
 return this;}
 static fresh_(){let k=(A_System.currentTimeMillis()-J_Weather.$at);
@@ -28577,12 +28867,12 @@ J_Weather.$lat=A_Double.parseDouble(a[6]);
 J_Weather.$lon=A_Double.parseDouble(a[7]);
 if(((a.length>8)))J_Weather.$cover=A_Float.parseFloat(a[8]);
 }
-catch(x880){x880=$ex(x880);if(x880 instanceof A_RuntimeException){let e=x880;{}
-}else throw x880;}
+catch(x888){x888=$ex(x888);if(x888 instanceof A_RuntimeException){let e=x888;{}
+}else throw x888;}
 }
 }
 class J_Web extends A_Object{
-c_(){const T881=this;
+c_(){const T889=this;
 0;
 return this;}
 static call_StringStringStringDone(how,url,body,d){d.done_IString(0,null);
@@ -28601,7 +28891,7 @@ class J_Web_Done extends A_Object{
 class J_Web_Place extends A_Object{
 }
 class J_Widget extends A_Object{
-c_(){const T884=this;
+c_(){const T892=this;
 0;
 return this;}
 static refresh_ContextZ(c,force){}
@@ -28670,7 +28960,7 @@ $notes=null;
 $gOn=0;
 $gOff=0;
 $vet=null;
-$i885(){const T885=this;
+$i893(){const T893=this;
 this.$props=new A_ArrayList();
 this.$boxP=new A_ArrayList();
 this.$boxG=new A_ArrayList();
@@ -28698,35 +28988,35 @@ this.$plants=new A_ArrayList();
 this.$notes=new A_ArrayList();
 this.$vet=new J_Vet().c_I(0);
 }
-c_(){const T885=this;
+c_(){const T893=this;
 0;
-this.$i885();
+this.$i893();
 return this;}
-key_II(kind,i){const T885=this;
+key_II(kind,i){const T893=this;
 return ((Math.imul(this.$theme,1000)+Math.imul(kind,100)|0)+i|0);
 }
-gone_II(kind,i){const T885=this;
+gone_II(kind,i){const T893=this;
 let m=this.$moved.get(this.key_II(kind,i));
 return ((m!==null)&&(m[3]>0));
 }
-bald_(){const T885=this;
+bald_(){const T893=this;
 for(let i=0;(i<J_Decor.$PART[this.$theme].length);i++)if((!this.gone_II(9,i)))return false;
 return true;
 }
-bald_Z(b){const T885=this;
+bald_Z(b){const T893=this;
 this.$rev++;
 for(let i=0;(i<J_Decor.$PART[this.$theme].length);i++)if((b))this.$moved.put(this.key_II(9,i),[J_Decor.$PART[this.$theme][i][0],J_Decor.$PART[this.$theme][i][1],J_Decor.$PART[this.$theme][i][2],1]);
 else this.$moved.remove(this.key_II(9,i));
 }
-home_II(kind,i){const T885=this;
+home_II(kind,i){const T893=this;
 this.$rev++;
 this.$moved.remove(this.key_II(kind,i));
 }
-shift_IIFFFZ(kind,i,x,z,rot,hide){const T885=this;
+shift_IIFFFZ(kind,i,x,z,rot,hide){const T893=this;
 this.$rev++;
 this.$moved.put(this.key_II(kind,i),[x,z,rot,(hide?1:0)]);
 }
-at_II(kind,i){const T885=this;
+at_II(kind,i){const T893=this;
 let m=this.$moved.get(this.key_II(kind,i));
 if(((m!==null)))return m;
 if(((kind===0))){let r=J_Decor.$ROCK[this.$theme][i];
@@ -28737,7 +29027,7 @@ if(((kind===3)))return ((i===3)?[J_Scene.$TX[this.$theme],(-5),0.4]:J_World.$SPO
 let g=((kind===1)?J_Decor.$GREEN[this.$theme][i]:this.wilds_()[i]);
 return [g[1],g[2],g[3]];
 }
-rk_(){const T885=this;
+rk_(){const T893=this;
 if((((this.$rkRev!==this.$rev)||(this.$rkT!==this.$theme)))){let l=new A_ArrayList();
 let r=J_Decor.$ROCK[this.$theme];
 let id=new Int32Array(r.length);
@@ -28764,14 +29054,14 @@ this.$rkT=this.$theme;
 }
 return this.$rkC;
 }
-rkId_(){const T885=this;
+rkId_(){const T893=this;
 this.rk_();
 return this.$rkI;
 }
-fix_(){const T885=this;
+fix_(){const T893=this;
 return this.fix_I((-1));
 }
-fix_I(but){const T885=this;
+fix_I(but){const T893=this;
 let l=new A_ArrayList();
 let f=J_Props.$FIX[this.$theme];
 for(let i=0;(i<f.length);i++){let o=J_Decor.owner_II(this.$theme,i);
@@ -28782,7 +29072,7 @@ l.add([((f[i][0]+m[0])-c[0]),((f[i][1]+m[1])-c[1]),f[i][2]]);
 }
 return l.toArray($z(0,null));
 }
-wilds_(){const T885=this;
+wilds_(){const T893=this;
 if(((this.$wildK===(Math.imul(this.$wide,10)+this.$theme|0))))return this.$wildC;
 let tw=J_Props.$HALF[this.$wide];
 let n=((tw>5)?$i(((tw*2.6))):0);
@@ -28791,10 +29081,10 @@ for(let i=0;(i<n);i++)o[i]=[((this.$theme===1)?7:[0,1,2,4,0,7][(i%6)]),(((((i%2)
 this.$wildK=(Math.imul(this.$wide,10)+this.$theme|0);
 return this.$wildC=o;
 }
-seen_Plant(p){const T885=this;
+seen_Plant(p){const T893=this;
 return (p.$own||(this.$theme!==1));
 }
-inherit_World(o){const T885=this;
+inherit_World(o){const T893=this;
 this.$wide=o.$wide;
 J_World.$more=this.$wide;
 this.$theme=o.$theme;
@@ -28804,15 +29094,15 @@ this.$sands=o.$sands;
 this.$lifts=o.$lifts;
 this.$boxP.addAll(o.$boxP);
 this.$boxP.addAll(o.$props);
-for(let i886=0,a886=$it(this.$boxP);i886<a886.length;i886++){let p=a886[i886];p.$sink=0;
+for(let i894=0,a894=$it(this.$boxP);i894<a894.length;i894++){let p=a894[i894];p.$sink=0;
 }
 this.$boxG.addAll(o.$boxG);
-for(let i887=0,a887=$it(o.$plants);i887<a887.length;i887++){let p=a887[i887];if((p.$own))this.$boxG.add(p);
+for(let i895=0,a895=$it(o.$plants);i895<a895.length;i895++){let p=a895[i895];if((p.$own))this.$boxG.add(p);
 }
 }
-wage_(){const T885=this;
+wage_(){const T893=this;
 let s=0;
-for(let i888=0,a888=$it(this.$fish);i888<a888.length;i888++){let f=a888[i888];s+=(0.7+(0.3*Math.min(2,f.giant_J(this.$last))));
+for(let i896=0,a896=$it(this.$fish);i896<a896.length;i896++){let f=a896[i896];s+=(0.7+(0.3*Math.min(2,f.giant_J(this.$last))));
 }
 return J_Game.wage_IFF(0,this.mood_(),s);
 }
@@ -28827,15 +29117,15 @@ static cost_I(sp){return ((J_Game.$promo>0)?(((J_World.price_I(sp)+1|0))/2|0):J_
 static worth_FishJ(f,now){let a=((f.days_J(now)*f.$k)-J_World.ripeDays_I(f.$sp));
 return Math.round(((J_World.price_I(f.$sp)*((2.2+(1.3*Math.max(0,Math.min(1,(a/25)))))))*((f.$glow?1.5:1))));
 }
-total_J(now){const T885=this;
+total_J(now){const T893=this;
 let s=0;
-for(let i889=0,a889=$it(this.$fish);i889<a889.length;i889++){let f=a889[i889];{let r=J_World.ripe_FishJ(f,now);
+for(let i897=0,a897=$it(this.$fish);i897<a897.length;i897++){let f=a897[i897];{let r=J_World.ripe_FishJ(f,now);
 s+=((r>=1)?J_World.worth_FishJ(f,now):(((J_World.price_I(f.$sp)*0.5)*r)*r));
 }
 }
 return Math.round(s);
 }
-sellAll_J(now){const T885=this;
+sellAll_J(now){const T893=this;
 let m=this.total_J(now);
 J_Game.earn_I(m);
 J_Game.stat_II(6,this.$fish.size());
@@ -28846,12 +29136,12 @@ this.add_IIJI(0,0,now,1);
 this.note_JString(now,(("Całe akwarium trafia do nowego domu. Dostajesz monety: "+m)+"."));
 return m;
 }
-buy_IJ(sp,now){const T885=this;
+buy_IJ(sp,now){const T893=this;
 if(((((this.$fish.size()>=J_World.cap_())||(J_Game.lev_I(0)<J_Game.$FISH[sp]))||!J_Game.pay_I(J_World.cost_I(sp)))))return null;
 if(((J_Game.$promo>0)))J_Game.$promo--;
 let bm=0;
 let bf=0;
-for(let i890=0,a890=$it(this.$fish);i890<a890.length;i890++){let q=a890[i890];if(((q.$sp===sp))){if((q.$male))bm++;
+for(let i898=0,a898=$it(this.$fish);i898<a898.length;i898++){let q=a898[i898];if(((q.$sp===sp))){if((q.$male))bm++;
 else bf++;
 }
 }
@@ -28860,7 +29150,7 @@ f.$fo=false;
 this.note_JString(now,(((("Wprowadza się "+f.$name)+" (")+J_World.$SP[sp])+")."));
 return f;
 }
-sell_FishJ(f,now){const T885=this;
+sell_FishJ(f,now){const T893=this;
 if(((((J_World.ripe_FishJ(f,now)<1)||(this.$fish.size()<=2))||!this.$fish.contains(f))))return 0;
 let m=J_World.worth_FishJ(f,now);
 this.$fish.removeO(f);
@@ -28869,51 +29159,51 @@ J_Game.stat_II(6,1);
 this.note_JString(now,(((((f.$name+" (")+J_World.$SP[f.$sp])+") trafia do nowego domu. Dostajesz monety: ")+m)+"."));
 return m;
 }
-bonus_IIJ(id,n,now){const T885=this;
+bonus_IIJ(id,n,now){const T893=this;
 this.roll_J(now);
 this.prize_IJ(this.$bon.hit_IIZ(id,n,this.$demo),now);
 }
-prize_IJ(k,now){const T885=this;
+prize_IJ(k,now){const T893=this;
 if(((k===0)))return;
-for(let i891=0,a891=$it(this.$fish);i891<a891.length;i891++){let f=a891[i891];f.$born-=$tl((($lmul(3600000,(((k===2)?5:1)))/f.$k)));
+for(let i899=0,a899=$it(this.$fish);i899<a899.length;i899++){let f=a899[i899];f.$born-=$tl((($lmul(3600000,(((k===2)?5:1)))/f.$k)));
 }
 if(((k===2)))this.note_JString(now,"Wszystkie dodatkowe zadania zrobione! Rybki dostają premię.");
 }
-slots_(){const T885=this;
+slots_(){const T893=this;
 return Math.min(12,(3+(J_Game.$level[0]/2|0)|0));
 }
-litter_(){const T885=this;
+litter_(){const T893=this;
 let n=0;
-for(let i892=0,a892=$it(this.$junk);i892<a892.length;i892++){let j=a892[i892];if(((j[5]===0)))n++;
+for(let i900=0,a900=$it(this.$junk);i900<a900.length;i900++){let j=a900[i900];if(((j[5]===0)))n++;
 }
 return n;
 }
-open_FF(x,z){const T885=this;
+open_FF(x,z){const T893=this;
 if(((((Math.abs(x)>(J_Props.$HALF[this.$wide]-0.55))||(z<(-3.7)))||(z>1.7))))return false;
-for(let i893=0,a893=$it(this.$props);i893<a893.length;i893++){let p=a893[i893];if(((($hy((p.$x-x),(p.$z-z))<((J_Props.$RAD[p.$type]*0.95)+0.2))&&(((J_Props.$RAD[p.$type]<1.6)||J_Kit.hit_PropFFF(p,x,z,0.3))))))return false;
+for(let i901=0,a901=$it(this.$props);i901<a901.length;i901++){let p=a901[i901];if(((($hy((p.$x-x),(p.$z-z))<((J_Props.$RAD[p.$type]*0.95)+0.2))&&(((J_Props.$RAD[p.$type]<1.6)||J_Kit.hit_PropFFF(p,x,z,0.3))))))return false;
 }
-for(let i894=0,a894=this.fix_();i894<a894.length;i894++){let f=a894[i894];if((($hy((f[0]-x),(f[1]-z))<(f[2]+0.2))))return false;
+for(let i902=0,a902=this.fix_();i902<a902.length;i902++){let f=a902[i902];if((($hy((f[0]-x),(f[1]-z))<(f[2]+0.2))))return false;
 }
-for(let i895=0,a895=this.rk_();i895<a895.length;i895++){let q=a895[i895];if((($hy((((x-q[0]))/((q[3]+0.25))),(((z-q[2]))/((q[5]+0.25))))<1)))return false;
+for(let i903=0,a903=this.rk_();i903<a903.length;i903++){let q=a903[i903];if((($hy((((x-q[0]))/((q[3]+0.25))),(((z-q[2]))/((q[5]+0.25))))<1)))return false;
 }
 for(let k=0;(k<3);k++)if(((((this.$decor&J_Kit.$BB[k]))!==0))){let m=this.at_II(3,k);
 if((($hy((x-m[0]),(z-m[1]))<(J_Kit.$BR[k]+0.3))))return false;
 }
 return true;
 }
-bare_(){const T885=this;
+bare_(){const T893=this;
 let hw=(J_Props.$HALF[this.$wide]-0.55);
 for(let i=0;(i<80);i++){let x=((((this.r_()*2)-1))*hw);
 let z=((-3.7)+(this.r_()*5.4));
 if((!this.open_FF(x,z)))continue;
 let near=false;
-for(let i896=0,a896=$it(this.$junk);i896<a896.length;i896++){let j=a896[i896];near=!!(near|($hy((j[1]-x),(j[2]-z))<0.6));
+for(let i904=0,a904=$it(this.$junk);i904<a904.length;i904++){let j=a904[i904];near=!!(near|($hy((j[1]-x),(j[2]-z))<0.6));
 }
 if((!near))return [x,z];
 }
 return [(((this.r_()-0.5))*3),1.2];
 }
-fall_J(now){const T885=this;
+fall_J(now){const T893=this;
 if(((this.litter_()>=this.slots_())))return;
 let k=$i(((this.r_()*6)));
 let q=this.bare_();
@@ -28921,7 +29211,7 @@ this.$junk.add([k,q[0],q[1],(this.r_()*6.28),9.6,0]);
 this.note_JString(now,(("Do wody wpada: "+J_World.$JUNK[k])+"."));
 if(((this.litter_()===this.slots_())))this.note_JString(now,"Na dnie nie ma już miejsca. Posprzątaj, żeby móc nakarmić rybki.");
 }
-pickUp_aFJ(j,now){const T885=this;
+pickUp_aFJ(j,now){const T893=this;
 if(((j[5]>0)))return;
 j[5]=0.001;
 this.note_JString(now,(("Do kosza trafia: "+J_World.$JUNK[$i(j[0])])+"."));
@@ -28950,33 +29240,33 @@ let g=$tl(((gap/J_Story.mul_I(0))));
 let k=((at+g)-J_World.real_());
 return (((k>g)||(k<0))?0:k);
 }
-glassLeft_(){const T885=this;
+glassLeft_(){const T893=this;
 return J_World.wait_JJ(this.$cleanAt,21600000);
 }
-waterLeft_(){const T885=this;
+waterLeft_(){const T893=this;
 return J_World.wait_JJ(this.$waterAt,43200000);
 }
-cleaned_(){const T885=this;
+cleaned_(){const T893=this;
 return (this.glassLeft_()>0);
 }
-watered_(){const T885=this;
+watered_(){const T893=this;
 return (this.waterLeft_()>0);
 }
 static run_(){return Math.trunc($lmul($lmul(((J_Game.lv_II(0,11)?4:3)),3600000),J_Story.$tF)/10);
 }
-pumpLeft_J(now){const T885=this;
+pumpLeft_J(now){const T893=this;
 return Math.trunc($lmul(Math.max(0,(this.$pumpTo-now)),10)/J_Story.$tF);
 }
-pump_J(now){const T885=this;
+pump_J(now){const T893=this;
 return (now<this.$pumpTo);
 }
-done_(){const T885=this;
+done_(){const T893=this;
 return A_Integer.bitCount((this.$paid&31));
 }
-cared_(){const T885=this;
+cared_(){const T893=this;
 return ((0.5*this.$care)+((0.5*this.done_())/5));
 }
-want_I(k){const T885=this;
+want_I(k){const T893=this;
 {switch((k)){
 case 0: return this.$fill;
 case 1: return (1-this.$dirt);
@@ -28985,7 +29275,7 @@ case 3: return this.$oxy;
 default: return Math.min(1,(0.15+(0.9*this.cared_())));
 }}
 }
-mood_(){const T885=this;
+mood_(){const T893=this;
 let a=0;
 let m=1;
 let w=[0.28,0.22,0.18,0.2,0.12];
@@ -28995,19 +29285,19 @@ m=Math.min(m,v);
 }
 return (((a*((0.75+(0.25*Math.min(1,(m*2.5))))))*((this.$vet.on_()?0.88:1)))*((this.$dark?0.85:1)));
 }
-worst_(){const T885=this;
+worst_(){const T893=this;
 let b=0;
 for(let k=1;(k<5);k++)if(((this.want_I(k)<this.want_I(b))))b=k;
 return b;
 }
-lampTick_J(now){const T885=this;
+lampTick_J(now){const T893=this;
 if(((this.$demo||this.$dark)))return;
 if(((this.$lampAt===0)))this.$lampAt=(now+86400000);
 if(((now>=this.$lampAt))){this.$dark=true;
 this.note_JString(now,"Lampa się zepsuła. W akwarium zrobiło się ciemno, napraw ją.");
 }
 }
-lampFix_J(now){const T885=this;
+lampFix_J(now){const T893=this;
 this.$dark=false;
 this.$lampAt=J_Lamp.next_IFJ(this.$lamp,this.r_(),now);
 this.note_JString(now,"Lampa znowu świeci!");
@@ -29015,16 +29305,16 @@ if((!this.$demo)){J_Game.xp_II(0,8);
 J_Game.gain_I(1);
 }
 }
-lampBuy_IJ(k,now){const T885=this;
+lampBuy_IJ(k,now){const T893=this;
 this.$lamp=k;
 this.$dark=false;
 this.$lampAt=J_Lamp.next_IFJ(k,this.r_(),now);
 this.note_JString(now,"Nad akwarium świeci nowa lampa.");
 }
-appetite_(){const T885=this;
+appetite_(){const T893=this;
 return (this.$demo?1:((((((J_Game.$level[0]<=3)?0.7:1))*2)*((0.8+Math.min(0.4,(0.02*this.$fish.size())))))*((J_Game.lv_II(0,6)?0.8:1))));
 }
-hours_IJ(k,now){const T885=this;
+hours_IJ(k,now){const T893=this;
 let t=J_Story.mul_I(0);
 {switch((k)){
 case 0: return (((this.$fill/this.appetite_())*24)/t);
@@ -29034,7 +29324,7 @@ case 3: return ((((this.$oxy/2.2)*24)/t)+((this.pump_J(now)?(this.pumpLeft_J(now
 default: return (-1);
 }}
 }
-tank_JF(now,dt){const T885=this;
+tank_JF(now,dt){const T893=this;
 if((J_Story.held_I(0)))return;
 if(((this.$pumpTo>(now+43200000))))this.$pumpTo=(now+J_World.run_());
 if((((this.$pumpTo>0)&&(now>=this.$pumpTo)))){this.$pumpTo=0;
@@ -29057,15 +29347,15 @@ this.$fill=Math.max(0,(this.$fill-((dt*this.appetite_())*J_Game.night_J((now-J_S
 this.$oxy=(this.pump_J(now)?Math.min(1,(this.$oxy+(dt*9))):Math.max(0,(this.$oxy-(dt*2.2))));
 let lt=this.litter_();
 this.$fresh=Math.max(0,(this.$fresh-((dt*0.03)*lt)));
-for(let i897=0,a897=$it(this.$junk);i897<a897.length;i897++){let j=a897[i897];if((((j[0]===5)&&(j[5]===0))))this.$dirt=Math.min(1,(this.$dirt+(dt*0.05)));
+for(let i905=0,a905=$it(this.$junk);i905<a905.length;i905++){let j=a905[i905];if((((j[0]===5)&&(j[5]===0))))this.$dirt=Math.min(1,(this.$dirt+(dt*0.05)));
 }
 this.$oxy=Math.max(0,Math.min(1,((this.$oxy-((dt*0.5)*Math.max(0,(this.$dirt-0.4))))+((dt*0.02)*this.$plants.size()))));
 if(((this.r_()<(dt*4.2))))this.fall_J(now);
 let g=(((0.55+(0.6*this.mood_())))*((this.$demo?1:(((1+(0.03*Math.min(12,(J_Game.$level[0]-1|0))))+((J_Game.lv_II(0,18)?0.1:0)))+((this.$dark?(-0.1):J_Lamp.$GROW[this.$lamp]))))));
-for(let i898=0,a898=$it(this.$fish);i898<a898.length;i898++){let f=a898[i898];f.$born+=$tl((((dt*86400000)*((1-g)))));
+for(let i906=0,a906=$it(this.$fish);i906<a906.length;i906++){let f=a906[i906];f.$born+=$tl((((dt*86400000)*((1-g)))));
 }
 }
-roll_J(now){const T885=this;
+roll_J(now){const T893=this;
 if(((J_Story.held_I(0)&&(this.$qDay>=0))))return;
 let q=Math.trunc(J_World.midnight_J((now-J_Story.sk_I(0)))/3600000);
 if(((q===this.$qDay)))return;
@@ -29084,7 +29374,7 @@ A_Collections.shuffle(l,rn);
 this.$bon.roll_Random(new A_Random(($lmul(q,31)+this.$start)));
 this.$todo=[(((Math.trunc(q/24)%2)===0)?0:3),1,2,l.get(0),l.get(1)];
 }
-quest_IIJ(id,n,now){const T885=this;
+quest_IIJ(id,n,now){const T893=this;
 this.roll_J(now);
 for(let k=0;(k<5);k++)if((((this.$todo[k]===id)&&((((this.$paid>>k)&1))===0)))){this.$prog[id]=Math.min(J_World.$QN[id],(this.$prog[id]+n|0));
 if(((this.$prog[id]<J_World.$QN[id]))){if(((!this.$demo&&(J_World.$QN[id]<=3))))J_Game.win_StringII(J_World.$Q[id],this.$prog[id],J_World.$QN[id]);
@@ -29092,14 +29382,14 @@ return;
 }
 this.$paid=((this.$paid|(1<<k))|0);
 if((!this.$demo))J_Game.win_StringII(J_World.$Q[id],1,1);
-for(let i899=0,a899=$it(this.$fish);i899<a899.length;i899++){let f=a899[i899];f.$born-=$tl(((7200000/f.$k)));
+for(let i907=0,a907=$it(this.$fish);i907<a907.length;i907++){let f=a907[i907];f.$born-=$tl(((7200000/f.$k)));
 }
 this.note_JString(now,((("Zadanie wykonane: "+$S.toLowerCase($S.substring(J_World.$Q[id],0,1)))+$S.substring(J_World.$Q[id],1))+"."));
 if((!this.$demo)){J_Game.xp_II(0,20);
 J_Game.gain_I(4);
 J_Game.stat_II(0,1);
 }
-if(((this.done_()===5))){for(let i900=0,a900=$it(this.$fish);i900<a900.length;i900++){let f=a900[i900];f.$born-=$tl(((21600000/f.$k)));
+if(((this.done_()===5))){for(let i908=0,a908=$it(this.$fish);i908<a908.length;i908++){let f=a908[i908];f.$born-=$tl(((21600000/f.$k)));
 }
 this.note_JString(now,"Wszystkie zadania na dziś zrobione! Rybki rosną jak na drożdżach.");
 if((!this.$demo)){J_Game.xp_II(0,60);
@@ -29110,12 +29400,12 @@ J_Game.stat_II(15,1);
 return;
 }
 }
-mini_J(now){const T885=this;
+mini_J(now){const T893=this;
 this.$miniAt=J_World.real_();
 this.$fill=Math.min(1,(this.$fill+0.08));
 this.note_JString(now,"Mała porcja z widżetu. Rybki już ją zjadają.");
 }
-feed_J(now){const T885=this;
+feed_J(now){const T893=this;
 let n=A_System.currentTimeMillis();
 this.$fed=now;
 if(((this.$fill>0.97))){this.$fresh=Math.max(0,(this.$fresh-0.02));
@@ -29127,7 +29417,7 @@ if((((n-this.$bite)>1500))){this.$bite=n;
 this.quest_IIJ(1,1,now);
 }
 }
-wipe_FJ(k,now){const T885=this;
+wipe_FJ(k,now){const T893=this;
 let a=this.$dirt;
 this.$dirt=Math.max(0,(this.$dirt-(k*((J_Game.lv_II(0,3)?2:1)))));
 if((((a>0.02)&&(this.$dirt<=0.02)))){this.$dirt=0;
@@ -29141,36 +29431,36 @@ this.quest_IIJ(0,1,now);
 this.bonus_IIJ(5,1,now);
 }
 }
-scrub_FF(part,from){const T885=this;
+scrub_FF(part,from){const T893=this;
 this.$dirt=Math.max(0.021,(this.$dirt-(part*from)));
 }
-shine_J(now){const T885=this;
+shine_J(now){const T893=this;
 this.$dirt=Math.max(this.$dirt,0.021);
 this.wipe_FJ(1,now);
 }
-change_J(now){const T885=this;
+change_J(now){const T893=this;
 this.$fresh=1;
 this.$waterAt=J_World.real_();
 this.$oxy=Math.min(1,(this.$oxy+0.15));
 this.note_JString(now,"Świeża woda w akwarium. Rybki od razu żwawsze.");
 this.quest_IIJ(3,1,now);
 }
-start_J(now){const T885=this;
+start_J(now){const T893=this;
 this.$pumpTo=(now+J_World.run_());
 this.note_JString(now,"Pompka włączona. Za kilka godzin sama się wyłączy.");
 this.quest_IIJ(2,1,now);
 }
-r_(){const T885=this;
+r_(){const T893=this;
 let z=((this.$rng|0)+1831565813|0);
 this.$rng=z;
 let q=Math.imul(((z^(z>>>15|0))),((1|z)));
 q=((q+Math.imul(((q^(q>>>7|0))),((61|q)))|0)^q);
 return (((((q^(q>>>14|0)))>>>8|0))/16777216);
 }
-ri_I(n){const T885=this;
+ri_I(n){const T893=this;
 return $i(((this.r_()*n)));
 }
-g_(){const T885=this;
+g_(){const T893=this;
 return (((((this.r_()+this.r_())+this.r_())-1.5))*1.2);
 }
 static create_JJ(now,seed){let w=new J_World().c_();
@@ -29190,7 +29480,7 @@ f.$name=w.name_Z(f.$male);
 f.$fo=true;
 }
 let p=[[0,(-2.3),(-3.4)],[0,2.5,(-4.3)],[1,1.55,(-1.5)],[3,(-0.1),(-0.35)],[3,(-1.75),1.05],[2,(-1.5),(-1.7)],[4,(-1.15),0.15]];
-for(let i901=0,a901=p;i901<a901.length;i901++){let q=a901[i901];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
+for(let i909=0,a909=p;i909<a909.length;i909++){let q=a909[i909];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
 }
 w.more_J(now);
 w.note_JString(now,"Akwarium ożyło! Pierwszych 7 młodych rybek poznaje nowy dom.");
@@ -29215,13 +29505,13 @@ for(let s=0;(s<J_World.$SP.length);s++)for(let i=0;((i<n[s])&&(c<48));i++){w.add
 c++;
 }
 let p=[[0,(-2.3),(-3.4)],[0,2.5,(-4.3)],[1,1.55,(-1.5)],[3,(-0.1),(-0.35)],[3,(-1.75),1.05],[2,(-1.5),(-1.7)],[4,(-1.15),0.15]];
-for(let i902=0,a902=p;i902<a902.length;i902++){let q=a902[i902];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
+for(let i910=0,a910=p;i910<a910.length;i910++){let q=a910[i910];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
 }
 w.more_J(now);
 w.note_JString(now,(("Twoje akwarium ożyło! Mieszka w nim "+c)+(((c===1)?" rybka.":(((((c%10)>=2)&&((c%10)<=4))&&(((c<12)||(c>14))))?" rybki.":" rybek.")))));
 return w;
 }
-add_IIJI(s,age,now,i){const T885=this;
+add_IIJI(s,age,now,i){const T893=this;
 let f=this.wild_IJF(s,now,(J_World.$AGE[age]+(this.r_()*0.6)));
 f.$male=((i%2)===0);
 f.$name=this.name_Z(f.$male);
@@ -29229,17 +29519,17 @@ f.$fo=true;
 f.$meal=(now+172800000);
 return f;
 }
-drop_Fish(f){const T885=this;
+drop_Fish(f){const T893=this;
 this.$fish.removeO(f);
 }
-hunt_J(now){const T885=this;
+hunt_J(now){const T893=this;
 for(let i=0;(i<this.$fish.size());i++){let f=this.$fish.get(i);
 if(((((J_World.$BASE[f.$sp]!==7)||(now<f.$meal))||((f.days_J(now)*f.$k)<3))))continue;
 let v=null;
-for(let i903=0,a903=$it(this.$fish);i903<a903.length;i903++){let o=a903[i903];if((((((J_World.$BASE[o.$sp]!==7)&&(o.$sp!==8))&&(o.scale_J(now)<(f.scale_J(now)*0.8)))&&(((v===null)||(o.scale_J(now)<v.scale_J(now)))))))v=o;
+for(let i911=0,a911=$it(this.$fish);i911<a911.length;i911++){let o=a911[i911];if((((((J_World.$BASE[o.$sp]!==7)&&(o.$sp!==8))&&(o.scale_J(now)<(f.scale_J(now)*0.8)))&&(((v===null)||(o.scale_J(now)<v.scale_J(now)))))))v=o;
 }
 let left=0;
-for(let i904=0,a904=$it(this.$fish);i904<a904.length;i904++){let o=a904[i904];if(((J_World.$BASE[o.$sp]!==7)))left++;
+for(let i912=0,a912=$it(this.$fish);i912<a912.length;i912++){let o=a912[i912];if(((J_World.$BASE[o.$sp]!==7)))left++;
 }
 if((((v===null)||(left<=4)))){f.$meal=(now+86400000);
 continue;
@@ -29251,15 +29541,15 @@ this.note_JString(now,(((((((f.$name+" (drapieżnik) ")+((f.$male?"upolował":"u
 return;
 }
 }
-more_J(now){const T885=this;
+more_J(now){const T893=this;
 let p=[[0,(-3.1),(-5)],[0,1.3,(-5.8)],[4,0.5,(-1.2)],[4,(-2.05),(-0.45)],[3,1.75,(-0.35)],[3,(-0.75),1.75],[1,(-2.75),(-3)],[2,2.8,(-3.5)],[7,(-0.7),(-3.3)],[3,1.7,1.35]];
-for(let i905=0,a905=p;i905<a905.length;i905++){let q=a905[i905];this.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
+for(let i913=0,a913=p;i913<a913.length;i913++){let q=a913[i913];this.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
 }
 }
-vis_I(v){const T885=this;
+vis_I(v){const T893=this;
 return ((this.here_I(v))&&((((this.$gOff>>(v-1|0))&1))===0));
 }
-here_I(v){const T885=this;
+here_I(v){const T893=this;
 return (((this.$visitor===v)||(this.$visitor2===v))||((((this.$gOn>>(v-1|0))&1))===1));
 }
 static midnight_J(t){let c=A_Calendar.getInstance();
@@ -29270,38 +29560,38 @@ c.set(13,0);
 c.set(14,0);
 return c.getTimeInMillis();
 }
-day_J(now){const T885=this;
+day_J(now){const T893=this;
 return ((Math.round((((J_World.midnight_J(now)-this.$start))/86400000))|0)+1|0);
 }
-note_JString(t,s){const T885=this;
+note_JString(t,s){const T893=this;
 if((!this.$demo))J_Game.see_String(s);
 this.$notes.add(new J_World_Note().c_JString(t,s));
 while(((this.$notes.size()>160)))this.$notes.remove(0);
 }
-name_Z(m){const T885=this;
+name_Z(m){const T893=this;
 let a=(m?J_World.$M:J_World.$F);
 for(let k=0;(k<14);k++){let n=a[this.ri_I(a.length)];
 if(((this.find_String(n)===null)))return n;
 }
 return ((a[this.ri_I(a.length)]+" ")+((2+this.ri_I(8)|0)));
 }
-find_String(n){const T885=this;
-for(let i906=0,a906=$it(this.$fish);i906<a906.length;i906++){let f=a906[i906];if(($eq(f.$name,n)))return f;
+find_String(n){const T893=this;
+for(let i914=0,a914=$it(this.$fish);i914<a914.length;i914++){let f=a914[i914];if(($eq(f.$name,n)))return f;
 }
 return null;
 }
-byId_I(id){const T885=this;
-for(let i907=0,a907=$it(this.$fish);i907<a907.length;i907++){let f=a907[i907];if(((f.$id===id)))return f;
+byId_I(id){const T893=this;
+for(let i915=0,a915=$it(this.$fish);i915<a915.length;i915++){let f=a915[i915];if(((f.$id===id)))return f;
 }
 return null;
 }
-count_I(sp){const T885=this;
+count_I(sp){const T893=this;
 let n=0;
-for(let i908=0,a908=$it(this.$fish);i908<a908.length;i908++){let f=a908[i908];if(((f.$sp===sp)))n++;
+for(let i916=0,a916=$it(this.$fish);i916<a916.length;i916++){let f=a916[i916];if(((f.$sp===sp)))n++;
 }
 return n;
 }
-plant_IFFJ(type,x,z,at){const T885=this;
+plant_IFFJ(type,x,z,at){const T893=this;
 let p=new J_World_Plant().c_();
 p.$type=type;
 p.$x=x;
@@ -29321,11 +29611,11 @@ o[i]=(l-(a*Math.max((-1),Math.min(Math.min((k-3),(9-k)),1))));
 }
 return o;
 }
-col_FishIFFF(f,i,h,s,l){const T885=this;
+col_FishIFFF(f,i,h,s,l){const T893=this;
 let c=J_World.hsl_FFF(h,s,l);
 A_System.arraycopy(c,0,f.$c,Math.imul(i,3),3);
 }
-wild_IJF(sp,now,ageDays){const T885=this;
+wild_IJF(sp,now,ageDays){const T893=this;
 let f=new J_World_Fish().c_();
 f.$id=this.$nextId++;
 f.$sp=sp;
@@ -29611,7 +29901,7 @@ f.$pat=5;
 this.$fish.add(f);
 return f;
 }
-child_EggsJ(e,now){const T885=this;
+child_EggsJ(e,now){const T893=this;
 let a=this.byId_I(e.$ma);
 let b=this.byId_I(e.$pa);
 let f=this.wild_IJF(e.$sp,now,0);
@@ -29631,7 +29921,7 @@ f.$glow=(((a.$glow&&b.$glow)||(((a.$glow||b.$glow))&&(this.r_()<0.5)))||(this.r_
 }
 return f;
 }
-advance_J(now){const T885=this;
+advance_J(now){const T893=this;
 if(((now<this.$last))){this.$last=now;
 return;
 }
@@ -29641,7 +29931,7 @@ this.$last=nx;
 this.step_JF(nx,dt);
 }
 }
-step_JF(now,dt){const T885=this;
+step_JF(now,dt){const T893=this;
 this.tank_JF(now,dt);
 let d=this.day_J(now);
 while(((this.$dayDone<d))){this.$dayDone++;
@@ -29675,7 +29965,7 @@ if(((sp!==null)))this.note_JString(now,((("Rzadkość! "+sp.$name)+((sp.$male?" 
 }
 this.hunt_J(now);
 let pv=(now-$tl(((dt*86400000))));
-for(let i909=0,a909=$it(this.$fish);i909<a909.length;i909++){let f=a909[i909];{if((!f.founder_()))continue;
+for(let i917=0,a917=$it(this.$fish);i917<a917.length;i917++){let f=a917[i917];{if((!f.founder_()))continue;
 let c0=f.cm_J(pv);
 let c1=f.cm_J(now);
 for(let k=5;(k<=60);k=((k+5|0)|0))if((((c0<k)&&(c1>=k))))this.note_JString(now,(((f.$name+" ma już ")+k)+" cm!"));
@@ -29699,10 +29989,10 @@ if(((this.$cool[s]===0)))this.$cool[s]=(now+$tl(((ev2*((0.25+(0.2*this.r_())))))
 if(((now>=this.$cool[s])))this.lay_IJZ(s,now,false);
 }
 }
-turn_IJ(s,now){const T885=this;
+turn_IJ(s,now){const T893=this;
 let b=null;
 let n=0;
-for(let i910=0,a910=$it(this.$fish);i910<a910.length;i910++){let f=a910[i910];if(((f.$sp===s))){if((!f.$male))return;
+for(let i918=0,a918=$it(this.$fish);i918<a918.length;i918++){let f=a918[i918];if(((f.$sp===s))){if((!f.$male))return;
 if((f.adult_J(now))){n++;
 if((((b===null)||(f.scale_J(now)>b.scale_J(now)))))b=f;
 }
@@ -29712,10 +30002,10 @@ if(((n<2)))return;
 b.$male=false;
 this.note_JString(now,(((b.$name+" (")+J_World.$SP[s])+") zostaje samicą. U błazenków to normalne: samicą jest największa rybka z grupy."));
 }
-lay_IJZ(s,now,gold){const T885=this;
+lay_IJZ(s,now,gold){const T893=this;
 let a=new A_ArrayList();
 let b=new A_ArrayList();
-for(let i911=0,a911=$it(this.$fish);i911<a911.length;i911++){let f=a911[i911];if((((f.$sp===s)&&f.adult_J(now))))((f.$male?b:a)).add(f);
+for(let i919=0,a919=$it(this.$fish);i919<a919.length;i919++){let f=a919[i919];if((((f.$sp===s)&&f.adult_J(now))))((f.$male?b:a)).add(f);
 }
 if(((a.isEmpty()||b.isEmpty())))return false;
 let m=null;
@@ -29743,10 +30033,10 @@ let bt=J_Breed.type_I(s);
 this.note_JString(now,((bt===0)?(((m.$name+" (")+J_World.$SP[s])+") spodziewa się młodych. Urodzi żywe, pływające rybki."):((bt===4)?(((m.$name+" (")+J_World.$SP[s])+") nosi ikrę w pysku."):(((((m.$name+" i ")+t.$name)+" mają ikrę (")+J_World.$SP[s])+")."))));
 return true;
 }
-sick_(){const T885=this;
+sick_(){const T893=this;
 return (this.$vet.on_()?this.byId_I((this.$vet.$who|0)):null);
 }
-clinic_J(now){const T885=this;
+clinic_J(now){const T893=this;
 if((((this.$demo||J_Story.held_I(0))||this.$fish.isEmpty())))return;
 let q=new A_Random(now);
 if((this.$vet.late_())){this.$vet.end_();
@@ -29754,7 +30044,7 @@ this.note_JString(now,"Rybka wyzdrowiała sama, ale trwało to długo.");
 }
 if((((this.$vet.on_()&&(this.sick_()===null))||this.$vet.due_RandomI(q,this.day_J(now))))){let k=(this.$vet.on_()?this.$vet.$kind:this.$vet.pick_RandomI(q,((this.want_I(3)<0.2)?1:((this.want_I(2)<0.3)?2:(-1)))));
 let l=new A_ArrayList();
-for(let i912=0,a912=$it(this.$fish);i912<a912.length;i912++){let f=a912[i912];if((((f.$sp!==8)&&!(((k===1)&&((((J_World.$BASE[f.$sp]===3)||(J_World.$BASE[f.$sp]===12))||(J_World.$BASE[f.$sp]===5))))))))l.add(f);
+for(let i920=0,a920=$it(this.$fish);i920<a920.length;i920++){let f=a920[i920];if((((f.$sp!==8)&&!(((k===1)&&((((J_World.$BASE[f.$sp]===3)||(J_World.$BASE[f.$sp]===12))||(J_World.$BASE[f.$sp]===5))))))))l.add(f);
 }
 if((l.isEmpty()))return;
 let b=l.get(q.nextInt(l.size()));
@@ -29767,7 +30057,7 @@ static cap_(){return (((J_World.capAt_I(J_Game.$level[0])+((J_Game.crown_I(0)?8:
 }
 static capAt_I(l){return Math.min(48,((l<=12)?(8+Math.imul(2,l)|0):((l<=26)?(32+Math.round((((l-12|0))*0.58))|0):(40+(((l-26|0))/4|0)|0))));
 }
-come_IIJString(sp,n,now,txt){const T885=this;
+come_IIJString(sp,n,now,txt){const T893=this;
 if((((J_Game.lev_I(0)<J_Game.$FISH[sp])||((this.$fish.size()+n|0)>(J_World.cap_()+1|0))))){this.note_JString(now,"Pod szybą krąży nowy gatunek, ale jeszcze nie zamieszka. Zdobywaj poziomy akwarysty.");
 return;
 }
@@ -29780,7 +30070,7 @@ f.$name=this.name_Z(f.$male);
 }
 if(((n>0)))this.note_JString(now,txt);
 }
-surprise_IJ(d,now){const T885=this;
+surprise_IJ(d,now){const T893=this;
 let c0=A_Calendar.getInstance();
 c0.setTimeInMillis(now);
 if((((c0.get(2)===11)&&(c0.get(5)===31))))this.note_JString(now,"Sylwester! Od 20:00 pod wodą strzelają fajerwerki.");
@@ -29793,7 +30083,7 @@ return;
 case 3: this.$decor=((this.$decor|1)|0);
 this.note_JString(now,"Prąd odsłonił w piasku skrzynię ze skarbem. Czasem się otwiera.");
 return;
-case 4: for(let i913=0,a913=$it(this.$fish);i913<a913.length;i913++){let f=a913[i913];if(((f.$sp===0)))f.$born=Math.min(f.$born,(now-397439999));
+case 4: for(let i921=0,a921=$it(this.$fish);i921<a921.length;i921++){let f=a921[i921];if(((f.$sp===0)))f.$born=Math.min(f.$born,(now-397439999));
 }
 if((((!this.$demo&&(J_Breed.missing_WorldIJ(this,0,now)!==null))||!this.lay_IJZ(0,now,false))))this.surprise_IJ(99,now);
 else {let e=this.$eggs.get((this.$eggs.size()-1|0));
@@ -29922,45 +30212,45 @@ return;
 this.$visitor=1;
 this.note_JString(now,"Tylko dziś: odwiedziła nas świecąca meduza.");
 }
-save_(){const T885=this;
+save_(){const T893=this;
 let b=new A_StringBuilder(((((((((((((((((((((("v1|"+this.$start)+"|")+this.$last)+"|")+this.$rng)+"|")+this.$fed)+"|")+this.$nextId)+"|")+this.$decor)+"|")+this.$snails)+"|")+this.$shrimps)+"|")+this.$visitor)+"|")+this.$dayDone)+"|")+this.$births));
 for(let i=0;(i<6);i++)b.append("|").append(this.$cool[i]);
 b.append("|").append(this.$visitor2).append("|").append(this.$cycle).append("|").append(this.$flags).append("|").append(this.$theme);
 b.append(((((((((((((((((((("\nQ|"+$fs(this.$dirt))+"|")+$fs(this.$fresh))+"|")+$fs(this.$oxy))+"|")+$fs(this.$fill))+"|")+$fs(this.$care))+"|")+this.$pumpTo)+"|")+this.$qDay)+"|")+this.$paid)+"|")+this.$streak)+"|")+this.$met));
-for(let i914=0,a914=this.$todo;i914<a914.length;i914++){let i=a914[i914];b.append("|").append(i);
+for(let i922=0,a922=this.$todo;i922<a922.length;i922++){let i=a922[i922];b.append("|").append(i);
 }
-for(let i915=0,a915=this.$prog;i915<a915.length;i915++){let i=a915[i915];b.append("|").append(i);
+for(let i923=0,a923=this.$prog;i923<a923.length;i923++){let i=a923[i923];b.append("|").append(i);
 }
 b.append(this.$vet.save_());
 b.append("\n").append(this.$bon.save_()).append(((((((("\nC|"+this.$feedAt)+"|")+this.$cleanAt)+"|")+this.$waterAt)+"|")+this.$miniAt));
 b.append(("\nZ|"+this.$wide));
-for(let i916=0,a916=$it(this.$props);i916<a916.length;i916++){let p=a916[i916];b.append(((((((((("\nY|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$sink)));
+for(let i924=0,a924=$it(this.$props);i924<a924.length;i924++){let p=a924[i924];b.append(((((((((("\nY|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$sink)));
 }
-for(let i917=0,a917=$it(this.$boxP);i917<a917.length;i917++){let p=a917[i917];b.append(((("\ny|"+p.$type)+"|")+$fs(p.$rot)));
+for(let i925=0,a925=$it(this.$boxP);i925<a925.length;i925++){let p=a925[i925];b.append(((("\ny|"+p.$type)+"|")+$fs(p.$rot)));
 }
 b.append(((("\nG|"+this.$gOn)+"|")+this.$gOff));
 b.append((((((((("\nS|"+this.$sand)+"|")+this.$lift)+"|")+this.$sands)+"|")+this.$lifts)+"|2"));
-for(let i918=0,a918=$it(this.$moved.entrySet());i918<a918.length;i918++){let m=a918[i918];b.append(((((((((("\nM|"+m.getKey())+"|")+$fs(m.getValue()[0]))+"|")+$fs(m.getValue()[1]))+"|")+$fs(m.getValue()[2]))+"|")+$fs(m.getValue()[3])));
+for(let i926=0,a926=$it(this.$moved.entrySet());i926<a926.length;i926++){let m=a926[i926];b.append(((((((((("\nM|"+m.getKey())+"|")+$fs(m.getValue()[0]))+"|")+$fs(m.getValue()[1]))+"|")+$fs(m.getValue()[2]))+"|")+$fs(m.getValue()[3])));
 }
-for(let i919=0,a919=$it(this.$boxG);i919<a919.length;i919++){let p=a919[i919];b.append(((((((((((("\np|"+p.$type)+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed));
+for(let i927=0,a927=$it(this.$boxG);i927<a927.length;i927++){let p=a927[i927];b.append(((((((((((("\np|"+p.$type)+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed));
 }
-for(let i920=0,a920=$it(this.$junk);i920<a920.length;i920++){let j=a920[i920];if(((j[5]===0)))b.append(((((((("\nJ|"+$fs(j[0]))+"|")+$fs(j[1]))+"|")+$fs(j[2]))+"|")+$fs(j[3])));
+for(let i928=0,a928=$it(this.$junk);i928<a928.length;i928++){let j=a928[i928];if(((j[5]===0)))b.append(((((((("\nJ|"+$fs(j[0]))+"|")+$fs(j[1]))+"|")+$fs(j[2]))+"|")+$fs(j[3])));
 }
-for(let i921=0,a921=$it(this.$fish);i921<a921.length;i921++){let f=a921[i921];{b.append(((((((((((((((((((((((((("\nF|"+f.$id)+"|")+f.$sp)+"|")+f.$pat)+"|")+f.$gen)+"|")+f.$name)+"|")+f.$pa)+"|")+f.$ma)+"|")+((f.$male?1:0)))+"|")+((f.$glow?1:0)))+"|")+f.$born)+"|")+$fs(f.$life))+"|")+$fs(f.$fin))+"|")+$fs(f.$size)));
-for(let i922=0,a922=f.$c;i922<a922.length;i922++){let c=a922[i922];b.append("|").append($fs(c));
+for(let i929=0,a929=$it(this.$fish);i929<a929.length;i929++){let f=a929[i929];{b.append(((((((((((((((((((((((((("\nF|"+f.$id)+"|")+f.$sp)+"|")+f.$pat)+"|")+f.$gen)+"|")+f.$name)+"|")+f.$pa)+"|")+f.$ma)+"|")+((f.$male?1:0)))+"|")+((f.$glow?1:0)))+"|")+f.$born)+"|")+$fs(f.$life))+"|")+$fs(f.$fin))+"|")+$fs(f.$size)));
+for(let i930=0,a930=f.$c;i930<a930.length;i930++){let c=a930[i930];b.append("|").append($fs(c));
 }
 b.append(((((("|"+$fs(f.$boost))+"|")+((f.$fo?1:0)))+"|")+f.$meal));
 }
 }
 b.append(((((("\nL|"+this.$lamp)+"|")+((this.$dark?1:0)))+"|")+this.$lampAt));
 b.append("\nB");
-for(let i923=0,a923=this.$cool;i923<a923.length;i923++){let k=a923[i923];b.append("|").append(k);
+for(let i931=0,a931=this.$cool;i931<a931.length;i931++){let k=a931[i931];b.append("|").append(k);
 }
-for(let i924=0,a924=$it(this.$eggs);i924<a924.length;i924++){let e=a924[i924];b.append(((((((((((((((((("\nE|"+e.$sp)+"|")+e.$ma)+"|")+e.$pa)+"|")+e.$n)+"|")+e.$at)+"|")+$fs(e.$x))+"|")+$fs(e.$y))+"|")+$fs(e.$z))+"|")+((e.$gold?1:0))));
+for(let i932=0,a932=$it(this.$eggs);i932<a932.length;i932++){let e=a932[i932];b.append(((((((((((((((((("\nE|"+e.$sp)+"|")+e.$ma)+"|")+e.$pa)+"|")+e.$n)+"|")+e.$at)+"|")+$fs(e.$x))+"|")+$fs(e.$y))+"|")+$fs(e.$z))+"|")+((e.$gold?1:0))));
 }
-for(let i925=0,a925=$it(this.$plants);i925<a925.length;i925++){let p=a925[i925];b.append(((((((((((((((((("\nP|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed)+"|")+((p.$own?1:0))));
+for(let i933=0,a933=$it(this.$plants);i933<a933.length;i933++){let p=a933[i933];b.append(((((((((((((((((("\nP|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed)+"|")+((p.$own?1:0))));
 }
-for(let i926=0,a926=$it(this.$notes);i926<a926.length;i926++){let n=a926[i926];b.append(((("\nN|"+n.$t)+"|")+n.$s));
+for(let i934=0,a934=$it(this.$notes);i934<a934.length;i934++){let n=a934[i934];b.append(((("\nN|"+n.$t)+"|")+n.$s));
 }
 return $str(b.append("\nEND"));
 }
@@ -29968,7 +30258,7 @@ static load_String(s){if(((((s===null)||!$S.startsWith(s,"v1|"))||!$S.endsWith(s
 try{let w=new J_World().c_();
 let old=false;
 let parts=false;
-for(let i927=0,a927=$S.split(s,"\n");i927<a927.length;i927++){let ln=a927[i927];{let a=$S.split(ln,"\\|",(-1));
+for(let i935=0,a935=$S.split(s,"\n");i935<a935.length;i935++){let ln=a935[i935];{let a=$S.split(ln,"\\|",(-1));
 if(($eq(a[0],"v1"))){w.$start=A_Long.parseLong(a[1]);
 w.$last=A_Long.parseLong(a[2]);
 w.$rng=A_Long.parseLong(a[3]);
@@ -30053,8 +30343,8 @@ w.$streak=A_Integer.parseInt(a[9]);
 w.$met=A_Integer.parseInt(a[10]);
 for(let i=0;(i<5);i++)w.$todo[i]=A_Integer.parseInt(a[(11+i|0)]);
 for(let i=0;(i<8);i++)w.$prog[i]=A_Integer.parseInt(a[(16+i|0)]);
-for(let i=0;(i<5);i++)if((((w.$todo[i]===6)&&((((w.$paid>>i)&1))===0))))for(let i928=0,a928=[5,4,7];i928<a928.length;i928++){let z=a928[i928];{let in$=false;
-for(let i929=0,a929=w.$todo;i929<a929.length;i929++){let y=a929[i929];in$=!!(in$|(y===z));
+for(let i=0;(i<5);i++)if((((w.$todo[i]===6)&&((((w.$paid>>i)&1))===0))))for(let i936=0,a936=[5,4,7];i936<a936.length;i936++){let z=a936[i936];{let in$=false;
+for(let i937=0,a937=w.$todo;i937<a937.length;i937++){let y=a937[i937];in$=!!(in$|(y===z));
 }
 if((!in$)){w.$todo[i]=z;
 break;
@@ -30123,7 +30413,7 @@ w.note_JString(w.$last,(("Wprowadził się glonojad "+g.$name)+". Szukaj go przy
 }
 if((((w.$cycle!==30)&&(w.$start!==0)))){let k=(30/w.$cycle);
 w.$start=J_World.midnight_J((w.$last-$tl(((((w.$last-w.$start))*k)))));
-for(let i930=0,a930=$it(w.$fish);i930<a930.length;i930++){let f=a930[i930];{f.$born=(w.$last-$tl(((((w.$last-f.$born))*k))));
+for(let i938=0,a938=$it(w.$fish);i938<a938.length;i938++){let f=a938[i938];{f.$born=(w.$last-$tl(((((w.$last-f.$born))*k))));
 f.$k=1;
 }
 }
@@ -30133,9 +30423,9 @@ w.$dayDone=w.day_J(w.$last);
 J_World.$more=w.$wide;
 return ((w.$start===0)?null:w);
 }
-catch(x931){x931=$ex(x931);if(x931 instanceof A_RuntimeException){let e=x931;{return null;
+catch(x939){x939=$ex(x939);if(x939 instanceof A_RuntimeException){let e=x939;{return null;
 }
-}else throw x931;}
+}else throw x939;}
 }
 }
 class J_World_Fish extends A_Object{
@@ -30157,37 +30447,37 @@ $life=0;
 $fin=0;
 $size=0;
 $c=null;
-$i932(){const T932=this;
+$i940(){const T940=this;
 this.$pa="";
 this.$ma="";
 this.$k=1;
 this.$c=new Float32Array(9);
 }
-c_(){const T932=this;
+c_(){const T940=this;
 0;
-this.$i932();
+this.$i940();
 return this;}
-days_J(now){const T932=this;
+days_J(now){const T940=this;
 return (((now-this.$born))/86400000);
 }
-grow_J(now){const T932=this;
+grow_J(now){const T940=this;
 let a=Math.max(0,Math.min(1,((this.days_J(now)*this.$k)/6.5)));
 return (0.34+(0.66*(((((a*a)*((3-(2*a))))*0.5)+(a*0.5)))));
 }
-founder_(){const T932=this;
+founder_(){const T940=this;
 return this.$fo;
 }
-giant_J(now){const T932=this;
+giant_J(now){const T940=this;
 let a=Math.max(0,Math.min(1,((((this.days_J(now)*this.$k)-4))/27)));
 return ((1+((((this.founder_()?((this.$sp===5)?1.7:2):((this.$sp===1)?0.15:0.55))))*a))+this.$boost);
 }
-scale_J(now){const T932=this;
+scale_J(now){const T940=this;
 return (((J_World.$SIZE[this.$sp]*this.$size)*this.grow_J(now))*this.giant_J(now));
 }
-cm_J(now){const T932=this;
+cm_J(now){const T940=this;
 return (this.scale_J(now)*12);
 }
-adult_J(now){const T932=this;
+adult_J(now){const T940=this;
 return ((this.days_J(now)*this.$k)>=4.5);
 }
 }
@@ -30201,7 +30491,7 @@ $x=0;
 $y=0;
 $z=0;
 $gold=false;
-c_(){const T933=this;
+c_(){const T941=this;
 0;
 return this;}
 }
@@ -30215,10 +30505,10 @@ $max=0;
 $days=0;
 $at=0;
 $seed=0;
-c_(){const T934=this;
+c_(){const T942=this;
 0;
 return this;}
-g_J(now){const T934=this;
+g_J(now){const T942=this;
 let a=Math.max(0,(((now-this.$at))/86400000));
 return (0.22+(0.78*((1-Math.exp(((-a)/this.$days))))));
 }
@@ -30226,7 +30516,7 @@ return (0.22+(0.78*((1-Math.exp(((-a)/this.$days))))));
 class J_World_Note extends A_Object{
 $t=0;
 $s=null;
-c_JString(t,s){const T935=this;
+c_JString(t,s){const T943=this;
 0;
 this.$t=t;
 this.$s=s;
@@ -30242,6 +30532,9 @@ J_Ants.$VK=1;
 J_Ants.$FLESH=[[0.1,0.22,0.06],[0.55,0.38,0.18],[0.8,0.28,0.24],[0.85,0.85,0.88],[0.22,0.14,0.08],[0.4,0.3,0.2],[0.3,0.3,0.3],[0.86,0.74,0.52],[0.86,0.78,0.55],[0.86,0.62,0.2],[0.55,0.62,0.3],[0.42,0.5,0.22],[0.86,0.74,0.32],[0.62,0.42,0.22],[0.72,0.4,0.5],[0.8,0.16,0.14],[0.88,0.66,0.28],[0.9,0.55,0.1],[0.8,0.62,0.38],[0.92,0.88,0.88],[0.46,0.5,0.34],[0.2,0.12,0.1],[0.88,0.82,0.7]];
 });
 $lazy(J_Arrange,{$TAB:null},function(){J_Arrange.$TAB=["Ozdoby","Kamienie","Rośliny","Piasek"];
+});
+$lazy(J_Away,{$DULL:null,$LACK:null},function(){J_Away.$DULL=["Z góry spada","Rozebrane","Do kosza","Do wody","Zadanie","Wszystkie","Udało się","Na stosie","Mrówki robią","Tu robi się","Zator","Patyk","Urodziła się","Mrówki wyniosły","Zepsute","Kolonia liczy","Ziemia jest","Świeża woda","Szyba lśni","Pompka włączona"];
+J_Away.$LACK=[["Rybki są głodne","Szyba jest brudna","Woda jest nieświeża","Brakuje tlenu","Czekają na Twoją opiekę"],["Mrówki są głodne","Larwy czekają na mięso","Ziemia jest sucha","Za dużo śmieci","Czekają na Twoją opiekę"]];
 });
 $lazy(J_Badge,{$C:null},function(){J_Badge.$C=[(-14249),(-7351985),(-11025194),(-34150),(-1)];
 });
@@ -30421,7 +30714,7 @@ $lazy(J_Konto,{$cur:0,$adm:0},function(){J_Konto.$cur=(-1);
 J_Konto.$adm=(-1);
 });
 $lazy(J_L,{$en:false,$D:null,$IT:null,$map:null,$done:null,$miss:null},function(){J_L.$en=true;
-J_L.$D=["Dzień|day","Podgląd: dzień|preview: day","dni|days","rybka|fish","rybki|fish","rybek|fish","rybkę|the fish","w tym|including","młoda|young","młode|young","młodych|young","Jest ikra!|There are eggs!","mrówka|ant","mrówki|ants","mrówek|ants","mrówkę|ant","jajo|egg","jaja|eggs","jaj|eggs","larwa|larva","larwy|larvae","larw|larvae","kokon|cocoon","kokony|cocoons","kokonów|cocoons","Akwarium|Aquarium","Mrówki|Ants","Ustaw jako tapetę|Set as wallpaper","Kronika|Journal","Kreator|Editor","Za 7 dni|+7 days","Za 30 dni|+30 days","Dziś|Today","Teraz|now","Noc|Night","Dzień |day ","Oszczędnie|Saver","Płynnie|Smooth","Śledź|Follow","Śledź z bliska|Follow up close","Przestań śledzić|Stop following","Otwórz panel|Open panel","Czas|Time","Ostatnio|Latest","Przestań|Stop","Cały widok|Whole view","Lista mrówek|Ant list","Wybierz mrówkę, a kamera pójdzie za nią. Dwoma palcami przybliżysz lub oddalisz obraz.|Pick an ant and the camera will follow it. Pinch with two fingers to zoom in or out.","Zwykły czas|Normal time","2 h na minutę|2 h a minute","Dzień na minutę|Day a minute","Nakarm|Feed","+ Rybka|+ Fish","Zdarzenie|Event","Zrzuć|Drop","Przywołaj|Call","Gotowe|Done","Więcej|More","dołącza do kolonii.|joins the colony.","Kolonia jest już pełna.|The colony is already full.","Dotknij ziemi, a wolne mrówki przybiegną to miejsce sprawdzić.|Touch the ground and free ants will run to check that spot.","Porcja przysmaków. Rybki podrosną o kilka godzin szybciej.|A serving of treats. The fish will grow a few hours faster.","Co zrzucić?|What to drop?","Wybierz rzecz, a potem dotykaj miejsc na ziemi.|Pick a thing, then touch spots on the ground.","Przysmaki od Ciebie|Treats from you","Zwykłe jedzenie|Everyday food","Materiały i ciężkie rzeczy|Materials and heavy things","Dotknij ziemi, a spadnie tam|Touch the ground to drop there","Wywołaj zdarzenie|Trigger an event","Deszcz|Rain","Wielki chrząszcz|Big beetle","Lot godowy|Nuptial flight","Motyle|Butterflies","Świetliki|Fireflies","Zdarzenie trwa od minuty do dwóch. W deszczu mrówki chowają się w gnieździe, a chrząszcza przeganiają żołnierki.|An event lasts one to two minutes. In the rain the ants hide in the nest, and soldiers chase off the beetle.","Dodaj do akwarium|Add to the aquarium","Ozdoby|Decorations","Skrzynia skarbów|Treasure chest","Amfora|Amphora","Kryształy|Crystals","Muszla z perłą|Shell with a pearl","Zatopiona wieża|Sunken tower","Żywe|Living things","Ślimak|Snail","Krewetka|Shrimp","Roślina|Plant","Po piasku wędruje nowy ślimak.|A new snail is wandering across the sand.","Pod kamieniami zamieszkała nowa krewetka.|A new shrimp lives under the stones.","W piasku rośnie nowa roślina.|A new plant is growing in the sand.","Więcej się nie zmieści.|No more will fit.","Fajerwerki|Fireworks","Gość na zaproszenie|Invited guest","Goście zostają do końca dnia, a fajerwerki trwają pół minuty.|Guests stay until the end of the day, fireworks last half a minute.","Ustawienia kolonii|Colony settings","Skład i wygląd akwarium|Aquarium fish and look","Podgląd przyszłości|Preview the future","Podgląd niczego nie zmienia. Przyspieszanie czasu na głównym ekranie zmienia świat na stałe, także na tapecie.|The preview changes nothing. Speeding up time on the main screen changes the world for good, on the wallpaper too.","Pora dnia|Time of day","Pokaż noc|Show night","Teraz jest prawdziwa pora dnia z telefonu|By default it follows the phone's clock","Komentarze|Comments","Na dole ekranu: co się dzieje i dwie poprzednie rzeczy|At the bottom of the screen: what is happening and the two things before it","Najedzenie|Food","Mięso dla larw|Meat for larvae","Wilgoć|Moisture","Porządek|Tidiness","Opieka|Care","Bez jedzenia mrówki zwalniają, a królowa składa mniej jaj|Without food the ants slow down and the queen lays fewer eggs","Bez mięsa larwy nie rosną i nie ma nowych robotnic|Without meat the larvae don't grow and there are no new workers","W suchej ziemi jaja i larwy rozwijają się dużo wolniej|In dry soil eggs and larvae develop much more slowly","Śmieci utrudniają noszenie jedzenia, a dziesięć je zatrzymuje|Junk makes carrying food harder, and ten pieces stop it","Zadania dnia. Zadbana kolonia rośnie szybciej i jest większa|Daily tasks. A well-kept colony grows faster and larger","Ziemia jest wilgotna. Jajom i larwom od razu lepiej.|The soil is moist. The eggs and larvae feel better already.","Podlej|Water","Nastrój|Mood","Podlewasz gniazdo. Wilgoć rośnie.|You water the nest. Moisture goes up.","Nastrój kolonii|Colony mood","Mrówki są szczęśliwe. Królowa składa dużo jaj.|The ants are happy. The queen lays plenty of eggs.","Jest dobrze, ale może być lepiej.|It's good, but it could be better.","Mrówkom czegoś brakuje. Rosną wolniej.|The ants are missing something. They grow more slowly.","Mrówki są nieszczęśliwe i kolonia prawie nie rośnie. Czekają na Ciebie.|The ants are unhappy and the colony barely grows. They are waiting for you.","Ciekawostka o mrówkach|Ant fact","Chmurki nad mrówkami|Bubbles above ants","Minki i znaki: co mrówka czuje i czego potrzebuje|Faces and signs: what an ant feels and needs","Robotnica śpi w setkach krótkich drzemek na dobę, po mniej więcej minucie każda.|A worker sleeps in hundreds of short naps a day, about a minute each.","Mrówka potrafi unieść ciężar wielokrotnie większy od siebie.|An ant can lift many times its own weight.","Królowa hurtnicy czarnej potrafi żyć ponad 20 lat, a robotnica zwykle rok lub dwa.|A black garden ant queen can live over 20 years, a worker usually a year or two.","Mrówki mają dwa żołądki. Drugi, społeczny, służy do częstowania innych.|Ants have two stomachs. The second, social one is for sharing food.","Mrówki nie mają płuc. Oddychają przez małe otwory w bokach ciała.|Ants have no lungs. They breathe through tiny holes along their sides.","Ślad zapachowy znika, gdy jedzenie się kończy i nikt go nie odnawia.|A scent trail fades once the food is gone and nobody renews it.","Część mrówek w gnieździe nic nie robi. To rezerwa na trudne chwile.|Some ants in a nest do nothing. They are a reserve for hard times.","Mrówki hodują mszyce i bronią ich jak pasterze stada.|Ants farm aphids and guard them like shepherds guard a flock.","Zmarłe mrówki rozpoznawane są po zapachu i wynoszone na cmentarz.|Dead ants are recognised by smell and carried to a graveyard.","Mrówki grzybiarki uprawiały grzyby miliony lat przed pierwszym rolnikiem.|Fungus-growing ants farmed fungi millions of years before the first farmer.","Młode robotnice zostają w domu, a starsze wychodzą po jedzenie.|Young workers stay at home, older ones go out for food.","Wszystkie robotnice w gnieździe to siostry, córki jednej królowej.|All the workers in the nest are sisters, daughters of one queen.","Czysta szyba|Clean glass","Świeża woda|Fresh water","Tlen|Oxygen","Głodne rybki rosną wolniej i nie mają młodych|Hungry fish grow more slowly and have no young","Glony zarastają szybę w około dwa dni. Glonojad trochę pomaga|Algae cover the glass in about two days. A pleco helps a little","Woda starzeje się przez kilka dni. Podmień ją, zanim zmętnieje|Water ages over a few days. Change it before it turns cloudy","Pompka pracuje dobę. Bez tlenu rybki tłoczą się przy powierzchni|The pump runs for a day. Without oxygen the fish crowd at the surface","Zadania dnia. Zadbane rybki rosną szybciej|Daily tasks. Well-kept fish grow faster","Wyczyść szybę|Clean the glass","Nakarm rybki 3 razy|Feed the fish 3 times","Włącz pompkę|Turn on the pump","Podmień wodę|Change the water","Poznaj 3 rybki|Meet 3 fish","Obserwuj rybki z bliska przez minutę|Watch the fish up close for a minute","Zaproś gościa|Invite a guest","Daj porcję przysmaków|Give a serving of treats","Wybierz gąbkę i pocieraj szybę palcem|Pick the sponge and rub the glass with your finger","Stuknij wodę, a spadnie karma|Tap the water and food will drop","Bąbelki dodają wodzie tlenu|Bubbles add oxygen to the water","Usuwa to, co się w niej zebrało|Removes what has built up in it","Stuknij rybkę, żeby zobaczyć jej kartę|Tap a fish to see its card","Przybliż obraz dwoma palcami|Zoom in with two fingers","Meduza, ławica albo Złoty Olbrzym|A jellyfish, a shoal or the Golden Giant","Rybki podrosną trochę szybciej|The fish will grow a bit faster","Rybki nie mają powiek, więc śpią z otwartymi oczami.|Fish have no eyelids, so they sleep with their eyes open.","Glonojad zbrojnik trzyma się szyby ustami jak przyssawką.|A pleco holds on to the glass with its mouth like a suction cup.","Błazenki rodzą się jako samce, a największy z grupy może zostać samicą.|Clownfish are born male, and the largest in a group can become female.","Bojownik oddycha też powietrzem z powierzchni dzięki narządowi zwanemu labiryntem.|A betta also breathes air from the surface thanks to an organ called the labyrinth.","Złote rybki pamiętają dłużej niż kilka sekund. Potrafią uczyć się przez miesiące.|Goldfish remember for longer than a few seconds. They can learn over months.","Neony trzymają się w ławicy, bo w grupie trudniej je złapać.|Neon tetras school because they are harder to catch in a group.","Gupiki rodzą żywe młode, a nie składają ikry.|Guppies give birth to live young instead of laying eggs.","Ryby czują ruch wody linią boczną biegnącą wzdłuż ciała.|Fish feel water movement with a lateral line along the body.","Rekiny pojawiły się na Ziemi wcześniej niż drzewa.|Sharks appeared on Earth before trees.","W prawdziwym akwarium podmienia się co tydzień tylko część wody, nigdy całą.|In a real aquarium only part of the water is changed each week, never all of it.","Szyba zarasta glonami. Przydałaby się gąbka.|Algae are covering the glass. A sponge would help.","Wszystkie zadania na dziś zrobione! Rybki rosną jak na drożdżach.|All of today's tasks are done! The fish are shooting up.","Szyba lśni! Znowu wszystko widać.|The glass sparkles! You can see everything again.","Szyba lśni!|The glass sparkles!","Świeża woda w akwarium. Rybki od razu żwawsze.|Fresh water in the aquarium. The fish are livelier at once.","Pompka włączona. Bąbelki lecą przez całą dobę.|The pump is on. Bubbles will flow all day and night.","Pompka włączona na dobę. Tlenu przybywa.|The pump is on for a day. Oxygen is rising.","Pompka|Pump","Przysmak|Treat","Woda jest znowu świeża.|The water is fresh again.","Pocieraj szybę palcem, aż zniknie zielony nalot.|Rub the glass with your finger until the green film is gone.","Królowa jest w drodze do nowej komnaty.|The queen is on her way to a new chamber.","Królowa|Queen","tęczowa rybka|rainbow fish","Nastrój rybek|Fish mood","Rybki są szczęśliwe i szybko rosną.|The fish are happy and growing fast.","Rybkom czegoś brakuje. Rosną wolniej.|The fish are missing something. They grow more slowly.","Rybki są smutne, prawie nie rosną i nie mają młodych. Czekają na Ciebie.|The fish are sad, barely grow and have no young. They are waiting for you.","Ciekawostka o rybach|Fish fact","Za każde zadanie rybki podrastają, a komplet pięciu daje im dużą premię. Zadbane rybki rosną szybciej i częściej mają młode.|For each task the fish grow a little, and all five give them a big bonus. Well-kept fish grow faster and breed more often.","Każde zadanie to 20 punktów doświadczenia, a komplet jeszcze 60 i 5 pereł.|Each task gives 20 experience points, and the full set another 60 and 5 pearls.","Poziom|Level","poz.|lvl.","Perły|Pearls","Doświadczenie|Experience","Album odkryć|Album of discoveries","Album|Album","Odkryte|Discovered","Za każde nowe dostajesz perły i doświadczenie.|Each new one gives you pearls and experience.","Skarbiec|Treasury","Masz pereł|Pearls you have","Zbierasz je za poziomy, odkrycia, komplet zadań i codzienną skrzynkę.|You earn them for levels, discoveries, a full set of tasks and the daily chest.","Masz|Owned","Kup za|Buy for","Brakuje pereł.|Not enough pearls.","Pod szybą krąży nowy gatunek, ale jeszcze nie zamieszka. Zdobywaj poziomy akwarysty.|A new species is circling by the glass but won't move in yet. Earn aquarist levels.","Rybki rosną o 3% szybciej z każdym poziomem|Fish grow 3% faster with every level","Szybsze nogi: mrówki biegają żwawiej|Faster legs: ants run more briskly","Rodzą się żołnierki|Soldiers start to hatch","Kopaczki: tunele rosną szybciej|Diggers: tunnels grow faster","Siłaczki: mniejsza drużyna uniesie klucz|Strong ants: a smaller team can lift a key","Jaja i larwy rozwijają się szybciej|Eggs and larvae develop faster","Opiekun mrówek, poziom|Ant keeper, level","Akwarysta, poziom|Aquarist, level","Co odblokujesz|What you will unlock","Najpierw zdobądź wyższy poziom. Pomogą w tym zadania dnia.|Reach a higher level first. Daily tasks will help.","Miejsce na rybki|Room for fish","Wystrój|Decor","Miejsce w kolonii|Room in the colony","Styl kolonii|Colony style","Droga opiekuna mrówek|The ant keeper's path","Droga akwarysty|The aquarist's path","Awans opiekuna mrówek!|Ant keeper level up!","Awans akwarysty!|Aquarist level up!","Super!|Great!","Miejsca|Places","Wyższy poziom to więcej miejsca i nowe gatunki.|A higher level means more room and new species.","Brak miejsca. Zdobądź wyższy poziom albo oddaj którąś rybkę.|No room. Reach a higher level or give a fish away.","Odblokujesz to na poziomie|You will unlock this at level","Na tym poziomie najwyżej|At this level at most","Spiżarnia kolonii|Colony larder","Pełno. Mrówki jedzą więcej i kopią nowe komnaty.|Full. The ants eat more and dig new chambers.","Zapasów jest dużo.|There is plenty in store.","Zapasy wystarczą na jakiś czas.|The stores will last for a while.","Zapasy się kończą. Zrzuć mrówkom coś do jedzenia.|Stores are running out. Drop some food for the ants.","Co leży w magazynach|What is in the stores","Dzisiaj|Today","Przyniesione kęsy|Pieces brought in","Zjadły robotnice|Eaten by workers","Dostały larwy|Given to larvae","Dostała królowa|Given to the queen","Królowa najedzona|Queen's fullness","Larwy do wykarmienia|Larvae to feed","Komnaty|Chambers","Zajęte|Used","Pokaż|Show","Zbieraczki znoszą jedzenie. Magazynierki układają je w komnatach. Karmicielki noszą kęsy królowej, a nianie larwom. Reszta je sama i dzieli się z towarzyszkami.|Foragers bring in the food. Storekeepers arrange it in the chambers. Queen feeders carry pieces to the queen, and nurses to the larvae. The rest eat on their own and share with nestmates.","Pełno. Nowe kęsy trafią gdzie indziej.|Full. New pieces will go elsewhere.","Grzybnia rośnie na pociętych liściach.|Fungus grows on cut leaves.","Pusto. Zrzuć mrówkom coś do jedzenia.|Empty. Drop some food for the ants.","Magazyny są pełne. Mrówki jedzą więcej i szybciej kopią nowe komnaty.|The stores are full. The ants eat more and dig new chambers faster.","Tu już pełno. Niesie dalej|Full here. Carrying on to","karmicielka królowej|queen feeder","magazynierka|storekeeper","Idzie coś zjeść|Going to eat something","Magazyny pełne, je na miejscu|Stores full, eating on the spot","Odkłada na stos|Adding to the pile","Niesie larwie|Carrying to a larva","Niesie królowej|Carrying to the queen","Niesie wyhodowane grzyby|Carrying home-grown mushrooms","Je|Eating","Idzie nakarmić|Going to feed","Karmi towarzyszkę z pyszczka|Feeding a nestmate mouth to mouth","Zakończ|End","Samouczek wyłączony. Włączysz go znowu w panelu, w dziale Więcej.|Tutorial is off. Turn it back on in the side panel, under More.","Samouczek|Tutorial","Tapeta: ekran główny i blokada|Wallpaper: home and lock screen","Widżety|Widgets","Ekran wyboru|World picker","To jest Twoja tapeta|This is your wallpaper","Przełącz tapetę na mrówki|Switch wallpaper to ants","Przełącz tapetę na rybki|Switch wallpaper to fish","Góra jest pełna. Wyrzuć coś do kosza, a zrobi się miejsce na jedzenie.|The surface is full. Bin something to make room for food.","Góra jest pełna. Poczekaj, aż mrówki zjedzą to, co leży.|The surface is full. Wait for the ants to eat what is there.","Góra jest pełna. Wyrzuć coś do kosza albo poczekaj, aż mrówki zjedzą.|The surface is full. Bin something or wait for the ants to eat.","Góra jest pełna. Sprzątnij śmieci, żeby zrobić miejsce na jedzenie|The surface is full. Clean up the junk to make room for food","Góra jest pełna, posprzątaj|The surface is full, clean up","Góra jest pełna|The surface is full","Góra jest czysta. Nie ma czego sprzątać.|The surface is clean. Nothing to tidy up.","Góra jest czysta|The surface is clean","Dno jest czyste. Nie ma czego sprzątać.|The bottom is clean. Nothing to tidy up.","Dno jest czyste|The bottom is clean","Dotknij śmiecia na dnie, a trafi do kosza.|Tap the junk on the bottom to bin it.","Dno jest pełne śmieci. Posprzątaj, a potem nakarmisz rybki.|The bottom is full of junk. Clean up first, then you can feed the fish.","Miejsca na górze: |Surface slots: ","Wolne miejsca na górze: |Free surface slots: ","Larwy potrzebują mięsa.|The larvae need meat.","Więcej śmieci zmieści się na dnie: |Junk the bottom can hold: ","Góra posprzątana!|Surface cleaned!","Przy tempie 1,0 pora dnia zgadza się z zegarem telefonu|At 1.0 speed the time of day matches your phone clock","Mruga to, co warto teraz stuknąć|Whatever is worth tapping now blinks","Pogoda w terrarium|Terrarium weather","Zmień na rybki|Switch to fish","Zmień na mrówki|Switch to ants","Zmień|Change","Jak to się łączy|How it all connects","Śmieci, woda, tlen, pogoda i jedzenie|Junk, water, oxygen, weather and food","Dno posprzątane! Woda dłużej będzie świeża.|Bottom cleaned! The water will stay fresh longer.","Tu nic nie leży. Dotknij mrugającej rzeczy.|Nothing here. Tap a blinking item.","Pogoda jak za oknem?|Weather like outside?","Gdy u Ciebie pada, w terrarium też spadnie deszcz albo śnieg, a mrówki schowają się w gnieździe. Potrzebne jest tylko przybliżone położenie. Trafia wyłącznie do serwisu pogody MET Norway.|When it rains or snows where you are, it will in the terrarium too, and the ants will hide in the nest. Only your approximate location is needed. It goes only to the MET Norway weather service.","Tak, włącz|Yes, turn on","Nie teraz|Not now","Pobieram pogodę dla Twojej okolicy.|Getting the weather for your area.","Bez zgody na położenie nie pobiorę pogody. Możesz ją wybrać ręcznie w dziale Więcej.|Without location access I cannot get the weather. You can set it by hand under More.","Czekam na pierwszą pogodę.|Waiting for the first weather report.","Teraz ustawione ręcznie: |Set by hand: ","Włącz lokalizację w telefonie.|Turn on location on your phone.","Telefon nie podał położenia.|The phone did not give a location.","Nie udało się pobrać pogody. Sprawdź internet.|Could not get the weather. Check your internet connection.","Serwer pogody odpowiedział: |The weather server answered: ","Z telefonu|From my phone","Słońce|Sun","Śnieg|Snow","Wyłączona|Off","W deszczu i na śniegu mrówki siedzą w gnieździe. Wychodzą tylko nieliczne, gdy kończy się jedzenie. Deszcz nawilża ziemię, a poniżej 5 stopni mrówki chodzą wolniej.|In rain and snow the ants stay in the nest. Only a few go out when food runs low. Rain moistens the soil, and below 5 °C the ants walk slower.","Pogoda: MET Norway (api.met.no, CC BY 4.0). Odświeża się co 40 minut.|Weather: MET Norway (api.met.no, CC BY 4.0). Refreshed every 40 minutes.","słonecznie|sunny","pochmurno|cloudy","śnieg|snow","mgła|fog","burza|thunderstorm","Na ekranie głównym jest teraz terrarium.|The terrarium is now on your home screen.","Na ekranie głównym są teraz rybki.|The fish are now on your home screen.","Tapeta: terrarium|Wallpaper: terrarium","Tapeta: akwarium|Wallpaper: aquarium","Tapeta|Wallpaper","Ekran blokady|Lock screen","Ekran główny|Home screen","Blokada|Lock screen","Nasza tapeta jest włączona, więc zmiana działa od razu. To, co otwierasz w aplikacji, nie zmienia tapety.|Our wallpaper is on, so changes work right away. What you open in the app does not change the wallpaper.","Tapeta nie jest jeszcze włączona. Stuknij przycisk niżej i zatwierdź ją w telefonie.|The wallpaper is not on yet. Tap the button below and confirm it on your phone.","Ustaw ponownie w telefonie|Set it again on the phone","Włącz tapetę|Turn on the wallpaper","Jeśli blokada pokazuje inny obraz, ustaw tapetę ponownie i wybierz w telefonie: ekran główny i blokada. Niektóre telefony mają na blokadzie własną tapetę i wtedy jej nie podmienimy.|If the lock screen shows another picture, set the wallpaper again and choose: home and lock screen. Some phones keep their own lock screen wallpaper, and then we cannot replace it.","Małe okienka na ekran główny telefonu. Opiekujesz się zwierzakami bez otwierania aplikacji.|Small panels for your home screen. Take care of your pets without opening the app.","Rybki: szybka opieka|Fish: quick care","Mrówki: szybka opieka|Ants: quick care","Przełącz tapetę|Switch wallpaper","Mała porcja karmy co 20 minut, pompka i sprzątanie dna.|A small portion of food every 20 minutes, the pump and bottom cleaning.","Garść nasion co 20 minut, podlewanie i sprzątanie góry.|A handful of seeds every 20 minutes, watering and surface cleaning.","Jednym stuknięciem zmieniasz tapetę: rybki albo mrówki.|One tap switches the wallpaper: fish or ants.","Dodaj ręcznie: przytrzymaj puste miejsce na ekranie głównym i wybierz Widżety.|Add it by hand: hold an empty spot on the home screen and choose Widgets.","Gdy przycisk nic nie robi, przytrzymaj puste miejsce na ekranie głównym telefonu, wybierz Widżety i znajdź Antaqua.|If the button does nothing, hold an empty spot on your home screen, choose Widgets and find Antaqua.","Śmieci na dnie psują wodę i zajmują miejsce. Gdy dno jest pełne, nie da się karmić.|Junk on the bottom spoils the water and takes up space. When the bottom is full, you cannot feed the fish.","Liść gnije i brudzi szybę. Brudna szyba to mniej tlenu.|A leaf rots and dirties the glass. Dirty glass means less oxygen.","Rośliny i pompka dodają tlen. Im więcej rybek, tym szybciej woda się starzeje.|Plants and the pump add oxygen. The more fish, the faster the water gets stale.","Szczęśliwe rybki szybciej rosną i mają młode.|Happy fish grow faster and have young.","W terrarium|In the terrarium","Śmieci i jedzenie dzielą te same miejsca na górze. Gdy góra jest pełna, nic więcej nie spadnie.|Junk and food share the same surface slots. When the surface is full, nothing more falls.","Każda wyrzucona rzecz zwalnia miejsce na jedzenie, na przykład mięso dla larw. Każdy poziom dodaje dwa miejsca.|Each thing you bin frees a slot for food, such as meat for the larvae. Each level adds two slots.","Larwy bez mięsa rosną wolniej, a wtedy przybywa mniej mrówek.|Without meat the larvae grow slower, so fewer new ants appear.","Deszcz nawilża ziemię, ale zatrzymuje mrówki w gnieździe. Mróz je spowalnia.|Rain moistens the soil but keeps the ants in the nest. Frost slows them down.","Stuknij mrugającą rzecz, a trafi do kosza|Tap a blinking item to bin it","Śmieci zajmują miejsce. Stuknij kosz|Junk takes up space. Tap the bin","Mrówki chcą jeść. Stuknij koszyk|The ants want to eat. Tap the basket","Coś tu leży. Stuknij kosz|Something is lying here. Tap the bin","Ziemia wysycha. Stuknij konewkę|The soil is drying out. Tap the watering can","Zajrzyj do zadań dnia|Check today's tasks","Na dziś zrobione! Mrówki pracują dalej|All done for today! The ants keep working","Coś wpadło do wody. Stuknij kosz|Something fell into the water. Tap the bin","Rybki czekają na karmę. Stuknij puszkę|The fish are waiting for food. Tap the tin","Rybkom potrzeba tlenu. Włącz pompkę|The fish need oxygen. Turn on the pump","Szyba zarasta. Weź gąbkę|Algae on the glass. Take the sponge","Podmień wodę, stuknij wiadro|Change the water, tap the bucket","Na dziś zrobione! Rybki rosną dalej|All done for today! The fish keep growing","nakrętka|nut","Na dnie nie ma już miejsca. Posprzątaj, żeby móc nakarmić rybki.|There is no room left on the bottom. Clean up so you can feed the fish.","Do wody wpada: |Falls into the water: ","Mała porcja z widżetu. Rybki już ją zjadają.|A small portion from the widget. The fish are eating it.","Mała porcja z widżetu: garść nasion.|A small portion from the widget: a handful of seeds.","Dokąd dziś zaglądamy?|Where shall we go today?","Karm rybki, dbaj o czystą wodę i patrz, jak rosną z dnia na dzień.|Feed the fish, keep the water clean and watch them grow day by day.","Opiekuj się kolonią mrówek: zrzucaj jedzenie i sprzątaj, a one kopią swój podziemny dom.|Look after an ant colony: drop food and tidy up while they dig their underground home.","Śmieci na dnie: |Junk on the bottom: ","Śmieci na górze: |Junk on the surface: ","Rybki są głodne|The fish are hungry","Mrówki są głodne|The ants are hungry","Nastrój |Mood ","Najpierw posprzątaj dno|Clean the bottom first","Następna porcja za |Next portion in ","Smacznego, rybki!|Enjoy, fish!","Smacznego, mrówki!|Enjoy, ants!","Pompka już pracuje|The pump is already on","Pompka włączona|Pump turned on","Posprzątane!|Cleaned up!","Ziemia jest jeszcze mokra|The soil is still wet","Gniazdo podlane|Nest watered","Ziarenka|Seeds","Terrarium|Terrarium","   Góra |   Surface ","Teraz: |Now: ","Zmieniam tapetę…|Changing the wallpaper…","Tapeta wyłączona. Gra działa dalej.|Wallpaper turned off. The game keeps going.","Telefon nie pozwolił zmienić tapety. Zmień ją w ustawieniach telefonu.|The phone did not allow the change. Change the wallpaper in your phone settings.","Telefon nie otworzył zdjęć.|The phone could not open your photos.","Nie udało się odczytać zdjęcia.|Could not read that picture.","Wyłącz naszą tapetę|Turn our wallpaper off","Wróć do mojego zdjęcia|Go back to my picture","Wybierz inne zdjęcie|Choose another picture","Wybierz moje zdjęcie|Choose my picture","Tapeta systemowa|System wallpaper","Android nie pozwala grze odczytać Twojej poprzedniej tapety. Wskaż to zdjęcie raz, a gra je zapamięta i wróci do niego jednym stuknięciem.|Android does not let the game read your previous wallpaper. Pick that picture once and the game will remember it and bring it back with one tap.","Ekran blokady nie działa?|Lock screen not working?","Małe paski na ekran główny telefonu. Opieka zajmuje trzy miejsca na ikony, a przełącznik tapety jedno.|Small strips for your home screen. The care widgets take three icon spaces and the wallpaper switch takes one.","Woła: jest mięso dla larw! Na górze leży: |Calls out: meat for the larvae! On the surface: ","Opowiada, co leży na górze: |Tells what is on the surface: ","Ostrzega towarzyszkę: na górze pada|Warns a sister: it is raining up there","Przynosi dobrą wieść: już nie pada|Brings good news: the rain has stopped","Bije na alarm: chrząszcz przy wejściu!|Raises the alarm: beetle at the entrance!","Mówi, że w spiżarni kończy się jedzenie|Says the pantry is running low","Dziękuje za wieść: |Says thanks for the news: ","Dziękuje i zostaje w środku|Says thanks and stays inside","Dziękuje i rusza z innymi po: |Says thanks and sets off with the others for: ","Cieszy się, że można wyjść|Is glad to go outside again","Biegnie bronić wejścia|Runs to defend the entrance","Chowa się głębiej|Hides deeper","Rozumie, trzeba szukać jedzenia|Understands: food must be found","Idzie szukać jedzenia|Going to look for food","Biegnie sprawdzić: |Runs to check: ","Biegnie do niań z wieścią o mięsie|Runs to the nurses with news of meat","Mówi nianiom: idzie mięso dla larw!|Tells the nurses: meat is coming for the larvae!","Czuje zapach mięsa i idzie za nim|Smells meat and follows the scent","Mięso dla larw już w spiżarni!|Meat for the larvae is in the pantry!","Szoruj szybę gąbką, aż zniknie cały zielony nalot|Scrub the glass until all the green is gone","Potrząsaj puszką na boki, a karma się wysypie|Shake the tin from side to side to pour the food","Stukaj w pompkę, aż ruszy|Keep tapping the pump until it starts","Przytrzymaj wiadro: najpierw wylej starą wodę|Hold the bucket: first pour out the old water","Prowadź konewkę nad ziemią na boki|Move the watering can from side to side over the ground","Wylewasz starą wodę|Pouring out old water","Wlewasz świeżą wodę|Pouring in fresh water","Pompka włączona. Za kilka godzin sama się wyłączy.|The pump is on. It will switch itself off in a few hours.","Pompka się wyłączyła. Trzeba ją znowu uruchomić.|The pump has switched off. Start it again.","Pompka pracuje 3 godziny i sama się wyłącza. Bez tlenu rybki tłoczą się przy powierzchni|The pump runs for 3 hours, then switches itself off. Without oxygen the fish crowd at the surface","Pompka XL: pracuje 4 godziny|Pump XL: runs for 4 hours","Pompka pracuje. Sama wyłączy się za |The pump is running. It will switch itself off in ","Pompka ruszyła! Tlenu przybywa. Za kilka godzin sama się wyłączy.|The pump is running! Oxygen is rising. It will switch itself off in a few hours.","Nie lubi deszczu i czeka, aż przestanie|Does not like rain and waits for it to stop","Marudzi, bo przez deszcz nikt nie nosi jedzenia|Grumbles: nobody brings food in the rain","Przebij 4 duże bąble|Pop 4 big bubbles","Dogoń świetlika 3 razy|Catch the firefly 3 times","Zanieś 3 muszle do kręgu|Carry 3 shells to the ring","Płyń|Swim","Trzymaj „Płyń”, a drążkiem skręcaj|Hold \"Swim\" and steer with the stick","Dostaje skrzydła i leci na zwiad|Grows wings and flies out to scout"," dostała skrzydła i sprawdza z góry, co się przyda.| has grown wings and is checking from above what is useful.","Widzi z powietrza: |Spots from the air: ","Ląduje przy: |Lands next to: ","Nic nie znalazła. Trzeba coś zrzucić na górę|Found nothing. Something must be dropped on the surface"," wypatrzyła z powietrza: | spotted from the air: ","Biegnie powiedzieć innym o: |Runs to tell the others about: ","Biegnie powiedzieć innym.|Runs to tell the others.","Biegnie z wieścią do następnej komnaty|Carries the news to the next chamber","Idzie tam, gdzie wskazała zwiadowczyni|Goes where the scout pointed","Szuka mięsa dla larw po całej górze|Searches the whole surface for meat for the larvae","Szuka jedzenia po całej górze|Searches the whole surface for food","Przejście wolne, można nosić|The way is clear, carrying can go on","Nie czekają dłużej i tną na miejscu: |No more waiting, they cut it up on the spot: ","Za ciężkie, więc tną na kawałki: |Too heavy, so they cut it to pieces: ","Robi przejście, odsuwa: |Clears the way, moves aside: ","Pomaga koleżance odsunąć: |Helps a sister move aside: ","Odsuwa od wejścia: |Moves away from the entrance: ","Mrówki robią przejście: odsuwają od wejścia |The ants clear the way and move from the entrance: ","Zwiadowczyni już leci.|The scout is already flying.","Skrzydła muszą odrosnąć.|The wings need to grow back.","W deszczu żadna mrówka nie poleci. Spróbuj, gdy przestanie padać.|No ant will fly in the rain. Try when it stops.","Przez 10 sekund sprawdza z góry, co się przyda. Potem powie innym.|For 10 seconds she checks from above what is useful. Then she tells the others.","Zwiad|Scout","Wspina się i przechodzi górą|Climbs up and walks over the top","razbora klinowa|harlequin rasbora","Razbora klinowa|Harlequin rasbora","ramireza|ram cichlid","Ramireza|Ram cichlid","tęczanka|rainbowfish","Tęczanka|Rainbowfish","pyszczak żółty|yellow cichlid","Pyszczak żółty|Yellow cichlid","pyszczak kobaltowy|cobalt cichlid","Pyszczak kobaltowy|Cobalt cichlid","kardynałek|cardinal tetra","Kardynałek|Cardinal tetra","skalar czarny|black angelfish","Skalar czarny|Black angelfish","bojownik koronny|crowntail betta","Bojownik koronny|Crowntail betta","błazenek czarny|black clownfish","Błazenek czarny|Black clownfish","dyskowiec turkusowy|turquoise discus","Dyskowiec turkusowy|Turquoise discus","pokolec żółty|yellow tang","Pokolec żółty|Yellow tang","welonka panda|panda goldfish","Welonka panda|Panda goldfish","skalar koi|koi angelfish","Skalar koi|Koi angelfish","karp koi|koi carp","Karp koi|Koi carp","arowana złota|golden arowana","Arowana złota|Golden arowana","Ścigaj się|Race","Najpierw wyjdź na górę|First climb to the surface","Wróć na górę|Go back to the surface","Znajdź królową|Find the queen","Znajdź: |Find: ","Monety: |Coins: ","Brakuje monet. Zdobędziesz je zadaniami albo sprzedając dorosłe rybki.|Not enough coins. Earn them with tasks or by selling grown fish.","Zadanie: 20 punktów, 4 monety, zapasy i jajo. Komplet: 60 punktów, 10 monet i cztery jaja.|Task: 20 points, 4 coins, supplies and an egg. Full set: 60 points, 10 coins and four eggs.","Zadanie: 20 punktów i 4 monety, a rybki podrastają. Komplet: 60 punktów, 10 monet i duża premia wzrostu.|Task: 20 points and 4 coins, and the fish grow. Full set: 60 points, 10 coins and a big growth bonus.","Dodatkowe zadanie: 12 punktów, 3 monety i szybszy rozwój. Komplet: 40 punktów i 6 monet.|Extra task: 12 points, 3 coins and faster growth. Full set: 40 points and 6 coins.",". Za każde nowe dostajesz monety i doświadczenie.|. Each new one gives you coins and experience.",". Dostajesz 6 monet.|. You get 6 coins."," monet. Dni z rzędu: | coins. Days in a row: ",") trafia do nowego domu. Dostajesz monety: |) moves to a new home. You get coins: ","Dorosła w |Grown ","Dorosła|Grown up","Ta rybka musi jeszcze podrosnąć.|This fish needs to grow more.","Zostaw w akwarium przynajmniej dwie rybki.|Keep at least two fish in the tank.","Rybka trafi do nowego domu: |The fish will move to a new home: ","Sprzedana! Monety: +|Sold! Coins: +","Kup rybkę|Buy fish","Urządź|Decorate","Sklep|Shop","Każdy poziom to więcej miejsca albo nowy gatunek. Kupujesz małe rybki, a dorosłe możesz sprzedać z zyskiem.|Each level brings more space or a new species. You buy small fish and can sell grown ones at a profit.","Brak miejsca. Zdobądź wyższy poziom albo sprzedaj dorosłą rybkę.|No space. Reach a higher level or sell a grown fish.","Zaczynasz od siedmiu młodych rybek. Monety i poziom zostają.|You start with seven young fish. Your coins and level stay.","Monety dostajesz za zadania, poziomy, odkrycia, wygrane wyścigi, codzienną skrzynkę i sprzedaż dorosłych rybek.|You get coins for tasks, levels, discoveries, won races, the daily chest and selling grown fish.","Wyjątkowe rzeczy|Special items","Dodatkowe minuty wcielenia|Extra ride minutes","Ważne do północy. Dwa zadania podstawowe wystarczą na jedną minutę.|Valid until midnight. Two basic tasks pay for one minute.","Jako rybka|As a fish","Jako mrówka|As an ant","Na dziś koniec. Możesz dokupić minuty za monety.|Finished for today. You can buy more minutes with coins.","Urządzanie akwarium|Decorate the tank","Wielkość|Size","Mieści się na jednym ekranie|Fits on one screen","Przesuwaj palcem w lewo i w prawo|Swipe left and right","Ponad dwa razy szersze, miejsce na zamek i statek|More than twice as wide, room for a castle and a ship","Zwykłe akwarium|Standard tank","Szerokie akwarium|Wide tank","Ogromne akwarium|Huge tank","Najpierw kup mniejsze powiększenie.|Buy the smaller extension first.","Akwarium jest teraz szersze. Przesuwaj je palcem na boki.|The tank is wider now. Swipe to look around.","Twoje ozdoby|Your decorations","Sklep z ozdobami|Decoration shop","Rośliny i drobiazgi|Plants and small things","Rośliny, ślimaki i małe ozdoby|Plants, snails and small decorations","Roślina: 5 monet|Plant: 5 coins","Przesuń|Move","Obróć|Turn","Obrócone.|Turned.","Oddaj +|Return +","Gra sama sprawdza, czy ozdoba się zmieści. Gdy brakuje miejsca, powie, co trzeba usunąć.|The game checks whether a decoration fits. If there is no room, it tells you what to remove.","Brak miejsca|No space","W tym wystroju to się nie zmieści. Powiększ akwarium albo zmień wystrój.|This will not fit in this layout. Extend the tank or change the layout.","Żeby to wstawić, usuń najpierw: |To place this, first remove: ","Możesz też powiększyć akwarium.|You can also extend the tank.","W akwarium staje: |Placed in the tank: ","Stuknij dno, a ozdoba się tam przesunie. Gdy pasuje, zamknij krzyżykiem.|Tap the bottom to move the decoration there. Close with the cross when it looks right.","Stuknij dno akwarium, niżej na ekranie.|Tap the bottom of the tank, lower on the screen.","Pasuje! Możesz przesunąć jeszcze raz albo zamknąć krzyżykiem.|It fits! Move it again or close with the cross.","Tu się nie zmieści. Przeszkadza: |It does not fit here. In the way: ","ściana akwarium|tank wall","stała dekoracja|fixed decoration","skała|rock","W sklepie: |In the shop: ","Wielka muszla|Giant shell","Leży na dnie i skrywa perłę|Lies on the bottom and hides a pearl","Tunel z rury|Pipe tunnel","Rybka może przepłynąć na wylot|A fish can swim right through","Domek z wejściem|House with a door","Drzwi z przodu i z tyłu, można wpłynąć|Doors at the front and back, fish can swim in","Latarnia|Lantern","Świeci po zmroku|Glows after dark","Skalny łuk|Rock arch","Można przepłynąć pod spodem|You can swim underneath","Kolumnada|Colonnade","Pięć starych kolumn do slalomu|Five old columns for a slalom","Wulkan z bąbelkami|Bubble volcano","Co chwilę wypuszcza bąbelki|Releases bubbles now and then","Wysoki dom|Tall house","Dwa piętra i okna, można wpłynąć|Two floors with windows, fish can swim in","Zamek z bramą|Castle with a gate","Dwie wieże i brama do przepłynięcia|Two towers and a gate to swim through","Zatopiony statek|Sunken ship","Dziura w burcie prowadzi do środka|A hole in the hull leads inside","Wyścig|Race","Labirynt|Maze","Ścigasz się z: |You race against: ","Start za|Start in","Wygrywasz!|You win!","Tym razem druga. Spróbuj jeszcze raz!|Second this time. Try again!","Prowadzisz!|You are ahead!","Łeb w łeb|Neck and neck","Gonisz ją|You are chasing","Labirynt ukończony! Czas: |Maze completed! Time: ","Zatrzymaj akwarium|Pause aquarium","Zatrzymaj terrarium|Pause terrarium","Wznów akwarium|Resume aquarium","Wznów terrarium|Resume terrarium","urlop|holiday","Zatrzymane. Nikt nie głodnieje i nic się nie zmienia, dopóki nie wznowisz.|Paused. Nobody gets hungry and nothing changes until you resume.","Gra toczy się dalej!|The game goes on!","Terrarium stanie w miejscu: mrówki nie głodnieją i nie rosną.|The terrarium will stand still: the ants will not get hungry or grow.","Akwarium stanie w miejscu: rybki nie głodnieją i nie rosną.|The aquarium will stand still: the fish will not get hungry or grow.","Trwa urlop. Wznów grę w panelu po prawej stronie, na dole.|You are on holiday. Resume the game at the bottom of the panel on the right.","Zatrzymane. Wznów w aplikacji|Paused. Resume in the app","Za każde nowe dostajesz monety i doświadczenie.|Each new one gives you coins and experience.","Dostajesz 6 monet.|You get 6 coins.","Akademia|Academy","Medale i wyzwania|Medals and challenges","Medale|Medals","Powiadomienia z gry|Game notifications","Powiadomienia|Notifications","Terrarium można pogłębić|The terrarium can go deeper","Terrarium można poszerzyć w bok|The terrarium can be widened sideways","Nieskończoność: historia bez końca i więcej miejsca|Infinity: an endless story and more room","Więcej monet za życie w akwarium|More coins for life in the aquarium","Jedna mrówka więcej i więcej monet z pracy kolonii|One more ant and more coins from the colony's work","Kup następny poziom|Buy the next level","Każdy następny kosztuje o 5 monet więcej. Zadania dają poziomy za darmo.|Each next one costs 5 coins more. Tasks give levels for free.","Prawie trzy razy szersze|Almost three times wider","Prawie cztery razy szersze, bez końca|Almost four times wider, it seems endless","stara|old","dorosła|adult","Życie kolonii|Life of the colony","Mrówki:|Ants:","młode:|young:","stare:|old:","Jaja:|Eggs:","larwy:|larvae:","kokony:|cocoons:","Królowa teraz nie składa jaj: kolonia jest pełna albo brakuje jedzenia.|The queen is not laying eggs now: the colony is full or food is short.","Królowa składa jajo mniej więcej co|The queen lays an egg about every","godz.|h","Dzisiaj urodziły się:|Born today:","zmarły:|died:","w tym z głodu:|of hunger:","Spiżarnia jest pusta! Po półtora dnia bez jedzenia mrówki zaczynają umierać.|The pantry is empty! After a day and a half without food ants start to die.","Zmarłe czekają na górze:|Dead ants waiting on the surface:","Każda zajmuje miejsce, wyrzuć je do kosza.|Each takes up a slot, put them in the bin.","Robotnica żyje w grze od 27 do 57 dni. Zmarłą towarzyszki wynoszą na górę.|In the game a worker lives 27 to 57 days. Her companions carry a dead ant to the surface.","Nagłe wezwanie|Emergency call","Jednej mrówce coś dolega|One ant is unwell","Jednej rybce coś dolega|One fish is unwell","Sprawdź objawy i wybierz pomoc. Nagroda: do 9 monet|Check the signs and choose how to help. Reward: up to 9 coins","Zbadaj|Examine","Przybliż|Zoom in","Oddal|Zoom out","Białko: dla larw i królowej|Protein: for larvae and the queen","Cukry i skrobia: siła dla robotnic|Sugars and starch: energy for workers","Mieszane i nasiona: dla robotnic i larw|Mixed food and seeds: for workers and larvae","Rośliny: dla ogrodu grzybów|Plants: for the fungus garden","Larwy potrzebują mięsa. Na nie zawsze są trzy dodatkowe miejsca.|The larvae need meat. There are always three extra slots for it.","Cukry i skrobia w spiżarni:|Sugars and starch in the pantry:","Białko w spiżarni:|Protein in the pantry:","Same robotnice i same larwy jedzą co innego. Dawaj na zmianę.|Workers and larvae eat different things. Take turns.","Robotnice i larwy jedzą co innego. Dawaj na zmianę.|Workers and larvae eat different things. Take turns.","Góra jest pełna. Zmieści się tylko mięso dla larw: gąsienica, chrząszcz albo mucha.|The surface is full. Only meat for the larvae will fit: a caterpillar, a beetle or a fly.","Wszyscy są zdrowi.|Everyone is healthy.","Coś jest nie tak|Something is wrong","Objawy|Signs","Jak pomożesz?|How will you help?","Mrówki są już bezpieczne. Dobra pomoc!|The ants are safe now. Good help!","Rybka wraca do zdrowia. Dobra pomoc!|The fish is getting better. Good help!","Później|Later","Gdy zachoruje prawdziwe zwierzę, zapytaj weterynarza albo doświadczonego hodowcę.|When a real animal gets ill, ask a vet or an experienced keeper.","Prawdziwa wiedza o opiece, bez zmyślania. Każda lekcja mówi też, co w grze jest uproszczone.|Real knowledge about care, nothing made up. Each lesson also tells you what the game simplifies.","Zaliczone lekcje:|Lessons passed:","Dyplom akwarysty|Aquarist diploma","Dyplom opiekuna mrówek|Ant keeper diploma","Zaliczona|Passed","monet i 40 punktów|coins and 40 points","Od poziomu|From level","Korzystaliśmy między innymi z poradników RSPCA, bazy FishBase i publikacji naukowych. Chore zwierzę zawsze powinien zobaczyć weterynarz.|Our sources include RSPCA guides, the FishBase database and scientific papers. A sick animal should always be seen by a vet.","Czytaj na głos|Read aloud","Sprawdź się|Test yourself","Wyzwania na ten tydzień|Challenges for this week","Zostało dni:|Days left:","Każde to 30 monet, komplet to jeszcze 60.|Each is worth 30 coins, all three give 60 more.","Zdobyte:|Earned:","nagroda:|reward:","Przypomną, gdy ktoś Cię potrzebuje. Domyślnie są wyłączone.|They remind you when someone needs you. They are off by default.","Kiedy pisać|When to write","Gdy najedzenie albo nastrój spadnie poniżej:|When food or mood falls below:","O czym|What about","Cisza w nocy|Quiet at night","Od 22 do 8 nic nie przyjdzie|Nothing will arrive from 10 pm to 8 am","Wyślij próbne|Send a test","To tylko próba.|This is only a test.","Telefon nie pokazał powiadomienia.|The phone did not show the notification.","To samo przypomnienie wraca najwcześniej po 6 godzinach. Gra budzi się raz na godzinę na ułamek sekundy, więc bateria tego nie odczuje.|The same reminder comes back after 6 hours at the earliest. The game wakes up once an hour for a split second, so it hardly uses the battery.","Jeśli w telefonie Xiaomi nic nie przychodzi, włącz dla gry Autostart w ustawieniach aplikacji.|If nothing arrives on a Xiaomi phone, turn on Autostart for the game in the app settings.","Możesz skasować tylko jeden świat albo całą grę. Przed skasowaniem zapytam trzy razy.|You can erase just one world or the whole game. You will be asked three times before anything is erased.","Tylko akwarium|Only the aquarium","Tylko terrarium|Only the terrarium","Cała gra|The whole game","cała gra|the whole game","Rybki, ozdoby, wielkość i poziom akwarysty|Fish, decorations, size and aquarist level","Mrówki, tunele, zapasy i poziom opiekuna|Ants, tunnels, supplies and keeper level","Oba światy, poziomy, monety, medale, album i dyplomy|Both worlds, levels, coins, medals, album and diplomas","Skasuj|Erase","Tak, dalej|Yes, continue","Tak, skasuj na zawsze|Yes, erase for good","Nie, zostaw|No, keep it","Zaczynasz od nowa. Powodzenia!|You are starting over. Good luck!","Gdy Cię nie było|While you were away","Nowe mrówki|New ants","Zmarłe mrówki|Ants that died","Gotowe nowe komnaty|New chambers finished","Mrówek w kolonii|Ants in the colony","Są głodne. Zrzuć im coś do jedzenia.|They are hungry. Drop them something to eat.","Mają co jeść.|They have enough to eat.","Kolonia rośnie dalej bez limitu dni|The colony keeps growing with no limit of days","Powiększ terrarium (|Extend the terrarium (","Teraz w głąb.|Next: deeper.","Teraz w prawo.|Next: to the right.","Teraz w lewo.|Next: to the left.","Nowe miejsce oglądasz, przesuwając palcem.|Swipe to see the new part.","Terrarium jest szersze. Mrówki kopią nowe komnaty z boku.|The terrarium is wider. The ants are digging new chambers at the side.","Telefon nie zgodził się na powiadomienia. Możesz to zmienić w jego ustawieniach.|The phone did not allow notifications. You can change this in its settings.","Badacz natury|Nature explorer","Mistrz ekosystemu|Ecosystem master","Strażnik rafy i lasu|Guardian of reef and forest","Wielki przyrodnik|Great naturalist","Profesor mikroświata|Professor of the microworld","brzanka Denisona|Denison barb","gupik Endlera|Endler's guppy","platka|platy","pielęgniczka kakadu|cockatoo dwarf cichlid","kirysek panda|panda corydoras","gurami mozaikowy|pearl gourami","czerwieniak dwuplamy|jewel cichlid","chromis zielony|green chromis","księżniczka z Burundi|Princess of Burundi","tęczanka błękitna|Lake Kutubu rainbowfish","pyszczak pawi|peacock cichlid","błazenek pomidorowy|tomato clownfish","ustniczek płomienny|flame angelfish","skalar wysoki|altum angelfish","idolek mauretański|Moorish idol","arowana srebrna|silver arowana","Rybka wyzdrowiała sama, ale trwało to długo.|The fish got better by itself, but it took a long time.","Coś dolega rybce:|A fish is unwell:","Coś dolega mrówce:|An ant is unwell:","Zajrzyj do niej, ma nad sobą krzyżyk.|Check on her, she has a cross above her.","nie wyzdrowiała.|did not get better.","Mrówki poradziły sobie z kłopotem same.|The ants dealt with the trouble by themselves.","zmarła mrówka|dead ant","zmarłą mrówkę|a dead ant","Zmarła mrówka|Dead ant","Mrówki wyniosły zmarłą towarzyszkę na górę. Zajmuje jedno miejsce, wyrzuć ją do kosza.|The ants carried a dead companion to the surface. She takes up one slot, put her in the bin.","Wygraj wyścig rybek|Win a fish race","Zajrzyj do Akademii|Visit the Academy","Wyrzuć 3 śmieci|Throw away 3 pieces of junk","Popływaj jako rybka|Swim as a fish","Przejdź labirynt mrówek|Finish the ant maze","Pochodź jako mrówka|Walk as an ant","Idzie spać do sypialni|Off to sleep in the dormitory","Śpi w sypialni|Sleeping in the dormitory","Larwa woli mięso|The larva prefers meat","Wynosi zmarłą towarzyszkę na górę|Carrying a dead companion to the surface","Żegna towarzyszkę|Saying goodbye to a companion","Woli słodkie, ale je:|Prefers sweets but is eating:","zmarła z głodu. Mrówki pilnie potrzebują jedzenia!|died of hunger. The ants urgently need food!","Podwodna dolina|Underwater valley","Podwodna kraina|Underwater land","Piramida z korytarzem|Pyramid with a passage","Stary akwedukt|Old aqueduct","Krąg głazów|Stone circle","Korytarz prowadzi na wylot przez środek|The passage leads right through the middle","Trzy wysokie przejścia pod mostem|Three high passages under the bridge","Osiem głazów do opływania dookoła|Eight boulders to swim around","Gra i tapeta|Game + wallpaper","Sama gra|Game only","Tapeta zostaje, dopóki nie zmienisz jej w telefonie.|The wallpaper stays until you change it on your phone.","Głodne rybki|Hungry fish","Głodne mrówki|Hungry ants","Smutne rybki|Sad fish","Smutne mrówki|Sad ants","Dużo śmieci albo zmarła mrówka|Lots of junk or a dead ant","Codzienna skrzynka z monetami|Daily chest with coins","Rybka wyrosła i można ją sprzedać|A fish has grown and can be sold","Rybki są smutne|The fish are sad","Dno jest pełne śmieci|The bottom is full of junk","Posprzątaj, a znowu nakarmisz rybki.|Clean up and you can feed the fish again.","Rybka już wyrosła|A fish has grown up","Spiżarnia jest pusta. Bez jedzenia mrówki zaczną umierać.|The pantry is empty. Without food ants will start to die.","Larwy czekają na mięso|The larvae are waiting for meat","Zrzuć gąsienicę, chrząszcza albo muchę.|Drop a caterpillar, a beetle or a fly.","Mrówki są smutne|The ants are sad","Mrówki mają pełno śmieci na górze|The ants' surface is full of junk","Wyrzuć je do kosza, bo brakuje miejsca na jedzenie.|Put it in the bin, there is no room for food.","Czeka na Ciebie skrzynka z monetami|A chest with coins is waiting for you","Wejdź do gry, a dni z rzędu nie przepadną.|Open the game and keep your streak of days.","Coś dolega Twojej rybce|Your fish is unwell","Coś dolega Twojej mrówce|Your ant is unwell","Sprawdź objawy i wybierz pomoc.|Check the signs and choose how to help.","Chore zwierzę|A sick animal","Najedzenie:|Food:","Nastrój:|Mood:","Medal brązowy:|Bronze medal:","Medal srebrny:|Silver medal:","Medal złoty:|Gold medal:","Wyzwanie tygodnia:|Weekly challenge:","Wszystkie wyzwania tygodnia! Dostajesz 60 monet.|All weekly challenges done! You get 60 coins.","Masz dyplom akwarysty! Dostajesz 100 monet.|You have the aquarist diploma! You get 100 coins.","Masz dyplom opiekuna mrówek! Dostajesz 100 monet.|You have the ant keeper diploma! You get 100 coins.","Pracuś|Hard worker","Porządny dom|Tidy home","Dobry kucharz|Good cook","Szybka płetwa|Fast fin","Mistrz labiryntu|Maze master","Wielka rodzina|Big family","Hodowca|Breeder","Lśniące szyby|Sparkling glass","Uczony|Scholar","Wierny opiekun|Loyal keeper","Wielka kolonia|Great colony","Znawca gatunków|Species expert","Podróżnik|Traveller","Architekt|Architect","Dobry lekarz|Good doctor","Zadania dnia|Daily tasks","Wyrzucone śmieci|Junk thrown away","Karmienia|Feedings","Wygrane wyścigi|Races won","Przejścia labiryntu|Mazes finished","Wyklute rybki|Fish hatched","Sprzedane rybki|Fish sold","Umyte szyby|Glass cleaned","Zaliczone lekcje|Lessons passed","Dni z grą|Days played","Najwięcej mrówek naraz|Most ants at once","Poznane gatunki rybek|Fish species met","Minuty we wcieleniu|Minutes as an animal","Kupione ozdoby|Decorations bought","Wyleczone zwierzęta|Animals cured","Wykonaj 15 zadań dnia|Finish 15 daily tasks","Wyrzuć 12 śmieci|Throw away 12 pieces of junk","Nakarm 12 razy|Feed 12 times","Wygraj 4 wyścigi|Win 4 races","Przejdź 4 labirynty|Finish 4 mazes","Umyj 4 razy szybę|Clean the glass 4 times","Spędź 10 minut we wcieleniu|Spend 10 minutes as an animal","Zrób 3 komplety zadań|Finish 3 full sets of tasks","Zalicz lekcję w Akademii|Pass a lesson in the Academy","Zobacz, co można robić|See what you can do","Zobacz film|Watch the video","Film nie chce się otworzyć na tym telefonie.|The video will not open on this phone.","Zdobądź monety|Get coins","Na co wydać monety|What to spend coins on","Obejrzyj film:|Watch a video:","Zostało dzisiaj:|Left today:","Garść monet|Handful of coins","Sakiewka monet|Pouch of coins","Skrzynia monet|Chest of coins","Skarbiec monet|Treasury of coins","Pakiet na start|Starter pack","Gra bez reklam|No ads","Można kupić tylko raz|Can be bought only once","Znikają reklamy między ekranami. Filmy za nagrodę zostają|Removes ads between screens. Reward videos stay","Zakupy działają w wersji ze sklepu Google Play.|Purchases work in the version from Google Play.","To więcej niż miesięczny limit wydatków. Wróć w przyszłym miesiącu.|This is above the monthly spending limit. Come back next month.","Sklep jest teraz niedostępny. Spróbuj później.|The store is not available now. Try again later.","Masz 2 minuty więcej.|You have 2 more minutes.","Dostajesz 15 monet.|You get 15 coins.","Teraz nie ma filmu. Spróbuj za chwilę.|There is no video now. Try again in a moment.","Dziękujemy! Reklamy między ekranami zniknęły.|Thank you! Ads between screens are gone.","Dziękujemy! Dostajesz monety:|Thank you! You get coins:","Prywatność|Privacy","Gra zapisuje postęp tylko w Twoim telefonie. Nie zakładasz konta i nie podajesz danych.|The game saves your progress only on your phone. You need no account and give no personal details.","Pogoda: za Twoją zgodą gra bierze przybliżone położenie i wysyła je bez Twoich danych do norweskiego instytutu pogody (MET Norway). Możesz zamiast tego wybrać pogodę ręcznie.|Weather: with your consent the game takes your approximate location and sends it, without your details, to the Norwegian weather institute (MET Norway). You can choose the weather by hand instead.","Reklamy i zakupy obsługuje Google. Reklamy nie są dobierane na podstawie Twoich zainteresowań.|Google handles ads and purchases. Ads are not chosen based on your interests.","Ustawienia zgody na reklamy|Ad consent settings","Zakup czeka na płatność. Monety pojawią się, gdy sklep ją potwierdzi.|The purchase is waiting for payment. The coins will appear when the store confirms it.","Monety, które masz, zostaną, bo je kupowano.|The coins you have will stay, because some were bought.","Monety są wspólne dla akwarium i terrarium.|Coins are shared by the aquarium and the terrarium.","Ile zarabiasz|How much you earn","Samo wpada na godzinę|Earned by itself per hour","Z zadań dziennie|From tasks per day","Co kupisz za monety|What you can buy with coins","Gatunki mrówek|Ant species","Kup wyższy poziom|Buy a higher level","Jaki Android jest potrzebny|Which Android you need","Gra i tapeta działają na Androidzie 7.0 i nowszym. Najładniejszy obraz daje Android 8.0 lub nowszy i telefon z OpenGL ES 3.0.|The game and the wallpaper work on Android 7.0 and newer. You get the best picture with Android 8.0 or newer and a phone with OpenGL ES 3.0.","Żywa tapeta będzie działać.|The live wallpaper will work.","Ten telefon nie obsługuje żywych tapet, ale sama gra działa.|This phone does not support live wallpapers, but the game itself works.","Nowy gatunek:|New species:","Tutaj zaczynasz od nowa z tym samym gatunkiem. Poziom i monety zostają.|Here you start over with the same species. Your level and coins stay.","Niektóre gatunki mogą mieszkać razem, a inne potrzebują osobnej kolonii. Na świecie opisano ponad 14 tysięcy gatunków mrówek, a tu są te najciekawsze.|Some species can live together, others need a colony of their own. More than 14 thousand ant species have been described, and here are the most interesting ones.","Sprzedaj całe terrarium|Sell the whole terrarium","Mrówki z całym gniazdem trafiają do nowego opiekuna, a Ty zaczynasz z darmową kolonią rudnicy. Świeża kolonia jest warta niewiele, a pełną cenę ma po dziesięciu dniach.|The ants and their whole nest go to a new keeper, and you start with a free colony of red wood ants. A fresh colony is worth little and reaches full price after ten days.","Ta kolonia jest jeszcze za młoda na sprzedaż.|This colony is still too young to sell.","Sprzedać wszystkie mrówki razem z gniazdem?|Sell all the ants together with the nest?","Dokup jedną mrówkę|Buy one ant","Kolonia jest pełna. Zdobądź wyższy poziom albo poszerz terrarium.|The colony is full. Reach a higher level or widen the terrarium.","Nowa mrówka jest już w gnieździe.|The new ant is in the nest now.","Nowa kolonia tego gatunku|New colony of this species","Obecne mrówki i ich tunele znikną, a zaczniesz od sześciu robotnic nowego gatunku. Poszerzenia terrarium zostają.|Your ants and their tunnels will be gone, and you start with six workers of the new species. Terrarium extensions stay.","W naturze różne gatunki zwykle ze sobą walczą. W grze goście żyją w zgodzie.|In nature different species usually fight each other. In the game guests live in peace.","Do kolonii dołącza nowa mrówka:|A new ant joins the colony:","Sprzedaj całe akwarium|Sell the whole aquarium","Wszystkie rybki trafiają do nowego domu, a Ty zaczynasz z dwoma młodymi gupikami. Ozdoby, rośliny i wielkość akwarium zostają.|All the fish go to a new home, and you start with two young guppies. Decorations, plants and the size of the aquarium stay.","Te rybki są jeszcze za młode na sprzedaż.|These fish are still too young to sell.","Sprzedać wszystkie rybki?|Sell all the fish?","Akwarium czeka na nowe rybki.|The aquarium is waiting for new fish.","Całe akwarium trafia do nowego domu. Dostajesz monety:|The whole aquarium goes to a new home. You get coins:","Pokój, w którym stoi akwarium|The room where the aquarium stands","Pokoje dla akwarium|Rooms for the aquarium","Pokoje|Rooms","Akwarium stoi w pokoju, a za szybą widać jego ściany. Podgląd pokazuje pokój od razu za Twoimi rybkami i nic nie kosztuje.|The aquarium stands in a room, and you can see its walls through the glass. The preview shows the room right behind your fish and costs nothing.","Skromny pokój|Simple room","Korytarz|Hallway","Piwnica|Basement","Gabinet|Study","Pokój dziecka|Child's room","Sypialnia|Bedroom","Salon z telewizorem|Living room with a TV","Apartament|Penthouse","Komoda, półka i mała lampka|A chest of drawers, a shelf and a small lamp","Drzwi, wieszak i długi dywan|A door, a coat rack and a long rug","Ceglane ściany, rury i jedna żarówka|Brick walls, pipes and a single bulb","Ściana książek i biurko z lampą|A wall of books and a desk with a lamp","Miś, klocki, kolorowe regały i lampka księżyc|A teddy bear, blocks, colourful shelves and a moon lamp","Miękkie łóżko, zasłony i dwie lampy|A soft bed, curtains and two lamps","Duży telewizor, drewniana ściana i podświetlenie|A big TV, a wooden wall and soft lighting","Ogromny telewizor, kominek, marmur i miasto nocą|A huge TV, a fireplace, marble and the city at night","Tu stoi teraz akwarium|The aquarium stands here now","Ten pokój jest Twój|This room is yours","Podgląd:|Preview:","Podgląd|Preview","Ustaw|Use it","Tu robi się tłok. Mrówki poszerzają komnatę:|It is getting crowded here. The ants widen the chamber:","Zator! Mrówki kopią objazd obok komnaty:|A traffic jam! The ants dig a bypass around the chamber:","Deszcz. Odpoczywa w środku|Rain. She rests inside","Kup|Buy","Mapa mrowiska|Map of the nest","Mapa|Map","Wyjście na górę|Way up","Ty|You","Start labiryntu|Start the maze","Zapamiętaj, gdzie co jest. W labiryncie szukasz trzech komnat i królowej, a na koniec wracasz na górę. W czasie gry możesz pięć razy zerknąć na mapę przez 3 sekundy.|Remember what is where. In the maze you look for three chambers and the queen, and then you go back up. During the game you can peek at the map five times, for 3 seconds each.","Nie masz już podpowiedzi. Sznurek światełek pokaże drogę, gdy długo szukasz.|You have no more hints. A string of lights will show the way when you search for long.","Pora dnia zawsze zgadza się z zegarem telefonu, także przy szybszym tempie|The time of day always matches the phone clock, also at a faster pace","Urodziły się młode|Young ones were born","spodziewa się młodych. Urodzi żywe, pływające rybki.|is expecting young. She will give birth to live, swimming fry.","nosi ikrę w pysku.|is carrying eggs in her mouth.","zostaje samicą. U błazenków to normalne: samicą jest największa rybka z grupy.|becomes female. This is normal for clownfish: the largest fish in the group is the female.","Część robotnic trafia do nowego opiekuna. Dostajesz monety:|Some workers move to a new keeper. Coins you get:","Sprzedaj część mrówek|Sell some of the ants","Za mało dorosłych mrówek na sprzedaż.|Not enough grown ants to sell.","Jaja składa tylko królowa. Potrzebuje zapasów, larwy muszą dostać mięso, a wilgotna ziemia przyspiesza rozwój. Z jaja wykluwa się larwa, potem powstaje kokon, a z niego wychodzi robotnica. W naturze trwa to od 8 do 10 tygodni, tutaj kilka dni. Szybsze tempo przyspiesza też to.|Only the queen lays eggs. She needs food in store, the larvae need meat, and moist soil speeds up growth. A larva hatches from the egg, then a cocoon forms, and a worker comes out of it. In nature this takes 8 to 10 weeks, here a few days. A faster pace speeds this up too.","Dziś zebrano już monety trzy razy. Teraz dostaniesz co piątą.|Coins were already collected three times today. Now you get every fifth one.","Zbieraj monety! Trzymaj „Szybciej”, żeby biec|Collect the coins! Hold “Faster” to run","Zbieraj monety! Trzymaj „Płyń” i skręcaj drążkiem|Collect the coins! Hold “Swim” and steer with the stick","Dalej|Next","Wyłącz samouczek|Turn off the tutorial","Wyłączyć samouczek?|Turn off the tutorial?","Możesz go ukryć do jutra albo wyłączyć na stałe. Włączysz go ponownie w ustawieniach: menu, Ustawienia, Samouczek.|You can hide it until tomorrow or turn it off for good. Turn it on again in settings: menu, Settings, Tutorial.","Wyłącz na stałe|Turn off for good","Ukryj do jutra|Hide until tomorrow","Zostaw|Keep it","Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.|Tutorial is off. Turn it on again: menu, Settings, Tutorial.","Samouczek trwał dwa dni i właśnie się skończył. Włączysz go znowu: menu, Ustawienia, Samouczek.|The tutorial ran for two days and has just ended. Turn it on again: menu, Settings, Tutorial.","Pasek na górze ekranu i mrugające przyciski. Po włączeniu działa dwa dni i oprowadza od początku|A bar at the top and blinking buttons. Once on, it runs for two days and starts the tour from the beginning","To wszystko! Przez dwa dni będzie mrugać to, co warto teraz zrobić.|That's all! For two days, whatever is worth doing next will blink.","Otwórz panel z prawej, pokażę resztę|Open the panel on the right to see the rest","Karma. Stuknij, gdy rybki są głodne|Food. Tap when the fish are hungry","Kosz. Wyrzucasz nim śmieci z dna|Bin. Clears junk from the bottom","Pompka. Daje rybkom tlen na 3 godziny|Pump. Gives the fish oxygen for 3 hours","Gąbka. Czyścisz nią szybę|Sponge. Cleans the glass","Woda. Podmieniasz ją co 12 godzin|Water. Change it every 12 hours","Zabawa. Rybki płyną za palcem|Play. Fish follow your finger","Zadania. Dają monety i poziomy|Tasks. They give coins and levels","Jedzenie. Wybierasz i zrzucasz mrówkom|Food. Pick some and drop it for the ants","Woda. Wilgotna ziemia pomaga jajom|Water. Moist soil helps the eggs","Kosz. Wyrzucasz nim śmieci z góry|Bin. Clears junk from the top","Zawołaj. Mrówki przybiegną do palca|Call. Ants run to your finger","Kto to? Stuknij mrówkę, żeby ją poznać|Who's this? Tap an ant to meet it","Zwiad. Skrzydlata mrówka szuka jedzenia|Scout. A winged ant looks for food","Monety. Tu jest sklep i zarobek na godzinę|Coins. The shop and hourly income are here","Nastrój. Zobaczysz, na ile starczy jedzenia|Mood. See how long the food will last","Tu otwierasz panel ze wszystkim|This opens the panel with everything","Tu zmieniasz akwarium na mrówki|Switch between aquarium and ants here","Wciel się: wyścigi, labirynt i zbieranie monet|Become one: races, a maze and coin hunts","Tu dodasz ozdoby albo mrówkę|Add decorations or an ant here","Zdarzenia: deszcz, goście i niespodzianki|Events: rain, guests and surprises","Rozwój. Tu widać poziom i odblokowania|Progress. Your level and unlocks","Sklep. Gatunki, pokoje i ozdoby|Shop. Species, rooms and decorations","Album. Zbierasz w nim odkrycia|Album. Collect your discoveries","Tempo. Szybciej rosną, ale i szybciej głodnieją|Pace. They grow faster, but get hungry faster too","Akademia. Krótkie lekcje i zagadki|Academy. Short lessons and quizzes","Tu ustawisz tapetę na telefonie|Set the phone wallpaper here","Więcej. Tu są ustawienia i samouczek|More. Settings and the tutorial are here","Nowa gra|New game","Jakie mrówki zamieszkają?|Which ants will move in?","Zaczynamy!|Let's start!","Zaczynamy|Start","Gdzie stanie akwarium?|Where will the aquarium stand?","Jaki wystrój wybierasz?|Which look do you choose?","Kto zamieszka w wodzie?|Who will live in the water?","Wybierz przynajmniej jedną rybkę.|Choose at least one fish.","Dwa miejsca są za darmo. Resztę kupisz później w sklepie i możesz przenosić akwarium, kiedy chcesz.|Two places are free. You can buy the rest later in the shop and move the aquarium whenever you like.","Ten pokój kupisz później za monety.|You can buy this room later with coins.","Dwa wystroje są za darmo, następne odblokujesz z poziomami. Akwarium na start mieści się na jednym ekranie, a większe kupisz za monety.|Two looks are free, the others unlock with levels. The first aquarium fits on one screen, and you can buy a bigger one with coins.","Ten wystrój odblokujesz na wyższym poziomie.|You will unlock this look at a higher level.","Wybierz do dwóch gatunków i razem do sześciu rybek. To prezent na start, następne kupisz za monety.|Choose up to two species and up to six fish in total. They are a starting gift, and you buy the next ones with coins.","Młode będą tylko wtedy, gdy w akwarium są samiec i samica tego samego gatunku, czyli co najmniej dwie rybki.|There will be young only if a male and a female of the same species live in the aquarium, so at least two fish.","Na start wybierasz dwa gatunki. Najpierw odejmij inny.|You start with two species. Remove another one first.","Na start możesz mieć sześć rybek.|You can start with six fish.","Dwa gatunki są za darmo. Następne odblokujesz z poziomami, a później możesz założyć nową kolonię albo dokupić pojedyncze mrówki.|Two species are free. Others unlock with levels, and later you can start a new colony or buy single ants.","Ten gatunek odblokujesz na wyższym poziomie.|You will unlock this species at a higher level.","Kolonia zaczyna od królowej i sześciu robotnic. Same nie zdobędą dość jedzenia, więc zrzucaj im coś kilka razy dziennie.|The colony starts with a queen and six workers. They cannot find enough food on their own, so drop some for them a few times a day.","Mięso daje nowe mrówki, a słodkie siłę do pracy. Im więcej mrówek, tym szybciej wpadają monety.|Meat brings new ants, and sweets give strength for work. The more ants, the faster the coins come in.","Karm rybki kilka razy dziennie, włączaj pompkę i dbaj o szybę. Najedzone i zadbane rybki rosną, mają młode i zarabiają monety.|Feed the fish a few times a day, start the pump and keep the glass clean. Well-fed, cared-for fish grow, have young and earn coins.","Samouczek na górze ekranu pokaże, gdzie co jest. Za każdy krok dostajesz monety, a na koniec darmową rybkę.|The tutorial at the top of the screen will show you what is where. You get coins for every step and a free fish at the end.","Szybszy zarobek ×1,5|Faster earnings ×1.5","Podwójny zarobek ×2|Double earnings ×2","Pakiet mistrza|Master pack","Pakiety na stałe|Permanent packs","Na stałe: monety na godzinę, z zadań i minigier ×1,5|Permanent: hourly, task and mini-game coins ×1.5","Na stałe: monety na godzinę, z zadań i minigier ×2|Permanent: hourly, task and mini-game coins ×2","Podwójny zarobek na stałe, bez reklam i monety na start|Permanent double earnings, no ads and coins to start","Dziękujemy! Pakiet już działa.|Thank you! Your pack is active.","Losowanie dnia|Daily draw","Losowanie dnia. Raz dziennie darmowa nagroda|Daily draw. One free prize a day","Monety i rybki za darmo, raz dziennie|Free coins and fish, once a day","Monety, mrówki i jedzenie za darmo, raz dziennie|Free coins, ants and food, once a day","Losuj!|Spin!","Z losowania wprowadza się|Moving in from the draw:","Z losowania dołącza nowa mrówka:|A new ant joins from the draw:","Kosz z losowania: pełna spiżarnia, nowy koszyk i świeża woda.|Basket from the draw: a full pantry, a new food basket and fresh water.","Pakiety startowe|Starter packs","Legendarna rybka, jej towarzysze i ozdoby razem, taniej niż osobno. W jednej grze możesz wziąć trzy z czterech pakietów, każdy raz.|A legendary fish, its companions and decorations together, cheaper than one by one. In one game you can take three of the four packs, each once.","Wszystkie trzy już wzięte|All three already taken","Kupić ten pakiet? Rybki od razu wprowadzą się do akwarium.|Buy this pack? The fish move into the aquarium right away.","Rybka z pakietu nie odblokowuje gatunku w sklepie. Gdy na ozdobę nie ma miejsca, dostajesz jej cenę w monetach.|A fish from a pack does not unlock its species in the shop. If there is no room for the decoration, you get its price in coins.","Pakiet startowy rozpakowany. Nowe rybki poznają akwarium.|Starter pack opened. The new fish are exploring the aquarium.","Pakiet rozpakowany! Przywitaj nowe rybki.|Pack opened! Say hello to your new fish.","Stara lampka|Old lamp","Świetlówka|Fluorescent tube","Lampa LED|LED light","Lampa słoneczna|Sun lamp","Świeci słabo, mruga i co dzień lub dwa trzeba ją naprawić|Weak light, flickers and needs fixing every day or two","Jaśniejsza i psuje się dużo rzadziej. Rybki rosną o 3% szybciej|Brighter and breaks much less often. Fish grow 3% faster","Jasna i nigdy się nie psuje. Rybki rosną o 6% szybciej|Bright and never breaks. Fish grow 6% faster","Światło jak w południe na rafie, bez awarii. Rybki rosną o 10% szybciej|Light like midday on a reef, no breakdowns. Fish grow 10% faster","Lampa się zepsuła. W akwarium zrobiło się ciemno, napraw ją.|The lamp broke. The aquarium is dark now, so fix it.","Lampa znowu świeci!|The lamp is shining again!","Nad akwarium świeci nowa lampa.|A new lamp shines over the aquarium.","Stukaj w żarówkę, aż znowu zaświeci|Tap the bulb until it lights up again","Napraw lampę|Fix the lamp","Lampa działa.|The lamp works.","Lampa świeci! Mocniejszą, która się nie psuje, kupisz w dziale Urządź.|The lamp is on! You can buy a stronger one that never breaks under Decorate.","Lampa się zepsuła. Stuknij żarówkę|The lamp broke. Tap the bulb","Kup nową rybkę. Teraz za pół ceny!|Buy a new fish. Half price now!","Stać Cię na nową rybkę. Stuknij monety|You can afford a new fish. Tap the coins","Oświetlenie|Lighting","Napraw|Fix","Świeci|On","Nowa lampa świeci nad akwarium!|The new lamp shines over the aquarium!","Historia losowań|Draw history","Jeszcze nic tu nie ma. Zakręć bębnem, a nagroda pojawi się na liście.|Nothing here yet. Spin the drum and your prize will appear on the list.","Trzy pierwsze rybki w sklepie kupisz za pół ceny.|Your first three fish from the shop are half price.","Nagroda za samouczek:|Tutorial reward:","wprowadza się do akwarium.|moves into the aquarium.","Brawo! Dostajesz dużo monet i darmową rybkę. Dalej będzie mrugać to, co warto zrobić.|Well done! You get lots of coins and a free fish. Whatever is worth doing next will keep blinking.","Menu|Menu","Otwórz menu|Open menu","Ustawienia|Settings","Losowanie|Daily draw","Pakiety|Packs","Gatunki|Species","Zabawa i nagrody|Play and rewards","Poznawaj|Discover","Zakupy|Shopping","Dla akwarium|For the aquarium","Dla kolonii|For the colony","Aplikacja|App","Tapeta i widżety|Wallpaper and widgets","Język, powiadomienia, samouczek, pogoda|Language, notifications, tutorial, weather","Ekran startowy|Start screen","Wybór akwarium albo mrówek|Choose the aquarium or the ants","Teraz na ekranie: mrówki|On your screen now: ants","Teraz na ekranie: rybki|On your screen now: fish","Gra|Game","Język|Language","Włączone|On","Wyłączone|Off","Pasek u góry i mrugające przyciski, przez dwa dni od włączenia|A bar at the top and blinking buttons, for two days after turning on","Twoje terrarium|Your terrarium","Twoje akwarium|Your aquarium","Teraz trwa urlop|On holiday now","Na czas urlopu: nikt nie głodnieje i nic się nie zmienia|For holidays: nobody gets hungry and nothing changes","Obraz i bateria|Picture and battery","Ekran telefonu|Phone screen","Ekran główny i blokada|Home and lock screen","Szybka opieka bez otwierania gry|Quick care without opening the game","Pomoc i dane|Help and data","Co gra zapisuje i komu to wysyła|What the game saves and who it sends it to","Zacznij od nowa jeden świat albo całą grę|Start one world or the whole game over","Legendarna rybka i ozdoby taniej|A legendary fish and decorations for less","Teraz za pół ceny|Half price now","48 gatunków|48 species","32 gatunki, pojedyncze mrówki i nowe kolonie|32 species, single ants and new colonies","Lampy, wielkość, ozdoby i rośliny|Lamps, size, decorations and plants","Osiem miejsc z podglądem|Eight places with a preview","Dłuższa zabawa jako rybka albo mrówka|Play longer as a fish or an ant","Menu. Wszystko w jednym miejscu|Menu. Everything in one place","Medale i wyzwania na każdy tydzień|Medals and weekly challenges","Tu dodasz ozdoby albo nowy gatunek mrówek|Add decorations or a new ant species here","Ustawienia. Język, samouczek i cała reszta|Settings. Language, tutorial and all the rest","Otwórz menu, pokażę resztę|Open the menu to see the rest","Trwa urlop. Wznów grę w menu: Ustawienia.|You are on holiday. Resume the game in the menu: Settings.","Bez zgody na położenie nie pobiorę pogody. Możesz ją wybrać ręcznie w menu: Ustawienia, Pogoda.|Without location access I cannot get the weather. You can choose it by hand in the menu: Settings, Weather.","Nastrój rybek i czego im brakuje|How the fish feel and what they need","Przysmak. Raz na jakiś czas poprawia nastrój|Treat. Cheers them up once in a while","Kup rybkę. Pierwsze trzy są za pół ceny|Buy a fish. The first three are half price","Urządź. Tu są lampy, rośliny i ozdoby|Decorate. Lamps, plants and decorations are here","Królowa. Od niej zależy cała kolonia|Queen. The whole colony depends on her","Spiżarnia. Zobaczysz, na ile starczy jedzenia|Pantry. See how long the food will last","Tu dokupisz mrówki|Buy more ants here","Gatunki. Tu wybierzesz inny gatunek mrówek|Species. Choose another ant species here","Lista mrówek. Każda ma imię i zajęcie|Ant list. Each one has a name and a job","Tu jest drugi świat. Ma swój własny samouczek|This is the other world. It has its own tutorial","Powtórzyć samouczek?|Repeat the tutorial?","Kontynuować samouczek?|Continue the tutorial?","Oprowadzę Cię po terrarium krok po kroku.|I will show you around the terrarium step by step.","Oprowadzę Cię po akwarium krok po kroku.|I will show you around the aquarium step by step.","Powtórz|Repeat","Kontynuuj|Continue","Od początku|From the start","Efekty|Effects","Efekty na życzenie|Effects on request","Krótki pokaz w terrarium, od minuty do dwóch. W deszczu mrówki chowają się w gnieździe, a chrząszcza przeganiają żołnierki.|A short show in the terrarium, one to two minutes. In the rain the ants hide in the nest, and the soldiers chase the beetle away.","Gość zostaje w akwarium do końca dnia, a fajerwerki trwają pół minuty.|A guest stays in the aquarium until the end of the day, and the fireworks last half a minute.","Czasem goście przychodzą też sami, za darmo.|Sometimes guests come on their own, for free.","Prawdziwy deszcz i goście przychodzą też sami, za darmo.|Real rain and guests also come on their own, for free.","Powiększ terrarium|Expand the terrarium","Powiększ|Expand","Fabuła|Story","Wszystkiego po trochu|A bit of everything","Ogrody i mszyce|Gardens and aphids","Żłobki|Nurseries","Magazyny|Stores","Zwykłe komnaty, miejsce na 20 mrówek|Ordinary chambers, room for 20 ants","Same dają jedzenie, gdy ziemia jest wilgotna. Miejsce na 20 mrówek|They make food by themselves when the soil is moist. Room for 20 ants","Miejsce na 35 mrówek i więcej jaj. Pilnuj zapasów!|Room for 35 ants and more eggs. Watch your stores!","Dużo spiżarni i o 2 rzeczy więcej w koszyku. Miejsce na 20 mrówek|Many pantries and 2 more items in the basket. Room for 20 ants","O 8 procent więcej monet z pracy kolonii. Miejsce na 10 mrówek|8 percent more coins from the colony's work. Room for 10 ants","Terrarium może rosnąć bez końca. Każda następna część jest droższa, dłużej się ją kopie i potrzeba do niej więcej mrówek.|The terrarium can grow forever. Each new part costs more, takes longer to dig and needs more ants.","Czego potrzeba|What you need","Co wykopać|What to dig","Kop!|Dig!","Za mało mrówek do kopania.|Not enough ants to dig.","Najpierw zapełnij spiżarnię.|Fill the pantry first.","Co już masz|What you have","Wskazówka: im więcej mrówek, tym więcej monet, ale też więcej jedzenia. Duża kolonia nie wyżyje z samego koszyka, więc na każde żłobki przydają się ogrody.|Tip: more ants earn more coins but also eat more. A big colony cannot live on the basket alone, so gardens go well with every nursery.","Cel|Goal","Przeczytane strony|Pages you have read","Nowa strona jest gotowa. Otwórz menu i wybierz Fabuła.|A new page is ready. Open the menu and choose Story.","Meduza, zorza, świetliki i fajerwerki|Jellyfish, aurora, fireflies and fireworks","Bez końca: ogrody, żłobki, magazyny, kopalnie|Endless: gardens, nurseries, stores, mines","Miejsce na 8 rybek więcej|Room for 8 more fish","Prawie cztery razy szersze|Almost four times wider","Jeszcze szersze i miejsce na 6 rybek więcej|Wider still, with room for 6 more fish","Morska zatoka|Sea bay","Rafa bez brzegów|Shoreless reef","Własny ocean|Your own ocean","Dokup|Get","Cenę zobaczysz w oknie Google Play, zanim cokolwiek zapłacisz. Monety można też zdobyć, grając.|You will see the price in the Google Play window before you pay anything. Coins can also be earned by playing.","Podpowiedź|Hint","Czysto!|All clean!","Masz! Szukaj dalej|Got it! Keep looking","Tu nic nie leży. Szukaj dalej|Nothing here. Keep looking","Gąbka. Czyścisz nią szybę co 6 godzin|Sponge. Clean the glass every 6 hours","Szyba jest jeszcze czysta.|The glass is still clean.","Woda jest jeszcze świeża.|The water is still fresh.","Dla terrarium|For the terrarium","Meduza, zorza i fajerwerki|Jellyfish, aurora and fireworks","Deszcz, motyle i świetliki|Rain, butterflies and fireflies","Magia nocy|Night magic","Królewski dwór|Royal court","Magia nocy działa! Najładniej widać ją po zmroku.|Night magic is on! It looks best after dark.","Królowa ma koronę, a żołnierki złote pancerze!|The queen has a crown and the soldiers wear golden armour!","Brakuje monet. Zdobędziesz je zadaniami albo sprzedając dorosłe mrówki.|Not enough coins. Earn them with tasks or by selling adult ants.","Dłuższa zabawa jako rybka|Play longer as a fish","Dłuższa zabawa jako mrówka|Play longer as an ant","Sklep. Osobny dla akwarium i dla terrarium|Shop. Separate for the aquarium and the terrarium","Kup mrówki|Buy ants","Ile sztuk|How many","Wybierz gatunek|Choose a species","Pierwszy na liście jest gatunek Twojej kolonii. Inne gatunki mieszkają w niej jako goście.|Your colony's own species comes first. Other species live in it as guests.","Nowa kolonia innego gatunku|New colony of another species","Tyle mrówek się nie zmieści. Wybierz mniej sztuk.|That many ants will not fit. Choose fewer.","Pojedynczo albo po kilka, 32 gatunki|One or a few at a time, 32 species","Opisy, nowa kolonia i sprzedaż|Descriptions, new colony and selling","Ten gatunek nie znosi obcych, więc możesz dokupić tylko jego siostry.|This species cannot stand strangers, so you can only buy its sisters.","Pierwszy na liście jest gatunek Twojej kolonii. Pozostałe umieją z nim żyć w zgodzie.|Your colony's own species comes first. The others can live with it in peace.","Nie zamieszkają razem|Cannot live together","Te gatunki walczyłyby z Twoją kolonią. Możesz założyć dla nich osobne gniazdo.|These species would fight your colony. You can start a separate nest for them.","Ten gatunek nie dogada się z mrówkami w Twoim gnieździe. Może mieć tylko własną kolonię.|This species will not get along with the ants in your nest. It can only have its own colony.","Zobacz gatunek|View species","Z kim może mieszkać|Can live with","Tylko z własnym gatunkiem|Only its own species","W naturze różne gatunki zwykle ze sobą walczą, a wspólne gniazda są rzadkie. Gra trochę to upraszcza.|In nature different species usually fight, and shared nests are rare. The game simplifies this a little.","Twoje rybki, mrówki i monety zostają. Gra na chwilę się zamknie.|Your fish, ants and coins stay. The game will close for a moment.","Zaktualizuj|Update","Aktualizacje|Updates","Aktualizuje Google Play|Google Play updates the game","Sprawdzam…|Checking…","Masz najnowszą wersję|You have the latest version","Instaluję…|Installing…","Dotknij, żeby sprawdzić|Tap to check","Na razie nie ma nowej wersji|No new version yet","Nie udało się sprawdzić. Dotknij, żeby spróbować jeszcze raz|Could not check. Tap to try again","Jedna zgoda na start|One permission first","Telefon musi pozwolić grze Antaqua instalować swoje aktualizacje. Włącz przełącznik na następnym ekranie i wróć do gry.|Your phone must allow Antaqua to install its own updates. Turn on the switch on the next screen and come back to the game.","Otwórz ustawienia|Open settings","Telefon nie otworzył ustawień|The phone did not open the settings","Instalacja się nie udała. Dotknij, żeby spróbować jeszcze raz|Installation failed. Tap to try again","Za mało miejsca w telefonie|Not enough space on the phone","Ten plik nie pasuje do Twojej wersji gry|This file does not match your version of the game","Nowa wersja jest pobrana|The new version is downloaded","Uruchom ponownie, żeby zacząć w nowej wersji.|Restart to play the new version.","Uruchom ponownie|Restart","Pseudonim|Nickname","Ranking testerów|Testers' ranking","Kto gra i jaki ma poziom|Who plays and their level","Dołącz|Join","Nie, dziękuję|No, thanks","gra teraz|playing now","Ładuję…|Loading…","Nie udało się pobrać rankingu. Sprawdź internet i spróbuj ponownie.|Could not load the ranking. Check your internet and try again.","Odśwież|Refresh","Zmień pseudonim|Change nickname","Dołącz do rankingu|Join the ranking","Wypisz mnie i usuń moje dane|Leave and delete my data","Wypisać Cię z rankingu i usunąć Twój wiersz?|Leave the ranking and delete your row?","Nie udało się. Sprawdź internet i spróbuj ponownie.|That did not work. Check your internet and try again.","Wpisz swój nick|Enter your nickname","Wpisz co najmniej 2 znaki|Enter at least 2 characters","Twój nick|Your nickname","Pobierz teraz|Download now","Poczekam na Wi-Fi|Wait for Wi-Fi","Pobieram w tle. Możesz grać dalej.|Downloading in the background. You can keep playing.","Nie udało się sprawdzić. Gra spróbuje ponownie później|Could not check. The game will try again later","Instalacja się nie udała. Gra spróbuje ponownie później|Installation failed. The game will try again later","kupka ziemi|pile of soil","Sypie ziemię na kupkę|Tipping soil onto the pile","Kupki ziemi zajęły całe miejsce. Wyrzuć je, a mrówki będą kopać szybciej|Soil piles have filled all the room. Bin them and the ants will dig faster","Mrówki wyniosły ją z tuneli. Wyrzuć ją do kosza.|The ants carried it out of the tunnels. Throw it in the bin.","Ziemia z tuneli ląduje na kupkach z boku wejść. Nie zabiera miejsca na jedzenie, ale gdy kupek jest za dużo, mrówki kopią wolniej.|Soil from the tunnels lands on piles beside the entrances. It takes no room from food, but with too many piles the ants dig more slowly.","Góra jest pełna. Wyrzuć coś do kosza|No room left outside. Throw something in the bin","Kupki ziemi rosną. Stuknij kosz|Soil piles are growing. Tap the bin","Konta|Accounts","Panel admina|Admin panel","Widzisz go tylko Ty, na tym telefonie|Only you see it, on this phone","Na tym telefonie możesz mieć do 3 kont. Każde ma własne akwarium, mrówki, monety i miejsce w rankingu.|You can have up to 3 accounts on this phone. Each has its own aquarium, ants, coins and place in the ranking.","Grasz teraz|Playing now","Usuń|Delete","Wejdź|Open","Załóż nowe konto|Create a new account","Nowe konto|New account","Zacznie od zera. Do obecnego konta wrócisz w każdej chwili.|It starts from scratch. You can return to the current account at any time.","Załóż i wejdź|Create and open","Masz już 3 konta. Żeby założyć nowe, usuń jedno z nich.|You already have 3 accounts. To create a new one, delete one of them.","Zmiana konta zapisuje grę i uruchamia ją od nowa. Tapeta pokazuje to konto, na którym grasz.|Switching saves the game and restarts it. The wallpaper shows the account you are playing on.","Zmieniam konto…|Switching account…","Działa tylko na tym telefonie i tylko na tym koncie. Sam nick nic nikomu nie daje.|Works only on this phone and only on this account. A nickname alone gives nobody anything.","Wszystko za darmo|Everything free","Otwarte wszystkie poziomy, a zakupy za monety nic nie kosztują|All levels open and coin purchases cost nothing","Bez czekania|No waiting","Karmienie, woda, koszyk i losowanie od razu|Feeding, water, basket and draw at once","Dodaj 1000 monet|Add 1000 coins","Poziom akwarium|Aquarium level","Poziom terrarium|Terrarium level","Pakiety za pieniądze i reklamy sprawdzisz w Sklepie: okienko testowe zamiast płatności.|Test paid packs and ads in the Shop: a test window replaces the payment.","Cofnij testowe pakiety|Undo test packs","Pakiety cofnięte. Możesz testować jeszcze raz.|Packs undone. You can test again.","Bliżej|Nearer","Czeka w ekwipunku|Waiting in your inventory","Dosyp piasku|Add sand","Głębiej w piasek się nie da.|It can't go any deeper into the sand.","Strzałki przesuwają widok, palec obraca, dwa palce przybliżają.|Arrows move the view, one finger turns it, two fingers zoom.","Przestaw domki, rośliny i kamienie, zmień piasek|Move houses, plants and stones, change the sand","Zbierz rośliny stąd do ekwipunku|Move these plants to the inventory","Zwykły widok|Normal view","Oddal akwarium|Zoom the tank out","Aktualizacja nie weszła|The update did not go in","Spróbuj jeszcze raz albo pobierz plik przez przeglądarkę i otwórz go po pobraniu. Nie odinstalowuj gry, wtedy nic nie przepadnie.|Try again, or download the file in your browser and open it afterwards. Do not uninstall the game and nothing will be lost.","Spróbuj jeszcze raz|Try again","Pobierz przez przeglądarkę|Download in the browser","Telefon nie otworzył instalatora|The phone did not open the installer","Aktualizacja już trwa. Poczekaj chwilę.|The update is already running. Please wait a moment.","Kamera w lewo|Camera left","Kamera w prawo|Camera right","Kamera dalej|Camera further","Kamera bliżej|Camera nearer","Leśna chatka|Forest cottage","Stary korzeń|Old root","Ruiny świątyni|Temple ruins","Szary domek|Grey cottage","Czerwony domek|Red cottage","Zielony domek|Green cottage","Mostek, latarnie i płotek|Bridge, lanterns and fence","Jest|In use","Kamienie|Stones","Kolor wybierz z listy po lewej|Pick a colour from the list on the left","Nie ma wolnego miejsca. Schowaj coś dużego albo powiększ akwarium.|There is no free spot. Put away something big or enlarge the tank.","Niżej nie da się przyciąć.|It can't be trimmed any lower.","Obróć w lewo|Turn left","Obróć w prawo|Turn right","Pasuje. Prowadź drążkiem albo stuknij w piasek|It fits. Use the stick or tap the sand","Piasek|Sand","Postaw|Place","Przeszkadza: |In the way: ","Przy tym obrocie zahaczy o sąsiada.|Turned this way it would hit its neighbour.","Rośliny|Plants","Schowane. Czeka na początku listy.|Put away. It waits at the top of the list.","Skała|Rock","Sprzedaj|Sell","Stała część wystroju. Można ją schować i zrobić pusty zbiornik|Part of the theme. You can put it away for an empty tank","Stoi już na piasku. Wyżej wisiałoby w wodzie.|It already stands on the sand. Any higher and it would float.","Stoi w akwarium|Standing in the tank","Trzyma korale. Najpierw schowaj całą rafę|It holds the corals. Put the whole reef away first","Usuń do ekwipunku|Move to inventory","W lewo|Left","W prawo|Right","Więcej się nie zmieści. Schowaj coś albo powiększ akwarium.|No more will fit. Put something away or enlarge the tank.","Wstaw|Place","Wstaw do akwarium|Place in the tank","Wybierz rzecz z listy albo stuknij ją w akwarium.|Pick an item from the list or tap it in the tank.","Wyżej już nie urośnie.|It won't grow any taller.","Zmień widok|Change view","szyba akwarium|the glass","roślina|a plant","Ametyst|Amethyst","Anubias|Anubias","Bakopa|Bacopa","Beczka|Barrel","Biały otoczak|White cobble","Brama świątyni|Temple gate","Błękitna laguna|Blue lagoon","Błękitny kwarc|Blue quartz","Błękitny ukwiał|Blue anemone","Ceglasty|Brick red","Ciemnoczerwone, wielkie liście|Huge dark red leaves","Ciemny i kanciasty|Dark and angular","Ciepły kolor pustyni|Warm desert colour","Czarny bazalt|Black basalt","Czarny wulkaniczny|Volcanic black","Czerwieni się w dobrym świetle|Turns red in good light","Czerwony kapelusz i małe okna|Red cap and little windows","Czerwony nurzaniec|Red vallisneria","Czerwony piaskowiec|Red sandstone","Czerwony, mocno rozgałęziony|Red and richly branched","Cztery baszty, mury, brama i pałac w środku|Four towers, walls, a gate and a palace inside","Cztery drewniane skrzydła|Four wooden sails","Delikatny różowy krzak|A delicate pink bush","Domek grzybek|Mushroom house","Drewniany mostek|Wooden bridge","Drogowskaz|Signpost","Dywan z małych listków|A carpet of tiny leaves","Dzban|Jug","Fioletowa kabomba|Purple cabomba","Fioletowe kryształy na skale|Purple crystals on a rock","Fioletowy|Purple","Gliniany, stoi na dnie|Made of clay, stands on the bottom","Górski szczyt|Mountain peak","Gładki jak z rzeki|River smooth","Kabomba|Cabomba","Kamienna głowa|Stone head","Kamienna wieżyczka|Stone stack","Kamyk|Pebble","Kawałek ogrodzenia z desek|A bit of plank fence","Kokosowa chatka|Coconut hut","Konar z gałęziami|Branched driftwood","Koral wachlarz|Fan coral","Korzeń|Driftwood root","Kotwica|Anchor","Koło sterowe|Ship's wheel","Krasnorost|Red algae","Krwisty lotos|Blood lotus","Krzywa, wysoka, świeci w oknach|Crooked and tall, with glowing windows","Kręcony nurzaniec|Corkscrew vallisneria","Kulka mchu|Moss ball","Lawa z dziurkami|Lava rock","Lekka skała wulkaniczna|Light volcanic rock","Leśna ziemia|Forest soil","Liście zwinięte jak sprężynki|Leaves coiled like springs","Lotos|Lotus","Ludwigia|Ludwigia","Mały krzaczek, najtańszy ze wszystkich|A small bush, the cheapest of all","Mały, szary, pasuje wszędzie|Small and grey, fits anywhere","Miasteczko na skale|Town on a rock","Miękkie czułki kołyszą się w wodzie|Soft tentacles sway in the water","Miętowy|Mint","Mocny punkt akwarium|A strong centrepiece","Moczarka|Elodea","Naturalne drewno, ulubione przez glonojady|Natural wood, loved by plecos","Naturalny|Natural","Niebieskie kryształy na skale|Blue crystals on a rock","Niski trawnik na przód|A low lawn for the front","Niski, dobry na pierwszy plan|Low, good for the front","Nurzaniec|Vallisneria","Ogromna rozeta na środek|A huge rosette for the middle","Okrągłe, mięsiste listki|Round, fleshy leaves","Olbrzymi listownik|Giant kelp","Omszały głaz|Mossy boulder","Oparte o drewniany słupek|Resting on a wooden post","Paproć jawajska|Java fern","Patrzy na rybki z powagą|Watches the fish with a serious face","Pełna rowków i zagłębień|Full of grooves and hollows","Pierzaste liście, lubi cień|Feathery leaves, likes shade","Pięć domków i wieżyczka na wzgórzu|Five cottages and a turret on a hill","Pięć kamieni jeden na drugim|Five stones, one on top of another","Pofalowane, prześwitujące płaty|Wavy, see-through sheets","Pomarańczowe końcówki|Orange tips","Puszysta i fioletowa|Fluffy and purple","Puszyste gałązki|Fluffy twigs","Pół kokosa z wejściem|Half a coconut with an entrance","Płaski kamień|Flat stone","Płotek|Little fence","Resztka świątyni|What is left of a temple","Rotala|Rotala","Rozgałęziony, różowofioletowy|Branched, pink and purple","Rozłożyste, stare drewno|Wide, old wood","Rośnie szybko i natlenia wodę|Grows fast and adds oxygen","Rybka przepłynie pod spodem|A fish can swim underneath","Rybki przepływają pod spodem|Fish swim underneath","Rzadki, lodowobłękitny kolor|A rare icy blue","Rzadki, niebieskozielony odcień|A rare blue-green shade","Różowa rotala|Pink rotala","Różowy koralowy|Coral pink","Sałata morska|Sea lettuce","Sięga prawie do powierzchni|Almost reaches the surface","Skalna iglica|Rock spire","Skała z grotą|Rock arch","Smocza skała|Dragon stone","Spadła z pirackiego statku|Fell off a pirate ship","Stara i ciężka|Old and heavy","Stara kolumna|Old column","Stos kamieni|Pile of stones","Studnia|Well","Szary żwirek|Grey gravel","Szerokie liście, rybki lubią się pod nią chować|Broad leaves, fish like to hide under it","Sześć kamieni oparte o siebie|Six stones leaning on each other","Sztywne łodygi z kolankami|Stiff jointed stems","Szybko porasta mchem|Soon covered in moss","Trawka|Hair grass","Trzy ostre wierzchołki|Three sharp summits","Trzy strzałki, każda w inną stronę|Three arrows, each pointing elsewhere","Turkusowy krzew|Turquoise bush","Twarde, ciemne liście|Tough, dark leaves","Tęczowy|Rainbow","Ukwiał|Anemone","Wiatrak|Windmill","Wielka amazonka|Giant Amazon sword","Wieża czarodzieja|Wizard's tower","Wodna koniczyna|Water clover","Wodny bambus|Water bamboo","Wysoka i smukła|Tall and slender","Wysoka, czerwona, do przepłynięcia|Tall and red, fish can swim through","Wysokie, bordowe wstęgi|Tall burgundy ribbons","Wysokie, wąskie liście, dobre na tył|Tall, narrow leaves, good for the back","Z czasem wypuszcza kwiat|Flowers in time","Z daszkiem i wiaderkiem|With a little roof and a bucket","Zamek królewski|Royal castle","Zielona, okrągła, rośnie powoli|Green and round, grows slowly","Zielone glony|Green algae","Złota plaża|Golden beach","Złota trawka|Golden grass","Łódź podwodna|Submarine","Śnieżnobiały|Snow white","Żabienica|Amazon sword","Żółta, z peryskopem i bulajami|Yellow, with a periscope and portholes","Żółty, niski trawnik|A low yellow lawn","Brak wolnego miejsca.|There is no room left.","Czasem goście przychodzą też sami, za darmo. Ich też możesz tu wyłączyć.|Sometimes guests come on their own, for free. You can switch those off here too.","Dokup mrówki|Buy more ants","Duże budowle potrzebują miejsca. W akwarium 3D schowasz to, co stoi na drodze, nawet stałe dekoracje i skały.|Big buildings need room. In the 3D tank you can put away whatever is in the way, even theme decorations and rocks.","Kolory i poziom piasku kupujesz tutaj, na liście po lewej.|Buy sand colours and height right here, in the list on the left.","Kupione rzeczy trafiają do ekwipunku. W akwarium 3D postawisz je tam, gdzie chcesz.|Things you buy go to your inventory. Place them wherever you like in the 3D tank.","Kupiony efekt działa do końca dnia. Możesz go w każdej chwili wyłączyć i włączyć z powrotem.|An effect you buy lasts until the end of the day. You can switch it off and on again at any time.","Lampy, wielkość, pokoje i drobiazgi|Lamps, size, rooms and small things","Mniej|Less","Obracaj, przestawiaj, zmień piasek|Turn it around, move things, change the sand","Ponad 70 rzeczy, od 3 monet do zamku za 700|Over 70 items, from 3 coins to a 700-coin castle","Przebudowa akwarium w 3D|Rebuild the tank in 3D","Razem: |Total: ","Rośliny, kamienie i ozdoby|Plants, stones and decorations","Rośliny, kamienie i większe ozdoby|Plants, stones and bigger decorations","Rybki płyną za Tobą.|The fish are following you.","Rybki wracają do swoich spraw.|The fish go back to their own business.","Sklep z wyposażeniem|Tank supplies","Trwa teraz|On now","Ustaw w akwarium 3D|Place in the 3D tank","W 3D obejrzysz akwarium z każdej strony, przestawisz to, co stoi, i zmienisz piasek.|In 3D you can see the tank from every side, move what stands in it and change the sand.","Wróć do akwarium 3D|Back to the 3D tank","Wyposażenie akwarium|Tank supplies","Wyłączone. Stuknij, żeby włączyć|Off. Tap to switch on","Włączone, najlepiej widać po zmroku|On, looks best after dark","Włączone. Stuknij, żeby wyłączyć|On. Tap to switch off","Za mało monet: |Not enough coins: ","Zawołaj rybki|Call the fish","Za mną|Follow me","Ślimaki, krewetki i drobiazgi|Snails, shrimps and small things","Buziak!|A kiss!","Fala poniosła rybki!|The wave carried the fish away!","Każda grupa ma swoje miejsce|Each group has its own spot","Machnij palcem, a porwie je fala|Flick your finger and a wave will sweep them away","Narysuj kółko, a zakręcą wir|Draw a circle and they will make a whirl","Plusk! Rozpłynęły się na boki|Splash! They scattered","Połóż dwa palce i rozsuń je, a rozprysną się na boki|Put two fingers down and spread them to scatter the fish","Przytrzymaj i przesuwaj palec, a popłyną za nim|Hold and move your finger, and they will follow it","Przytrzymaj palec w miejscu, a dadzą buziaka|Keep your finger still and they will give it a kiss","Stuknij dwa razy, a popędzą na wyścigi|Tap twice and they will race to you","Stuknij w trzech miejscach, a podzielą się na grupy|Tap in three places and they will split into groups","Stuknij wodę, a rybki tam popłyną|Tap the water and the fish will swim there","Wir! Rybki kręcą kółka|Whirl! The fish swim in circles","Wyścig do palca!|Race to your finger!","Zbiórka! Ławica gotowa|Gather up! The shoal is ready","Zsuń dwa palce, a zbiorą się w ławicę|Pinch two fingers and they will form a shoal","Na dużą ozdobę z pakietu nie było miejsca, więc czeka w ekwipunku.|There was no room for the big decoration, so it waits in your inventory.","Rybka z pakietu nie odblokowuje gatunku w sklepie. Gdy na ozdobę nie ma miejsca, czeka w ekwipunku.|A fish from a pack does not unlock its species in the shop. If there is no room for the decoration, it waits in your inventory.","Rozwój|Progress","Nieskończoność|Infinity","Odblokujesz to po zdobyciu wszystkich|You will unlock this after reaching all","poziomów.|levels.","Historia trwa bez końca i dalej się rozwija.|The story goes on forever and keeps growing.","Nieskończoność odblokujesz po zdobyciu wszystkich poziomów.|You unlock infinity by reaching all levels.","Teraz masz|You are at","Twoja historia trwa bez końca|Your story goes on forever","Prowadź tę historię bez końca|Keep this story going forever","Zablokowane|Locked","Kolonia rośnie dalej, a terrarium można poszerzać|The colony keeps growing and the terrarium can be extended","Miejsce na 8 rybek więcej i kolejne pokolenia bez limitu|Room for 8 more fish and new generations without limit","Wyłącz|Turn off","Włącz|Turn on","Poszerz terrarium|Extend the terrarium","Terrarium ma już największy rozmiar|The terrarium is already at its largest","Najpierw włącz nieskończoność|Turn on infinity first","Mrówkom jest ciasno. Potrzebują nowych komnat!|The ants are cramped. They need new chambers!","Mrówki mają jeszcze miejsce, ale możesz im dać więcej|The ants still have room, but you can give them more","Poszerz|Extend","Terrarium jest głębsze. Mrówki kopią nowe komnaty w głębi ziemi.|The terrarium is deeper. The ants are digging new chambers far below.","Po zdobyciu wszystkich poziomów historia trwa bez końca, a terrarium można poszerzać.|After all levels the story goes on forever and the terrarium can be extended.","Po zdobyciu wszystkich poziomów historia trwa bez końca, a w akwarium jest miejsce na 8 rybek więcej.|After all levels the story goes on forever and the aquarium has room for 8 more fish.","Zawołaj koleżanki|Call your friends","Odłóż na stos|Put on the pile","Puść|Let go","Kop|Dig","Zawołaj koleżanki i odnieś śmieć|Call friends and carry away the junk","Prowadź je na stos przy brzegu|Lead them to the pile at the edge","Koleżanki biegną|Friends are coming","Niesie razem z graczem|Carrying together with the player","Wciel się|Become it","Wciel się w mrówkę|Become an ant","Wciel się w rybkę|Become a fish","Wcielenie|Become-it time","min dziennie|min a day","Zostało dziś|Left today","Każdy poziom daje minutę więcej.|Every level adds a minute.","Na dziś koniec. Jutro znowu!|Done for today. Again tomorrow!","Na dziś koniec wcielania. Jutro znowu możesz, a każdy poziom daje minutę więcej.|That's all for today. You can do it again tomorrow, and every level adds a minute.","Koniec czasu na dziś. Wyższy poziom da Ci minutę więcej.|Time is up for today. A higher level gives you one more minute.","Zadania podstawowe|Main tasks","Drążek|Joystick","Szybciej|Faster","Przesuwaj drążek i idź za świecącym śladem|Move the stick and follow the glowing trail","Przesuwaj drążek i płyń za światełkami|Move the stick and follow the little lights","Zaliczone!|Completed!","Wszystko zrobione. Zwiedzaj!|All done. Explore!","Prowadzi ją gracz|Guided by the player","Weź kęs|Take a bite","Odłóż do magazynu|Put in store","Nakarm królową|Feed the queen","Przywitaj królową|Greet the queen","Nakarm larwę|Feed a larva","Weź z magazynu|Take from store","Przywitaj się|Say hello","Weź perłę|Take the pearl","Przepłyń przez 5 obręczy|Swim through 5 hoops","Zjedz 5 okruszków|Eat 5 crumbs","Przywitaj 3 rybki|Greet 3 fish","Znajdź perłę na dnie|Find the pearl on the bottom","Idź po jedzenie i weź kęs|Find food and take a bite","Zanieś kęs do magazynu|Carry the bite to the store","Przywitaj 3 mrówki|Greet 3 ants","Nakarm rybki 2 razy|Feed the fish 2 times","Jedna porcja wystarcza na kilka godzin|One portion lasts for a few hours","Rybki są już po jedzeniu.|The fish have already eaten.","Szyba jest dziś wyczyszczona.|The glass has been cleaned today.","Woda jest dziś podmieniona.|The water has been changed today.","Ziemia jest jeszcze mokra.|The soil is still wet.","Jedzenie zrzucasz z koszyka na dole ekranu.|You drop food from the basket at the bottom of the screen.","Koszyk napełnia się co 2 godziny.|The basket refills every 2 hours.","Rzeczy zbyt ciężkie mrówki odnoszą na stos, a do kosza wyrzucasz je Ty.|Ants carry things that are too heavy to a pile, and you throw them in the bin.","Koszyk jest pusty.|The basket is empty.","Większa gąbka: szyba czyści się dwa razy szybciej|Bigger sponge: the glass cleans twice as fast","Karma premium: rybki dłużej są syte|Premium food: fish stay full longer","Filtr w pompce: szyba wolniej zarasta|Pump filter: algae grow more slowly","Pompka XL: pracuje dwie doby|Pump XL: runs for two days","Uzdatniacz: woda dłużej jest świeża|Conditioner: water stays fresh longer","Szczęśliwa rodzina: więcej młodych|Happy family: more babies","Mistrz akwarium: rybki rosną o 10% szybciej|Aquarium master: fish grow 10% faster","Duża konewka: ziemia dłużej jest wilgotna|Big watering can: soil stays moist longer","Głębsze magazyny: w komnacie mieści się więcej|Deeper stores: more fits in each chamber","Mocne szczęki: noszą ładunki szybciej|Strong jaws: they carry loads faster","Królowa matka: więcej jaj|Mother queen: more eggs","Złota kolonia: mrówki są o 10% szybsze|Golden colony: ants are 10% faster","Wszystkie dodatkowe zadania zrobione! Rybki dostają premię.|All extra tasks done! The fish get a bonus.","Wszystkie dodatkowe zadania zrobione! Królowa składa trzy jaja więcej.|All extra tasks done! The queen lays three more eggs.","Karma|Food","Gąbka|Sponge","Woda|Water","Zabawa|Play","Jedzenie|Food","Kosz|Bin","Zawołaj|Call","Kto to?|Who is it?","Zagadka|Riddle","Spiżarnia|Larder","wł.|on","wył.|off","Czytaj|Read","Stuknij mrówkę, a dowiesz się, kim jest.|Tap an ant to find out who she is.","Trzymaj palec na wodzie. Rybki podpłyną się przywitać.|Keep a finger on the water. The fish will swim over to say hello.","Pompka wyłączona. Bąbelki znikną, a tlenu będzie powoli ubywać.|The pump is off. The bubbles will stop and oxygen will slowly drop.","Pocieraj szybę palcem|Rub the glass with your finger","Przytrzymaj palec, a rybka podpłynie|Hold your finger and a fish will come","Stuknij rzecz, którą wyrzucasz|Tap the thing to throw away","Stuknij ziemię, a mrówki przybiegną|Tap the ground and ants will come running","Stuknij mrówkę, żeby ją poznać|Tap an ant to meet her","Stuknij rybkę, żeby ją poznać|Tap a fish to meet it","Stuknij ziemię, a spadnie jedzenie|Tap the ground and food will drop","Rozsuń dwa palce, żeby przybliżyć|Spread two fingers to zoom in","Ten telefon nie ma głosu do czytania.|This phone has no voice for reading aloud.","Tu nie ma mrówki. Stuknij którąś.|There is no ant here. Tap one of them.","Pobaw się z rybką|Play with a fish","Rozwiąż zagadkę|Solve a riddle","Poznaj nowy gatunek|Meet a new species","Daj rybkom przysmak|Give the fish a treat","Zobacz akwarium nocą|See the aquarium at night","Doprowadź szybę do połysku|Make the glass sparkle","Najedzone rybki|Well-fed fish","Zajrzyj do rybki z bliska|Look at a fish up close","Obejrzyj album|Look through the album","Odwiedź królową|Visit the queen","Poznaj 3 zawody mrówek|Meet 3 ant jobs","Podlej gniazdo|Water the nest","Zawołaj mrówki|Call the ants","Zrzuć 3 różne przysmaki|Drop 3 different foods","Zajrzyj do spiżarni|Look into the larder","Pospaceruj z mrówką|Go for a walk with an ant","Dodatkowe zadania|Extra tasks","Nagrody|Rewards","Zadanie: 20 punktów, zapasy i jajo. Komplet: 60 punktów, 5 pereł i cztery jaja.|Task: 20 points, supplies and an egg. Full set: 60 points, 5 pearls and four eggs.","Zadanie: 20 punktów, a rybki podrastają. Komplet: 60 punktów, 5 pereł i duża premia wzrostu.|Task: 20 points, and the fish grow. Full set: 60 points, 5 pearls and a big growth bonus.","Dodatkowe zadanie: 12 punktów i szybszy rozwój. Komplet: 40 punktów i 3 perły.|Extra task: 12 points and faster growth. Full set: 40 points and 3 pearls.","Kto mieszka w mrowisku|Who lives in the ant nest","Poznane rybki|Fish you have met","Znajdź ją w mrowisku: wybierz lupę i stuknij mrówkę.|Find her in the nest: pick the magnifier and tap an ant.","Stuknij taką rybkę w akwarium, a tu się pojawi.|Tap a fish like this in the aquarium and it will show up here.","Odkrycia|Discoveries","Ozdoba|Decoration","Gość|Guest","Tempo do|Speed up to","Tempo|Speed","Szybsze tempo: mrówki biegają, kopią i rosną szybciej, ale też szybciej jedzą i częściej coś spada.|Higher speed: ants run, dig and grow faster, but they also eat faster and things fall more often.","Szybsze tempo: rybki pływają żwawiej i rosną szybciej, ale szybciej głodnieją, a szyba prędzej zarasta.|Higher speed: fish swim more briskly and grow faster, but they get hungry sooner and the glass gets dirty sooner.","Każdy poziom odblokowuje kolejny krok.|Every level unlocks the next step.","Poziom zdobywasz zadaniami dnia i odkryciami.|You earn levels with daily tasks and discoveries.","Teraz masz poziom|You are now at level","Masz odblokowane wszystkie prędkości.|You have unlocked all speeds.","Zadania zmieniają się o północy, bez względu na tempo.|Tasks change at midnight, whatever the speed.","Podgląd niczego nie zmienia.|The preview changes nothing.","Rybki są jeszcze syte przysmakami.|The fish are still full of treats.","Następna porcja za|Next serving in","minutę|minute","minuty|minutes","minut|minutes","Dostajesz|You get","pereł|pearls","Ranga|Rank","Nowe odkrycie w albumie|New discovery in the album","3 perły.|3 pearls.","Codzienna skrzynka|Daily chest","Dni z rzędu|Days in a row","Nowicjusz|Novice","Pomocnik|Helper","Opiekun|Keeper","Doświadczony opiekun|Experienced keeper","Strażnik natury|Guardian of nature","Przyjaciel królowej|Friend of the queen","Znawca głębin|Expert of the deep","Mistrz hodowli|Master breeder","Władca mikroświata|Ruler of the microworld","Legenda|Legend","Siła drużyny|Power of the team","Wielkie porządki|Big clean-up","Nowe życie|New life","Przeprowadzka królowej|The queen's move","Kopalnia|The mine","Olbrzym w pancerzu|Armoured giant","Pożegnanie weteranki|Farewell to a veteran","Pięćdziesiątka|Fifty","Setka|A hundred","Magazyn pełen skarbów|Store full of treasures","Pasterki mszyc|Aphid shepherds","Pierwszy narybek|First fry","Świecąca rzadkość|Glowing rarity","Meduza|Jellyfish","Skarb w piasku|Treasure in the sand","Prawo głębin|Law of the deep","Trzydzieści centymetrów|Thirty centimetres","Kryształowa skała|Crystal rock","Lśniąca szyba|Sparkling glass","Dzień idealny|A perfect day","Korona dla królowej|Crown for the queen","Złote żołnierki|Golden soldiers","Świecące grzyby|Glowing mushrooms","Tęczowa rybka|Rainbow fish","Nocne światła LED|Night LED lights","Królowa mrówek nosi ją zawsze, także w podróży|The ant queen always wears it, even when moving","Żołnierki dostają złoty pancerz|Soldiers get golden armour","Ogrody grzybów świecą w głębi gniazda|Fungus gardens glow deep in the nest","Jedyna w swoim rodzaju, świeci po zmroku|One of a kind, glows after dark","Fioletowo-błękitne światło w akwarium po zmroku|Violet-blue light in the aquarium after dark","h na minutę|h per minute","Tryb oszczędny|Saver mode","Mniej klatek i prostszy obraz|Fewer frames and simpler graphics","Zużycie baterii w telefonie|Battery usage on the phone","Dotknij ziemi nad gniazdem.|Touch the ground above the nest.","Biegną sprawdzić|Running to check","Teraz żadna mrówka nie jest wolna.|No ant is free right now.","Na górze jest już pełno jedzenia. Niech najpierw coś zjedzą.|There is plenty of food up there already. Let them eat some first.","Co ile samo coś spada|How often something drops by itself","Nigdy|Never","Między 22 a 6 nic nie spada. Od ilości jedzenia zależy, jak szybko kolonia rośnie.|Nothing drops between 22:00 and 6:00. How fast the colony grows depends on the food.","Grafika nie wystartowała. Prześlij ten komunikat|Graphics failed to start. Please send this message","Bateria|Battery","ładuje się|charging","telefon pobiera teraz|phone is drawing","Pomiar tapety pokaże się po minucie na ekranie głównym|The wallpaper reading appears after a minute on the home screen","Tapeta dziś na ekranie|Wallpaper on screen today","w tym czasie cały telefon zużył|whole phone used in that time:","Kronika mrówek|Ant journal","Kronika akwarium|Aquarium journal","Zamknij|Close","Zacznij od nowa|Start over","Anuluj|Cancel","Wybrane|Selected","Wybierz|Choose","Tak|Yes","Nie|No","Wróć|Back","Ma niecałą dobę|less than a day old","Wiek|age","siły|energy","przeszła|walked","Przyniosła|brought","ładunek|load","ładunki|loads","ładunków|loads","wykopała|dug","grudkę|clump","grudki|clumps","grudek|clumps","karmiła|fed","raz|time","razy|times","dźwigała w zespole|lifted in a team","Wcześniej|earlier","samiec|male","samica|female","długość|length","Rośnie na olbrzyma od pierwszego dnia|Growing into a giant since day one","Przybysz, pierwsze pokolenie|Newcomer, first generation","Rodzice|Parents","i|and","pokolenie|generation","Świeci po zmroku|Glows after dark","narybek|fry","dorosłe|adult","stare|old","Ile ma trwać dorastanie?|How long should growing up take?","Stuknij ekran, a z góry coś spadnie: najczęściej jedzenie, najwyżej raz na minutę. Jeśli stukasz dużo, po każdych|Tap the screen and something falls from above: mostly food, at most once a minute. If you tap a lot, every","stuknięciach spada coś ekstra. Rzeczy zbyt ciężkie zostają na górze i mrówki muszą je omijać. Stuknij mrówkę, żeby ją śledzić.|taps drop something extra. Things that are too heavy stay on the surface and the ants have to walk around them. Tap an ant to follow it.","Tempo mrówek|Ant speed","Spokojnie|Calm","Normalnie|Normal","Szybko|Fast","Co dzień samo coś wpada|Daily drops","Rano o 8:00|Morning, 8:00","Po południu o 13:00|Afternoon, 13:00","Wieczorem o 18:00|Evening, 18:00","Nowa kolonia|New colony","Rodzaj rozwoju|Colony style","Po tym czasie gniazdo wypełni cały ekran.|After that time the nest fills the whole screen.","Załóż nową kolonię|Start a new colony","Obecna kolonia i jej tunele znikną.|The current colony and its tunnels will be gone.","Stwórz nowe akwarium|Create a new aquarium","Wygląd akwarium|Aquarium look","Mieszkańcy|Residents","Postarz|Age up","Oddaj|Give away","trafia do nowego domu.|moves to a new home.","Dodaj rybkę|Add a fish","Dodaj|Add","Akwarium jest pełne|The aquarium is full","Wprowadza się|Moving in:","Nowe akwarium|New aquarium","Kto zamieszka na start? Razem|Who moves in first? Total","Na start najwyżej 20 rybek.|At most 20 fish to start with.","Zasady|Rules","Rozmnażanie|Breeding","Pary składają ikrę i mają młode|Pairs lay eggs and raise young","Nowi przybysze|Newcomers","Co jakiś czas wprowadzają się nowe gatunki|New species move in from time to time","Stwórz akwarium|Create aquarium","Dodaj przynajmniej jedną rybkę.|Add at least one fish.","Obecne akwarium i jego rybki znikną.|The current aquarium and its fish will be gone.","Telefon nie otworzył wyboru tapety. Wejdź w Ustawienia, Tapety, Żywe tapety.|The phone did not open the wallpaper picker. Go to Settings, Wallpapers, Live wallpapers.","spokojny, dużo młodych|calm, many young","pływa w ławicy|swims in a school","dostojny, zjada niewiele miejsca|stately, needs little room","zaczepia innych|picks on others","spokojna, duża|calm, large","ryje w piasku|digs in the sand","agresywna, goni inne|aggressive, chases others","co kilka dni zjada słabszą rybkę i rośnie szybciej|eats a weaker fish every few days and grows faster","przysysa się do szyby i ją czyści|sticks to the glass and cleans it","szybki, pływa w paski i w grupie|fast, striped, swims in a group","samiec ma mieczyk przy ogonie|the male has a sword on its tail","czarna lub łaciata, łagodna|black or spotted, gentle","powolny, z długimi wąsami|slow, with long feelers","okrągły król akwarium|the round king of the aquarium","ruchliwa, podszczypuje inne|lively, nips at others","morska, z białymi pasami|marine, with white bands","morska, niebieska z żółtym ogonem|marine, blue with a yellow tail","Leśny domek|Forest cottage","Rafa koralowa|Coral reef","Zatopione ruiny|Sunken ruins","Podwodna wioska|Underwater village","Wrak statku|Shipwreck","Biały piasek, korale i ukwiały|White sand, corals and anemones","Bujne rośliny, korzeń i kamienna chatka|Lush plants, driftwood and a stone hut","Kolumny starej świątyni w zielonej wodzie|Columns of an old temple in green water","Pęknięty kadłub, maszt i działa w głębinie|A broken hull, mast and cannons in the deep","Trzy domki, mostek i latarnie, które świecą nocą|Three huts, a bridge and lanterns that glow at night","gupik|guppy","neon|neon tetra","skalar|angelfish","bojownik|betta","welonka|fancy goldfish","kirysek|corydoras","pielęgnica|cichlid","drapieżnik|predator","glonojad|pleco","danio pręgowany|zebrafish","mieczyk|swordtail","molinezja|molly","gurami|gourami","dyskowiec|discus","brzanka|barb","błazenek|clownfish","pokolec|blue tang","Akwarium ożyło! Pierwszych 7 młodych rybek poznaje nowy dom.|The aquarium has come alive! The first 7 young fish are exploring their new home.","Twoje akwarium ożyło! Mieszka w nim|Your aquarium has come alive! Living in it:","upolował rybkę|hunted down","upolowała rybkę|hunted down","i szybciej rośnie.|and grows faster.","świecąca meduza|glowing jellyfish","srebrna ławica|silver shoal","świecący plankton|glowing plankton","Złoty Olbrzym|Golden Giant","podwodna zorza|underwater aurora","Wieczorny gość|Evening visitor","Wykluł się narybek|Fry have hatched","Rzadkość!|A rarity!","urodził się świecący.|was born glowing.","urodziła się świecąca.|was born glowing.","Zajrzyj po zmroku.|Look in after dark.","ma już|is already","mają ikrę|have laid eggs","Małe za około dobę.|Babies in about a day.","Sylwester! Od 20:00 pod wodą strzelają fajerwerki.|New Year's Eve! Underwater fireworks from 20:00.","Wprowadził się glonojad. Szukaj go przyssanego do szyby!|A pleco moved in. Look for it stuck to the glass!","Wprowadził się glonojad|A pleco moved in:","Szukaj go przyssanego do szyby!|Look for it stuck to the glass!","Po piasku wędruje pierwszy ślimak.|The first snail is wandering across the sand.","Prąd odsłonił w piasku skrzynię ze skarbem. Czasem się otwiera.|The current uncovered a treasure chest in the sand. Sometimes it opens.","Trzy krewetki wprowadziły się pod kamienie.|Three shrimps moved in under the stones.","Wykiełkował lotos. Z czasem wypuści kwiat.|A lotus has sprouted. In time it will bloom.","Tylko dziś: odwiedziła nas świecąca meduza.|Today only: a glowing jellyfish is visiting.","Między roślinami leży starożytna amfora.|An ancient amphora lies among the plants.","Dziś po zmroku zaświeci plankton.|Plankton will glow after dark today.","Ze skały wyrosły kryształy, które świecą nocą.|Crystals that glow at night have grown from the rock.","Na dnie pojawiła się muszla. Kryje perłę.|A shell has appeared on the bottom. It hides a pearl.","Ta ikra połyskuje złotem...|These eggs shimmer with gold...","Dwa nowe gupiki o nieznanych barwach.|Two new guppies in unknown colours.","Tylko dziś: przepływa wielka srebrna ławica.|Today only: a huge silver shoal is passing through.","W głębi wyłoniła się zatopiona wieża.|A sunken tower has emerged in the depths.","Wyrosły czerwone rośliny i drugi lotos.|Red plants and a second lotus have grown.","Ślimak doczekał się dwójki maluchów.|The snail has two little ones.","Tylko dziś: w głębi krąży Złoty Olbrzym.|Today only: the Golden Giant is circling in the deep.","Miesiąc razem! Maluchy z pierwszego dnia są już olbrzymami, a w wodzie tańczy zorza.|A month together! The little ones from day one are giants now and an aurora dances in the water.","Tylko dziś: wróciła świecąca meduza.|Today only: the glowing jellyfish is back.","Tylko dziś: srebrna ławica w przelocie.|Today only: a silver shoal passing by.","Tylko dziś: Złoty Olbrzym znów krąży w głębi.|Today only: the Golden Giant circles the deep again.","Dziś w wodzie tańczy zorza.|An aurora dances in the water today.","W piasku pojawił się nowy pęd|A new shoot appeared in the sand","nurzaniec|vallisneria","żabienica|sword plant","rotala|rotala","trawka|dwarf grass","anubias|anubias","lotos|lotus","kabomba|cabomba","Krewetek jest już|Number of shrimps now:","nauczył się świecić w ciemności.|learned to glow in the dark.","nauczyła się świecić w ciemności.|learned to glow in the dark.","Nowi mieszkańcy: dwie welonki.|New residents: two fancy goldfish.","Nowi mieszkańcy: para dostojnych skalarów.|New residents: a pair of stately angelfish.","Przybyła para bojowników z płetwami jak welon.|A pair of bettas with veil-like fins has arrived.","Przypłynęła nowa para. Gatunek|A new pair swam in. Species","Przypłynęła ławica sześciu neonów i zostaje!|A school of six neon tetras swam in and is staying!","Zawitał samotny wędrowiec|A lone wanderer dropped by","i wnosi świeże barwy.|and brings fresh colours.","Zuzia|Susie","Fala|Wave","Mia|Mia","Perła|Pearl","Lila|Lila","Koral|Coral","Iskra|Spark","Tosia|Tilly","Nela|Nell","Mgiełka|Misty","Rosa|Rosa","Luna|Luna","Bąbelka|Bubbles","Jagoda|Berry","Wisła|River","Ola|Olive","Pianka|Foam","Malina|Raspberry","Bryza|Breeze","Figa|Fig","Leon|Leon","Bursztyn|Amber","Gucio|Gus","Neptun|Neptune","Olek|Alex","Szafir|Sapphire","Bąbel|Bubble","Tymek|Tim","Rubin|Ruby","Kapitan|Captain","Borys|Boris","Płomyk|Blaze","Nurek|Diver","Kacper|Casper","Bałtyk|Baltic","Franek|Frank","Kleks|Inky","Rekin|Sharky","Miron|Miron","Grom|Thunder","nr |#","Wejście|Entrance","Komnata królowej|Queen's chamber","Spiżarnia nasion|Seed store","Żłobek|Nursery","Ogród grzybów|Fungus garden","Magazyn słodyczy|Sweet store","Spiżarnia mięsa|Meat larder","Sala odpoczynku|Rest hall","Wysypisko|Waste heap","Koszary żołnierek|Soldiers' barracks","Hodowla mszyc|Aphid farm","Wielka sala królowej|Great queen's hall","Komnata księżniczek|Princess chamber","Zrównoważona|Balanced","Ogrodniczki|Gardeners","Łowczynie|Hunters","Budowniczki|Builders","Po trochu wszystkiego|A bit of everything","Dużo ogrodów grzybów i mszyc, kochają liście|Many fungus gardens and aphids, they love leaves","Więcej żołnierek i mięsa, szybciej się mnożą|More soldiers and meat, they multiply faster","Kopią najszybciej, nory są najgęstsze|The fastest diggers with the densest burrows","Mrówki jeszcze ją kopią.|The ants are still digging it.","Tu składane są jaja. Mrówek w kolonii|Eggs are laid here. Ants in the colony","Zapas nasion|Seeds in store","Grzybnia rośnie na pociętych liściach. Zapas liści|The fungus grows on cut leaves. Leaves in store","Słodkie kęsy|Sweet bites","okruchy i ser|crumbs and cheese","Zapas dla larw|Food for the larvae","Nianie karmią i przenoszą larwy.|Nurses feed and carry the larvae.","Tu ląduje wszystko, co niepotrzebne.|Everything unwanted ends up here.","Stąd żołnierki wychodzą na wartę.|Soldiers leave for guard duty from here.","Mszyce na korzeniach dają mrówkom słodki sok.|Aphids on the roots give the ants sweet honeydew.","Tu dorastają skrzydlate księżniczki.|Winged princesses grow up here.","Robotnice nabierają tu sił.|Workers regain their strength here.","zbieraczka|forager","budowniczka|builder","niania|nurse","żołnierka|soldier","Młoda królowa ukryła się głęboko w ziemi. Pierwsze robotnice ruszają do pracy.|A young queen has hidden herself deep in the soil. The first workers get going.","Królowa przenosi się do lepszej komnaty, głębiej w ziemi. Robotnice ją osłaniają.|The queen is moving to a better chamber deeper in the soil. Workers are guarding her.","Czyści i pilnuje królowej|Grooming and guarding the queen","Idzie do królowej|Going to the queen","Eskortuje królową|Escorting the queen","Królowa się tu wprowadzi, gdy droga będzie gotowa.|The queen will move in once the way is ready.","Królowa mieszka już głębiej. Teraz odpoczywają tu robotnice.|The queen lives deeper now. Workers rest here.","Królowa właśnie tu idzie.|The queen is on her way here.","Młoda królowa zakopała się w ziemi. Pierwsze robotnice ruszają do pracy.|A young queen has dug herself into the soil. The first workers get going.","Mrówki zasypały ziemią starą rzecz|The ants buried an old thing","Z góry spada|Falling from above","Rozebrane do ostatniego kawałka|Taken apart to the last piece","Mrówki przekopały nowe wejście.|The ants dug a new entrance.","Gotowe:|Ready:","Deszcz nad kopcem. Mrówki chowają się do środka.|Rain over the mound. The ants hide inside.","Wielki chrząszcz krąży przy wejściu. Żołnierki pilnują.|A big beetle is circling the entrance. Soldiers stand guard.","Świetliki nad kopcem. Zajrzyj po zmroku.|Fireflies over the mound. Look in after dark.","Lot godowy! Skrzydlate mrówki wyruszają w świat.|Nuptial flight! Winged ants set off into the world.","Motyle odwiedziły łąkę nad gniazdem.|Butterflies are visiting the meadow above the nest.","znaczy ślad zapachowy.|is laying a scent trail.","nie dała rady sama. Prowadzi pomoc|couldn't do it alone. Leading help to","Jedna biegnie po posiłki.|One runs for reinforcements.","Zostaje jako przeszkoda, ścieżki idą teraz dookoła.|It stays as an obstacle and the paths now go around it.","ale nie nadaje się do jedzenia. Zostaje.|but it's no good to eat. It stays.","Udało się!|Success!","Patyk wzmocnił kopiec przy wejściu.|A twig reinforced the mound at the entrance.","Kolonia liczy już|The colony now counts","Urodziła się|A new ant was born:","dożyła starości. Towarzyszki zaniosą ją na cmentarz.|died of old age. Her nestmates will carry her to the graveyard.","jedna mrówka|one ant","Sprzątnij 2 zalegające rzeczy|Clear away 2 things lying around","Zrzuć 2 razy coś mięsnego dla larw|Drop 2 meaty things for the larvae","Zrzuć 2 słodkie rzeczy|Drop 2 sweet things","Zrzuć 2 rzeczy do ogrodu grzybów|Drop 2 things for the fungus garden","Zrzuć 2 razy nasiona albo orzechy|Drop seeds or nuts 2 times","Śledź jedną mrówkę przez minutę|Follow one ant for a minute","Przywołaj mrówki 2 razy|Call the ants 2 times","Niech mrówki przyniosą 40 ładunków|Let the ants bring in 40 loads","Podlej gniazdo|Water the nest","Zajrzyj do 3 komnat|Look into 3 chambers","Sprawdź, jak ma się królowa|Check how the queen is doing","Zrzuć 2 razy patyk albo kamyki|Drop a twig or pebbles 2 times","Wywołaj chrząszcza|Summon the beetle","Niech mrówki zjedzą do końca 2 rzeczy|Let the ants finish 2 things","Klucze i monety zawadzają mrówkom na ścieżkach|Keys and coins get in the way on the ants' paths","Gąsienica, chrząszcz albo mucha. Bez mięsa larwy nie rosną|Caterpillar, beetle or fly. Larvae don't grow without meat","Owoce, cukier, miód albo ciastko dają siłę do pracy|Fruit, sugar, honey or a cookie give strength for work","Liść, płatek kwiatu albo grzyb|A leaf, a flower petal or a mushroom","Nasiona, kukurydza albo fistaszek na zapas|Seeds, corn or a peanut for the store","Stuknij mrówkę i patrz, co robi|Tap an ant and watch what it does","Wskaż im miejsce na ziemi|Point to a spot on the ground","Im więcej jedzenia na górze, tym szybciej|The more food outside, the faster it goes","Wilgotna ziemia służy jajom i larwom|Moist soil is good for eggs and larvae","Stuknij komnaty w gnieździe|Tap chambers in the nest","Stuknij jej komnatę|Tap her chamber","Mrówki wzmocnią nimi kopiec|The ants will reinforce the mound with them","Żołnierki muszą poćwiczyć obronę|The soldiers need to practise defence","Zrzuć coś i poczekaj, aż zniknie|Drop something and wait until it is gone","Zadanie wykonane|Task complete","Wszystkie zadania na dziś zrobione! Królowa składa dodatkowe jaja, a mrówki kopią dalej.|All of today's tasks are done! The queen lays extra eggs and the ants dig further.","Do kosza trafia|Into the bin goes","Na górze zalega za dużo rzeczy. Sprzątnij je, bo zawadzają|Too much junk outside. Clear it away, it gets in the way","Sprzątnij|Clean up","Zadania|Tasks","Zadania na dziś|Today's tasks","Zrób|Do it","Zrobione|Done","z|of","Dotknij rzeczy, którą chcesz wyrzucić do kosza.|Touch the thing you want to throw in the bin.","Tu nic nie leży. Dotknij rzeczy na ziemi.|Nothing lies here. Touch a thing on the ground.","Za każde zadanie kolonia dostaje zapasy i dodatkowe jajo. Za wszystkie pięć królowa składa jeszcze cztery. Kolonia, o którą dbasz, rośnie szybciej i jest większa.|For each task the colony gets supplies and an extra egg. For all five the queen lays four more. A colony you care for grows faster and larger.","Nowe zadania pojawią się o północy.|New tasks appear at midnight.","Opieka nad kolonią|Colony care","Dni z kompletem zadań z rzędu|Days in a row with all tasks done","Zepsute resztki trafiły na wysypisko|Spoiled leftovers went to the waste heap","Wraca czekać na zadanie|Going back to wait for a task","Czeka w rezerwie|Waiting in reserve","Biegnie sprawdzić nowe miejsce|Running to check a new spot","Właśnie dołączyła do kolonii|Just joined the colony","Królowa teraz śpi.|The queen is asleep.","Królowa czuwa.|The queen is awake.","Dużo jedzenia, wszystkie ręce do pracy|Plenty of food, all hands at work","Jest co nosić|There is food to carry","Na górze pusto, żyją z zapasów i szukają|Nothing outside, living off supplies and searching","Mało jedzenia, oszczędzają siły i szukają|Food is scarce, saving strength and searching","Oszczędza siły|Saving strength","Za ciężkie albo niejadalne. Mrówki muszą to omijać.|Too heavy or inedible. The ants have to walk around it.","Zostało|left:","Jeszcze nikt tego nie znalazł.|No ant has found it yet.","Pracuje przy tym|Ants working on it","Rozgląda się|Looking around","Idzie coś zjeść i odpocząć|Off to eat and rest","Idzie po jajo do królowej|Fetching an egg from the queen","Idzie po jedzenie dla larwy|Getting food for a larva","Idzie po jedzenie dla królowej|Getting food for the queen","Idzie doglądać jaj|Going to check on the eggs","Idzie doglądać larw|Going to check on the larvae","Idzie doglądać kokonów|Going to check on the cocoons","Idzie po zmarłą towarzyszkę|Going to collect a dead nestmate","Idzie sprzątać komnatę|Going to clean a chamber","Idzie na zwiad|Scouting","Idzie kopać|Going to dig","Idzie na wartę przy wejściu|Going on guard at the entrance","Wraca do koszar|Returning to the barracks","Idzie doić mszyce|Going to milk aphids","Idzie pielęgnować grzyby|Going to tend the fungus","Dogląda potomstwa|Looking after the brood","Idzie odpocząć|Going to rest","Idzie przełożyć zapasy|Going to move supplies","Idzie wyczyścić|Going to groom","Sprawdza ściany|Checking the walls","Idzie po|Going for","Biegnie pomóc|Running to help","Znalazła coś|Found something","Wraca ze zwiadu|Back from scouting","Bada czułkami|Probing with antennae","Odcina kawałek na próbę|Cutting a sample piece","Próbuje unieść sama|Trying to lift it alone","Za ciężkie. Biegnie po pomoc|Too heavy. Running for help","Prowadzi|Leading","towarzyszek do|nestmates to","Zostawia przeszkodę i wraca do pracy|Leaving the obstacle, back to work","Chwyta|Grabbing","Wybiera|Picking","Odcina kawałek|Cutting a piece","Niesie kamyk na wał|Carrying a pebble to the rim","Niesie do gniazda|Carrying to the nest","Odkłada ładunek|Putting down the load","Woła towarzyszki do|Calling nestmates to","Poszerza komnatę|Widening the chamber","Wygryza grudkę ziemi|Biting off a clump of soil","Wynosi ziemię na górę|Carrying soil up","Wraca kopać|Back to digging","Niesie jajo do żłobka|Carrying an egg to the nursery","Układa jajo w żłobku|Laying the egg in the nursery","Niesie jedzenie larwie|Bringing food to a larva","Karmi larwę|Feeding a larva","Niesie jedzenie królowej|Bringing food to the queen","Karmi królową|Feeding the queen","Niesie zmarłą na cmentarz|Carrying the dead to the graveyard","Wynosi śmieci na wysypisko|Taking trash to the waste heap","Wynosi zmarłą na zewnątrz|Carrying the dead outside","Wynosi śmieci na zewnątrz|Taking trash outside","Stoi na warcie|Standing guard","Przegania chrząszcza|Chasing off the beetle","Schodzi z warty|Leaving guard duty","Je w spiżarni|Eating in the larder","Śpi|Sleeping","Budzi się|Waking up","Doi mszycę|Milking an aphid","Niesie słodką spadź|Carrying sweet honeydew","Pielęgnuje grzybnię|Tending the fungus","Przekłada zapasy|Moving supplies","Czyści i obraca jajo|Cleaning and turning an egg","Czyści larwę|Cleaning a larva","Pilnuje kokonu|Watching over a cocoon","Czyści towarzyszkę|Grooming a nestmate","Ubija ścianę komnaty|Packing down a chamber wall","Wynosi grudki ziemi|Carrying out clumps of soil","Uspokaja się|Calming down","Raz, dwa, trzy! Próbują unieść|One, two, three! Trying to lift","Śmieci|Junk","Odnosi na stos|Hauling to the junk pile","Spróbują później większą grupą.|They will try later with a bigger team.","Na stosie leży|On the junk pile","Do kosza musi to wyrzucić gracz.|It is up to the player to bin it.","Śmieci zablokowały drogę do jedzenia. Sprzątnij je!|Junk has blocked the way to food. Clear it away!","Śmieci utrudniają noszenie jedzenia. Sprzątnij stos|Junk makes carrying food harder. Clear the pile","Leży na stosie i czeka na kosz.|It lies on the pile, waiting for the bin.","Tego nie zjedzą. Odniosą to na bok, ale do kosza wyrzucasz Ty.|Not food. They will haul it aside, but you have to bin it.","Mrówki odnoszą graty na boki, ale do kosza wrzucasz je Ty|Ants haul junk aside, but you put it in the bin","Odsuwa z drogi|Pushing out of the way","Niesie razem z innymi|Carrying together","Biegnie po posiłki|Running for reinforcements","Czeka na posiłki przy|Waiting for reinforcements at","Zaczyna rozbiórkę|Starting to take apart","Ucieka przed spadającą rzeczą|Fleeing from a falling object","Właśnie wyszła z kokonu|Just emerged from her cocoon"];
+J_L.$D=["Dzień|day","Podgląd: dzień|preview: day","dni|days","rybka|fish","rybki|fish","rybek|fish","rybkę|the fish","w tym|including","młoda|young","młode|young","młodych|young","Jest ikra!|There are eggs!","mrówka|ant","mrówki|ants","mrówek|ants","mrówkę|ant","jajo|egg","jaja|eggs","jaj|eggs","larwa|larva","larwy|larvae","larw|larvae","kokon|cocoon","kokony|cocoons","kokonów|cocoons","Akwarium|Aquarium","Mrówki|Ants","Ustaw jako tapetę|Set as wallpaper","Kronika|Journal","Kreator|Editor","Za 7 dni|+7 days","Za 30 dni|+30 days","Dziś|Today","Teraz|now","Noc|Night","Dzień |day ","Oszczędnie|Saver","Płynnie|Smooth","Śledź|Follow","Śledź z bliska|Follow up close","Przestań śledzić|Stop following","Otwórz panel|Open panel","Czas|Time","Ostatnio|Latest","Przestań|Stop","Cały widok|Whole view","Lista mrówek|Ant list","Wybierz mrówkę, a kamera pójdzie za nią. Dwoma palcami przybliżysz lub oddalisz obraz.|Pick an ant and the camera will follow it. Pinch with two fingers to zoom in or out.","Zwykły czas|Normal time","2 h na minutę|2 h a minute","Dzień na minutę|Day a minute","Nakarm|Feed","+ Rybka|+ Fish","Zdarzenie|Event","Zrzuć|Drop","Przywołaj|Call","Gotowe|Done","Więcej|More","dołącza do kolonii.|joins the colony.","Kolonia jest już pełna.|The colony is already full.","Dotknij ziemi, a wolne mrówki przybiegną to miejsce sprawdzić.|Touch the ground and free ants will run to check that spot.","Porcja przysmaków. Rybki podrosną o kilka godzin szybciej.|A serving of treats. The fish will grow a few hours faster.","Co zrzucić?|What to drop?","Wybierz rzecz, a potem dotykaj miejsc na ziemi.|Pick a thing, then touch spots on the ground.","Przysmaki od Ciebie|Treats from you","Zwykłe jedzenie|Everyday food","Materiały i ciężkie rzeczy|Materials and heavy things","Dotknij ziemi, a spadnie tam|Touch the ground to drop there","Wywołaj zdarzenie|Trigger an event","Deszcz|Rain","Wielki chrząszcz|Big beetle","Lot godowy|Nuptial flight","Motyle|Butterflies","Świetliki|Fireflies","Zdarzenie trwa od minuty do dwóch. W deszczu mrówki chowają się w gnieździe, a chrząszcza przeganiają żołnierki.|An event lasts one to two minutes. In the rain the ants hide in the nest, and soldiers chase off the beetle.","Dodaj do akwarium|Add to the aquarium","Ozdoby|Decorations","Skrzynia skarbów|Treasure chest","Amfora|Amphora","Kryształy|Crystals","Muszla z perłą|Shell with a pearl","Zatopiona wieża|Sunken tower","Żywe|Living things","Ślimak|Snail","Krewetka|Shrimp","Roślina|Plant","Po piasku wędruje nowy ślimak.|A new snail is wandering across the sand.","Pod kamieniami zamieszkała nowa krewetka.|A new shrimp lives under the stones.","W piasku rośnie nowa roślina.|A new plant is growing in the sand.","Więcej się nie zmieści.|No more will fit.","Fajerwerki|Fireworks","Gość na zaproszenie|Invited guest","Goście zostają do końca dnia, a fajerwerki trwają pół minuty.|Guests stay until the end of the day, fireworks last half a minute.","Ustawienia kolonii|Colony settings","Skład i wygląd akwarium|Aquarium fish and look","Podgląd przyszłości|Preview the future","Podgląd niczego nie zmienia. Przyspieszanie czasu na głównym ekranie zmienia świat na stałe, także na tapecie.|The preview changes nothing. Speeding up time on the main screen changes the world for good, on the wallpaper too.","Pora dnia|Time of day","Pokaż noc|Show night","Teraz jest prawdziwa pora dnia z telefonu|By default it follows the phone's clock","Komentarze|Comments","Na dole ekranu: co się dzieje i dwie poprzednie rzeczy|At the bottom of the screen: what is happening and the two things before it","Najedzenie|Food","Mięso dla larw|Meat for larvae","Wilgoć|Moisture","Porządek|Tidiness","Opieka|Care","Bez jedzenia mrówki zwalniają, a królowa składa mniej jaj|Without food the ants slow down and the queen lays fewer eggs","Bez mięsa larwy nie rosną i nie ma nowych robotnic|Without meat the larvae don't grow and there are no new workers","W suchej ziemi jaja i larwy rozwijają się dużo wolniej|In dry soil eggs and larvae develop much more slowly","Śmieci utrudniają noszenie jedzenia, a dziesięć je zatrzymuje|Junk makes carrying food harder, and ten pieces stop it","Zadania dnia. Zadbana kolonia rośnie szybciej i jest większa|Daily tasks. A well-kept colony grows faster and larger","Ziemia jest wilgotna. Jajom i larwom od razu lepiej.|The soil is moist. The eggs and larvae feel better already.","Podlej|Water","Nastrój|Mood","Podlewasz gniazdo. Wilgoć rośnie.|You water the nest. Moisture goes up.","Nastrój kolonii|Colony mood","Mrówki są szczęśliwe. Królowa składa dużo jaj.|The ants are happy. The queen lays plenty of eggs.","Jest dobrze, ale może być lepiej.|It's good, but it could be better.","Mrówkom czegoś brakuje. Rosną wolniej.|The ants are missing something. They grow more slowly.","Mrówki są nieszczęśliwe i kolonia prawie nie rośnie. Czekają na Ciebie.|The ants are unhappy and the colony barely grows. They are waiting for you.","Ciekawostka o mrówkach|Ant fact","Chmurki nad mrówkami|Bubbles above ants","Minki i znaki: co mrówka czuje i czego potrzebuje|Faces and signs: what an ant feels and needs","Robotnica śpi w setkach krótkich drzemek na dobę, po mniej więcej minucie każda.|A worker sleeps in hundreds of short naps a day, about a minute each.","Mrówka potrafi unieść ciężar wielokrotnie większy od siebie.|An ant can lift many times its own weight.","Królowa hurtnicy czarnej potrafi żyć ponad 20 lat, a robotnica zwykle rok lub dwa.|A black garden ant queen can live over 20 years, a worker usually a year or two.","Mrówki mają dwa żołądki. Drugi, społeczny, służy do częstowania innych.|Ants have two stomachs. The second, social one is for sharing food.","Mrówki nie mają płuc. Oddychają przez małe otwory w bokach ciała.|Ants have no lungs. They breathe through tiny holes along their sides.","Ślad zapachowy znika, gdy jedzenie się kończy i nikt go nie odnawia.|A scent trail fades once the food is gone and nobody renews it.","Część mrówek w gnieździe nic nie robi. To rezerwa na trudne chwile.|Some ants in a nest do nothing. They are a reserve for hard times.","Mrówki hodują mszyce i bronią ich jak pasterze stada.|Ants farm aphids and guard them like shepherds guard a flock.","Zmarłe mrówki rozpoznawane są po zapachu i wynoszone na cmentarz.|Dead ants are recognised by smell and carried to a graveyard.","Mrówki grzybiarki uprawiały grzyby miliony lat przed pierwszym rolnikiem.|Fungus-growing ants farmed fungi millions of years before the first farmer.","Młode robotnice zostają w domu, a starsze wychodzą po jedzenie.|Young workers stay at home, older ones go out for food.","Wszystkie robotnice w gnieździe to siostry, córki jednej królowej.|All the workers in the nest are sisters, daughters of one queen.","Czysta szyba|Clean glass","Świeża woda|Fresh water","Tlen|Oxygen","Głodne rybki rosną wolniej i nie mają młodych|Hungry fish grow more slowly and have no young","Glony zarastają szybę w około dwa dni. Glonojad trochę pomaga|Algae cover the glass in about two days. A pleco helps a little","Woda starzeje się przez kilka dni. Podmień ją, zanim zmętnieje|Water ages over a few days. Change it before it turns cloudy","Pompka pracuje dobę. Bez tlenu rybki tłoczą się przy powierzchni|The pump runs for a day. Without oxygen the fish crowd at the surface","Zadania dnia. Zadbane rybki rosną szybciej|Daily tasks. Well-kept fish grow faster","Wyczyść szybę|Clean the glass","Nakarm rybki 3 razy|Feed the fish 3 times","Włącz pompkę|Turn on the pump","Podmień wodę|Change the water","Poznaj 3 rybki|Meet 3 fish","Obserwuj rybki z bliska przez minutę|Watch the fish up close for a minute","Zaproś gościa|Invite a guest","Daj porcję przysmaków|Give a serving of treats","Wybierz gąbkę i pocieraj szybę palcem|Pick the sponge and rub the glass with your finger","Stuknij wodę, a spadnie karma|Tap the water and food will drop","Bąbelki dodają wodzie tlenu|Bubbles add oxygen to the water","Usuwa to, co się w niej zebrało|Removes what has built up in it","Stuknij rybkę, żeby zobaczyć jej kartę|Tap a fish to see its card","Przybliż obraz dwoma palcami|Zoom in with two fingers","Meduza, ławica albo Złoty Olbrzym|A jellyfish, a shoal or the Golden Giant","Rybki podrosną trochę szybciej|The fish will grow a bit faster","Rybki nie mają powiek, więc śpią z otwartymi oczami.|Fish have no eyelids, so they sleep with their eyes open.","Glonojad zbrojnik trzyma się szyby ustami jak przyssawką.|A pleco holds on to the glass with its mouth like a suction cup.","Błazenki rodzą się jako samce, a największy z grupy może zostać samicą.|Clownfish are born male, and the largest in a group can become female.","Bojownik oddycha też powietrzem z powierzchni dzięki narządowi zwanemu labiryntem.|A betta also breathes air from the surface thanks to an organ called the labyrinth.","Złote rybki pamiętają dłużej niż kilka sekund. Potrafią uczyć się przez miesiące.|Goldfish remember for longer than a few seconds. They can learn over months.","Neony trzymają się w ławicy, bo w grupie trudniej je złapać.|Neon tetras school because they are harder to catch in a group.","Gupiki rodzą żywe młode, a nie składają ikry.|Guppies give birth to live young instead of laying eggs.","Ryby czują ruch wody linią boczną biegnącą wzdłuż ciała.|Fish feel water movement with a lateral line along the body.","Rekiny pojawiły się na Ziemi wcześniej niż drzewa.|Sharks appeared on Earth before trees.","W prawdziwym akwarium podmienia się co tydzień tylko część wody, nigdy całą.|In a real aquarium only part of the water is changed each week, never all of it.","Szyba zarasta glonami. Przydałaby się gąbka.|Algae are covering the glass. A sponge would help.","Wszystkie zadania na dziś zrobione! Rybki rosną jak na drożdżach.|All of today's tasks are done! The fish are shooting up.","Szyba lśni! Znowu wszystko widać.|The glass sparkles! You can see everything again.","Szyba lśni!|The glass sparkles!","Świeża woda w akwarium. Rybki od razu żwawsze.|Fresh water in the aquarium. The fish are livelier at once.","Pompka włączona. Bąbelki lecą przez całą dobę.|The pump is on. Bubbles will flow all day and night.","Pompka włączona na dobę. Tlenu przybywa.|The pump is on for a day. Oxygen is rising.","Pompka|Pump","Przysmak|Treat","Woda jest znowu świeża.|The water is fresh again.","Pocieraj szybę palcem, aż zniknie zielony nalot.|Rub the glass with your finger until the green film is gone.","Królowa jest w drodze do nowej komnaty.|The queen is on her way to a new chamber.","Królowa|Queen","tęczowa rybka|rainbow fish","Nastrój rybek|Fish mood","Rybki są szczęśliwe i szybko rosną.|The fish are happy and growing fast.","Rybkom czegoś brakuje. Rosną wolniej.|The fish are missing something. They grow more slowly.","Rybki są smutne, prawie nie rosną i nie mają młodych. Czekają na Ciebie.|The fish are sad, barely grow and have no young. They are waiting for you.","Ciekawostka o rybach|Fish fact","Za każde zadanie rybki podrastają, a komplet pięciu daje im dużą premię. Zadbane rybki rosną szybciej i częściej mają młode.|For each task the fish grow a little, and all five give them a big bonus. Well-kept fish grow faster and breed more often.","Każde zadanie to 20 punktów doświadczenia, a komplet jeszcze 60 i 5 pereł.|Each task gives 20 experience points, and the full set another 60 and 5 pearls.","Poziom|Level","poz.|lvl.","Perły|Pearls","Doświadczenie|Experience","Album odkryć|Album of discoveries","Album|Album","Odkryte|Discovered","Za każde nowe dostajesz perły i doświadczenie.|Each new one gives you pearls and experience.","Skarbiec|Treasury","Masz pereł|Pearls you have","Zbierasz je za poziomy, odkrycia, komplet zadań i codzienną skrzynkę.|You earn them for levels, discoveries, a full set of tasks and the daily chest.","Masz|Owned","Kup za|Buy for","Brakuje pereł.|Not enough pearls.","Pod szybą krąży nowy gatunek, ale jeszcze nie zamieszka. Zdobywaj poziomy akwarysty.|A new species is circling by the glass but won't move in yet. Earn aquarist levels.","Rybki rosną o 3% szybciej z każdym poziomem|Fish grow 3% faster with every level","Szybsze nogi: mrówki biegają żwawiej|Faster legs: ants run more briskly","Rodzą się żołnierki|Soldiers start to hatch","Kopaczki: tunele rosną szybciej|Diggers: tunnels grow faster","Siłaczki: mniejsza drużyna uniesie klucz|Strong ants: a smaller team can lift a key","Jaja i larwy rozwijają się szybciej|Eggs and larvae develop faster","Opiekun mrówek, poziom|Ant keeper, level","Akwarysta, poziom|Aquarist, level","Co odblokujesz|What you will unlock","Najpierw zdobądź wyższy poziom. Pomogą w tym zadania dnia.|Reach a higher level first. Daily tasks will help.","Miejsce na rybki|Room for fish","Wystrój|Decor","Miejsce w kolonii|Room in the colony","Styl kolonii|Colony style","Droga opiekuna mrówek|The ant keeper's path","Droga akwarysty|The aquarist's path","Awans opiekuna mrówek!|Ant keeper level up!","Awans akwarysty!|Aquarist level up!","Super!|Great!","Miejsca|Places","Wyższy poziom to więcej miejsca i nowe gatunki.|A higher level means more room and new species.","Brak miejsca. Zdobądź wyższy poziom albo oddaj którąś rybkę.|No room. Reach a higher level or give a fish away.","Odblokujesz to na poziomie|You will unlock this at level","Na tym poziomie najwyżej|At this level at most","Spiżarnia kolonii|Colony larder","Pełno. Mrówki jedzą więcej i kopią nowe komnaty.|Full. The ants eat more and dig new chambers.","Zapasów jest dużo.|There is plenty in store.","Zapasy wystarczą na jakiś czas.|The stores will last for a while.","Zapasy się kończą. Zrzuć mrówkom coś do jedzenia.|Stores are running out. Drop some food for the ants.","Co leży w magazynach|What is in the stores","Dzisiaj|Today","Przyniesione kęsy|Pieces brought in","Zjadły robotnice|Eaten by workers","Dostały larwy|Given to larvae","Dostała królowa|Given to the queen","Królowa najedzona|Queen's fullness","Larwy do wykarmienia|Larvae to feed","Komnaty|Chambers","Zajęte|Used","Pokaż|Show","Zbieraczki znoszą jedzenie. Magazynierki układają je w komnatach. Karmicielki noszą kęsy królowej, a nianie larwom. Reszta je sama i dzieli się z towarzyszkami.|Foragers bring in the food. Storekeepers arrange it in the chambers. Queen feeders carry pieces to the queen, and nurses to the larvae. The rest eat on their own and share with nestmates.","Pełno. Nowe kęsy trafią gdzie indziej.|Full. New pieces will go elsewhere.","Grzybnia rośnie na pociętych liściach.|Fungus grows on cut leaves.","Pusto. Zrzuć mrówkom coś do jedzenia.|Empty. Drop some food for the ants.","Magazyny są pełne. Mrówki jedzą więcej i szybciej kopią nowe komnaty.|The stores are full. The ants eat more and dig new chambers faster.","Tu już pełno. Niesie dalej|Full here. Carrying on to","karmicielka królowej|queen feeder","magazynierka|storekeeper","Idzie coś zjeść|Going to eat something","Magazyny pełne, je na miejscu|Stores full, eating on the spot","Odkłada na stos|Adding to the pile","Niesie larwie|Carrying to a larva","Niesie królowej|Carrying to the queen","Niesie wyhodowane grzyby|Carrying home-grown mushrooms","Je|Eating","Idzie nakarmić|Going to feed","Karmi towarzyszkę z pyszczka|Feeding a nestmate mouth to mouth","Zakończ|End","Samouczek wyłączony. Włączysz go znowu w panelu, w dziale Więcej.|Tutorial is off. Turn it back on in the side panel, under More.","Samouczek|Tutorial","Tapeta: ekran główny i blokada|Wallpaper: home and lock screen","Widżety|Widgets","Ekran wyboru|World picker","To jest Twoja tapeta|This is your wallpaper","Przełącz tapetę na mrówki|Switch wallpaper to ants","Przełącz tapetę na rybki|Switch wallpaper to fish","Góra jest pełna. Wyrzuć coś do kosza, a zrobi się miejsce na jedzenie.|The surface is full. Bin something to make room for food.","Góra jest pełna. Poczekaj, aż mrówki zjedzą to, co leży.|The surface is full. Wait for the ants to eat what is there.","Góra jest pełna. Wyrzuć coś do kosza albo poczekaj, aż mrówki zjedzą.|The surface is full. Bin something or wait for the ants to eat.","Góra jest pełna. Sprzątnij śmieci, żeby zrobić miejsce na jedzenie|The surface is full. Clean up the junk to make room for food","Góra jest pełna, posprzątaj|The surface is full, clean up","Góra jest pełna|The surface is full","Góra jest czysta. Nie ma czego sprzątać.|The surface is clean. Nothing to tidy up.","Góra jest czysta|The surface is clean","Dno jest czyste. Nie ma czego sprzątać.|The bottom is clean. Nothing to tidy up.","Dno jest czyste|The bottom is clean","Dotknij śmiecia na dnie, a trafi do kosza.|Tap the junk on the bottom to bin it.","Dno jest pełne śmieci. Posprzątaj, a potem nakarmisz rybki.|The bottom is full of junk. Clean up first, then you can feed the fish.","Miejsca na górze: |Surface slots: ","Wolne miejsca na górze: |Free surface slots: ","Larwy potrzebują mięsa.|The larvae need meat.","Więcej śmieci zmieści się na dnie: |Junk the bottom can hold: ","Góra posprzątana!|Surface cleaned!","Przy tempie 1,0 pora dnia zgadza się z zegarem telefonu|At 1.0 speed the time of day matches your phone clock","Mruga to, co warto teraz stuknąć|Whatever is worth tapping now blinks","Pogoda w terrarium|Terrarium weather","Zmień na rybki|Switch to fish","Zmień na mrówki|Switch to ants","Zmień|Change","Jak to się łączy|How it all connects","Śmieci, woda, tlen, pogoda i jedzenie|Junk, water, oxygen, weather and food","Dno posprzątane! Woda dłużej będzie świeża.|Bottom cleaned! The water will stay fresh longer.","Tu nic nie leży. Dotknij mrugającej rzeczy.|Nothing here. Tap a blinking item.","Pogoda jak za oknem?|Weather like outside?","Gdy u Ciebie pada, w terrarium też spadnie deszcz albo śnieg, a mrówki schowają się w gnieździe. Potrzebne jest tylko przybliżone położenie. Trafia wyłącznie do serwisu pogody MET Norway.|When it rains or snows where you are, it will in the terrarium too, and the ants will hide in the nest. Only your approximate location is needed. It goes only to the MET Norway weather service.","Tak, włącz|Yes, turn on","Nie teraz|Not now","Pobieram pogodę dla Twojej okolicy.|Getting the weather for your area.","Bez zgody na położenie nie pobiorę pogody. Możesz ją wybrać ręcznie w dziale Więcej.|Without location access I cannot get the weather. You can set it by hand under More.","Czekam na pierwszą pogodę.|Waiting for the first weather report.","Teraz ustawione ręcznie: |Set by hand: ","Włącz lokalizację w telefonie.|Turn on location on your phone.","Telefon nie podał położenia.|The phone did not give a location.","Nie udało się pobrać pogody. Sprawdź internet.|Could not get the weather. Check your internet connection.","Serwer pogody odpowiedział: |The weather server answered: ","Z telefonu|From my phone","Słońce|Sun","Śnieg|Snow","Wyłączona|Off","W deszczu i na śniegu mrówki siedzą w gnieździe. Wychodzą tylko nieliczne, gdy kończy się jedzenie. Deszcz nawilża ziemię, a poniżej 5 stopni mrówki chodzą wolniej.|In rain and snow the ants stay in the nest. Only a few go out when food runs low. Rain moistens the soil, and below 5 °C the ants walk slower.","Pogoda: MET Norway (api.met.no, CC BY 4.0). Odświeża się co 40 minut.|Weather: MET Norway (api.met.no, CC BY 4.0). Refreshed every 40 minutes.","słonecznie|sunny","pochmurno|cloudy","śnieg|snow","mgła|fog","burza|thunderstorm","Na ekranie głównym jest teraz terrarium.|The terrarium is now on your home screen.","Na ekranie głównym są teraz rybki.|The fish are now on your home screen.","Tapeta: terrarium|Wallpaper: terrarium","Tapeta: akwarium|Wallpaper: aquarium","Tapeta|Wallpaper","Ekran blokady|Lock screen","Ekran główny|Home screen","Blokada|Lock screen","Nasza tapeta jest włączona, więc zmiana działa od razu. To, co otwierasz w aplikacji, nie zmienia tapety.|Our wallpaper is on, so changes work right away. What you open in the app does not change the wallpaper.","Tapeta nie jest jeszcze włączona. Stuknij przycisk niżej i zatwierdź ją w telefonie.|The wallpaper is not on yet. Tap the button below and confirm it on your phone.","Ustaw ponownie w telefonie|Set it again on the phone","Włącz tapetę|Turn on the wallpaper","Jeśli blokada pokazuje inny obraz, ustaw tapetę ponownie i wybierz w telefonie: ekran główny i blokada. Niektóre telefony mają na blokadzie własną tapetę i wtedy jej nie podmienimy.|If the lock screen shows another picture, set the wallpaper again and choose: home and lock screen. Some phones keep their own lock screen wallpaper, and then we cannot replace it.","Małe okienka na ekran główny telefonu. Opiekujesz się zwierzakami bez otwierania aplikacji.|Small panels for your home screen. Take care of your pets without opening the app.","Rybki: szybka opieka|Fish: quick care","Mrówki: szybka opieka|Ants: quick care","Przełącz tapetę|Switch wallpaper","Mała porcja karmy co 20 minut, pompka i sprzątanie dna.|A small portion of food every 20 minutes, the pump and bottom cleaning.","Garść nasion co 20 minut, podlewanie i sprzątanie góry.|A handful of seeds every 20 minutes, watering and surface cleaning.","Jednym stuknięciem zmieniasz tapetę: rybki albo mrówki.|One tap switches the wallpaper: fish or ants.","Dodaj ręcznie: przytrzymaj puste miejsce na ekranie głównym i wybierz Widżety.|Add it by hand: hold an empty spot on the home screen and choose Widgets.","Gdy przycisk nic nie robi, przytrzymaj puste miejsce na ekranie głównym telefonu, wybierz Widżety i znajdź Antaqua.|If the button does nothing, hold an empty spot on your home screen, choose Widgets and find Antaqua.","Śmieci na dnie psują wodę i zajmują miejsce. Gdy dno jest pełne, nie da się karmić.|Junk on the bottom spoils the water and takes up space. When the bottom is full, you cannot feed the fish.","Liść gnije i brudzi szybę. Brudna szyba to mniej tlenu.|A leaf rots and dirties the glass. Dirty glass means less oxygen.","Rośliny i pompka dodają tlen. Im więcej rybek, tym szybciej woda się starzeje.|Plants and the pump add oxygen. The more fish, the faster the water gets stale.","Szczęśliwe rybki szybciej rosną i mają młode.|Happy fish grow faster and have young.","W terrarium|In the terrarium","Śmieci i jedzenie dzielą te same miejsca na górze. Gdy góra jest pełna, nic więcej nie spadnie.|Junk and food share the same surface slots. When the surface is full, nothing more falls.","Każda wyrzucona rzecz zwalnia miejsce na jedzenie, na przykład mięso dla larw. Każdy poziom dodaje dwa miejsca.|Each thing you bin frees a slot for food, such as meat for the larvae. Each level adds two slots.","Larwy bez mięsa rosną wolniej, a wtedy przybywa mniej mrówek.|Without meat the larvae grow slower, so fewer new ants appear.","Deszcz nawilża ziemię, ale zatrzymuje mrówki w gnieździe. Mróz je spowalnia.|Rain moistens the soil but keeps the ants in the nest. Frost slows them down.","Stuknij mrugającą rzecz, a trafi do kosza|Tap a blinking item to bin it","Śmieci zajmują miejsce. Stuknij kosz|Junk takes up space. Tap the bin","Mrówki chcą jeść. Stuknij koszyk|The ants want to eat. Tap the basket","Coś tu leży. Stuknij kosz|Something is lying here. Tap the bin","Ziemia wysycha. Stuknij konewkę|The soil is drying out. Tap the watering can","Zajrzyj do zadań dnia|Check today's tasks","Na dziś zrobione! Mrówki pracują dalej|All done for today! The ants keep working","Coś wpadło do wody. Stuknij kosz|Something fell into the water. Tap the bin","Rybki czekają na karmę. Stuknij puszkę|The fish are waiting for food. Tap the tin","Rybkom potrzeba tlenu. Włącz pompkę|The fish need oxygen. Turn on the pump","Szyba zarasta. Weź gąbkę|Algae on the glass. Take the sponge","Podmień wodę, stuknij wiadro|Change the water, tap the bucket","Na dziś zrobione! Rybki rosną dalej|All done for today! The fish keep growing","nakrętka|nut","Na dnie nie ma już miejsca. Posprzątaj, żeby móc nakarmić rybki.|There is no room left on the bottom. Clean up so you can feed the fish.","Do wody wpada: |Falls into the water: ","Mała porcja z widżetu. Rybki już ją zjadają.|A small portion from the widget. The fish are eating it.","Mała porcja z widżetu: garść nasion.|A small portion from the widget: a handful of seeds.","Dokąd dziś zaglądamy?|Where shall we go today?","Karm rybki, dbaj o czystą wodę i patrz, jak rosną z dnia na dzień.|Feed the fish, keep the water clean and watch them grow day by day.","Opiekuj się kolonią mrówek: zrzucaj jedzenie i sprzątaj, a one kopią swój podziemny dom.|Look after an ant colony: drop food and tidy up while they dig their underground home.","Śmieci na dnie: |Junk on the bottom: ","Śmieci na górze: |Junk on the surface: ","Rybki są głodne|The fish are hungry","Mrówki są głodne|The ants are hungry","Nastrój |Mood ","Najpierw posprzątaj dno|Clean the bottom first","Następna porcja za |Next portion in ","Smacznego, rybki!|Enjoy, fish!","Smacznego, mrówki!|Enjoy, ants!","Pompka już pracuje|The pump is already on","Pompka włączona|Pump turned on","Posprzątane!|Cleaned up!","Ziemia jest jeszcze mokra|The soil is still wet","Gniazdo podlane|Nest watered","Ziarenka|Seeds","Terrarium|Terrarium","   Góra |   Surface ","Teraz: |Now: ","Zmieniam tapetę…|Changing the wallpaper…","Tapeta wyłączona. Gra działa dalej.|Wallpaper turned off. The game keeps going.","Telefon nie pozwolił zmienić tapety. Zmień ją w ustawieniach telefonu.|The phone did not allow the change. Change the wallpaper in your phone settings.","Telefon nie otworzył zdjęć.|The phone could not open your photos.","Nie udało się odczytać zdjęcia.|Could not read that picture.","Wyłącz naszą tapetę|Turn our wallpaper off","Wróć do mojego zdjęcia|Go back to my picture","Wybierz inne zdjęcie|Choose another picture","Wybierz moje zdjęcie|Choose my picture","Tapeta systemowa|System wallpaper","Android nie pozwala grze odczytać Twojej poprzedniej tapety. Wskaż to zdjęcie raz, a gra je zapamięta i wróci do niego jednym stuknięciem.|Android does not let the game read your previous wallpaper. Pick that picture once and the game will remember it and bring it back with one tap.","Ekran blokady nie działa?|Lock screen not working?","Małe paski na ekran główny telefonu. Opieka zajmuje trzy miejsca na ikony, a przełącznik tapety jedno.|Small strips for your home screen. The care widgets take three icon spaces and the wallpaper switch takes one.","Woła: jest mięso dla larw! Na górze leży: |Calls out: meat for the larvae! On the surface: ","Opowiada, co leży na górze: |Tells what is on the surface: ","Ostrzega towarzyszkę: na górze pada|Warns a sister: it is raining up there","Przynosi dobrą wieść: już nie pada|Brings good news: the rain has stopped","Bije na alarm: chrząszcz przy wejściu!|Raises the alarm: beetle at the entrance!","Mówi, że w spiżarni kończy się jedzenie|Says the pantry is running low","Dziękuje za wieść: |Says thanks for the news: ","Dziękuje i zostaje w środku|Says thanks and stays inside","Dziękuje i rusza z innymi po: |Says thanks and sets off with the others for: ","Cieszy się, że można wyjść|Is glad to go outside again","Biegnie bronić wejścia|Runs to defend the entrance","Chowa się głębiej|Hides deeper","Rozumie, trzeba szukać jedzenia|Understands: food must be found","Idzie szukać jedzenia|Going to look for food","Biegnie sprawdzić: |Runs to check: ","Biegnie do niań z wieścią o mięsie|Runs to the nurses with news of meat","Mówi nianiom: idzie mięso dla larw!|Tells the nurses: meat is coming for the larvae!","Czuje zapach mięsa i idzie za nim|Smells meat and follows the scent","Mięso dla larw już w spiżarni!|Meat for the larvae is in the pantry!","Szoruj szybę gąbką, aż zniknie cały zielony nalot|Scrub the glass until all the green is gone","Potrząsaj puszką na boki, a karma się wysypie|Shake the tin from side to side to pour the food","Stukaj w pompkę, aż ruszy|Keep tapping the pump until it starts","Przytrzymaj wiadro: najpierw wylej starą wodę|Hold the bucket: first pour out the old water","Prowadź konewkę nad ziemią na boki|Move the watering can from side to side over the ground","Wylewasz starą wodę|Pouring out old water","Wlewasz świeżą wodę|Pouring in fresh water","Pompka włączona. Za kilka godzin sama się wyłączy.|The pump is on. It will switch itself off in a few hours.","Pompka się wyłączyła. Trzeba ją znowu uruchomić.|The pump has switched off. Start it again.","Pompka pracuje 3 godziny i sama się wyłącza. Bez tlenu rybki tłoczą się przy powierzchni|The pump runs for 3 hours, then switches itself off. Without oxygen the fish crowd at the surface","Pompka XL: pracuje 4 godziny|Pump XL: runs for 4 hours","Pompka pracuje. Sama wyłączy się za |The pump is running. It will switch itself off in ","Pompka ruszyła! Tlenu przybywa. Za kilka godzin sama się wyłączy.|The pump is running! Oxygen is rising. It will switch itself off in a few hours.","Nie lubi deszczu i czeka, aż przestanie|Does not like rain and waits for it to stop","Marudzi, bo przez deszcz nikt nie nosi jedzenia|Grumbles: nobody brings food in the rain","Przebij 4 duże bąble|Pop 4 big bubbles","Dogoń świetlika 3 razy|Catch the firefly 3 times","Zanieś 3 muszle do kręgu|Carry 3 shells to the ring","Płyń|Swim","Trzymaj „Płyń”, a drążkiem skręcaj|Hold \"Swim\" and steer with the stick","Dostaje skrzydła i leci na zwiad|Grows wings and flies out to scout"," dostała skrzydła i sprawdza z góry, co się przyda.| has grown wings and is checking from above what is useful.","Widzi z powietrza: |Spots from the air: ","Ląduje przy: |Lands next to: ","Nic nie znalazła. Trzeba coś zrzucić na górę|Found nothing. Something must be dropped on the surface"," wypatrzyła z powietrza: | spotted from the air: ","Biegnie powiedzieć innym o: |Runs to tell the others about: ","Biegnie powiedzieć innym.|Runs to tell the others.","Biegnie z wieścią do następnej komnaty|Carries the news to the next chamber","Idzie tam, gdzie wskazała zwiadowczyni|Goes where the scout pointed","Szuka mięsa dla larw po całej górze|Searches the whole surface for meat for the larvae","Szuka jedzenia po całej górze|Searches the whole surface for food","Przejście wolne, można nosić|The way is clear, carrying can go on","Nie czekają dłużej i tną na miejscu: |No more waiting, they cut it up on the spot: ","Za ciężkie, więc tną na kawałki: |Too heavy, so they cut it to pieces: ","Robi przejście, odsuwa: |Clears the way, moves aside: ","Pomaga koleżance odsunąć: |Helps a sister move aside: ","Odsuwa od wejścia: |Moves away from the entrance: ","Mrówki robią przejście: odsuwają od wejścia |The ants clear the way and move from the entrance: ","Zwiadowczyni już leci.|The scout is already flying.","Skrzydła muszą odrosnąć.|The wings need to grow back.","W deszczu żadna mrówka nie poleci. Spróbuj, gdy przestanie padać.|No ant will fly in the rain. Try when it stops.","Przez 10 sekund sprawdza z góry, co się przyda. Potem powie innym.|For 10 seconds she checks from above what is useful. Then she tells the others.","Zwiad|Scout","Wspina się i przechodzi górą|Climbs up and walks over the top","razbora klinowa|harlequin rasbora","Razbora klinowa|Harlequin rasbora","ramireza|ram cichlid","Ramireza|Ram cichlid","tęczanka|rainbowfish","Tęczanka|Rainbowfish","pyszczak żółty|yellow cichlid","Pyszczak żółty|Yellow cichlid","pyszczak kobaltowy|cobalt cichlid","Pyszczak kobaltowy|Cobalt cichlid","kardynałek|cardinal tetra","Kardynałek|Cardinal tetra","skalar czarny|black angelfish","Skalar czarny|Black angelfish","bojownik koronny|crowntail betta","Bojownik koronny|Crowntail betta","błazenek czarny|black clownfish","Błazenek czarny|Black clownfish","dyskowiec turkusowy|turquoise discus","Dyskowiec turkusowy|Turquoise discus","pokolec żółty|yellow tang","Pokolec żółty|Yellow tang","welonka panda|panda goldfish","Welonka panda|Panda goldfish","skalar koi|koi angelfish","Skalar koi|Koi angelfish","karp koi|koi carp","Karp koi|Koi carp","arowana złota|golden arowana","Arowana złota|Golden arowana","Ścigaj się|Race","Najpierw wyjdź na górę|First climb to the surface","Wróć na górę|Go back to the surface","Znajdź królową|Find the queen","Znajdź: |Find: ","Monety: |Coins: ","Brakuje monet. Zdobędziesz je zadaniami albo sprzedając dorosłe rybki.|Not enough coins. Earn them with tasks or by selling grown fish.","Zadanie: 20 punktów, 4 monety, zapasy i jajo. Komplet: 60 punktów, 10 monet i cztery jaja.|Task: 20 points, 4 coins, supplies and an egg. Full set: 60 points, 10 coins and four eggs.","Zadanie: 20 punktów i 4 monety, a rybki podrastają. Komplet: 60 punktów, 10 monet i duża premia wzrostu.|Task: 20 points and 4 coins, and the fish grow. Full set: 60 points, 10 coins and a big growth bonus.","Dodatkowe zadanie: 12 punktów, 3 monety i szybszy rozwój. Komplet: 40 punktów i 6 monet.|Extra task: 12 points, 3 coins and faster growth. Full set: 40 points and 6 coins.",". Za każde nowe dostajesz monety i doświadczenie.|. Each new one gives you coins and experience.",". Dostajesz 6 monet.|. You get 6 coins."," monet. Dni z rzędu: | coins. Days in a row: ",") trafia do nowego domu. Dostajesz monety: |) moves to a new home. You get coins: ","Dorosła w |Grown ","Dorosła|Grown up","Ta rybka musi jeszcze podrosnąć.|This fish needs to grow more.","Zostaw w akwarium przynajmniej dwie rybki.|Keep at least two fish in the tank.","Rybka trafi do nowego domu: |The fish will move to a new home: ","Sprzedana! Monety: +|Sold! Coins: +","Kup rybkę|Buy fish","Urządź|Decorate","Sklep|Shop","Każdy poziom to więcej miejsca albo nowy gatunek. Kupujesz małe rybki, a dorosłe możesz sprzedać z zyskiem.|Each level brings more space or a new species. You buy small fish and can sell grown ones at a profit.","Brak miejsca. Zdobądź wyższy poziom albo sprzedaj dorosłą rybkę.|No space. Reach a higher level or sell a grown fish.","Zaczynasz od siedmiu młodych rybek. Monety i poziom zostają.|You start with seven young fish. Your coins and level stay.","Monety dostajesz za zadania, poziomy, odkrycia, wygrane wyścigi, codzienną skrzynkę i sprzedaż dorosłych rybek.|You get coins for tasks, levels, discoveries, won races, the daily chest and selling grown fish.","Wyjątkowe rzeczy|Special items","Dodatkowe minuty wcielenia|Extra ride minutes","Ważne do północy. Dwa zadania podstawowe wystarczą na jedną minutę.|Valid until midnight. Two basic tasks pay for one minute.","Jako rybka|As a fish","Jako mrówka|As an ant","Na dziś koniec. Możesz dokupić minuty za monety.|Finished for today. You can buy more minutes with coins.","Urządzanie akwarium|Decorate the tank","Wielkość|Size","Mieści się na jednym ekranie|Fits on one screen","Przesuwaj palcem w lewo i w prawo|Swipe left and right","Ponad dwa razy szersze, miejsce na zamek i statek|More than twice as wide, room for a castle and a ship","Zwykłe akwarium|Standard tank","Szerokie akwarium|Wide tank","Ogromne akwarium|Huge tank","Najpierw kup mniejsze powiększenie.|Buy the smaller extension first.","Akwarium jest teraz szersze. Przesuwaj je palcem na boki.|The tank is wider now. Swipe to look around.","Twoje ozdoby|Your decorations","Sklep z ozdobami|Decoration shop","Rośliny i drobiazgi|Plants and small things","Rośliny, ślimaki i małe ozdoby|Plants, snails and small decorations","Roślina: 5 monet|Plant: 5 coins","Przesuń|Move","Obróć|Turn","Obrócone.|Turned.","Oddaj +|Return +","Gra sama sprawdza, czy ozdoba się zmieści. Gdy brakuje miejsca, powie, co trzeba usunąć.|The game checks whether a decoration fits. If there is no room, it tells you what to remove.","Brak miejsca|No space","W tym wystroju to się nie zmieści. Powiększ akwarium albo zmień wystrój.|This will not fit in this layout. Extend the tank or change the layout.","Żeby to wstawić, usuń najpierw: |To place this, first remove: ","Możesz też powiększyć akwarium.|You can also extend the tank.","W akwarium staje: |Placed in the tank: ","Stuknij dno, a ozdoba się tam przesunie. Gdy pasuje, zamknij krzyżykiem.|Tap the bottom to move the decoration there. Close with the cross when it looks right.","Stuknij dno akwarium, niżej na ekranie.|Tap the bottom of the tank, lower on the screen.","Pasuje! Możesz przesunąć jeszcze raz albo zamknąć krzyżykiem.|It fits! Move it again or close with the cross.","Tu się nie zmieści. Przeszkadza: |It does not fit here. In the way: ","ściana akwarium|tank wall","stała dekoracja|fixed decoration","skała|rock","W sklepie: |In the shop: ","Wielka muszla|Giant shell","Leży na dnie i skrywa perłę|Lies on the bottom and hides a pearl","Tunel z rury|Pipe tunnel","Rybka może przepłynąć na wylot|A fish can swim right through","Domek z wejściem|House with a door","Drzwi z przodu i z tyłu, można wpłynąć|Doors at the front and back, fish can swim in","Latarnia|Lantern","Świeci po zmroku|Glows after dark","Skalny łuk|Rock arch","Można przepłynąć pod spodem|You can swim underneath","Kolumnada|Colonnade","Pięć starych kolumn do slalomu|Five old columns for a slalom","Wulkan z bąbelkami|Bubble volcano","Co chwilę wypuszcza bąbelki|Releases bubbles now and then","Wysoki dom|Tall house","Dwa piętra i okna, można wpłynąć|Two floors with windows, fish can swim in","Zamek z bramą|Castle with a gate","Dwie wieże i brama do przepłynięcia|Two towers and a gate to swim through","Zatopiony statek|Sunken ship","Dziura w burcie prowadzi do środka|A hole in the hull leads inside","Wyścig|Race","Labirynt|Maze","Ścigasz się z: |You race against: ","Start za|Start in","Wygrywasz!|You win!","Tym razem druga. Spróbuj jeszcze raz!|Second this time. Try again!","Prowadzisz!|You are ahead!","Łeb w łeb|Neck and neck","Gonisz ją|You are chasing","Labirynt ukończony! Czas: |Maze completed! Time: ","Zatrzymaj akwarium|Pause aquarium","Zatrzymaj terrarium|Pause terrarium","Wznów akwarium|Resume aquarium","Wznów terrarium|Resume terrarium","urlop|holiday","Zatrzymane. Nikt nie głodnieje i nic się nie zmienia, dopóki nie wznowisz.|Paused. Nobody gets hungry and nothing changes until you resume.","Gra toczy się dalej!|The game goes on!","Terrarium stanie w miejscu: mrówki nie głodnieją i nie rosną.|The terrarium will stand still: the ants will not get hungry or grow.","Akwarium stanie w miejscu: rybki nie głodnieją i nie rosną.|The aquarium will stand still: the fish will not get hungry or grow.","Trwa urlop. Wznów grę w panelu po prawej stronie, na dole.|You are on holiday. Resume the game at the bottom of the panel on the right.","Zatrzymane. Wznów w aplikacji|Paused. Resume in the app","Za każde nowe dostajesz monety i doświadczenie.|Each new one gives you coins and experience.","Dostajesz 6 monet.|You get 6 coins.","Akademia|Academy","Medale i wyzwania|Medals and challenges","Medale|Medals","Powiadomienia z gry|Game notifications","Powiadomienia|Notifications","Terrarium można pogłębić|The terrarium can go deeper","Terrarium można poszerzyć w bok|The terrarium can be widened sideways","Nieskończoność: historia bez końca i więcej miejsca|Infinity: an endless story and more room","Więcej monet za życie w akwarium|More coins for life in the aquarium","Jedna mrówka więcej i więcej monet z pracy kolonii|One more ant and more coins from the colony's work","Kup następny poziom|Buy the next level","Każdy następny kosztuje o 5 monet więcej. Zadania dają poziomy za darmo.|Each next one costs 5 coins more. Tasks give levels for free.","Prawie trzy razy szersze|Almost three times wider","Prawie cztery razy szersze, bez końca|Almost four times wider, it seems endless","stara|old","dorosła|adult","Życie kolonii|Life of the colony","Mrówki:|Ants:","młode:|young:","stare:|old:","Jaja:|Eggs:","larwy:|larvae:","kokony:|cocoons:","Królowa teraz nie składa jaj: kolonia jest pełna albo brakuje jedzenia.|The queen is not laying eggs now: the colony is full or food is short.","Królowa składa jajo mniej więcej co|The queen lays an egg about every","godz.|h","Dzisiaj urodziły się:|Born today:","zmarły:|died:","w tym z głodu:|of hunger:","Spiżarnia jest pusta! Po półtora dnia bez jedzenia mrówki zaczynają umierać.|The pantry is empty! After a day and a half without food ants start to die.","Zmarłe czekają na górze:|Dead ants waiting on the surface:","Każda zajmuje miejsce, wyrzuć je do kosza.|Each takes up a slot, put them in the bin.","Robotnica żyje w grze od 27 do 57 dni. Zmarłą towarzyszki wynoszą na górę.|In the game a worker lives 27 to 57 days. Her companions carry a dead ant to the surface.","Nagłe wezwanie|Emergency call","Jednej mrówce coś dolega|One ant is unwell","Jednej rybce coś dolega|One fish is unwell","Sprawdź objawy i wybierz pomoc. Nagroda: do 9 monet|Check the signs and choose how to help. Reward: up to 9 coins","Zbadaj|Examine","Przybliż|Zoom in","Oddal|Zoom out","Białko: dla larw i królowej|Protein: for larvae and the queen","Cukry i skrobia: siła dla robotnic|Sugars and starch: energy for workers","Mieszane i nasiona: dla robotnic i larw|Mixed food and seeds: for workers and larvae","Rośliny: dla ogrodu grzybów|Plants: for the fungus garden","Larwy potrzebują mięsa. Na nie zawsze są trzy dodatkowe miejsca.|The larvae need meat. There are always three extra slots for it.","Cukry i skrobia w spiżarni:|Sugars and starch in the pantry:","Białko w spiżarni:|Protein in the pantry:","Same robotnice i same larwy jedzą co innego. Dawaj na zmianę.|Workers and larvae eat different things. Take turns.","Robotnice i larwy jedzą co innego. Dawaj na zmianę.|Workers and larvae eat different things. Take turns.","Góra jest pełna. Zmieści się tylko mięso dla larw: gąsienica, chrząszcz albo mucha.|The surface is full. Only meat for the larvae will fit: a caterpillar, a beetle or a fly.","Wszyscy są zdrowi.|Everyone is healthy.","Coś jest nie tak|Something is wrong","Objawy|Signs","Jak pomożesz?|How will you help?","Mrówki są już bezpieczne. Dobra pomoc!|The ants are safe now. Good help!","Rybka wraca do zdrowia. Dobra pomoc!|The fish is getting better. Good help!","Później|Later","Gdy zachoruje prawdziwe zwierzę, zapytaj weterynarza albo doświadczonego hodowcę.|When a real animal gets ill, ask a vet or an experienced keeper.","Prawdziwa wiedza o opiece, bez zmyślania. Każda lekcja mówi też, co w grze jest uproszczone.|Real knowledge about care, nothing made up. Each lesson also tells you what the game simplifies.","Zaliczone lekcje:|Lessons passed:","Dyplom akwarysty|Aquarist diploma","Dyplom opiekuna mrówek|Ant keeper diploma","Zaliczona|Passed","monet i 40 punktów|coins and 40 points","Od poziomu|From level","Korzystaliśmy między innymi z poradników RSPCA, bazy FishBase i publikacji naukowych. Chore zwierzę zawsze powinien zobaczyć weterynarz.|Our sources include RSPCA guides, the FishBase database and scientific papers. A sick animal should always be seen by a vet.","Czytaj na głos|Read aloud","Sprawdź się|Test yourself","Wyzwania na ten tydzień|Challenges for this week","Zostało dni:|Days left:","Każde to 30 monet, komplet to jeszcze 60.|Each is worth 30 coins, all three give 60 more.","Zdobyte:|Earned:","nagroda:|reward:","Przypomną, gdy ktoś Cię potrzebuje. Domyślnie są wyłączone.|They remind you when someone needs you. They are off by default.","Kiedy pisać|When to write","Gdy najedzenie albo nastrój spadnie poniżej:|When food or mood falls below:","O czym|What about","Cisza w nocy|Quiet at night","Od 22 do 8 nic nie przyjdzie|Nothing will arrive from 10 pm to 8 am","Wyślij próbne|Send a test","To tylko próba.|This is only a test.","Telefon nie pokazał powiadomienia.|The phone did not show the notification.","To samo przypomnienie wraca najwcześniej po 6 godzinach. Gra budzi się raz na godzinę na ułamek sekundy, więc bateria tego nie odczuje.|The same reminder comes back after 6 hours at the earliest. The game wakes up once an hour for a split second, so it hardly uses the battery.","Jeśli w telefonie Xiaomi nic nie przychodzi, włącz dla gry Autostart w ustawieniach aplikacji.|If nothing arrives on a Xiaomi phone, turn on Autostart for the game in the app settings.","Możesz skasować tylko jeden świat albo całą grę. Przed skasowaniem zapytam trzy razy.|You can erase just one world or the whole game. You will be asked three times before anything is erased.","Tylko akwarium|Only the aquarium","Tylko terrarium|Only the terrarium","Cała gra|The whole game","cała gra|the whole game","Rybki, ozdoby, wielkość i poziom akwarysty|Fish, decorations, size and aquarist level","Mrówki, tunele, zapasy i poziom opiekuna|Ants, tunnels, supplies and keeper level","Oba światy, poziomy, monety, medale, album i dyplomy|Both worlds, levels, coins, medals, album and diplomas","Skasuj|Erase","Tak, dalej|Yes, continue","Tak, skasuj na zawsze|Yes, erase for good","Nie, zostaw|No, keep it","Zaczynasz od nowa. Powodzenia!|You are starting over. Good luck!","Gdy Cię nie było|While you were away","Nowe mrówki|New ants","Zmarłe mrówki|Ants that died","Gotowe nowe komnaty|New chambers finished","Mrówek w kolonii|Ants in the colony","Są głodne. Zrzuć im coś do jedzenia.|They are hungry. Drop them something to eat.","Mają co jeść.|They have enough to eat.","Kolonia rośnie dalej bez limitu dni|The colony keeps growing with no limit of days","Powiększ terrarium (|Extend the terrarium (","Teraz w głąb.|Next: deeper.","Teraz w prawo.|Next: to the right.","Teraz w lewo.|Next: to the left.","Nowe miejsce oglądasz, przesuwając palcem.|Swipe to see the new part.","Terrarium jest szersze. Mrówki kopią nowe komnaty z boku.|The terrarium is wider. The ants are digging new chambers at the side.","Telefon nie zgodził się na powiadomienia. Możesz to zmienić w jego ustawieniach.|The phone did not allow notifications. You can change this in its settings.","Badacz natury|Nature explorer","Mistrz ekosystemu|Ecosystem master","Strażnik rafy i lasu|Guardian of reef and forest","Wielki przyrodnik|Great naturalist","Profesor mikroświata|Professor of the microworld","brzanka Denisona|Denison barb","gupik Endlera|Endler's guppy","platka|platy","pielęgniczka kakadu|cockatoo dwarf cichlid","kirysek panda|panda corydoras","gurami mozaikowy|pearl gourami","czerwieniak dwuplamy|jewel cichlid","chromis zielony|green chromis","księżniczka z Burundi|Princess of Burundi","tęczanka błękitna|Lake Kutubu rainbowfish","pyszczak pawi|peacock cichlid","błazenek pomidorowy|tomato clownfish","ustniczek płomienny|flame angelfish","skalar wysoki|altum angelfish","idolek mauretański|Moorish idol","arowana srebrna|silver arowana","Rybka wyzdrowiała sama, ale trwało to długo.|The fish got better by itself, but it took a long time.","Coś dolega rybce:|A fish is unwell:","Coś dolega mrówce:|An ant is unwell:","Zajrzyj do niej, ma nad sobą krzyżyk.|Check on her, she has a cross above her.","nie wyzdrowiała.|did not get better.","Mrówki poradziły sobie z kłopotem same.|The ants dealt with the trouble by themselves.","zmarła mrówka|dead ant","zmarłą mrówkę|a dead ant","Zmarła mrówka|Dead ant","Mrówki wyniosły zmarłą towarzyszkę na górę. Zajmuje jedno miejsce, wyrzuć ją do kosza.|The ants carried a dead companion to the surface. She takes up one slot, put her in the bin.","Wygraj wyścig rybek|Win a fish race","Zajrzyj do Akademii|Visit the Academy","Wyrzuć 3 śmieci|Throw away 3 pieces of junk","Popływaj jako rybka|Swim as a fish","Przejdź labirynt mrówek|Finish the ant maze","Pochodź jako mrówka|Walk as an ant","Idzie spać do sypialni|Off to sleep in the dormitory","Śpi w sypialni|Sleeping in the dormitory","Larwa woli mięso|The larva prefers meat","Wynosi zmarłą towarzyszkę na górę|Carrying a dead companion to the surface","Żegna towarzyszkę|Saying goodbye to a companion","Woli słodkie, ale je:|Prefers sweets but is eating:","zmarła z głodu. Mrówki pilnie potrzebują jedzenia!|died of hunger. The ants urgently need food!","Podwodna dolina|Underwater valley","Podwodna kraina|Underwater land","Piramida z korytarzem|Pyramid with a passage","Stary akwedukt|Old aqueduct","Krąg głazów|Stone circle","Korytarz prowadzi na wylot przez środek|The passage leads right through the middle","Trzy wysokie przejścia pod mostem|Three high passages under the bridge","Osiem głazów do opływania dookoła|Eight boulders to swim around","Gra i tapeta|Game + wallpaper","Sama gra|Game only","Tapeta zostaje, dopóki nie zmienisz jej w telefonie.|The wallpaper stays until you change it on your phone.","Głodne rybki|Hungry fish","Głodne mrówki|Hungry ants","Smutne rybki|Sad fish","Smutne mrówki|Sad ants","Dużo śmieci albo zmarła mrówka|Lots of junk or a dead ant","Codzienna skrzynka z monetami|Daily chest with coins","Rybka wyrosła i można ją sprzedać|A fish has grown and can be sold","Rybki są smutne|The fish are sad","Dno jest pełne śmieci|The bottom is full of junk","Posprzątaj, a znowu nakarmisz rybki.|Clean up and you can feed the fish again.","Rybka już wyrosła|A fish has grown up","Spiżarnia jest pusta. Bez jedzenia mrówki zaczną umierać.|The pantry is empty. Without food ants will start to die.","Larwy czekają na mięso|The larvae are waiting for meat","Zrzuć gąsienicę, chrząszcza albo muchę.|Drop a caterpillar, a beetle or a fly.","Mrówki są smutne|The ants are sad","Mrówki mają pełno śmieci na górze|The ants' surface is full of junk","Wyrzuć je do kosza, bo brakuje miejsca na jedzenie.|Put it in the bin, there is no room for food.","Czeka na Ciebie skrzynka z monetami|A chest with coins is waiting for you","Wejdź do gry, a dni z rzędu nie przepadną.|Open the game and keep your streak of days.","Coś dolega Twojej rybce|Your fish is unwell","Coś dolega Twojej mrówce|Your ant is unwell","Sprawdź objawy i wybierz pomoc.|Check the signs and choose how to help.","Chore zwierzę|A sick animal","Najedzenie:|Food:","Nastrój:|Mood:","Medal brązowy:|Bronze medal:","Medal srebrny:|Silver medal:","Medal złoty:|Gold medal:","Wyzwanie tygodnia:|Weekly challenge:","Wszystkie wyzwania tygodnia! Dostajesz 60 monet.|All weekly challenges done! You get 60 coins.","Masz dyplom akwarysty! Dostajesz 100 monet.|You have the aquarist diploma! You get 100 coins.","Masz dyplom opiekuna mrówek! Dostajesz 100 monet.|You have the ant keeper diploma! You get 100 coins.","Pracuś|Hard worker","Porządny dom|Tidy home","Dobry kucharz|Good cook","Szybka płetwa|Fast fin","Mistrz labiryntu|Maze master","Wielka rodzina|Big family","Hodowca|Breeder","Lśniące szyby|Sparkling glass","Uczony|Scholar","Wierny opiekun|Loyal keeper","Wielka kolonia|Great colony","Znawca gatunków|Species expert","Podróżnik|Traveller","Architekt|Architect","Dobry lekarz|Good doctor","Zadania dnia|Daily tasks","Wyrzucone śmieci|Junk thrown away","Karmienia|Feedings","Wygrane wyścigi|Races won","Przejścia labiryntu|Mazes finished","Wyklute rybki|Fish hatched","Sprzedane rybki|Fish sold","Umyte szyby|Glass cleaned","Zaliczone lekcje|Lessons passed","Dni z grą|Days played","Najwięcej mrówek naraz|Most ants at once","Poznane gatunki rybek|Fish species met","Minuty we wcieleniu|Minutes as an animal","Kupione ozdoby|Decorations bought","Wyleczone zwierzęta|Animals cured","Wykonaj 15 zadań dnia|Finish 15 daily tasks","Wyrzuć 12 śmieci|Throw away 12 pieces of junk","Nakarm 12 razy|Feed 12 times","Wygraj 4 wyścigi|Win 4 races","Przejdź 4 labirynty|Finish 4 mazes","Umyj 4 razy szybę|Clean the glass 4 times","Spędź 10 minut we wcieleniu|Spend 10 minutes as an animal","Zrób 3 komplety zadań|Finish 3 full sets of tasks","Zalicz lekcję w Akademii|Pass a lesson in the Academy","Zobacz, co można robić|See what you can do","Zobacz film|Watch the video","Film nie chce się otworzyć na tym telefonie.|The video will not open on this phone.","Zdobądź monety|Get coins","Na co wydać monety|What to spend coins on","Obejrzyj film:|Watch a video:","Zostało dzisiaj:|Left today:","Garść monet|Handful of coins","Sakiewka monet|Pouch of coins","Skrzynia monet|Chest of coins","Skarbiec monet|Treasury of coins","Pakiet na start|Starter pack","Gra bez reklam|No ads","Można kupić tylko raz|Can be bought only once","Znikają reklamy między ekranami. Filmy za nagrodę zostają|Removes ads between screens. Reward videos stay","Zakupy działają w wersji ze sklepu Google Play.|Purchases work in the version from Google Play.","To więcej niż miesięczny limit wydatków. Wróć w przyszłym miesiącu.|This is above the monthly spending limit. Come back next month.","Sklep jest teraz niedostępny. Spróbuj później.|The store is not available now. Try again later.","Masz 2 minuty więcej.|You have 2 more minutes.","Dostajesz 15 monet.|You get 15 coins.","Teraz nie ma filmu. Spróbuj za chwilę.|There is no video now. Try again in a moment.","Dziękujemy! Reklamy między ekranami zniknęły.|Thank you! Ads between screens are gone.","Dziękujemy! Dostajesz monety:|Thank you! You get coins:","Prywatność|Privacy","Gra zapisuje postęp tylko w Twoim telefonie. Nie zakładasz konta i nie podajesz danych.|The game saves your progress only on your phone. You need no account and give no personal details.","Pogoda: za Twoją zgodą gra bierze przybliżone położenie i wysyła je bez Twoich danych do norweskiego instytutu pogody (MET Norway). Możesz zamiast tego wybrać pogodę ręcznie.|Weather: with your consent the game takes your approximate location and sends it, without your details, to the Norwegian weather institute (MET Norway). You can choose the weather by hand instead.","Reklamy i zakupy obsługuje Google. Reklamy nie są dobierane na podstawie Twoich zainteresowań.|Google handles ads and purchases. Ads are not chosen based on your interests.","Ustawienia zgody na reklamy|Ad consent settings","Zakup czeka na płatność. Monety pojawią się, gdy sklep ją potwierdzi.|The purchase is waiting for payment. The coins will appear when the store confirms it.","Monety, które masz, zostaną, bo je kupowano.|The coins you have will stay, because some were bought.","Monety są wspólne dla akwarium i terrarium.|Coins are shared by the aquarium and the terrarium.","Ile zarabiasz|How much you earn","Samo wpada na godzinę|Earned by itself per hour","Z zadań dziennie|From tasks per day","Co kupisz za monety|What you can buy with coins","Gatunki mrówek|Ant species","Kup wyższy poziom|Buy a higher level","Jaki Android jest potrzebny|Which Android you need","Gra i tapeta działają na Androidzie 7.0 i nowszym. Najładniejszy obraz daje Android 8.0 lub nowszy i telefon z OpenGL ES 3.0.|The game and the wallpaper work on Android 7.0 and newer. You get the best picture with Android 8.0 or newer and a phone with OpenGL ES 3.0.","Żywa tapeta będzie działać.|The live wallpaper will work.","Ten telefon nie obsługuje żywych tapet, ale sama gra działa.|This phone does not support live wallpapers, but the game itself works.","Nowy gatunek:|New species:","Tutaj zaczynasz od nowa z tym samym gatunkiem. Poziom i monety zostają.|Here you start over with the same species. Your level and coins stay.","Niektóre gatunki mogą mieszkać razem, a inne potrzebują osobnej kolonii. Na świecie opisano ponad 14 tysięcy gatunków mrówek, a tu są te najciekawsze.|Some species can live together, others need a colony of their own. More than 14 thousand ant species have been described, and here are the most interesting ones.","Sprzedaj całe terrarium|Sell the whole terrarium","Mrówki z całym gniazdem trafiają do nowego opiekuna, a Ty zaczynasz z darmową kolonią rudnicy. Świeża kolonia jest warta niewiele, a pełną cenę ma po dziesięciu dniach.|The ants and their whole nest go to a new keeper, and you start with a free colony of red wood ants. A fresh colony is worth little and reaches full price after ten days.","Ta kolonia jest jeszcze za młoda na sprzedaż.|This colony is still too young to sell.","Sprzedać wszystkie mrówki razem z gniazdem?|Sell all the ants together with the nest?","Dokup jedną mrówkę|Buy one ant","Kolonia jest pełna. Zdobądź wyższy poziom albo poszerz terrarium.|The colony is full. Reach a higher level or widen the terrarium.","Nowa mrówka jest już w gnieździe.|The new ant is in the nest now.","Nowa kolonia tego gatunku|New colony of this species","Obecne mrówki i ich tunele znikną, a zaczniesz od sześciu robotnic nowego gatunku. Poszerzenia terrarium zostają.|Your ants and their tunnels will be gone, and you start with six workers of the new species. Terrarium extensions stay.","W naturze różne gatunki zwykle ze sobą walczą. W grze goście żyją w zgodzie.|In nature different species usually fight each other. In the game guests live in peace.","Do kolonii dołącza nowa mrówka:|A new ant joins the colony:","Sprzedaj całe akwarium|Sell the whole aquarium","Wszystkie rybki trafiają do nowego domu, a Ty zaczynasz z dwoma młodymi gupikami. Ozdoby, rośliny i wielkość akwarium zostają.|All the fish go to a new home, and you start with two young guppies. Decorations, plants and the size of the aquarium stay.","Te rybki są jeszcze za młode na sprzedaż.|These fish are still too young to sell.","Sprzedać wszystkie rybki?|Sell all the fish?","Akwarium czeka na nowe rybki.|The aquarium is waiting for new fish.","Całe akwarium trafia do nowego domu. Dostajesz monety:|The whole aquarium goes to a new home. You get coins:","Pokój, w którym stoi akwarium|The room where the aquarium stands","Pokoje dla akwarium|Rooms for the aquarium","Pokoje|Rooms","Akwarium stoi w pokoju, a za szybą widać jego ściany. Podgląd pokazuje pokój od razu za Twoimi rybkami i nic nie kosztuje.|The aquarium stands in a room, and you can see its walls through the glass. The preview shows the room right behind your fish and costs nothing.","Skromny pokój|Simple room","Korytarz|Hallway","Piwnica|Basement","Gabinet|Study","Pokój dziecka|Child's room","Sypialnia|Bedroom","Salon z telewizorem|Living room with a TV","Apartament|Penthouse","Komoda, półka i mała lampka|A chest of drawers, a shelf and a small lamp","Drzwi, wieszak i długi dywan|A door, a coat rack and a long rug","Ceglane ściany, rury i jedna żarówka|Brick walls, pipes and a single bulb","Ściana książek i biurko z lampą|A wall of books and a desk with a lamp","Miś, klocki, kolorowe regały i lampka księżyc|A teddy bear, blocks, colourful shelves and a moon lamp","Miękkie łóżko, zasłony i dwie lampy|A soft bed, curtains and two lamps","Duży telewizor, drewniana ściana i podświetlenie|A big TV, a wooden wall and soft lighting","Ogromny telewizor, kominek, marmur i miasto nocą|A huge TV, a fireplace, marble and the city at night","Tu stoi teraz akwarium|The aquarium stands here now","Ten pokój jest Twój|This room is yours","Podgląd:|Preview:","Podgląd|Preview","Ustaw|Use it","Tu robi się tłok. Mrówki poszerzają komnatę:|It is getting crowded here. The ants widen the chamber:","Zator! Mrówki kopią objazd obok komnaty:|A traffic jam! The ants dig a bypass around the chamber:","Deszcz. Odpoczywa w środku|Rain. She rests inside","Kup|Buy","Mapa mrowiska|Map of the nest","Mapa|Map","Wyjście na górę|Way up","Ty|You","Start labiryntu|Start the maze","Zapamiętaj, gdzie co jest. W labiryncie szukasz trzech komnat i królowej, a na koniec wracasz na górę. W czasie gry możesz pięć razy zerknąć na mapę przez 3 sekundy.|Remember what is where. In the maze you look for three chambers and the queen, and then you go back up. During the game you can peek at the map five times, for 3 seconds each.","Nie masz już podpowiedzi. Sznurek światełek pokaże drogę, gdy długo szukasz.|You have no more hints. A string of lights will show the way when you search for long.","Pora dnia zawsze zgadza się z zegarem telefonu, także przy szybszym tempie|The time of day always matches the phone clock, also at a faster pace","Urodziły się młode|Young ones were born","spodziewa się młodych. Urodzi żywe, pływające rybki.|is expecting young. She will give birth to live, swimming fry.","nosi ikrę w pysku.|is carrying eggs in her mouth.","zostaje samicą. U błazenków to normalne: samicą jest największa rybka z grupy.|becomes female. This is normal for clownfish: the largest fish in the group is the female.","Część robotnic trafia do nowego opiekuna. Dostajesz monety:|Some workers move to a new keeper. Coins you get:","Sprzedaj część mrówek|Sell some of the ants","Za mało dorosłych mrówek na sprzedaż.|Not enough grown ants to sell.","Jaja składa tylko królowa. Potrzebuje zapasów, larwy muszą dostać mięso, a wilgotna ziemia przyspiesza rozwój. Z jaja wykluwa się larwa, potem powstaje kokon, a z niego wychodzi robotnica. W naturze trwa to od 8 do 10 tygodni, tutaj od jednego do dwóch dni. Szybsze tempo przyspiesza też to.|Only the queen lays eggs. She needs food in store, the larvae need meat, and moist soil speeds up growth. A larva hatches from the egg, then a cocoon forms, and a worker comes out of it. In nature this takes 8 to 10 weeks, here one to two days. A faster pace speeds this up too.","Dziś zebrano już monety trzy razy. Teraz dostaniesz co piątą.|Coins were already collected three times today. Now you get every fifth one.","Zbieraj monety! Trzymaj „Szybciej”, żeby biec|Collect the coins! Hold “Faster” to run","Zbieraj monety! Trzymaj „Płyń” i skręcaj drążkiem|Collect the coins! Hold “Swim” and steer with the stick","Dalej|Next","Wyłącz samouczek|Turn off the tutorial","Wyłączyć samouczek?|Turn off the tutorial?","Możesz go ukryć do jutra albo wyłączyć na stałe. Włączysz go ponownie w ustawieniach: menu, Ustawienia, Samouczek.|You can hide it until tomorrow or turn it off for good. Turn it on again in settings: menu, Settings, Tutorial.","Wyłącz na stałe|Turn off for good","Ukryj do jutra|Hide until tomorrow","Zostaw|Keep it","Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.|Tutorial is off. Turn it on again: menu, Settings, Tutorial.","Samouczek trwał dwa dni i właśnie się skończył. Włączysz go znowu: menu, Ustawienia, Samouczek.|The tutorial ran for two days and has just ended. Turn it on again: menu, Settings, Tutorial.","Pasek na górze ekranu i mrugające przyciski. Po włączeniu działa dwa dni i oprowadza od początku|A bar at the top and blinking buttons. Once on, it runs for two days and starts the tour from the beginning","To wszystko! Przez dwa dni będzie mrugać to, co warto teraz zrobić.|That's all! For two days, whatever is worth doing next will blink.","Otwórz panel z prawej, pokażę resztę|Open the panel on the right to see the rest","Karma. Stuknij, gdy rybki są głodne|Food. Tap when the fish are hungry","Kosz. Wyrzucasz nim śmieci z dna|Bin. Clears junk from the bottom","Pompka. Daje rybkom tlen na 3 godziny|Pump. Gives the fish oxygen for 3 hours","Gąbka. Czyścisz nią szybę|Sponge. Cleans the glass","Woda. Podmieniasz ją co 12 godzin|Water. Change it every 12 hours","Zabawa. Rybki płyną za palcem|Play. Fish follow your finger","Zadania. Dają monety i poziomy|Tasks. They give coins and levels","Jedzenie. Wybierasz i zrzucasz mrówkom|Food. Pick some and drop it for the ants","Woda. Wilgotna ziemia pomaga jajom|Water. Moist soil helps the eggs","Kosz. Wyrzucasz nim śmieci z góry|Bin. Clears junk from the top","Zawołaj. Mrówki przybiegną do palca|Call. Ants run to your finger","Kto to? Stuknij mrówkę, żeby ją poznać|Who's this? Tap an ant to meet it","Zwiad. Skrzydlata mrówka szuka jedzenia|Scout. A winged ant looks for food","Monety. Tu jest sklep i zarobek na godzinę|Coins. The shop and hourly income are here","Nastrój. Zobaczysz, na ile starczy jedzenia|Mood. See how long the food will last","Tu otwierasz panel ze wszystkim|This opens the panel with everything","Tu zmieniasz akwarium na mrówki|Switch between aquarium and ants here","Wciel się: wyścigi, labirynt i zbieranie monet|Become one: races, a maze and coin hunts","Tu dodasz ozdoby albo mrówkę|Add decorations or an ant here","Zdarzenia: deszcz, goście i niespodzianki|Events: rain, guests and surprises","Rozwój. Tu widać poziom i odblokowania|Progress. Your level and unlocks","Sklep. Gatunki, pokoje i ozdoby|Shop. Species, rooms and decorations","Album. Zbierasz w nim odkrycia|Album. Collect your discoveries","Tempo. Szybciej rosną, ale i szybciej głodnieją|Pace. They grow faster, but get hungry faster too","Akademia. Krótkie lekcje i zagadki|Academy. Short lessons and quizzes","Tu ustawisz tapetę na telefonie|Set the phone wallpaper here","Więcej. Tu są ustawienia i samouczek|More. Settings and the tutorial are here","Nowa gra|New game","Jakie mrówki zamieszkają?|Which ants will move in?","Zaczynamy!|Let's start!","Zaczynamy|Start","Gdzie stanie akwarium?|Where will the aquarium stand?","Jaki wystrój wybierasz?|Which look do you choose?","Kto zamieszka w wodzie?|Who will live in the water?","Wybierz przynajmniej jedną rybkę.|Choose at least one fish.","Dwa miejsca są za darmo. Resztę kupisz później w sklepie i możesz przenosić akwarium, kiedy chcesz.|Two places are free. You can buy the rest later in the shop and move the aquarium whenever you like.","Ten pokój kupisz później za monety.|You can buy this room later with coins.","Dwa wystroje są za darmo, następne odblokujesz z poziomami. Akwarium na start mieści się na jednym ekranie, a większe kupisz za monety.|Two looks are free, the others unlock with levels. The first aquarium fits on one screen, and you can buy a bigger one with coins.","Ten wystrój odblokujesz na wyższym poziomie.|You will unlock this look at a higher level.","Wybierz do dwóch gatunków i razem do sześciu rybek. To prezent na start, następne kupisz za monety.|Choose up to two species and up to six fish in total. They are a starting gift, and you buy the next ones with coins.","Młode będą tylko wtedy, gdy w akwarium są samiec i samica tego samego gatunku, czyli co najmniej dwie rybki.|There will be young only if a male and a female of the same species live in the aquarium, so at least two fish.","Na start wybierasz dwa gatunki. Najpierw odejmij inny.|You start with two species. Remove another one first.","Na start możesz mieć sześć rybek.|You can start with six fish.","Dwa gatunki są za darmo. Następne odblokujesz z poziomami, a później możesz założyć nową kolonię albo dokupić pojedyncze mrówki.|Two species are free. Others unlock with levels, and later you can start a new colony or buy single ants.","Ten gatunek odblokujesz na wyższym poziomie.|You will unlock this species at a higher level.","Kolonia zaczyna od królowej i sześciu robotnic. Same nie zdobędą dość jedzenia, więc zrzucaj im coś kilka razy dziennie.|The colony starts with a queen and six workers. They cannot find enough food on their own, so drop some for them a few times a day.","Mięso daje nowe mrówki, a słodkie siłę do pracy. Im więcej mrówek, tym szybciej wpadają monety.|Meat brings new ants, and sweets give strength for work. The more ants, the faster the coins come in.","Karm rybki kilka razy dziennie, włączaj pompkę i dbaj o szybę. Najedzone i zadbane rybki rosną, mają młode i zarabiają monety.|Feed the fish a few times a day, start the pump and keep the glass clean. Well-fed, cared-for fish grow, have young and earn coins.","Samouczek na górze ekranu pokaże, gdzie co jest. Za każdy krok dostajesz monety, a na koniec darmową rybkę.|The tutorial at the top of the screen will show you what is where. You get coins for every step and a free fish at the end.","Szybszy zarobek ×1,5|Faster earnings ×1.5","Podwójny zarobek ×2|Double earnings ×2","Pakiet mistrza|Master pack","Pakiety na stałe|Permanent packs","Na stałe: monety na godzinę, z zadań i minigier ×1,5|Permanent: hourly, task and mini-game coins ×1.5","Na stałe: monety na godzinę, z zadań i minigier ×2|Permanent: hourly, task and mini-game coins ×2","Podwójny zarobek na stałe, bez reklam i monety na start|Permanent double earnings, no ads and coins to start","Dziękujemy! Pakiet już działa.|Thank you! Your pack is active.","Losowanie dnia|Daily draw","Losowanie dnia. Raz dziennie darmowa nagroda|Daily draw. One free prize a day","Monety i rybki za darmo, raz dziennie|Free coins and fish, once a day","Monety, mrówki i jedzenie za darmo, raz dziennie|Free coins, ants and food, once a day","Losuj!|Spin!","Z losowania wprowadza się|Moving in from the draw:","Z losowania dołącza nowa mrówka:|A new ant joins from the draw:","Kosz z losowania: pełna spiżarnia, nowy koszyk i świeża woda.|Basket from the draw: a full pantry, a new food basket and fresh water.","Pakiety startowe|Starter packs","Legendarna rybka, jej towarzysze i ozdoby razem, taniej niż osobno. W jednej grze możesz wziąć trzy z czterech pakietów, każdy raz.|A legendary fish, its companions and decorations together, cheaper than one by one. In one game you can take three of the four packs, each once.","Wszystkie trzy już wzięte|All three already taken","Kupić ten pakiet? Rybki od razu wprowadzą się do akwarium.|Buy this pack? The fish move into the aquarium right away.","Rybka z pakietu nie odblokowuje gatunku w sklepie. Gdy na ozdobę nie ma miejsca, dostajesz jej cenę w monetach.|A fish from a pack does not unlock its species in the shop. If there is no room for the decoration, you get its price in coins.","Pakiet startowy rozpakowany. Nowe rybki poznają akwarium.|Starter pack opened. The new fish are exploring the aquarium.","Pakiet rozpakowany! Przywitaj nowe rybki.|Pack opened! Say hello to your new fish.","Stara lampka|Old lamp","Świetlówka|Fluorescent tube","Lampa LED|LED light","Lampa słoneczna|Sun lamp","Świeci słabo, mruga i co dzień lub dwa trzeba ją naprawić|Weak light, flickers and needs fixing every day or two","Jaśniejsza i psuje się dużo rzadziej. Rybki rosną o 3% szybciej|Brighter and breaks much less often. Fish grow 3% faster","Jasna i nigdy się nie psuje. Rybki rosną o 6% szybciej|Bright and never breaks. Fish grow 6% faster","Światło jak w południe na rafie, bez awarii. Rybki rosną o 10% szybciej|Light like midday on a reef, no breakdowns. Fish grow 10% faster","Lampa się zepsuła. W akwarium zrobiło się ciemno, napraw ją.|The lamp broke. The aquarium is dark now, so fix it.","Lampa znowu świeci!|The lamp is shining again!","Nad akwarium świeci nowa lampa.|A new lamp shines over the aquarium.","Stukaj w żarówkę, aż znowu zaświeci|Tap the bulb until it lights up again","Napraw lampę|Fix the lamp","Lampa działa.|The lamp works.","Lampa świeci! Mocniejszą, która się nie psuje, kupisz w dziale Urządź.|The lamp is on! You can buy a stronger one that never breaks under Decorate.","Lampa się zepsuła. Stuknij żarówkę|The lamp broke. Tap the bulb","Kup nową rybkę. Teraz za pół ceny!|Buy a new fish. Half price now!","Stać Cię na nową rybkę. Stuknij monety|You can afford a new fish. Tap the coins","Oświetlenie|Lighting","Napraw|Fix","Świeci|On","Nowa lampa świeci nad akwarium!|The new lamp shines over the aquarium!","Historia losowań|Draw history","Jeszcze nic tu nie ma. Zakręć bębnem, a nagroda pojawi się na liście.|Nothing here yet. Spin the drum and your prize will appear on the list.","Trzy pierwsze rybki w sklepie kupisz za pół ceny.|Your first three fish from the shop are half price.","Nagroda za samouczek:|Tutorial reward:","wprowadza się do akwarium.|moves into the aquarium.","Brawo! Dostajesz dużo monet i darmową rybkę. Dalej będzie mrugać to, co warto zrobić.|Well done! You get lots of coins and a free fish. Whatever is worth doing next will keep blinking.","Menu|Menu","Otwórz menu|Open menu","Ustawienia|Settings","Losowanie|Daily draw","Pakiety|Packs","Gatunki|Species","Zabawa i nagrody|Play and rewards","Poznawaj|Discover","Zakupy|Shopping","Dla akwarium|For the aquarium","Dla kolonii|For the colony","Aplikacja|App","Tapeta i widżety|Wallpaper and widgets","Język, powiadomienia, samouczek, pogoda|Language, notifications, tutorial, weather","Ekran startowy|Start screen","Wybór akwarium albo mrówek|Choose the aquarium or the ants","Teraz na ekranie: mrówki|On your screen now: ants","Teraz na ekranie: rybki|On your screen now: fish","Gra|Game","Język|Language","Włączone|On","Wyłączone|Off","Pasek u góry i mrugające przyciski, przez dwa dni od włączenia|A bar at the top and blinking buttons, for two days after turning on","Twoje terrarium|Your terrarium","Twoje akwarium|Your aquarium","Teraz trwa urlop|On holiday now","Na czas urlopu: nikt nie głodnieje i nic się nie zmienia|For holidays: nobody gets hungry and nothing changes","Obraz i bateria|Picture and battery","Ekran telefonu|Phone screen","Ekran główny i blokada|Home and lock screen","Szybka opieka bez otwierania gry|Quick care without opening the game","Pomoc i dane|Help and data","Co gra zapisuje i komu to wysyła|What the game saves and who it sends it to","Zacznij od nowa jeden świat albo całą grę|Start one world or the whole game over","Legendarna rybka i ozdoby taniej|A legendary fish and decorations for less","Teraz za pół ceny|Half price now","48 gatunków|48 species","32 gatunki, pojedyncze mrówki i nowe kolonie|32 species, single ants and new colonies","Lampy, wielkość, ozdoby i rośliny|Lamps, size, decorations and plants","Osiem miejsc z podglądem|Eight places with a preview","Dłuższa zabawa jako rybka albo mrówka|Play longer as a fish or an ant","Menu. Wszystko w jednym miejscu|Menu. Everything in one place","Medale i wyzwania na każdy tydzień|Medals and weekly challenges","Tu dodasz ozdoby albo nowy gatunek mrówek|Add decorations or a new ant species here","Ustawienia. Język, samouczek i cała reszta|Settings. Language, tutorial and all the rest","Otwórz menu, pokażę resztę|Open the menu to see the rest","Trwa urlop. Wznów grę w menu: Ustawienia.|You are on holiday. Resume the game in the menu: Settings.","Bez zgody na położenie nie pobiorę pogody. Możesz ją wybrać ręcznie w menu: Ustawienia, Pogoda.|Without location access I cannot get the weather. You can choose it by hand in the menu: Settings, Weather.","Nastrój rybek i czego im brakuje|How the fish feel and what they need","Przysmak. Raz na jakiś czas poprawia nastrój|Treat. Cheers them up once in a while","Kup rybkę. Pierwsze trzy są za pół ceny|Buy a fish. The first three are half price","Urządź. Tu są lampy, rośliny i ozdoby|Decorate. Lamps, plants and decorations are here","Królowa. Od niej zależy cała kolonia|Queen. The whole colony depends on her","Spiżarnia. Zobaczysz, na ile starczy jedzenia|Pantry. See how long the food will last","Tu dokupisz mrówki|Buy more ants here","Gatunki. Tu wybierzesz inny gatunek mrówek|Species. Choose another ant species here","Lista mrówek. Każda ma imię i zajęcie|Ant list. Each one has a name and a job","Tu jest drugi świat. Ma swój własny samouczek|This is the other world. It has its own tutorial","Powtórzyć samouczek?|Repeat the tutorial?","Kontynuować samouczek?|Continue the tutorial?","Oprowadzę Cię po terrarium krok po kroku.|I will show you around the terrarium step by step.","Oprowadzę Cię po akwarium krok po kroku.|I will show you around the aquarium step by step.","Powtórz|Repeat","Kontynuuj|Continue","Od początku|From the start","Efekty|Effects","Efekty na życzenie|Effects on request","Krótki pokaz w terrarium, od minuty do dwóch. W deszczu mrówki chowają się w gnieździe, a chrząszcza przeganiają żołnierki.|A short show in the terrarium, one to two minutes. In the rain the ants hide in the nest, and the soldiers chase the beetle away.","Gość zostaje w akwarium do końca dnia, a fajerwerki trwają pół minuty.|A guest stays in the aquarium until the end of the day, and the fireworks last half a minute.","Czasem goście przychodzą też sami, za darmo.|Sometimes guests come on their own, for free.","Prawdziwy deszcz i goście przychodzą też sami, za darmo.|Real rain and guests also come on their own, for free.","Powiększ terrarium|Expand the terrarium","Powiększ|Expand","Fabuła|Story","Wszystkiego po trochu|A bit of everything","Ogrody i mszyce|Gardens and aphids","Żłobki|Nurseries","Magazyny|Stores","Zwykłe komnaty, miejsce na 20 mrówek|Ordinary chambers, room for 20 ants","Same dają jedzenie, gdy ziemia jest wilgotna. Miejsce na 20 mrówek|They make food by themselves when the soil is moist. Room for 20 ants","Miejsce na 35 mrówek i więcej jaj. Pilnuj zapasów!|Room for 35 ants and more eggs. Watch your stores!","Dużo spiżarni i o 2 rzeczy więcej w koszyku. Miejsce na 20 mrówek|Many pantries and 2 more items in the basket. Room for 20 ants","O 8 procent więcej monet z pracy kolonii. Miejsce na 10 mrówek|8 percent more coins from the colony's work. Room for 10 ants","Terrarium może rosnąć bez końca. Każda następna część jest droższa, dłużej się ją kopie i potrzeba do niej więcej mrówek.|The terrarium can grow forever. Each new part costs more, takes longer to dig and needs more ants.","Czego potrzeba|What you need","Co wykopać|What to dig","Kop!|Dig!","Za mało mrówek do kopania.|Not enough ants to dig.","Najpierw zapełnij spiżarnię.|Fill the pantry first.","Co już masz|What you have","Wskazówka: im więcej mrówek, tym więcej monet, ale też więcej jedzenia. Duża kolonia nie wyżyje z samego koszyka, więc na każde żłobki przydają się ogrody.|Tip: more ants earn more coins but also eat more. A big colony cannot live on the basket alone, so gardens go well with every nursery.","Cel|Goal","Przeczytane strony|Pages you have read","Nowa strona jest gotowa. Otwórz menu i wybierz Fabuła.|A new page is ready. Open the menu and choose Story.","Meduza, zorza, świetliki i fajerwerki|Jellyfish, aurora, fireflies and fireworks","Bez końca: ogrody, żłobki, magazyny, kopalnie|Endless: gardens, nurseries, stores, mines","Miejsce na 8 rybek więcej|Room for 8 more fish","Prawie cztery razy szersze|Almost four times wider","Jeszcze szersze i miejsce na 6 rybek więcej|Wider still, with room for 6 more fish","Morska zatoka|Sea bay","Rafa bez brzegów|Shoreless reef","Własny ocean|Your own ocean","Dokup|Get","Cenę zobaczysz w oknie Google Play, zanim cokolwiek zapłacisz. Monety można też zdobyć, grając.|You will see the price in the Google Play window before you pay anything. Coins can also be earned by playing.","Podpowiedź|Hint","Czysto!|All clean!","Masz! Szukaj dalej|Got it! Keep looking","Tu nic nie leży. Szukaj dalej|Nothing here. Keep looking","Gąbka. Czyścisz nią szybę co 6 godzin|Sponge. Clean the glass every 6 hours","Szyba jest jeszcze czysta.|The glass is still clean.","Woda jest jeszcze świeża.|The water is still fresh.","Dla terrarium|For the terrarium","Meduza, zorza i fajerwerki|Jellyfish, aurora and fireworks","Deszcz, motyle i świetliki|Rain, butterflies and fireflies","Magia nocy|Night magic","Królewski dwór|Royal court","Magia nocy działa! Najładniej widać ją po zmroku.|Night magic is on! It looks best after dark.","Królowa ma koronę, a żołnierki złote pancerze!|The queen has a crown and the soldiers wear golden armour!","Brakuje monet. Zdobędziesz je zadaniami albo sprzedając dorosłe mrówki.|Not enough coins. Earn them with tasks or by selling adult ants.","Dłuższa zabawa jako rybka|Play longer as a fish","Dłuższa zabawa jako mrówka|Play longer as an ant","Sklep. Osobny dla akwarium i dla terrarium|Shop. Separate for the aquarium and the terrarium","Kup mrówki|Buy ants","Ile sztuk|How many","Wybierz gatunek|Choose a species","Pierwszy na liście jest gatunek Twojej kolonii. Inne gatunki mieszkają w niej jako goście.|Your colony's own species comes first. Other species live in it as guests.","Nowa kolonia innego gatunku|New colony of another species","Tyle mrówek się nie zmieści. Wybierz mniej sztuk.|That many ants will not fit. Choose fewer.","Pojedynczo albo po kilka, 32 gatunki|One or a few at a time, 32 species","Opisy, nowa kolonia i sprzedaż|Descriptions, new colony and selling","Ten gatunek nie znosi obcych, więc możesz dokupić tylko jego siostry.|This species cannot stand strangers, so you can only buy its sisters.","Pierwszy na liście jest gatunek Twojej kolonii. Pozostałe umieją z nim żyć w zgodzie.|Your colony's own species comes first. The others can live with it in peace.","Nie zamieszkają razem|Cannot live together","Te gatunki walczyłyby z Twoją kolonią. Możesz założyć dla nich osobne gniazdo.|These species would fight your colony. You can start a separate nest for them.","Ten gatunek nie dogada się z mrówkami w Twoim gnieździe. Może mieć tylko własną kolonię.|This species will not get along with the ants in your nest. It can only have its own colony.","Zobacz gatunek|View species","Z kim może mieszkać|Can live with","Tylko z własnym gatunkiem|Only its own species","W naturze różne gatunki zwykle ze sobą walczą, a wspólne gniazda są rzadkie. Gra trochę to upraszcza.|In nature different species usually fight, and shared nests are rare. The game simplifies this a little.","Twoje rybki, mrówki i monety zostają. Gra na chwilę się zamknie.|Your fish, ants and coins stay. The game will close for a moment.","Zaktualizuj|Update","Aktualizacje|Updates","Aktualizuje Google Play|Google Play updates the game","Sprawdzam…|Checking…","Masz najnowszą wersję|You have the latest version","Instaluję…|Installing…","Dotknij, żeby sprawdzić|Tap to check","Na razie nie ma nowej wersji|No new version yet","Nie udało się sprawdzić. Dotknij, żeby spróbować jeszcze raz|Could not check. Tap to try again","Jedna zgoda na start|One permission first","Telefon musi pozwolić grze Antaqua instalować swoje aktualizacje. Włącz przełącznik na następnym ekranie i wróć do gry.|Your phone must allow Antaqua to install its own updates. Turn on the switch on the next screen and come back to the game.","Otwórz ustawienia|Open settings","Telefon nie otworzył ustawień|The phone did not open the settings","Instalacja się nie udała. Dotknij, żeby spróbować jeszcze raz|Installation failed. Tap to try again","Za mało miejsca w telefonie|Not enough space on the phone","Ten plik nie pasuje do Twojej wersji gry|This file does not match your version of the game","Nowa wersja jest pobrana|The new version is downloaded","Uruchom ponownie, żeby zacząć w nowej wersji.|Restart to play the new version.","Uruchom ponownie|Restart","Pseudonim|Nickname","Ranking testerów|Testers' ranking","Kto gra i jaki ma poziom|Who plays and their level","Dołącz|Join","Nie, dziękuję|No, thanks","gra teraz|playing now","Ładuję…|Loading…","Nie udało się pobrać rankingu. Sprawdź internet i spróbuj ponownie.|Could not load the ranking. Check your internet and try again.","Odśwież|Refresh","Zmień pseudonim|Change nickname","Dołącz do rankingu|Join the ranking","Wypisz mnie i usuń moje dane|Leave and delete my data","Wypisać Cię z rankingu i usunąć Twój wiersz?|Leave the ranking and delete your row?","Nie udało się. Sprawdź internet i spróbuj ponownie.|That did not work. Check your internet and try again.","Wpisz swój nick|Enter your nickname","Wpisz co najmniej 2 znaki|Enter at least 2 characters","Twój nick|Your nickname","Pobierz teraz|Download now","Poczekam na Wi-Fi|Wait for Wi-Fi","Pobieram w tle. Możesz grać dalej.|Downloading in the background. You can keep playing.","Nie udało się sprawdzić. Gra spróbuje ponownie później|Could not check. The game will try again later","Instalacja się nie udała. Gra spróbuje ponownie później|Installation failed. The game will try again later","kupka ziemi|pile of soil","Sypie ziemię na kupkę|Tipping soil onto the pile","Kupki ziemi zajęły całe miejsce. Wyrzuć je, a mrówki będą kopać szybciej|Soil piles have filled all the room. Bin them and the ants will dig faster","Mrówki wyniosły ją z tuneli. Wyrzuć ją do kosza.|The ants carried it out of the tunnels. Throw it in the bin.","Ziemia z tuneli ląduje na kupkach z boku wejść. Nie zabiera miejsca na jedzenie, ale gdy kupek jest za dużo, mrówki kopią wolniej.|Soil from the tunnels lands on piles beside the entrances. It takes no room from food, but with too many piles the ants dig more slowly.","Góra jest pełna. Wyrzuć coś do kosza|No room left outside. Throw something in the bin","Kupki ziemi rosną. Stuknij kosz|Soil piles are growing. Tap the bin","Konta|Accounts","Panel admina|Admin panel","Widzisz go tylko Ty, na tym telefonie|Only you see it, on this phone","Na tym telefonie możesz mieć do 3 kont. Każde ma własne akwarium, mrówki, monety i miejsce w rankingu.|You can have up to 3 accounts on this phone. Each has its own aquarium, ants, coins and place in the ranking.","Grasz teraz|Playing now","Usuń|Delete","Wejdź|Open","Załóż nowe konto|Create a new account","Nowe konto|New account","Zacznie od zera. Do obecnego konta wrócisz w każdej chwili.|It starts from scratch. You can return to the current account at any time.","Załóż i wejdź|Create and open","Masz już 3 konta. Żeby założyć nowe, usuń jedno z nich.|You already have 3 accounts. To create a new one, delete one of them.","Zmiana konta zapisuje grę i uruchamia ją od nowa. Tapeta pokazuje to konto, na którym grasz.|Switching saves the game and restarts it. The wallpaper shows the account you are playing on.","Zmieniam konto…|Switching account…","Działa tylko na tym telefonie i tylko na tym koncie. Sam nick nic nikomu nie daje.|Works only on this phone and only on this account. A nickname alone gives nobody anything.","Wszystko za darmo|Everything free","Otwarte wszystkie poziomy, a zakupy za monety nic nie kosztują|All levels open and coin purchases cost nothing","Bez czekania|No waiting","Karmienie, woda, koszyk i losowanie od razu|Feeding, water, basket and draw at once","Dodaj 1000 monet|Add 1000 coins","Poziom akwarium|Aquarium level","Poziom terrarium|Terrarium level","Pakiety za pieniądze i reklamy sprawdzisz w Sklepie: okienko testowe zamiast płatności.|Test paid packs and ads in the Shop: a test window replaces the payment.","Cofnij testowe pakiety|Undo test packs","Pakiety cofnięte. Możesz testować jeszcze raz.|Packs undone. You can test again.","Bliżej|Nearer","Czeka w ekwipunku|Waiting in your inventory","Dosyp piasku|Add sand","Głębiej w piasek się nie da.|It can't go any deeper into the sand.","Strzałki przesuwają widok, palec obraca, dwa palce przybliżają.|Arrows move the view, one finger turns it, two fingers zoom.","Przestaw domki, rośliny i kamienie, zmień piasek|Move houses, plants and stones, change the sand","Zbierz rośliny stąd do ekwipunku|Move these plants to the inventory","Zwykły widok|Normal view","Oddal akwarium|Zoom the tank out","Aktualizacja nie weszła|The update did not go in","Spróbuj jeszcze raz albo pobierz plik przez przeglądarkę i otwórz go po pobraniu. Nie odinstalowuj gry, wtedy nic nie przepadnie.|Try again, or download the file in your browser and open it afterwards. Do not uninstall the game and nothing will be lost.","Spróbuj jeszcze raz|Try again","Pobierz przez przeglądarkę|Download in the browser","Telefon nie otworzył instalatora|The phone did not open the installer","Aktualizacja już trwa. Poczekaj chwilę.|The update is already running. Please wait a moment.","Kamera w lewo|Camera left","Kamera w prawo|Camera right","Kamera dalej|Camera further","Kamera bliżej|Camera nearer","Leśna chatka|Forest cottage","Stary korzeń|Old root","Ruiny świątyni|Temple ruins","Szary domek|Grey cottage","Czerwony domek|Red cottage","Zielony domek|Green cottage","Mostek, latarnie i płotek|Bridge, lanterns and fence","Jest|In use","Kamienie|Stones","Kolor wybierz z listy po lewej|Pick a colour from the list on the left","Nie ma wolnego miejsca. Schowaj coś dużego albo powiększ akwarium.|There is no free spot. Put away something big or enlarge the tank.","Niżej nie da się przyciąć.|It can't be trimmed any lower.","Obróć w lewo|Turn left","Obróć w prawo|Turn right","Pasuje. Prowadź drążkiem albo stuknij w piasek|It fits. Use the stick or tap the sand","Piasek|Sand","Postaw|Place","Szczęśliwe|Happy","Zadowolone|Content","Takie sobie|So-so","Smutne|Sad","Nieszczęśliwe|Unhappy","Szyba jest brudna|The glass is dirty","Woda jest nieświeża|The water is stale","Brakuje tlenu|Oxygen is low","Czekają na Twoją opiekę|They miss your care","Ziemia jest sucha|The soil is dry","Za dużo śmieci|Too much junk","Jedna mrówka choruje|One ant is ill","Jedna rybka choruje|One fish is ill","Zarobione monety|Coins earned","Rybki i mrówki zarabiały dla Ciebie|Your fish and ants earned them for you","Trwa urlop, więc nic się tu nie zmieniło.|This world is paused, so nothing changed here.","Królowa nie ma teraz jaj. Potrzebuje zapasów w spiżarni.|The queen has no eggs now. She needs food in the larder.","Rybek w akwarium|Fish in the tank","Młode rybki|Young fish born","Nowe śmieci na dnie|New junk on the bottom","Niczego im nie brakuje|They have all they need","Przeszkadza: |In the way: ","Przy tym obrocie zahaczy o sąsiada.|Turned this way it would hit its neighbour.","Rośliny|Plants","Schowane. Czeka na początku listy.|Put away. It waits at the top of the list.","Skała|Rock","Sprzedaj|Sell","Stała część wystroju. Można ją schować i zrobić pusty zbiornik|Part of the theme. You can put it away for an empty tank","Stoi już na piasku. Wyżej wisiałoby w wodzie.|It already stands on the sand. Any higher and it would float.","Stoi w akwarium|Standing in the tank","Trzyma korale. Najpierw schowaj całą rafę|It holds the corals. Put the whole reef away first","Usuń do ekwipunku|Move to inventory","W lewo|Left","W prawo|Right","Więcej się nie zmieści. Schowaj coś albo powiększ akwarium.|No more will fit. Put something away or enlarge the tank.","Wstaw|Place","Wstaw do akwarium|Place in the tank","Wybierz rzecz z listy albo stuknij ją w akwarium.|Pick an item from the list or tap it in the tank.","Wyżej już nie urośnie.|It won't grow any taller.","Zmień widok|Change view","szyba akwarium|the glass","roślina|a plant","Ametyst|Amethyst","Anubias|Anubias","Bakopa|Bacopa","Beczka|Barrel","Biały otoczak|White cobble","Brama świątyni|Temple gate","Błękitna laguna|Blue lagoon","Błękitny kwarc|Blue quartz","Błękitny ukwiał|Blue anemone","Ceglasty|Brick red","Ciemnoczerwone, wielkie liście|Huge dark red leaves","Ciemny i kanciasty|Dark and angular","Ciepły kolor pustyni|Warm desert colour","Czarny bazalt|Black basalt","Czarny wulkaniczny|Volcanic black","Czerwieni się w dobrym świetle|Turns red in good light","Czerwony kapelusz i małe okna|Red cap and little windows","Czerwony nurzaniec|Red vallisneria","Czerwony piaskowiec|Red sandstone","Czerwony, mocno rozgałęziony|Red and richly branched","Cztery baszty, mury, brama i pałac w środku|Four towers, walls, a gate and a palace inside","Cztery drewniane skrzydła|Four wooden sails","Delikatny różowy krzak|A delicate pink bush","Domek grzybek|Mushroom house","Drewniany mostek|Wooden bridge","Drogowskaz|Signpost","Dywan z małych listków|A carpet of tiny leaves","Dzban|Jug","Fioletowa kabomba|Purple cabomba","Fioletowe kryształy na skale|Purple crystals on a rock","Fioletowy|Purple","Gliniany, stoi na dnie|Made of clay, stands on the bottom","Górski szczyt|Mountain peak","Gładki jak z rzeki|River smooth","Kabomba|Cabomba","Kamienna głowa|Stone head","Kamienna wieżyczka|Stone stack","Kamyk|Pebble","Kawałek ogrodzenia z desek|A bit of plank fence","Kokosowa chatka|Coconut hut","Konar z gałęziami|Branched driftwood","Koral wachlarz|Fan coral","Korzeń|Driftwood root","Kotwica|Anchor","Koło sterowe|Ship's wheel","Krasnorost|Red algae","Krwisty lotos|Blood lotus","Krzywa, wysoka, świeci w oknach|Crooked and tall, with glowing windows","Kręcony nurzaniec|Corkscrew vallisneria","Kulka mchu|Moss ball","Lawa z dziurkami|Lava rock","Lekka skała wulkaniczna|Light volcanic rock","Leśna ziemia|Forest soil","Liście zwinięte jak sprężynki|Leaves coiled like springs","Lotos|Lotus","Ludwigia|Ludwigia","Mały krzaczek, najtańszy ze wszystkich|A small bush, the cheapest of all","Mały, szary, pasuje wszędzie|Small and grey, fits anywhere","Miasteczko na skale|Town on a rock","Miękkie czułki kołyszą się w wodzie|Soft tentacles sway in the water","Miętowy|Mint","Mocny punkt akwarium|A strong centrepiece","Moczarka|Elodea","Naturalne drewno, ulubione przez glonojady|Natural wood, loved by plecos","Naturalny|Natural","Niebieskie kryształy na skale|Blue crystals on a rock","Niski trawnik na przód|A low lawn for the front","Niski, dobry na pierwszy plan|Low, good for the front","Nurzaniec|Vallisneria","Ogromna rozeta na środek|A huge rosette for the middle","Okrągłe, mięsiste listki|Round, fleshy leaves","Olbrzymi listownik|Giant kelp","Omszały głaz|Mossy boulder","Oparte o drewniany słupek|Resting on a wooden post","Paproć jawajska|Java fern","Patrzy na rybki z powagą|Watches the fish with a serious face","Pełna rowków i zagłębień|Full of grooves and hollows","Pierzaste liście, lubi cień|Feathery leaves, likes shade","Pięć domków i wieżyczka na wzgórzu|Five cottages and a turret on a hill","Pięć kamieni jeden na drugim|Five stones, one on top of another","Pofalowane, prześwitujące płaty|Wavy, see-through sheets","Pomarańczowe końcówki|Orange tips","Puszysta i fioletowa|Fluffy and purple","Puszyste gałązki|Fluffy twigs","Pół kokosa z wejściem|Half a coconut with an entrance","Płaski kamień|Flat stone","Płotek|Little fence","Resztka świątyni|What is left of a temple","Rotala|Rotala","Rozgałęziony, różowofioletowy|Branched, pink and purple","Rozłożyste, stare drewno|Wide, old wood","Rośnie szybko i natlenia wodę|Grows fast and adds oxygen","Rybka przepłynie pod spodem|A fish can swim underneath","Rybki przepływają pod spodem|Fish swim underneath","Rzadki, lodowobłękitny kolor|A rare icy blue","Rzadki, niebieskozielony odcień|A rare blue-green shade","Różowa rotala|Pink rotala","Różowy koralowy|Coral pink","Sałata morska|Sea lettuce","Sięga prawie do powierzchni|Almost reaches the surface","Skalna iglica|Rock spire","Skała z grotą|Rock arch","Smocza skała|Dragon stone","Spadła z pirackiego statku|Fell off a pirate ship","Stara i ciężka|Old and heavy","Stara kolumna|Old column","Stos kamieni|Pile of stones","Studnia|Well","Szary żwirek|Grey gravel","Szerokie liście, rybki lubią się pod nią chować|Broad leaves, fish like to hide under it","Sześć kamieni oparte o siebie|Six stones leaning on each other","Sztywne łodygi z kolankami|Stiff jointed stems","Szybko porasta mchem|Soon covered in moss","Trawka|Hair grass","Trzy ostre wierzchołki|Three sharp summits","Trzy strzałki, każda w inną stronę|Three arrows, each pointing elsewhere","Turkusowy krzew|Turquoise bush","Twarde, ciemne liście|Tough, dark leaves","Tęczowy|Rainbow","Ukwiał|Anemone","Wiatrak|Windmill","Wielka amazonka|Giant Amazon sword","Wieża czarodzieja|Wizard's tower","Wodna koniczyna|Water clover","Wodny bambus|Water bamboo","Wysoka i smukła|Tall and slender","Wysoka, czerwona, do przepłynięcia|Tall and red, fish can swim through","Wysokie, bordowe wstęgi|Tall burgundy ribbons","Wysokie, wąskie liście, dobre na tył|Tall, narrow leaves, good for the back","Z czasem wypuszcza kwiat|Flowers in time","Z daszkiem i wiaderkiem|With a little roof and a bucket","Zamek królewski|Royal castle","Zielona, okrągła, rośnie powoli|Green and round, grows slowly","Zielone glony|Green algae","Złota plaża|Golden beach","Złota trawka|Golden grass","Łódź podwodna|Submarine","Śnieżnobiały|Snow white","Żabienica|Amazon sword","Żółta, z peryskopem i bulajami|Yellow, with a periscope and portholes","Żółty, niski trawnik|A low yellow lawn","Brak wolnego miejsca.|There is no room left.","Czasem goście przychodzą też sami, za darmo. Ich też możesz tu wyłączyć.|Sometimes guests come on their own, for free. You can switch those off here too.","Dokup mrówki|Buy more ants","Duże budowle potrzebują miejsca. W akwarium 3D schowasz to, co stoi na drodze, nawet stałe dekoracje i skały.|Big buildings need room. In the 3D tank you can put away whatever is in the way, even theme decorations and rocks.","Kolory i poziom piasku kupujesz tutaj, na liście po lewej.|Buy sand colours and height right here, in the list on the left.","Kupione rzeczy trafiają do ekwipunku. W akwarium 3D postawisz je tam, gdzie chcesz.|Things you buy go to your inventory. Place them wherever you like in the 3D tank.","Kupiony efekt działa do końca dnia. Możesz go w każdej chwili wyłączyć i włączyć z powrotem.|An effect you buy lasts until the end of the day. You can switch it off and on again at any time.","Lampy, wielkość, pokoje i drobiazgi|Lamps, size, rooms and small things","Mniej|Less","Obracaj, przestawiaj, zmień piasek|Turn it around, move things, change the sand","Ponad 70 rzeczy, od 3 monet do zamku za 700|Over 70 items, from 3 coins to a 700-coin castle","Przebudowa akwarium w 3D|Rebuild the tank in 3D","Razem: |Total: ","Rośliny, kamienie i ozdoby|Plants, stones and decorations","Rośliny, kamienie i większe ozdoby|Plants, stones and bigger decorations","Rybki płyną za Tobą.|The fish are following you.","Rybki wracają do swoich spraw.|The fish go back to their own business.","Sklep z wyposażeniem|Tank supplies","Trwa teraz|On now","Ustaw w akwarium 3D|Place in the 3D tank","W 3D obejrzysz akwarium z każdej strony, przestawisz to, co stoi, i zmienisz piasek.|In 3D you can see the tank from every side, move what stands in it and change the sand.","Wróć do akwarium 3D|Back to the 3D tank","Wyposażenie akwarium|Tank supplies","Wyłączone. Stuknij, żeby włączyć|Off. Tap to switch on","Włączone, najlepiej widać po zmroku|On, looks best after dark","Włączone. Stuknij, żeby wyłączyć|On. Tap to switch off","Za mało monet: |Not enough coins: ","Zawołaj rybki|Call the fish","Za mną|Follow me","Ślimaki, krewetki i drobiazgi|Snails, shrimps and small things","Buziak!|A kiss!","Fala poniosła rybki!|The wave carried the fish away!","Każda grupa ma swoje miejsce|Each group has its own spot","Machnij palcem, a porwie je fala|Flick your finger and a wave will sweep them away","Narysuj kółko, a zakręcą wir|Draw a circle and they will make a whirl","Plusk! Rozpłynęły się na boki|Splash! They scattered","Połóż dwa palce i rozsuń je, a rozprysną się na boki|Put two fingers down and spread them to scatter the fish","Przytrzymaj i przesuwaj palec, a popłyną za nim|Hold and move your finger, and they will follow it","Przytrzymaj palec w miejscu, a dadzą buziaka|Keep your finger still and they will give it a kiss","Stuknij dwa razy, a popędzą na wyścigi|Tap twice and they will race to you","Stuknij w trzech miejscach, a podzielą się na grupy|Tap in three places and they will split into groups","Stuknij wodę, a rybki tam popłyną|Tap the water and the fish will swim there","Wir! Rybki kręcą kółka|Whirl! The fish swim in circles","Wyścig do palca!|Race to your finger!","Zbiórka! Ławica gotowa|Gather up! The shoal is ready","Zsuń dwa palce, a zbiorą się w ławicę|Pinch two fingers and they will form a shoal","Na dużą ozdobę z pakietu nie było miejsca, więc czeka w ekwipunku.|There was no room for the big decoration, so it waits in your inventory.","Rybka z pakietu nie odblokowuje gatunku w sklepie. Gdy na ozdobę nie ma miejsca, czeka w ekwipunku.|A fish from a pack does not unlock its species in the shop. If there is no room for the decoration, it waits in your inventory.","Rozwój|Progress","Nieskończoność|Infinity","Odblokujesz to po zdobyciu wszystkich|You will unlock this after reaching all","poziomów.|levels.","Historia trwa bez końca i dalej się rozwija.|The story goes on forever and keeps growing.","Nieskończoność odblokujesz po zdobyciu wszystkich poziomów.|You unlock infinity by reaching all levels.","Teraz masz|You are at","Twoja historia trwa bez końca|Your story goes on forever","Prowadź tę historię bez końca|Keep this story going forever","Zablokowane|Locked","Kolonia rośnie dalej, a terrarium można poszerzać|The colony keeps growing and the terrarium can be extended","Miejsce na 8 rybek więcej i kolejne pokolenia bez limitu|Room for 8 more fish and new generations without limit","Wyłącz|Turn off","Włącz|Turn on","Poszerz terrarium|Extend the terrarium","Terrarium ma już największy rozmiar|The terrarium is already at its largest","Najpierw włącz nieskończoność|Turn on infinity first","Mrówkom jest ciasno. Potrzebują nowych komnat!|The ants are cramped. They need new chambers!","Mrówki mają jeszcze miejsce, ale możesz im dać więcej|The ants still have room, but you can give them more","Poszerz|Extend","Terrarium jest głębsze. Mrówki kopią nowe komnaty w głębi ziemi.|The terrarium is deeper. The ants are digging new chambers far below.","Po zdobyciu wszystkich poziomów historia trwa bez końca, a terrarium można poszerzać.|After all levels the story goes on forever and the terrarium can be extended.","Po zdobyciu wszystkich poziomów historia trwa bez końca, a w akwarium jest miejsce na 8 rybek więcej.|After all levels the story goes on forever and the aquarium has room for 8 more fish.","Zawołaj koleżanki|Call your friends","Odłóż na stos|Put on the pile","Puść|Let go","Kop|Dig","Zawołaj koleżanki i odnieś śmieć|Call friends and carry away the junk","Prowadź je na stos przy brzegu|Lead them to the pile at the edge","Koleżanki biegną|Friends are coming","Niesie razem z graczem|Carrying together with the player","Wciel się|Become it","Wciel się w mrówkę|Become an ant","Wciel się w rybkę|Become a fish","Wcielenie|Become-it time","min dziennie|min a day","Zostało dziś|Left today","Każdy poziom daje minutę więcej.|Every level adds a minute.","Na dziś koniec. Jutro znowu!|Done for today. Again tomorrow!","Na dziś koniec wcielania. Jutro znowu możesz, a każdy poziom daje minutę więcej.|That's all for today. You can do it again tomorrow, and every level adds a minute.","Koniec czasu na dziś. Wyższy poziom da Ci minutę więcej.|Time is up for today. A higher level gives you one more minute.","Zadania podstawowe|Main tasks","Drążek|Joystick","Szybciej|Faster","Przesuwaj drążek i idź za świecącym śladem|Move the stick and follow the glowing trail","Przesuwaj drążek i płyń za światełkami|Move the stick and follow the little lights","Zaliczone!|Completed!","Wszystko zrobione. Zwiedzaj!|All done. Explore!","Prowadzi ją gracz|Guided by the player","Weź kęs|Take a bite","Odłóż do magazynu|Put in store","Nakarm królową|Feed the queen","Przywitaj królową|Greet the queen","Nakarm larwę|Feed a larva","Weź z magazynu|Take from store","Przywitaj się|Say hello","Weź perłę|Take the pearl","Przepłyń przez 5 obręczy|Swim through 5 hoops","Zjedz 5 okruszków|Eat 5 crumbs","Przywitaj 3 rybki|Greet 3 fish","Znajdź perłę na dnie|Find the pearl on the bottom","Idź po jedzenie i weź kęs|Find food and take a bite","Zanieś kęs do magazynu|Carry the bite to the store","Przywitaj 3 mrówki|Greet 3 ants","Nakarm rybki 2 razy|Feed the fish 2 times","Jedna porcja wystarcza na kilka godzin|One portion lasts for a few hours","Rybki są już po jedzeniu.|The fish have already eaten.","Szyba jest dziś wyczyszczona.|The glass has been cleaned today.","Woda jest dziś podmieniona.|The water has been changed today.","Ziemia jest jeszcze mokra.|The soil is still wet.","Jedzenie zrzucasz z koszyka na dole ekranu.|You drop food from the basket at the bottom of the screen.","Koszyk napełnia się co 2 godziny.|The basket refills every 2 hours.","Rzeczy zbyt ciężkie mrówki odnoszą na stos, a do kosza wyrzucasz je Ty.|Ants carry things that are too heavy to a pile, and you throw them in the bin.","Koszyk jest pusty.|The basket is empty.","Większa gąbka: szyba czyści się dwa razy szybciej|Bigger sponge: the glass cleans twice as fast","Karma premium: rybki dłużej są syte|Premium food: fish stay full longer","Filtr w pompce: szyba wolniej zarasta|Pump filter: algae grow more slowly","Pompka XL: pracuje dwie doby|Pump XL: runs for two days","Uzdatniacz: woda dłużej jest świeża|Conditioner: water stays fresh longer","Szczęśliwa rodzina: więcej młodych|Happy family: more babies","Mistrz akwarium: rybki rosną o 10% szybciej|Aquarium master: fish grow 10% faster","Duża konewka: ziemia dłużej jest wilgotna|Big watering can: soil stays moist longer","Głębsze magazyny: w komnacie mieści się więcej|Deeper stores: more fits in each chamber","Mocne szczęki: noszą ładunki szybciej|Strong jaws: they carry loads faster","Królowa matka: więcej jaj|Mother queen: more eggs","Złota kolonia: mrówki są o 10% szybsze|Golden colony: ants are 10% faster","Wszystkie dodatkowe zadania zrobione! Rybki dostają premię.|All extra tasks done! The fish get a bonus.","Wszystkie dodatkowe zadania zrobione! Królowa składa trzy jaja więcej.|All extra tasks done! The queen lays three more eggs.","Karma|Food","Gąbka|Sponge","Woda|Water","Zabawa|Play","Jedzenie|Food","Kosz|Bin","Zawołaj|Call","Kto to?|Who is it?","Zagadka|Riddle","Spiżarnia|Larder","wł.|on","wył.|off","Czytaj|Read","Stuknij mrówkę, a dowiesz się, kim jest.|Tap an ant to find out who she is.","Trzymaj palec na wodzie. Rybki podpłyną się przywitać.|Keep a finger on the water. The fish will swim over to say hello.","Pompka wyłączona. Bąbelki znikną, a tlenu będzie powoli ubywać.|The pump is off. The bubbles will stop and oxygen will slowly drop.","Pocieraj szybę palcem|Rub the glass with your finger","Przytrzymaj palec, a rybka podpłynie|Hold your finger and a fish will come","Stuknij rzecz, którą wyrzucasz|Tap the thing to throw away","Stuknij ziemię, a mrówki przybiegną|Tap the ground and ants will come running","Stuknij mrówkę, żeby ją poznać|Tap an ant to meet her","Stuknij rybkę, żeby ją poznać|Tap a fish to meet it","Stuknij ziemię, a spadnie jedzenie|Tap the ground and food will drop","Rozsuń dwa palce, żeby przybliżyć|Spread two fingers to zoom in","Ten telefon nie ma głosu do czytania.|This phone has no voice for reading aloud.","Tu nie ma mrówki. Stuknij którąś.|There is no ant here. Tap one of them.","Pobaw się z rybką|Play with a fish","Rozwiąż zagadkę|Solve a riddle","Poznaj nowy gatunek|Meet a new species","Daj rybkom przysmak|Give the fish a treat","Zobacz akwarium nocą|See the aquarium at night","Doprowadź szybę do połysku|Make the glass sparkle","Najedzone rybki|Well-fed fish","Zajrzyj do rybki z bliska|Look at a fish up close","Obejrzyj album|Look through the album","Odwiedź królową|Visit the queen","Poznaj 3 zawody mrówek|Meet 3 ant jobs","Podlej gniazdo|Water the nest","Zawołaj mrówki|Call the ants","Zrzuć 3 różne przysmaki|Drop 3 different foods","Zajrzyj do spiżarni|Look into the larder","Pospaceruj z mrówką|Go for a walk with an ant","Dodatkowe zadania|Extra tasks","Nagrody|Rewards","Zadanie: 20 punktów, zapasy i jajo. Komplet: 60 punktów, 5 pereł i cztery jaja.|Task: 20 points, supplies and an egg. Full set: 60 points, 5 pearls and four eggs.","Zadanie: 20 punktów, a rybki podrastają. Komplet: 60 punktów, 5 pereł i duża premia wzrostu.|Task: 20 points, and the fish grow. Full set: 60 points, 5 pearls and a big growth bonus.","Dodatkowe zadanie: 12 punktów i szybszy rozwój. Komplet: 40 punktów i 3 perły.|Extra task: 12 points and faster growth. Full set: 40 points and 3 pearls.","Kto mieszka w mrowisku|Who lives in the ant nest","Poznane rybki|Fish you have met","Znajdź ją w mrowisku: wybierz lupę i stuknij mrówkę.|Find her in the nest: pick the magnifier and tap an ant.","Stuknij taką rybkę w akwarium, a tu się pojawi.|Tap a fish like this in the aquarium and it will show up here.","Odkrycia|Discoveries","Ozdoba|Decoration","Gość|Guest","Tempo do|Speed up to","Tempo|Speed","Szybsze tempo: mrówki biegają, kopią i rosną szybciej, ale też szybciej jedzą i częściej coś spada.|Higher speed: ants run, dig and grow faster, but they also eat faster and things fall more often.","Szybsze tempo: rybki pływają żwawiej i rosną szybciej, ale szybciej głodnieją, a szyba prędzej zarasta.|Higher speed: fish swim more briskly and grow faster, but they get hungry sooner and the glass gets dirty sooner.","Każdy poziom odblokowuje kolejny krok.|Every level unlocks the next step.","Poziom zdobywasz zadaniami dnia i odkryciami.|You earn levels with daily tasks and discoveries.","Teraz masz poziom|You are now at level","Masz odblokowane wszystkie prędkości.|You have unlocked all speeds.","Zadania zmieniają się o północy, bez względu na tempo.|Tasks change at midnight, whatever the speed.","Podgląd niczego nie zmienia.|The preview changes nothing.","Rybki są jeszcze syte przysmakami.|The fish are still full of treats.","Następna porcja za|Next serving in","minutę|minute","minuty|minutes","minut|minutes","Dostajesz|You get","pereł|pearls","Ranga|Rank","Nowe odkrycie w albumie|New discovery in the album","3 perły.|3 pearls.","Codzienna skrzynka|Daily chest","Dni z rzędu|Days in a row","Nowicjusz|Novice","Pomocnik|Helper","Opiekun|Keeper","Doświadczony opiekun|Experienced keeper","Strażnik natury|Guardian of nature","Przyjaciel królowej|Friend of the queen","Znawca głębin|Expert of the deep","Mistrz hodowli|Master breeder","Władca mikroświata|Ruler of the microworld","Legenda|Legend","Siła drużyny|Power of the team","Wielkie porządki|Big clean-up","Nowe życie|New life","Przeprowadzka królowej|The queen's move","Kopalnia|The mine","Olbrzym w pancerzu|Armoured giant","Pożegnanie weteranki|Farewell to a veteran","Pięćdziesiątka|Fifty","Setka|A hundred","Magazyn pełen skarbów|Store full of treasures","Pasterki mszyc|Aphid shepherds","Pierwszy narybek|First fry","Świecąca rzadkość|Glowing rarity","Meduza|Jellyfish","Skarb w piasku|Treasure in the sand","Prawo głębin|Law of the deep","Trzydzieści centymetrów|Thirty centimetres","Kryształowa skała|Crystal rock","Lśniąca szyba|Sparkling glass","Dzień idealny|A perfect day","Korona dla królowej|Crown for the queen","Złote żołnierki|Golden soldiers","Świecące grzyby|Glowing mushrooms","Tęczowa rybka|Rainbow fish","Nocne światła LED|Night LED lights","Królowa mrówek nosi ją zawsze, także w podróży|The ant queen always wears it, even when moving","Żołnierki dostają złoty pancerz|Soldiers get golden armour","Ogrody grzybów świecą w głębi gniazda|Fungus gardens glow deep in the nest","Jedyna w swoim rodzaju, świeci po zmroku|One of a kind, glows after dark","Fioletowo-błękitne światło w akwarium po zmroku|Violet-blue light in the aquarium after dark","h na minutę|h per minute","Tryb oszczędny|Saver mode","Mniej klatek i prostszy obraz|Fewer frames and simpler graphics","Zużycie baterii w telefonie|Battery usage on the phone","Dotknij ziemi nad gniazdem.|Touch the ground above the nest.","Biegną sprawdzić|Running to check","Teraz żadna mrówka nie jest wolna.|No ant is free right now.","Na górze jest już pełno jedzenia. Niech najpierw coś zjedzą.|There is plenty of food up there already. Let them eat some first.","Co ile samo coś spada|How often something drops by itself","Nigdy|Never","Między 22 a 6 nic nie spada. Od ilości jedzenia zależy, jak szybko kolonia rośnie.|Nothing drops between 22:00 and 6:00. How fast the colony grows depends on the food.","Grafika nie wystartowała. Prześlij ten komunikat|Graphics failed to start. Please send this message","Bateria|Battery","ładuje się|charging","telefon pobiera teraz|phone is drawing","Pomiar tapety pokaże się po minucie na ekranie głównym|The wallpaper reading appears after a minute on the home screen","Tapeta dziś na ekranie|Wallpaper on screen today","w tym czasie cały telefon zużył|whole phone used in that time:","Kronika mrówek|Ant journal","Kronika akwarium|Aquarium journal","Zamknij|Close","Zacznij od nowa|Start over","Anuluj|Cancel","Wybrane|Selected","Wybierz|Choose","Tak|Yes","Nie|No","Wróć|Back","Ma niecałą dobę|less than a day old","Wiek|age","siły|energy","przeszła|walked","Przyniosła|brought","ładunek|load","ładunki|loads","ładunków|loads","wykopała|dug","grudkę|clump","grudki|clumps","grudek|clumps","karmiła|fed","raz|time","razy|times","dźwigała w zespole|lifted in a team","Wcześniej|earlier","samiec|male","samica|female","długość|length","Rośnie na olbrzyma od pierwszego dnia|Growing into a giant since day one","Przybysz, pierwsze pokolenie|Newcomer, first generation","Rodzice|Parents","i|and","pokolenie|generation","Świeci po zmroku|Glows after dark","narybek|fry","dorosłe|adult","stare|old","Ile ma trwać dorastanie?|How long should growing up take?","Stuknij ekran, a z góry coś spadnie: najczęściej jedzenie, najwyżej raz na minutę. Jeśli stukasz dużo, po każdych|Tap the screen and something falls from above: mostly food, at most once a minute. If you tap a lot, every","stuknięciach spada coś ekstra. Rzeczy zbyt ciężkie zostają na górze i mrówki muszą je omijać. Stuknij mrówkę, żeby ją śledzić.|taps drop something extra. Things that are too heavy stay on the surface and the ants have to walk around them. Tap an ant to follow it.","Tempo mrówek|Ant speed","Spokojnie|Calm","Normalnie|Normal","Szybko|Fast","Co dzień samo coś wpada|Daily drops","Rano o 8:00|Morning, 8:00","Po południu o 13:00|Afternoon, 13:00","Wieczorem o 18:00|Evening, 18:00","Nowa kolonia|New colony","Rodzaj rozwoju|Colony style","Po tym czasie gniazdo wypełni cały ekran.|After that time the nest fills the whole screen.","Załóż nową kolonię|Start a new colony","Obecna kolonia i jej tunele znikną.|The current colony and its tunnels will be gone.","Stwórz nowe akwarium|Create a new aquarium","Wygląd akwarium|Aquarium look","Mieszkańcy|Residents","Postarz|Age up","Oddaj|Give away","trafia do nowego domu.|moves to a new home.","Dodaj rybkę|Add a fish","Dodaj|Add","Akwarium jest pełne|The aquarium is full","Wprowadza się|Moving in:","Nowe akwarium|New aquarium","Kto zamieszka na start? Razem|Who moves in first? Total","Na start najwyżej 20 rybek.|At most 20 fish to start with.","Zasady|Rules","Rozmnażanie|Breeding","Pary składają ikrę i mają młode|Pairs lay eggs and raise young","Nowi przybysze|Newcomers","Co jakiś czas wprowadzają się nowe gatunki|New species move in from time to time","Stwórz akwarium|Create aquarium","Dodaj przynajmniej jedną rybkę.|Add at least one fish.","Obecne akwarium i jego rybki znikną.|The current aquarium and its fish will be gone.","Telefon nie otworzył wyboru tapety. Wejdź w Ustawienia, Tapety, Żywe tapety.|The phone did not open the wallpaper picker. Go to Settings, Wallpapers, Live wallpapers.","spokojny, dużo młodych|calm, many young","pływa w ławicy|swims in a school","dostojny, zjada niewiele miejsca|stately, needs little room","zaczepia innych|picks on others","spokojna, duża|calm, large","ryje w piasku|digs in the sand","agresywna, goni inne|aggressive, chases others","co kilka dni zjada słabszą rybkę i rośnie szybciej|eats a weaker fish every few days and grows faster","przysysa się do szyby i ją czyści|sticks to the glass and cleans it","szybki, pływa w paski i w grupie|fast, striped, swims in a group","samiec ma mieczyk przy ogonie|the male has a sword on its tail","czarna lub łaciata, łagodna|black or spotted, gentle","powolny, z długimi wąsami|slow, with long feelers","okrągły król akwarium|the round king of the aquarium","ruchliwa, podszczypuje inne|lively, nips at others","morska, z białymi pasami|marine, with white bands","morska, niebieska z żółtym ogonem|marine, blue with a yellow tail","Leśny domek|Forest cottage","Rafa koralowa|Coral reef","Zatopione ruiny|Sunken ruins","Podwodna wioska|Underwater village","Wrak statku|Shipwreck","Biały piasek, korale i ukwiały|White sand, corals and anemones","Bujne rośliny, korzeń i kamienna chatka|Lush plants, driftwood and a stone hut","Kolumny starej świątyni w zielonej wodzie|Columns of an old temple in green water","Pęknięty kadłub, maszt i działa w głębinie|A broken hull, mast and cannons in the deep","Trzy domki, mostek i latarnie, które świecą nocą|Three huts, a bridge and lanterns that glow at night","gupik|guppy","neon|neon tetra","skalar|angelfish","bojownik|betta","welonka|fancy goldfish","kirysek|corydoras","pielęgnica|cichlid","drapieżnik|predator","glonojad|pleco","danio pręgowany|zebrafish","mieczyk|swordtail","molinezja|molly","gurami|gourami","dyskowiec|discus","brzanka|barb","błazenek|clownfish","pokolec|blue tang","Akwarium ożyło! Pierwszych 7 młodych rybek poznaje nowy dom.|The aquarium has come alive! The first 7 young fish are exploring their new home.","Twoje akwarium ożyło! Mieszka w nim|Your aquarium has come alive! Living in it:","upolował rybkę|hunted down","upolowała rybkę|hunted down","i szybciej rośnie.|and grows faster.","świecąca meduza|glowing jellyfish","srebrna ławica|silver shoal","świecący plankton|glowing plankton","Złoty Olbrzym|Golden Giant","podwodna zorza|underwater aurora","Wieczorny gość|Evening visitor","Wykluł się narybek|Fry have hatched","Rzadkość!|A rarity!","urodził się świecący.|was born glowing.","urodziła się świecąca.|was born glowing.","Zajrzyj po zmroku.|Look in after dark.","ma już|is already","mają ikrę|have laid eggs","Małe za około dobę.|Babies in about a day.","Sylwester! Od 20:00 pod wodą strzelają fajerwerki.|New Year's Eve! Underwater fireworks from 20:00.","Wprowadził się glonojad. Szukaj go przyssanego do szyby!|A pleco moved in. Look for it stuck to the glass!","Wprowadził się glonojad|A pleco moved in:","Szukaj go przyssanego do szyby!|Look for it stuck to the glass!","Po piasku wędruje pierwszy ślimak.|The first snail is wandering across the sand.","Prąd odsłonił w piasku skrzynię ze skarbem. Czasem się otwiera.|The current uncovered a treasure chest in the sand. Sometimes it opens.","Trzy krewetki wprowadziły się pod kamienie.|Three shrimps moved in under the stones.","Wykiełkował lotos. Z czasem wypuści kwiat.|A lotus has sprouted. In time it will bloom.","Tylko dziś: odwiedziła nas świecąca meduza.|Today only: a glowing jellyfish is visiting.","Między roślinami leży starożytna amfora.|An ancient amphora lies among the plants.","Dziś po zmroku zaświeci plankton.|Plankton will glow after dark today.","Ze skały wyrosły kryształy, które świecą nocą.|Crystals that glow at night have grown from the rock.","Na dnie pojawiła się muszla. Kryje perłę.|A shell has appeared on the bottom. It hides a pearl.","Ta ikra połyskuje złotem...|These eggs shimmer with gold...","Dwa nowe gupiki o nieznanych barwach.|Two new guppies in unknown colours.","Tylko dziś: przepływa wielka srebrna ławica.|Today only: a huge silver shoal is passing through.","W głębi wyłoniła się zatopiona wieża.|A sunken tower has emerged in the depths.","Wyrosły czerwone rośliny i drugi lotos.|Red plants and a second lotus have grown.","Ślimak doczekał się dwójki maluchów.|The snail has two little ones.","Tylko dziś: w głębi krąży Złoty Olbrzym.|Today only: the Golden Giant is circling in the deep.","Miesiąc razem! Maluchy z pierwszego dnia są już olbrzymami, a w wodzie tańczy zorza.|A month together! The little ones from day one are giants now and an aurora dances in the water.","Tylko dziś: wróciła świecąca meduza.|Today only: the glowing jellyfish is back.","Tylko dziś: srebrna ławica w przelocie.|Today only: a silver shoal passing by.","Tylko dziś: Złoty Olbrzym znów krąży w głębi.|Today only: the Golden Giant circles the deep again.","Dziś w wodzie tańczy zorza.|An aurora dances in the water today.","W piasku pojawił się nowy pęd|A new shoot appeared in the sand","nurzaniec|vallisneria","żabienica|sword plant","rotala|rotala","trawka|dwarf grass","anubias|anubias","lotos|lotus","kabomba|cabomba","Krewetek jest już|Number of shrimps now:","nauczył się świecić w ciemności.|learned to glow in the dark.","nauczyła się świecić w ciemności.|learned to glow in the dark.","Nowi mieszkańcy: dwie welonki.|New residents: two fancy goldfish.","Nowi mieszkańcy: para dostojnych skalarów.|New residents: a pair of stately angelfish.","Przybyła para bojowników z płetwami jak welon.|A pair of bettas with veil-like fins has arrived.","Przypłynęła nowa para. Gatunek|A new pair swam in. Species","Przypłynęła ławica sześciu neonów i zostaje!|A school of six neon tetras swam in and is staying!","Zawitał samotny wędrowiec|A lone wanderer dropped by","i wnosi świeże barwy.|and brings fresh colours.","Zuzia|Susie","Fala|Wave","Mia|Mia","Perła|Pearl","Lila|Lila","Koral|Coral","Iskra|Spark","Tosia|Tilly","Nela|Nell","Mgiełka|Misty","Rosa|Rosa","Luna|Luna","Bąbelka|Bubbles","Jagoda|Berry","Wisła|River","Ola|Olive","Pianka|Foam","Malina|Raspberry","Bryza|Breeze","Figa|Fig","Leon|Leon","Bursztyn|Amber","Gucio|Gus","Neptun|Neptune","Olek|Alex","Szafir|Sapphire","Bąbel|Bubble","Tymek|Tim","Rubin|Ruby","Kapitan|Captain","Borys|Boris","Płomyk|Blaze","Nurek|Diver","Kacper|Casper","Bałtyk|Baltic","Franek|Frank","Kleks|Inky","Rekin|Sharky","Miron|Miron","Grom|Thunder","nr |#","Wejście|Entrance","Komnata królowej|Queen's chamber","Spiżarnia nasion|Seed store","Żłobek|Nursery","Ogród grzybów|Fungus garden","Magazyn słodyczy|Sweet store","Spiżarnia mięsa|Meat larder","Sala odpoczynku|Rest hall","Wysypisko|Waste heap","Koszary żołnierek|Soldiers' barracks","Hodowla mszyc|Aphid farm","Wielka sala królowej|Great queen's hall","Komnata księżniczek|Princess chamber","Zrównoważona|Balanced","Ogrodniczki|Gardeners","Łowczynie|Hunters","Budowniczki|Builders","Po trochu wszystkiego|A bit of everything","Dużo ogrodów grzybów i mszyc, kochają liście|Many fungus gardens and aphids, they love leaves","Więcej żołnierek i mięsa, szybciej się mnożą|More soldiers and meat, they multiply faster","Kopią najszybciej, nory są najgęstsze|The fastest diggers with the densest burrows","Mrówki jeszcze ją kopią.|The ants are still digging it.","Tu składane są jaja. Mrówek w kolonii|Eggs are laid here. Ants in the colony","Zapas nasion|Seeds in store","Grzybnia rośnie na pociętych liściach. Zapas liści|The fungus grows on cut leaves. Leaves in store","Słodkie kęsy|Sweet bites","okruchy i ser|crumbs and cheese","Zapas dla larw|Food for the larvae","Nianie karmią i przenoszą larwy.|Nurses feed and carry the larvae.","Tu ląduje wszystko, co niepotrzebne.|Everything unwanted ends up here.","Stąd żołnierki wychodzą na wartę.|Soldiers leave for guard duty from here.","Mszyce na korzeniach dają mrówkom słodki sok.|Aphids on the roots give the ants sweet honeydew.","Tu dorastają skrzydlate księżniczki.|Winged princesses grow up here.","Robotnice nabierają tu sił.|Workers regain their strength here.","zbieraczka|forager","budowniczka|builder","niania|nurse","żołnierka|soldier","Młoda królowa ukryła się głęboko w ziemi. Pierwsze robotnice ruszają do pracy.|A young queen has hidden herself deep in the soil. The first workers get going.","Królowa przenosi się do lepszej komnaty, głębiej w ziemi. Robotnice ją osłaniają.|The queen is moving to a better chamber deeper in the soil. Workers are guarding her.","Czyści i pilnuje królowej|Grooming and guarding the queen","Idzie do królowej|Going to the queen","Eskortuje królową|Escorting the queen","Królowa się tu wprowadzi, gdy droga będzie gotowa.|The queen will move in once the way is ready.","Królowa mieszka już głębiej. Teraz odpoczywają tu robotnice.|The queen lives deeper now. Workers rest here.","Królowa właśnie tu idzie.|The queen is on her way here.","Młoda królowa zakopała się w ziemi. Pierwsze robotnice ruszają do pracy.|A young queen has dug herself into the soil. The first workers get going.","Mrówki zasypały ziemią starą rzecz|The ants buried an old thing","Z góry spada|Falling from above","Rozebrane do ostatniego kawałka|Taken apart to the last piece","Mrówki przekopały nowe wejście.|The ants dug a new entrance.","Gotowe:|Ready:","Deszcz nad kopcem. Mrówki chowają się do środka.|Rain over the mound. The ants hide inside.","Wielki chrząszcz krąży przy wejściu. Żołnierki pilnują.|A big beetle is circling the entrance. Soldiers stand guard.","Świetliki nad kopcem. Zajrzyj po zmroku.|Fireflies over the mound. Look in after dark.","Lot godowy! Skrzydlate mrówki wyruszają w świat.|Nuptial flight! Winged ants set off into the world.","Motyle odwiedziły łąkę nad gniazdem.|Butterflies are visiting the meadow above the nest.","znaczy ślad zapachowy.|is laying a scent trail.","nie dała rady sama. Prowadzi pomoc|couldn't do it alone. Leading help to","Jedna biegnie po posiłki.|One runs for reinforcements.","Zostaje jako przeszkoda, ścieżki idą teraz dookoła.|It stays as an obstacle and the paths now go around it.","ale nie nadaje się do jedzenia. Zostaje.|but it's no good to eat. It stays.","Udało się!|Success!","Patyk wzmocnił kopiec przy wejściu.|A twig reinforced the mound at the entrance.","Kolonia liczy już|The colony now counts","Urodziła się|A new ant was born:","dożyła starości. Towarzyszki zaniosą ją na cmentarz.|died of old age. Her nestmates will carry her to the graveyard.","jedna mrówka|one ant","Sprzątnij 2 zalegające rzeczy|Clear away 2 things lying around","Zrzuć 2 razy coś mięsnego dla larw|Drop 2 meaty things for the larvae","Zrzuć 2 słodkie rzeczy|Drop 2 sweet things","Zrzuć 2 rzeczy do ogrodu grzybów|Drop 2 things for the fungus garden","Zrzuć 2 razy nasiona albo orzechy|Drop seeds or nuts 2 times","Śledź jedną mrówkę przez minutę|Follow one ant for a minute","Przywołaj mrówki 2 razy|Call the ants 2 times","Niech mrówki przyniosą 40 ładunków|Let the ants bring in 40 loads","Podlej gniazdo|Water the nest","Zajrzyj do 3 komnat|Look into 3 chambers","Sprawdź, jak ma się królowa|Check how the queen is doing","Zrzuć 2 razy patyk albo kamyki|Drop a twig or pebbles 2 times","Wywołaj chrząszcza|Summon the beetle","Niech mrówki zjedzą do końca 2 rzeczy|Let the ants finish 2 things","Klucze i monety zawadzają mrówkom na ścieżkach|Keys and coins get in the way on the ants' paths","Gąsienica, chrząszcz albo mucha. Bez mięsa larwy nie rosną|Caterpillar, beetle or fly. Larvae don't grow without meat","Owoce, cukier, miód albo ciastko dają siłę do pracy|Fruit, sugar, honey or a cookie give strength for work","Liść, płatek kwiatu albo grzyb|A leaf, a flower petal or a mushroom","Nasiona, kukurydza albo fistaszek na zapas|Seeds, corn or a peanut for the store","Stuknij mrówkę i patrz, co robi|Tap an ant and watch what it does","Wskaż im miejsce na ziemi|Point to a spot on the ground","Im więcej jedzenia na górze, tym szybciej|The more food outside, the faster it goes","Wilgotna ziemia służy jajom i larwom|Moist soil is good for eggs and larvae","Stuknij komnaty w gnieździe|Tap chambers in the nest","Stuknij jej komnatę|Tap her chamber","Mrówki wzmocnią nimi kopiec|The ants will reinforce the mound with them","Żołnierki muszą poćwiczyć obronę|The soldiers need to practise defence","Zrzuć coś i poczekaj, aż zniknie|Drop something and wait until it is gone","Zadanie wykonane|Task complete","Wszystkie zadania na dziś zrobione! Królowa składa dodatkowe jaja, a mrówki kopią dalej.|All of today's tasks are done! The queen lays extra eggs and the ants dig further.","Do kosza trafia|Into the bin goes","Na górze zalega za dużo rzeczy. Sprzątnij je, bo zawadzają|Too much junk outside. Clear it away, it gets in the way","Sprzątnij|Clean up","Zadania|Tasks","Zadania na dziś|Today's tasks","Zrób|Do it","Zrobione|Done","z|of","Dotknij rzeczy, którą chcesz wyrzucić do kosza.|Touch the thing you want to throw in the bin.","Tu nic nie leży. Dotknij rzeczy na ziemi.|Nothing lies here. Touch a thing on the ground.","Za każde zadanie kolonia dostaje zapasy i dodatkowe jajo. Za wszystkie pięć królowa składa jeszcze cztery. Kolonia, o którą dbasz, rośnie szybciej i jest większa.|For each task the colony gets supplies and an extra egg. For all five the queen lays four more. A colony you care for grows faster and larger.","Nowe zadania pojawią się o północy.|New tasks appear at midnight.","Opieka nad kolonią|Colony care","Dni z kompletem zadań z rzędu|Days in a row with all tasks done","Zepsute resztki trafiły na wysypisko|Spoiled leftovers went to the waste heap","Wraca czekać na zadanie|Going back to wait for a task","Czeka w rezerwie|Waiting in reserve","Biegnie sprawdzić nowe miejsce|Running to check a new spot","Właśnie dołączyła do kolonii|Just joined the colony","Królowa teraz śpi.|The queen is asleep.","Królowa czuwa.|The queen is awake.","Dużo jedzenia, wszystkie ręce do pracy|Plenty of food, all hands at work","Jest co nosić|There is food to carry","Na górze pusto, żyją z zapasów i szukają|Nothing outside, living off supplies and searching","Mało jedzenia, oszczędzają siły i szukają|Food is scarce, saving strength and searching","Oszczędza siły|Saving strength","Za ciężkie albo niejadalne. Mrówki muszą to omijać.|Too heavy or inedible. The ants have to walk around it.","Zostało|left:","Jeszcze nikt tego nie znalazł.|No ant has found it yet.","Pracuje przy tym|Ants working on it","Rozgląda się|Looking around","Idzie coś zjeść i odpocząć|Off to eat and rest","Idzie po jajo do królowej|Fetching an egg from the queen","Idzie po jedzenie dla larwy|Getting food for a larva","Idzie po jedzenie dla królowej|Getting food for the queen","Idzie doglądać jaj|Going to check on the eggs","Idzie doglądać larw|Going to check on the larvae","Idzie doglądać kokonów|Going to check on the cocoons","Idzie po zmarłą towarzyszkę|Going to collect a dead nestmate","Idzie sprzątać komnatę|Going to clean a chamber","Idzie na zwiad|Scouting","Idzie kopać|Going to dig","Idzie na wartę przy wejściu|Going on guard at the entrance","Wraca do koszar|Returning to the barracks","Idzie doić mszyce|Going to milk aphids","Idzie pielęgnować grzyby|Going to tend the fungus","Dogląda potomstwa|Looking after the brood","Idzie odpocząć|Going to rest","Idzie przełożyć zapasy|Going to move supplies","Idzie wyczyścić|Going to groom","Sprawdza ściany|Checking the walls","Idzie po|Going for","Biegnie pomóc|Running to help","Znalazła coś|Found something","Wraca ze zwiadu|Back from scouting","Bada czułkami|Probing with antennae","Odcina kawałek na próbę|Cutting a sample piece","Próbuje unieść sama|Trying to lift it alone","Za ciężkie. Biegnie po pomoc|Too heavy. Running for help","Prowadzi|Leading","towarzyszek do|nestmates to","Zostawia przeszkodę i wraca do pracy|Leaving the obstacle, back to work","Chwyta|Grabbing","Wybiera|Picking","Odcina kawałek|Cutting a piece","Niesie kamyk na wał|Carrying a pebble to the rim","Niesie do gniazda|Carrying to the nest","Odkłada ładunek|Putting down the load","Woła towarzyszki do|Calling nestmates to","Poszerza komnatę|Widening the chamber","Wygryza grudkę ziemi|Biting off a clump of soil","Wynosi ziemię na górę|Carrying soil up","Wraca kopać|Back to digging","Niesie jajo do żłobka|Carrying an egg to the nursery","Układa jajo w żłobku|Laying the egg in the nursery","Niesie jedzenie larwie|Bringing food to a larva","Karmi larwę|Feeding a larva","Niesie jedzenie królowej|Bringing food to the queen","Karmi królową|Feeding the queen","Niesie zmarłą na cmentarz|Carrying the dead to the graveyard","Wynosi śmieci na wysypisko|Taking trash to the waste heap","Wynosi zmarłą na zewnątrz|Carrying the dead outside","Wynosi śmieci na zewnątrz|Taking trash outside","Stoi na warcie|Standing guard","Przegania chrząszcza|Chasing off the beetle","Schodzi z warty|Leaving guard duty","Je w spiżarni|Eating in the larder","Śpi|Sleeping","Budzi się|Waking up","Doi mszycę|Milking an aphid","Niesie słodką spadź|Carrying sweet honeydew","Pielęgnuje grzybnię|Tending the fungus","Przekłada zapasy|Moving supplies","Czyści i obraca jajo|Cleaning and turning an egg","Czyści larwę|Cleaning a larva","Pilnuje kokonu|Watching over a cocoon","Czyści towarzyszkę|Grooming a nestmate","Ubija ścianę komnaty|Packing down a chamber wall","Wynosi grudki ziemi|Carrying out clumps of soil","Uspokaja się|Calming down","Raz, dwa, trzy! Próbują unieść|One, two, three! Trying to lift","Śmieci|Junk","Odnosi na stos|Hauling to the junk pile","Spróbują później większą grupą.|They will try later with a bigger team.","Na stosie leży|On the junk pile","Do kosza musi to wyrzucić gracz.|It is up to the player to bin it.","Śmieci zablokowały drogę do jedzenia. Sprzątnij je!|Junk has blocked the way to food. Clear it away!","Śmieci utrudniają noszenie jedzenia. Sprzątnij stos|Junk makes carrying food harder. Clear the pile","Leży na stosie i czeka na kosz.|It lies on the pile, waiting for the bin.","Tego nie zjedzą. Odniosą to na bok, ale do kosza wyrzucasz Ty.|Not food. They will haul it aside, but you have to bin it.","Mrówki odnoszą graty na boki, ale do kosza wrzucasz je Ty|Ants haul junk aside, but you put it in the bin","Odsuwa z drogi|Pushing out of the way","Niesie razem z innymi|Carrying together","Biegnie po posiłki|Running for reinforcements","Czeka na posiłki przy|Waiting for reinforcements at","Zaczyna rozbiórkę|Starting to take apart","Ucieka przed spadającą rzeczą|Fleeing from a falling object","Właśnie wyszła z kokonu|Just emerged from her cocoon"];
 J_L.$IT=["leaf","+seeds","strawberry","sugar cube","dead beetle","twig","+pebbles","bread crumb","apple slice","piece of cheese","caterpillar","grape","+corn kernels","cookie","flower petal","coin","button","glass marble","key","bottle cap","dice","seashell","screw","watermelon slice","pizza slice","drop of honey","peanut","marshmallow","blueberry","dead fly","mushroom","pencil","acorn","toy brick","paper clip"];
 J_L.$done=new A_HashMap();
 });
@@ -30497,10 +30790,10 @@ J_Props.$WN=["Zwykłe akwarium","Szerokie akwarium","Ogromne akwarium","Podwodna
 J_Props.$FIX=[[[(-2.35),(-2.2),1.1]],[[(-2.5),(-2.2),0.8],[1.7,(-2.6),0.8]],[[(-1.2),(-2.8),1.3],[1.1,(-2.8),0.4],[2.5,(-2.6),0.4],[3.9,(-3.7),0.4]],[[(-2.7),(-2.2),1.1],[2.3,(-2.7),1],[0.2,(-4.6),1.1],[0.05,(-1.5),0.9]],[[(-1.6),(-2.9),0.9],[0,(-3),0.9],[1.5,(-3.1),0.9]]];
 });
 $lazy(J_Rank,{$NIC:null,$on:false,$base:null,$asked:false,$since:0,$sent:0,$at:0,$busy:false},function(){J_Rank.$NIC=new (class  extends A_Object{
-c_(){const T936=this;
+c_(){const T944=this;
 0;
 return this;}
-done_IString(k,s){const T936=this;
+done_IString(k,s){const T944=this;
 }
 })().c_();
 J_Rank.$base="";
