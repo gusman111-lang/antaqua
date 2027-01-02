@@ -1,10 +1,10 @@
 {
- "kod": 41,
- "wersja": "25.5",
- "pl": "Dwa razy więcej monet na godzinę. Po godzinie przerwy raport, co się działo. Nowe mrówki rodzą się już po około dobie. Mrówki są mniejsze i mieszczą się w tunelach, a graty leżą na całej górze. Czytelniejszy nastrój na głównym ekranie.",
- "en": "Twice as many coins per hour. A report after a break of an hour or more. New ants now arrive in about a day. Ants are smaller and fit the tunnels, and junk is spread over the whole surface. A clearer mood panel on the main screen.",
- "sha256": "bb7cdb7ff485393aad49bea5441cbda6b18e4b97690b949ec23b5b9ec8037514",
+ "kod": 42,
+ "wersja": "25.6",
+ "pl": "Nastrój jest teraz obok monet i nie zasłania wybiegu mrówek.",
+ "en": "The mood is now next to the coins and no longer covers the ants' surface.",
+ "sha256": "ec43e167ff1896ea0196ad66acbdfedb07481b1a4695595254779f40e2da6cc6",
  "bajty": 23699506,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/1a96e2bb42068267b3d9466c6a9d3108ec78efd8/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/06734c0d9bdc3cd1bcd5a8c295f17afa84b0be18/Antaqua.apk"
 }
