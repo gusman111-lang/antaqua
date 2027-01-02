@@ -13320,11 +13320,28 @@ tl.setPadding(0,this.dp_F(6),0,0);
 this.$ui.removeView(this.$chip);
 this.$purse=this.purse_();
 let pq=new A_LinearLayout_LayoutParams((-2),this.dp_F(44));
-pq.bottomMargin=this.dp_F(4);
-tl.addView(this.$purse,pq);
+let row1=new A_LinearLayout(this);
+row1.addView(this.$purse,pq);
+row1.addView(this.moodBox_());
+let tq=new A_LinearLayout_LayoutParams((-2),(-2));
+tq.bottomMargin=this.dp_F(4);
+tl.addView(row1,tq);
 tl.addView(this.$chip);
-tl.addView(this.moodBox_());
-tl.addView(this.$quests);
+let low=new A_LinearLayout(this);
+low.addView(this.$quests);
+this.$mLack=this.raw_FIZString(13,(-19044),true,"");
+this.$mLack.setMaxLines(1);
+this.$mLack.setShadowLayer(this.dp_F(4),0,this.dp_F(1),(-1342167760));
+this.$mLack.setOnClickListener(new (class  extends A_Object{
+c_(){const T339=this;
+0;
+return this;}
+onClick(v){const T339=this;
+T328.needs_();
+}
+})().c_());
+low.addView(this.$mLack);
+tl.addView(low);
 this.$ui.addView(tl,this.at_IIIIIII((-2),(-2),51,16,0,76,0));
 this.$tut=new A_LinearLayout(this);
 this.$tut.setGravity(16);
@@ -13343,10 +13360,10 @@ this.$tutText.setMaxLines(2);
 tc.addView(this.$tutText);
 this.$tut.addView(tc,new A_LinearLayout_LayoutParams(0,(-2),1));
 this.$tutNext=this.button_StringZOnClickListener("Dalej",false,new (class  extends A_Object{
-c_(){const T339=this;
+c_(){const T340=this;
 0;
 return this;}
-onClick(v){const T339=this;
+onClick(v){const T340=this;
 T328.tourNext_();
 }
 })().c_());
@@ -13356,10 +13373,10 @@ this.$tutNext.setMinimumWidth(0);
 this.$tutNext.setPadding(this.dp_F(6),0,this.dp_F(6),0);
 this.$tut.addView(this.$tutNext,new A_LinearLayout_LayoutParams(this.dp_F(68),this.dp_F(44)));
 let te=this.button_StringZOnClickListener("✕",false,new (class  extends A_Object{
-c_(){const T340=this;
+c_(){const T341=this;
 0;
 return this;}
-onClick(v){const T340=this;
+onClick(v){const T341=this;
 T328.tutOff_();
 }
 })().c_());
@@ -13372,10 +13389,10 @@ tx.leftMargin=this.dp_F(4);
 this.$tut.addView(te,tx);
 this.$tutHead=t1;
 this.$bLamp=this.round_StringFOnClickListener("💡",23,new (class  extends A_Object{
-c_(){const T341=this;
+c_(){const T342=this;
 0;
 return this;}
-onClick(v){const T341=this;
+onClick(v){const T342=this;
 T328.go_String("Napraw lampę");
 }
 })().c_());
@@ -13385,10 +13402,10 @@ this.$bLamp.setBackground(this.bg_IF((-251692452),28));
 this.$bLamp.setVisibility(8);
 this.$ui.addView(this.$bLamp,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,116,10,0));
 this.$hnd=this.round_StringFOnClickListener("☰",22,new (class  extends A_Object{
-c_(){const T342=this;
+c_(){const T343=this;
 0;
 return this;}
-onClick(v){const T342=this;
+onClick(v){const T343=this;
 T328.drawer_Z(true);
 }
 })().c_());
@@ -13396,10 +13413,10 @@ this.$hnd.setPadding(0,0,0,0);
 this.$hnd.setContentDescription(J_L.t_String("Otwórz menu"));
 this.$ui.addView(this.$hnd,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,0,10,0));
 this.$bGift=this.round_StringFOnClickListener("🎁",23,new (class  extends A_Object{
-c_(){const T343=this;
+c_(){const T344=this;
 0;
 return this;}
-onClick(v){const T343=this;
+onClick(v){const T344=this;
 T328.lucky_();
 }
 })().c_());
@@ -13407,10 +13424,10 @@ this.$bGift.setPadding(0,0,0,0);
 this.$bGift.setContentDescription(J_L.t_String("Losowanie dnia"));
 this.$ui.addView(this.$bGift,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,58,10,0));
 this.$quick=this.round_StringFOnClickListener("+",24,new (class  extends A_Object{
-c_(){const T344=this;
+c_(){const T345=this;
 0;
 return this;}
-onClick(v){const T344=this;
+onClick(v){const T345=this;
 if(((T328.$tool>=0))){T328.quiet_();
 T328.labels_();
 }
@@ -13422,10 +13439,10 @@ dk.setPadding(this.dp_F(4),0,this.dp_F(4),0);
 for(let i=0;(i<7);i++){let q=i;
 this.$dock[i]=new J_Orb().c_Context(this);
 this.$dock[i].setOnClickListener(new (class  extends A_Object{
-c_(){const T345=this;
+c_(){const T346=this;
 0;
 return this;}
-onClick(v){const T345=this;
+onClick(v){const T346=this;
 let m=((J_Store.$mode===3)?1:0);
 let tl=((m===1)?[(-9),(-9),101,100,104,(-9),(-9)]:[(-9),105,(-9),102,(-9),103,(-9)]);
 if((((T328.$chore!==null)&&$eq(J_MainActivity.$DOCKA[m][q],T328.$choreAct)))){T328.quiet_();
@@ -13445,10 +13462,10 @@ dk.addView(this.$dock[i],new A_LinearLayout_LayoutParams(0,this.dp_F(90),1));
 }
 this.$ui.addView(dk,this.at_IIIIIII((-1),this.dp_F(90),80,0,0,0,4));
 this.$unzoom=this.round_StringFOnClickListener("1×",16,new (class  extends A_Object{
-c_(){const T346=this;
+c_(){const T347=this;
 0;
 return this;}
-onClick(v){const T346=this;
+onClick(v){const T347=this;
 T328.$t.$scene.$track=false;
 let near=(((J_Store.$mode===0)&&(T328.$t.$scene.$uz<=1.04))&&(T328.$t.$scene.$outT<0.5));
 T328.$t.$scene.aim_FFF((near?0.25:1),0,0);
@@ -13480,10 +13497,10 @@ this.$card=this.text_FIZ(13,(-1),false);
 this.$card.setLineSpacing(0,1.1);
 this.$card.setPadding(0,this.dp_F(8),this.dp_F(6),this.dp_F(8));
 this.$card.setOnClickListener(new (class  extends A_Object{
-c_(){const T347=this;
+c_(){const T348=this;
 0;
 return this;}
-onClick(v){const T347=this;
+onClick(v){const T348=this;
 let c=T328.colony_();
 let f;
 {f=((J_Store.$mode===3)?c.$life.$follow:null);
@@ -13493,10 +13510,10 @@ if((((f!==null)&&(T328.$msg===null))))T328.antSheet_Ant(f);
 })().c_());
 this.$bar.addView(this.$card,new A_LinearLayout_LayoutParams(0,(-2),1));
 this.$bTrack=this.button_StringZOnClickListener("Śledź",false,new (class  extends A_Object{
-c_(){const T348=this;
+c_(){const T349=this;
 0;
 return this;}
-onClick(v){const T348=this;
+onClick(v){const T349=this;
 if(((T328.$junk!==null))){T328.bin_Item(T328.$junk);
 return;
 }
@@ -13507,10 +13524,10 @@ T328.labels_();
 this.$bTrack.setBackground(this.bg_IF(872415231,20));
 this.$bar.addView(this.$bTrack,new A_LinearLayout_LayoutParams(this.dp_F(92),this.dp_F(44)));
 this.$bEnd=this.button_StringZOnClickListener("✕",false,new (class  extends A_Object{
-c_(){const T349=this;
+c_(){const T350=this;
 0;
 return this;}
-onClick(v){const T349=this;
+onClick(v){const T350=this;
 T328.quiet_();
 T328.labels_();
 }
@@ -13522,10 +13539,10 @@ this.$ui.addView(this.$bar,this.at_IIIIIII((-1),(-2),80,12,0,12,104));
 this.$shade=new A_View(this);
 this.$shade.setVisibility(8);
 this.$shade.setOnTouchListener(new (class  extends A_Object{
-c_(){const T350=this;
+c_(){const T351=this;
 0;
 return this;}
-onTouch(v,e){const T350=this;
+onTouch(v,e){const T351=this;
 if(((e.getActionMasked()===0)))T328.drawer_Z(false);
 return true;
 }
@@ -13560,10 +13577,10 @@ gr.setPadding(this.dp_F(9),this.dp_F(9),this.dp_F(9),this.dp_F(9));
 gr.setBackground(this.bg_IF(872415231,24));
 gr.setContentDescription(J_L.t_String("Ustawienia"));
 gr.setOnClickListener(new (class  extends A_Object{
-c_(){const T351=this;
+c_(){const T352=this;
 0;
 return this;}
-onClick(v){const T351=this;
+onClick(v){const T352=this;
 T328.drawer_Z(false);
 T328.more_();
 T328.$log.scrollTo(0,0);
@@ -13573,10 +13590,10 @@ let gp=new A_LinearLayout_LayoutParams(this.dp_F(48),this.dp_F(48));
 gp.rightMargin=this.dp_F(8);
 top.addView(gr,gp);
 let cl=this.button_StringZOnClickListener("›",false,new (class  extends A_Object{
-c_(){const T352=this;
+c_(){const T353=this;
 0;
 return this;}
-onClick(v){const T352=this;
+onClick(v){const T353=this;
 T328.drawer_Z(false);
 }
 })().c_());
@@ -13595,10 +13612,10 @@ for(let i=0;(i<2);i++){let m=Math.imul(i,3);
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))q.leftMargin=this.dp_F(8);
 pr.addView(this.$pill[i]=this.button_StringZOnClickListener(((i===0)?"Akwarium":"Mrówki"),false,new (class  extends A_Object{
-c_(){const T353=this;
+c_(){const T354=this;
 0;
 return this;}
-onClick(v){const T353=this;
+onClick(v){const T354=this;
 T328.home_();
 T328.quiet_();
 T328.$t.$speed=0;
@@ -13615,10 +13632,10 @@ this.gap_LinearLayoutViewI(p,pr,14);
 this.gap_LinearLayoutViewI(p,this.$title,0);
 this.gap_LinearLayoutViewI(p,this.$sub,0);
 this.$rowTale=this.nav_LinearLayoutIStringStringOnClickListener(p,32,"Fabuła","",new (class  extends A_Object{
-c_(){const T354=this;
+c_(){const T355=this;
 0;
 return this;}
-onClick(v){const T354=this;
+onClick(v){const T355=this;
 T328.drawer_Z(false);
 T328.tale_();
 }
@@ -13632,10 +13649,10 @@ g.setPadding(this.dp_F(4),this.dp_F(8),this.dp_F(4),this.dp_F(2));
 for(let i=0;(i<3);i++){let q=(Math.imul(k,3)+i|0);
 this.$act[q]=new J_Orb().c_Context(this);
 this.$act[q].setOnClickListener(new (class  extends A_Object{
-c_(){const T355=this;
+c_(){const T356=this;
 0;
 return this;}
-onClick(v){const T355=this;
+onClick(v){const T356=this;
 T328.drawer_Z(false);
 T328.go_String(J_MainActivity.$ACT[((J_Store.$mode===3)?1:0)][q]);
 }
@@ -13660,60 +13677,60 @@ let ah=this.text_FIZ(13.5,(-14249),true);
 ah.setText("Aplikacja");
 this.gap_LinearLayoutViewI(p,ah,14);
 this.$rowWall=this.nav_LinearLayoutIStringStringOnClickListener(p,34,"Tapeta i widżety","",new (class  extends A_Object{
-c_(){const T356=this;
+c_(){const T357=this;
 0;
 return this;}
-onClick(v){const T356=this;
+onClick(v){const T357=this;
 T328.drawer_Z(false);
 }
 })().c_());
 this.$wallSub=this.$navSub;
 this.$rowSet=this.nav_LinearLayoutIStringStringOnClickListener(p,30,"Ustawienia","Język, samouczek, pogoda",new (class  extends A_Object{
-c_(){const T357=this;
+c_(){const T358=this;
 0;
 return this;}
-onClick(v){const T357=this;
+onClick(v){const T358=this;
 T328.drawer_Z(false);
 T328.more_();
 T328.$log.scrollTo(0,0);
 }
 })().c_());
 this.$rowRank=this.nav_LinearLayoutIStringStringOnClickListener(p,34,"Ranking testerów","Kto gra i jaki ma poziom",new (class  extends A_Object{
-c_(){const T358=this;
+c_(){const T359=this;
 0;
 return this;}
-onClick(v){const T358=this;
+onClick(v){const T359=this;
 T328.drawer_Z(false);
 J_Rank.show_MainActivity(T328);
 }
 })().c_());
 this.$rowRank.setVisibility(8);
 this.nav_LinearLayoutIStringStringOnClickListener(p,31,"Ekran startowy","Wybór akwarium albo mrówek",new (class  extends A_Object{
-c_(){const T359=this;
+c_(){const T360=this;
 0;
 return this;}
-onClick(v){const T359=this;
+onClick(v){const T360=this;
 T328.drawer_Z(false);
 T328.chooser_();
 }
 })().c_());
 this.$guide=new (class  extends J_Guide{
-c_ContextBitmap(c,hand){const T360=this;
+c_ContextBitmap(c,hand){const T361=this;
 super.c_ContextBitmap(c,hand);
 return this;}
-target_(){const T360=this;
+target_(){const T361=this;
 return T328.tourView_();
 }
-tapped_(){const T360=this;
+tapped_(){const T361=this;
 if((!T328.tourOn_()))return null;
 let w=T328.world_();
 let k=T328.tourStep_()[0];
 let door=((k>=20)&&!T328.opened_());
 return new (class  extends A_Object{
-c_(){const T361=this;
+c_(){const T362=this;
 0;
 return this;}
-run(){const T361=this;
+run(){const T362=this;
 if((door)){T328.labels_();
 T328.tourShow_();
 }
@@ -13735,10 +13752,10 @@ this.$logList.setPadding(this.dp_F(22),this.dp_F(48),this.dp_F(22),this.dp_F(48)
 this.$log.addView(this.$logList);
 this.$root.addView(this.$log);
 this.$root.setOnApplyWindowInsetsListener(new (class  extends A_Object{
-c_(){const T362=this;
+c_(){const T363=this;
 0;
 return this;}
-onApplyWindowInsets(v,i){const T362=this;
+onApplyWindowInsets(v,i){const T363=this;
 let a=i.getSystemWindowInsetTop();
 let b=i.getSystemWindowInsetBottom();
 T328.$ui.setPadding(0,(a+T328.dp_F(6)|0),0,b);
@@ -13758,17 +13775,17 @@ return i;
 this.$jump=((this.getIntent()===null)?(-1):this.getIntent().getIntExtra("world",(-1)));
 this.$goWalls=((this.getIntent()!==null)&&this.getIntent().getBooleanExtra("walls",false));
 if(((s===null))){this.$intro=new J_Intro().c_ContextRunnableRunnable(this,new (class  extends A_Object{
-c_(){const T363=this;
-0;
-return this;}
-run(){const T363=this;
-T328.$t.visible_Z(T328.$shown);
-}
-})().c_(),new (class  extends A_Object{
 c_(){const T364=this;
 0;
 return this;}
 run(){const T364=this;
+T328.$t.visible_Z(T328.$shown);
+}
+})().c_(),new (class  extends A_Object{
+c_(){const T365=this;
+0;
+return this;}
+run(){const T365=this;
 T328.$intro=null;
 T328.$ui.setAlpha(1);
 if(((T328.$jump>=0)))T328.enter_I(T328.$jump);
@@ -13969,10 +13986,10 @@ if(((calm&&(tn>this.$fxTo)))){let wn=J_Game.won_();
 if(((wn!==null))){this.noHand_();
 let me=$z(1,null);
 let b=new J_Badge().c_ContextStringIIIRunnable(this,wn[0],wn[1],wn[2],wn[3],new (class  extends A_Object{
-c_(){const T365=this;
+c_(){const T366=this;
 0;
 return this;}
-run(){const T365=this;
+run(){const T366=this;
 T328.$root.removeView(me[0]);
 T328.$h.post(T328.$loop1);
 }
@@ -14000,7 +14017,7 @@ let lt=0;
 if(((m===3))){let c=this.colony_();
 {day=c.day_J(this.now_());
 let q=new Int32Array(3);
-for(let i366=0,a366=$it(c.$life.$brood);i366<a366.length;i366++){let b=a366[i366];q[b.$stage]++;
+for(let i367=0,a367=$it(c.$life.$brood);i367<a367.length;i367++){let b=a367[i367];q[b.$stage]++;
 }
 su=((((((((J_MainActivity.pl_IStringStringString(c.$life.$ants.size(),"mrówka","mrówki","mrówek")+", ")+J_MainActivity.pl_IStringStringString(q[0],"jajo","jaja","jaj"))+", ")+J_MainActivity.pl_IStringStringString(q[1],"larwa","larwy","larw"))+", ")+J_MainActivity.pl_IStringStringString(q[2],"kokon","kokony","kokonów"))+"\n")+c.$life.state_());
 nw=J_MainActivity.recent_List(c.$notes);
@@ -14012,7 +14029,7 @@ lt=c.$notes.get((c.$notes.size()-1|0)).$t;
 else {let w=this.w_();
 let n=this.now_();
 {let y=0;
-for(let i367=0,a367=$it(w.$fish);i367<a367.length;i367++){let f=a367[i367];if((!f.adult_J(n)))y++;
+for(let i368=0,a368=$it(w.$fish);i368<a368.length;i368++){let f=a368[i368];if((!f.adult_J(n)))y++;
 }
 day=w.day_J(n);
 su=((J_MainActivity.pl_IStringStringString(w.$fish.size(),"rybka","rybki","rybek")+(((y>0)?(", w tym "+J_MainActivity.pl_IStringStringString(y,"młoda","młode","młodych")):"")))+((w.$eggs.isEmpty()?"":". Jest ikra!")));
@@ -14116,10 +14133,10 @@ b.setContentDescription(J_MainActivity.x10_I(v));
 let p=new A_LinearLayout_LayoutParams(this.dp_F((open?64:80)),this.dp_F(52));
 if(((v>10)))p.leftMargin=this.dp_F(6);
 b.setOnClickListener(new (class  extends A_Object{
-c_(){const T368=this;
+c_(){const T369=this;
 0;
 return this;}
-onClick(z){const T368=this;
+onClick(z){const T369=this;
 if(((q>J_Game.top_I(w)))){T328.toast_StringI((("Odblokujesz to na poziomie "+((q-9|0)))+"."),0);
 return;
 }
@@ -14141,15 +14158,15 @@ this.$t.post_Runnable(r);
 }
 glint_FFFIJ(x,y,z,n,wait){const T328=this;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T369=this;
-0;
-return this;}
-run(){const T369=this;
-T328.$t.post_Runnable(new (class  extends A_Object{
 c_(){const T370=this;
 0;
 return this;}
 run(){const T370=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T371=this;
+0;
+return this;}
+run(){const T371=this;
 T328.$t.$scene.$fx.burst_FFFIFFFFF(x,y,z,n,0.7,0.05,1,0.72,0.2);
 }
 })().c_());
@@ -14167,10 +14184,10 @@ vacation_(){const T328=this;
 let m=J_Store.$mode;
 let on=!J_Story.held_I(m);
 let r=new (class  extends A_Object{
-c_(){const T371=this;
+c_(){const T372=this;
 0;
 return this;}
-run(){const T371=this;
+run(){const T372=this;
 J_Store.tick_ContextZ(T328,false);
 J_Story.hold_IZ(m,on);
 if((!on)){if(((m===3))){let c=J_Store.ants_Context(T328);
@@ -14289,10 +14306,10 @@ else if(($eq(n,"Podlej"))){c.$pourAt=J_World.real_();
 {c.water_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T372=this;
+c_(){const T373=this;
 0;
 return this;}
-run(){const T372=this;
+run(){const T373=this;
 let f=T328.$t.$scene.$fx;
 f.play_IFFFF(1,3.6,0,0,0);
 f.view_FFF(1.7,0,0.9);
@@ -14339,24 +14356,24 @@ return;
 w.$feedAt=J_World.real_();
 let fx=Math.max(0.2,Math.min(0.8,this.$workX));
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T373=this;
+c_(){const T374=this;
 0;
 return this;}
-run(){const T373=this;
+run(){const T374=this;
 let q=T328.$t.$scene.world_FFF((T328.$t.$scene.$W*fx),(T328.$t.$scene.$HH*0.17),2);
 T328.$t.$scene.$fx.play_IFFFF(11,2.4,q[0],q[1],2);
 }
 })().c_());
 for(let i=0;(i<2);i++)this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T374=this;
-0;
-return this;}
-run(){const T374=this;
-T328.$t.post_Runnable(new (class  extends A_Object{
 c_(){const T375=this;
 0;
 return this;}
 run(){const T375=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T376=this;
+0;
+return this;}
+run(){const T376=this;
 T328.$t.$scene.touch_FFZ((T328.$t.$scene.$W*fx),(T328.$t.$scene.$HH*0.3),true);
 }
 })().c_());
@@ -14369,32 +14386,32 @@ if((((left>0)&&(left<14400000)))){this.say_String((("Rybki są jeszcze syte przy
 return;
 }
 sp.edit().putLong("treat",A_System.currentTimeMillis()).apply();
-{for(let i376=0,a376=$it(w.$fish);i376<a376.length;i376++){let f=a376[i376];f.$born-=$tl(((10800000/f.$k)));
+{for(let i377=0,a377=$it(w.$fish);i377<a377.length;i377++){let f=a377[i377];f.$born-=$tl(((10800000/f.$k)));
 }
 w.quest_IIJ(7,1,this.now_());
 w.bonus_IIJ(3,1,this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T377=this;
+c_(){const T378=this;
 0;
 return this;}
-run(){const T377=this;
+run(){const T378=this;
 let q=T328.$t.$scene.world_FFF((T328.$t.$scene.$W*0.5),(T328.$t.$scene.$HH*0.17),2);
 T328.$t.$scene.$fx.play_IFFFF(14,2.8,q[0],q[1],2);
 }
 })().c_());
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T378=this;
-0;
-return this;}
-run(){const T378=this;
-T328.$t.post_Runnable(new (class  extends A_Object{
 c_(){const T379=this;
 0;
 return this;}
 run(){const T379=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T380=this;
+0;
+return this;}
+run(){const T380=this;
 for(let i=0;(i<4);i++)T328.$t.$scene.touch_FFZ((T328.$t.$scene.$W*((0.2+(0.2*i)))),(T328.$t.$scene.$HH*((0.28+(0.05*((i%2)))))),true);
-for(let i380=0,a380=$it(T328.$t.$scene.$bodies.values());i380<a380.length;i380++){let b=a380[i380];J_Scene.cheer_BodyIIF(b,0,3,3);
+for(let i381=0,a381=$it(T328.$t.$scene.$bodies.values());i381<a381.length;i381++){let b=a381[i381];J_Scene.cheer_BodyIIF(b,0,3,3);
 }
 }
 })().c_());
@@ -14424,10 +14441,10 @@ return;
 else if(($eq(n,"Pompka"))){{w.start_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T381=this;
+c_(){const T382=this;
 0;
 return this;}
-run(){const T381=this;
+run(){const T382=this;
 let c=T328.$t.$scene;
 let q=c.$fx.flat_FFFFFF(2.15,(J_Geo.floor_DD(2.15,0.55)+1.2),0.55,c.$gz,c.$gx,c.$gy);
 c.$fx.play_IFFFF(12,3.6,0,0,0);
@@ -14443,10 +14460,10 @@ return;
 else if(($eq(n,"Podmień wodę"))){{w.change_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T382=this;
+c_(){const T383=this;
 0;
 return this;}
-run(){const T382=this;
+run(){const T383=this;
 T328.$t.$scene.$fx.play_IFFFF(13,3.4,0,0,0);
 T328.$t.$scene.$fx.view_FFF(1,0,0);
 }
@@ -14460,10 +14477,10 @@ return;
 else {{w.lampFix_J(this.now_());
 }
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T383=this;
+c_(){const T384=this;
 0;
 return this;}
-run(){const T383=this;
+run(){const T384=this;
 let q=T328.$t.$scene;
 q.$fx.burst_FFFIFFFFF(((q.$w.$lamp===0)?1.15:0),8.2,(-4.4),40,1.3,0.09,1,0.85,0.4);
 }
@@ -14487,24 +14504,24 @@ this.$choreAct=act;
 let w=J_Store.get_Context(this);
 let d0=Math.max(0.03,w.$dirt);
 this.$chore=new (class  extends J_Chore{
-c_ContextIBitmap(c,kind,b){const T384=this;
+c_ContextIBitmap(c,kind,b){const T385=this;
 super.c_ContextIBitmap(c,kind,b);
 return this;}
-make_II(a,b){const T384=this;
+make_II(a,b){const T385=this;
 let n=A_SystemClock.uptimeMillis();
 if((((((T328.$grime===null)||(T328.$grime.$w!==a))||(T328.$grime.$h!==b))||((n-T328.$grimeAt)>900000))))T328.$grime=new J_Grime().c_IIJF(a,b,n,w.$dirt);
 T328.$grimeAt=n;
 return T328.$grime;
 }
-wiped_F(q){const T384=this;
+wiped_F(q){const T385=this;
 {w.scrub_FF(q,d0);
 }
 T328.$t.$boost=(A_System.currentTimeMillis()+2000);
 }
-tapped_(){const T384=this;
+tapped_(){const T385=this;
 this.performHapticFeedback(1);
 }
-done_FF(x,y){const T384=this;
+done_FF(x,y){const T385=this;
 if(((T328.$chore!==this)))return;
 T328.quiet_();
 this.performHapticFeedback(0);
@@ -14512,10 +14529,10 @@ if(((k===0))){T328.$grime=null;
 {w.shine_J(T328.now_());
 }
 T328.show_Runnable(new (class  extends A_Object{
-c_(){const T385=this;
+c_(){const T386=this;
 0;
 return this;}
-run(){const T385=this;
+run(){const T386=this;
 let q=T328.$t.$scene;
 for(let i=0;(i<9);i++){let g=q.world_FFF((q.$W*((0.12+(0.76*Math.random())))),(q.$HH*((0.12+(0.7*Math.random())))),3);
 q.$fx.burst_FFFIFFFFF(g[0],g[1],3,16,0.9,0.09,0.7,0.95,1);
@@ -14552,7 +14569,7 @@ if(((c.$life!==null)))c.$life.$follow=null;
 }
 }
 else {this.$sweepAll=w.litter_();
-for(let i386=0,a386=$it(w.$junk);i386<a386.length;i386++){let j=a386[i386];if(((((j[5]===0)&&(j[4]<=0))&&!w.open_FF(j[1],j[2])))){let q=w.bare_();
+for(let i387=0,a387=$it(w.$junk);i387<a387.length;i387++){let j=a387[i387];if(((((j[5]===0)&&(j[4]<=0))&&!w.open_FF(j[1],j[2])))){let q=w.bare_();
 j[1]=q[0];
 j[2]=q[1];
 }
@@ -14571,10 +14588,10 @@ this.$sweepTx.setBackground(this.bg_IF((-871877311),24));
 this.$sweepTx.setPadding(this.dp_F(18),this.dp_F(10),this.dp_F(18),this.dp_F(10));
 f.addView(this.$sweepTx,this.at_IIIIIII((-2),(-2),49,0,6,0,0));
 let x=this.round_StringFOnClickListener("✕",20,new (class  extends A_Object{
-c_(){const T387=this;
+c_(){const T388=this;
 0;
 return this;}
-onClick(v){const T387=this;
+onClick(v){const T388=this;
 T328.quiet_();
 T328.labels_();
 }
@@ -14583,10 +14600,10 @@ x.setPadding(0,0,0,0);
 x.setContentDescription(J_L.t_String("Zamknij"));
 f.addView(x,this.at_IIIIIII(this.dp_F(48),this.dp_F(48),53,0,4,10,0));
 let b=this.button_StringZOnClickListener("Podpowiedź",false,new (class  extends A_Object{
-c_(){const T388=this;
+c_(){const T389=this;
 0;
 return this;}
-onClick(v){const T388=this;
+onClick(v){const T389=this;
 T328.sweepHint_();
 }
 })().c_());
@@ -14620,7 +14637,7 @@ return;
 let w=J_Store.get_Context(this);
 let a=null;
 {let bd=1000000000;
-for(let i389=0,a389=$it(w.$junk);i389<a389.length;i389++){let j=a389[i389];if(((j[5]===0))){let d=Math.abs((j[1]-this.$t.$scene.$swx));
+for(let i390=0,a390=$it(w.$junk);i390<a390.length;i390++){let j=a390[i390];if(((j[5]===0))){let d=Math.abs((j[1]-this.$t.$scene.$swx));
 if(((d<bd))){bd=d;
 a=j;
 }
@@ -14634,10 +14651,10 @@ if(((Math.abs((j[1]-this.$t.$scene.$swx))>1.3)))this.$t.$page=Math.max((-0.5),Ma
 this.$sweepAt=A_SystemClock.uptimeMillis();
 this.$t.$boost=(A_System.currentTimeMillis()+5000);
 for(let i=0;(i<4);i++)this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T390=this;
+c_(){const T391=this;
 0;
 return this;}
-run(){const T390=this;
+run(){const T391=this;
 if((((T328.$sweepUi!==null)&&(j[5]===0))))T328.glint_FFFIJ(j[1],(T328.$t.$scene.jy_aF(j)+0.15),j[2],22,0);
 }
 })().c_(),(450+Math.imul(i,500)|0));
@@ -14648,7 +14665,7 @@ if((((an===null)||(an.$nest===null))))return;
 let c=J_Store.ants_Context(this);
 let a=null;
 {let bd=1000000000;
-for(let i391=0,a391=$it(c.$items);i391<a391.length;i391++){let i=a391[i391];if((((i.heavy_()&&(i.$up===0))&&(i.$drop<=0)))){let d=Math.abs((i.$x-this.$t.$scene.$swx));
+for(let i392=0,a392=$it(c.$items);i392<a392.length;i392++){let i=a392[i392];if((((i.heavy_()&&(i.$up===0))&&(i.$drop<=0)))){let d=Math.abs((i.$x-this.$t.$scene.$swx));
 if(((d<bd))){bd=d;
 a=i;
 }
@@ -14661,10 +14678,10 @@ if(((Math.abs((j.$x-this.$t.$scene.$swx))>1)))this.$t.$page=Math.max((-0.5),Math
 this.$sweepAt=A_SystemClock.uptimeMillis();
 this.$t.$boost=(A_System.currentTimeMillis()+5000);
 for(let i=0;(i<4);i++)this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T392=this;
+c_(){const T393=this;
 0;
 return this;}
-run(){const T392=this;
+run(){const T393=this;
 if((((T328.$sweepUi!==null)&&(j.$up===0))))T328.glint_FFFIJ(j.$x,(an.sy_FF(j.$x,j.$z)+0.2),j.$z,22,0);
 }
 })().c_(),(450+Math.imul(i,500)|0));
@@ -14702,10 +14719,10 @@ if(((((sp===1)||(sp===2))||(sp===5)))){this.$t.$scene.$track=false;
 this.$t.$scene.aim_FFF(1,0,0);
 }
 let c=new (class  extends J_Coach{
-c_ContextIStringBitmap(c,kind,txt,b){const T393=this;
+c_ContextIStringBitmap(c,kind,txt,b){const T394=this;
 super.c_ContextIStringBitmap(c,kind,txt,b);
 return this;}
-spots_(){const T393=this;
+spots_(){const T394=this;
 return T328.spots_I(sp);
 }
 })().c_ContextIStringBitmap(this,kind,x,this.pic_I(2));
@@ -14715,10 +14732,10 @@ this.$root.addView(c,new A_FrameLayout_LayoutParams((-1),(-1)));
 speak_String(x){const T328=this;
 if(((this.$tts===null))){this.$ttsWait=x;
 this.$tts=new A_TextToSpeech(this,new (class  extends A_Object{
-c_(){const T394=this;
+c_(){const T395=this;
 0;
 return this;}
-onInit(st){const T394=this;
+onInit(st){const T395=this;
 T328.$ttsOk=(st===0);
 if((T328.$ttsOk))T328.speak_String(T328.$ttsWait);
 else T328.toast_StringI("Ten telefon nie ma głosu do czytania.",0);
@@ -14753,10 +14770,10 @@ let f=new A_FrameLayout(this);
 f.setBackgroundColor(1711413794);
 this.$over=f;
 let cl=new (class  extends A_Object{
-c_(){const T395=this;
+c_(){const T396=this;
 0;
 return this;}
-onClick(v){const T395=this;
+onClick(v){const T396=this;
 T328.hush_();
 T328.$root.removeView(f);
 T328.labels_();
@@ -14800,7 +14817,7 @@ tx.addView(l);
 h1.addView(tx,new A_LinearLayout_LayoutParams(0,(-2),1));
 b.addView(h1);
 let say=new A_StringBuilder(name).append(". ");
-for(let i396=0,a396=rows;i396<a396.length;i396++){let q=a396[i396];{let r=new A_LinearLayout(this);
+for(let i397=0,a397=rows;i397<a397.length;i397++){let q=a397[i397];{let r=new A_LinearLayout(this);
 r.setGravity(16);
 r.setPadding(0,this.dp_F(10),0,0);
 let e=this.raw_FIZString(22,(-1),false,q[0]);
@@ -14840,10 +14857,10 @@ let dl=$i(Math.ceil(((((1-rp))*J_World.ripeDays_I(cf.$sp))/cf.$k)));
 let si=this.raw_FIZString(14.5,(-1),true,((rp>=1)?((J_L.$en?"Grown up! You can sell it. The longer it grows, the more it is worth.":"Wyhodowana! Możesz ją sprzedać. Im dłużej rośnie, tym więcej jest warta.")):((J_L.$en?((("You can sell it once it is grown, in about "+dl)+(((dl===1)?" day":" days")))+". Good care speeds it up."):(("Sprzedasz ją, gdy dorośnie, za około "+J_MainActivity.pl_IStringStringString(dl,"dzień","dni","dni"))+". Dobra opieka to przyspiesza.")))));
 sl.addView(si,new A_LinearLayout_LayoutParams(0,(-2),1));
 let sb=this.button_StringZOnClickListener(((((J_L.$en?"Sell: ":"Sprzedaj: "))+wr)+" 🪙"),(rp>=1),new (class  extends A_Object{
-c_(){const T397=this;
+c_(){const T398=this;
 0;
 return this;}
-onClick(v){const T397=this;
+onClick(v){const T398=this;
 if(((rp<1))){T328.toast_StringI("Ta rybka musi jeszcze podrosnąć.",0);
 return;
 }
@@ -14851,10 +14868,10 @@ if(((J_Store.get_Context(T328).$fish.size()<=2))){T328.toast_StringI("Zostaw w a
 return;
 }
 T328.ask_StringRunnable((("Rybka trafi do nowego domu: "+cf.$name)+"."),new (class  extends A_Object{
-c_(){const T398=this;
+c_(){const T399=this;
 0;
 return this;}
-run(){const T398=this;
+run(){const T399=this;
 let q=J_Store.get_Context(T328);
 let m;
 {m=q.sell_FishJ(cf,J_Store.now_I(0));
@@ -14881,20 +14898,20 @@ b.addView(sl,sq);
 let bt=new A_LinearLayout(this);
 let sp=$str(say);
 let q1=this.button_StringZOnClickListener(("🔊 "+J_L.t_String("Czytaj")),false,new (class  extends A_Object{
-c_(){const T399=this;
+c_(){const T400=this;
 0;
 return this;}
-onClick(v){const T399=this;
+onClick(v){const T400=this;
 T328.speak_String(sp);
 }
 })().c_());
 q1.setTextSize(15);
 bt.addView(q1,new A_LinearLayout_LayoutParams(0,this.dp_F(52),1));
 if(((act1!==null))){let q2=this.button_StringZOnClickListener(act1,false,new (class  extends A_Object{
-c_(){const T400=this;
+c_(){const T401=this;
 0;
 return this;}
-onClick(v){const T400=this;
+onClick(v){const T401=this;
 T328.hush_();
 T328.$root.removeView(f);
 r1.run();
@@ -14932,14 +14949,14 @@ let q=J_Info.$FISH[sp];
 let fb=this.photo_String(("ryba"+sp));
 this.sheet_BitmapStringStringaaStringStringStringStringRunnable(((fb===null)?this.cell_II(0,sp):fb),J_L.t_String(J_Life.big_String(J_World.$SP[sp])),q[0],J_MainActivity.rows_StringStringString(q[1],q[2],q[3]),J_Info.p_String(q[4]),((own===null)?null:J_L.t_String(own)),((this.$rideFish<0)?null:"Wciel się"),((this.$rideFish<0)?null:new (class  extends A_Object{
 $id=0;
-$i401(){const T401=this;
+$i402(){const T402=this;
 this.$id=T328.$rideFish;
 }
-c_(){const T401=this;
+c_(){const T402=this;
 0;
-this.$i401();
+this.$i402();
 return this;}
-run(){const T401=this;
+run(){const T402=this;
 T328.ride_AntI(null,this.$id);
 }
 })().c_()));
@@ -14949,7 +14966,7 @@ learn_I(sp){const T328=this;
 let w=J_Store.get_Context(this);
 {let nw=(($land($lshr(J_Game.$seen,J_Game.bit_I(sp)),1))===0);
 let all=true;
-for(let i402=0,a402=$it(w.$fish);i402<a402.length;i402++){let f=a402[i402];if(((($land($lshr(J_Game.$seen,J_Game.bit_I(f.$sp)),1))===0)))all=false;
+for(let i403=0,a403=$it(w.$fish);i403<a403.length;i403++){let f=a403[i403];if(((($land($lshr(J_Game.$seen,J_Game.bit_I(f.$sp)),1))===0)))all=false;
 }
 if((nw)){J_Game.$seen=$lor(J_Game.$seen,$lshl(1,J_Game.bit_I(sp)));
 J_Game.xp_II(0,10);
@@ -14978,10 +14995,10 @@ let k=J_Info.$JOB[j];
 let q=J_Kind.$N[style];
 let rw=[["🐜",(J_L.$en?"Her job":"Czym się zajmuje"),J_Info.p_String(k[1])],["🔬",(J_L.$en?"Species":"Gatunek"),(((J_Info.p_String(q[0])+" (")+q[1])+")")],J_MainActivity.rows_StringStringString(q[2],q[3],null)[0],J_MainActivity.rows_StringStringString(q[2],q[3],null)[1]];
 this.sheet_BitmapStringStringaaStringStringStringStringRunnable(this.cell_II(2,((j===4)?26:((j===3)?25:24))),J_Info.p_String(k[0]),null,rw,((J_Info.p_String(k[2])+" ")+J_Info.p_String(q[4])),((((own===null)?"":(own+"\n")))+J_Info.p_String("W grze łączymy zwyczaje kilku gatunków: jedne mrówki hodują grzyby, inne doją mszyce.|The game mixes the habits of several species: some ants grow fungus, others milk aphids.")),(((a===null)||(this.$fut>0))?null:"Wciel się"),((a===null)?null:new (class  extends A_Object{
-c_(){const T403=this;
+c_(){const T404=this;
 0;
 return this;}
-run(){const T403=this;
+run(){const T404=this;
 T328.ride_AntI(a,(-1));
 }
 })().c_()));
@@ -15022,15 +15039,15 @@ let lo=A_Arrays.asList(o);
 A_Collections.shuffle(lo);
 let end=[false];
 let all=new A_StringBuilder(J_Info.p_String(q[0]));
-for(let i404=0,a404=$it(lo);i404<a404.length;i404++){let k=a404[i404];{let z=this.button_StringZOnClickListener("",false,null);
+for(let i405=0,a405=$it(lo);i405<a405.length;i405++){let k=a405[i405];{let z=this.button_StringZOnClickListener("",false,null);
 z.setText(J_Info.p_String(q[k]));
 z.setTextSize(17);
 all.append(". ").append(J_Info.p_String(q[k]));
 z.setOnClickListener(new (class  extends A_Object{
-c_(){const T405=this;
+c_(){const T406=this;
 0;
 return this;}
-onClick(v){const T405=this;
+onClick(v){const T406=this;
 if((end[0]))return;
 if(((k===1))){end[0]=true;
 z.setBackground(T328.bg_IF((-10508230),24));
@@ -15044,10 +15061,10 @@ else {let c=J_Store.get_Context(T328);
 }
 }
 T328.$h.postDelayed(new (class  extends A_Object{
-c_(){const T406=this;
+c_(){const T407=this;
 0;
 return this;}
-run(){const T406=this;
+run(){const T407=this;
 T328.hush_();
 T328.$root.removeView(f);
 T328.labels_();
@@ -15057,10 +15074,10 @@ T328.labels_();
 else {z.setEnabled(false);
 z.setAlpha(0.4);
 z.animate().translationX(T328.dp_F(10)).setDuration(60).withEndAction(new (class  extends A_Object{
-c_(){const T407=this;
+c_(){const T408=this;
 0;
 return this;}
-run(){const T407=this;
+run(){const T408=this;
 z.animate().translationX(0).setDuration(120);
 }
 })().c_());
@@ -15077,20 +15094,20 @@ res.setPadding(0,this.dp_F(10),0,0);
 b.addView(res);
 let bt=new A_LinearLayout(this);
 bt.addView(this.button_StringZOnClickListener(("🔊 "+J_L.t_String("Czytaj")),false,new (class  extends A_Object{
-c_(){const T408=this;
+c_(){const T409=this;
 0;
 return this;}
-onClick(v){const T408=this;
+onClick(v){const T409=this;
 T328.speak_String($str(all));
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.dp_F(48),1));
 let p2=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 p2.leftMargin=this.dp_F(8);
 bt.addView(this.button_StringZOnClickListener("Zamknij",false,new (class  extends A_Object{
-c_(){const T409=this;
+c_(){const T410=this;
 0;
 return this;}
-onClick(v){const T409=this;
+onClick(v){const T410=this;
 T328.hush_();
 T328.$root.removeView(f);
 T328.labels_();
@@ -15150,14 +15167,14 @@ in$=c.$pan.$in;
 out=c.$pan.$out.slice();
 cap=c.$pan.room_();
 qf=c.$life.$queenFed;
-for(let i410=0,a410=$it(c.$life.$brood);i410<a410.length;i410++){let b=a410[i410];if(((b.$stage===1)))bb++;
+for(let i411=0,a411=$it(c.$life.$brood);i411<a411.length;i411++){let b=a411[i411];if(((b.$stage===1)))bb++;
 }
 for(let i=3;(i<c.$nest.$nodes.size());i++)if(((c.$pan.ready_I(i)&&(((i>3)||(c.$pan.size_I(i)>0)))))){rk.add([i,c.$pan.size_I(i),c.$pan.cap_I(i)]);
 rm.add(c.$pan.kinds_I(i));
 }
 }
 let n=0;
-for(let i411=0,a411=all;i411<a411.length;i411++){let q=a411[i411];n=((n+q|0)|0);
+for(let i412=0,a412=all;i412<a412.length;i412++){let q=a412[i412];n=((n+q|0)|0);
 }
 this.open_String("Spiżarnia kolonii");
 let f=this.text_FIZ(30,(-1),true);
@@ -15208,10 +15225,10 @@ r.setPadding(0,this.dp_F(14),0,0);
 let p=new A_LinearLayout_LayoutParams(this.dp_F(92),this.dp_F(48));
 p.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener("Pokaż",false,new (class  extends A_Object{
-c_(){const T412=this;
+c_(){const T413=this;
 0;
 return this;}
-onClick(v){const T412=this;
+onClick(v){const T413=this;
 T328.close_();
 let z=c.$nest.$nodes.get(q[0]);
 T328.$t.$scene.$track=false;
@@ -15231,10 +15248,10 @@ this.head_String(((((((w===1)?"Opiekun mrówek, poziom ":"Akwarysta, poziom "))+
 this.bar_FI((J_Game.$xp[w]/J_Game.need_I(J_Game.$level[w])),(-14249));
 this.para_String(((((("Doświadczenie: "+J_Game.$xp[w])+" z ")+J_Game.need_I(J_Game.$level[w]))+". Monety: ")+J_Game.$pearls));
 this.wide_StringZIOnClickListener("Co odblokujesz",false,8,new (class  extends A_Object{
-c_(){const T413=this;
+c_(){const T414=this;
 0;
 return this;}
-onClick(v){const T413=this;
+onClick(v){const T414=this;
 T328.path_();
 }
 })().c_());
@@ -15301,10 +15318,10 @@ p.setGravity(17);
 t.addView(p);
 }
 t.setOnClickListener((open?l:new (class  extends A_Object{
-c_(){const T414=this;
+c_(){const T415=this;
 0;
 return this;}
-onClick(v){const T414=this;
+onClick(v){const T415=this;
 T328.toast_StringI("Najpierw zdobądź wyższy poziom. Pomogą w tym zadania dnia.",0);
 }
 })().c_()));
@@ -15355,7 +15372,7 @@ if(((w===1)))for(let i=0;((i<100)&&(J_Game.exl_I(i)<=l));i++)if(((J_Game.exl_I(i
 if(((l===26)))b.append(((w===0)?"\nMiejsce na 8 rybek więcej":""));
 if(((l>26)))b.append(((((b.length()>0)?"\n":""))+(((w===1)?"Jedna mrówka więcej i więcej monet z pracy kolonii":"Więcej monet za życie w akwarium"))));
 if((!im.isEmpty())){let r=new A_LinearLayout(this);
-for(let i415=0,a415=$it(im);i415<a415.length;i415++){let v=a415[i415];r.addView(v,new A_LinearLayout_LayoutParams(this.dp_F(58),this.dp_F(46)));
+for(let i416=0,a416=$it(im);i416<a416.length;i416++){let v=a416[i416];r.addView(v,new A_LinearLayout_LayoutParams(this.dp_F(58),this.dp_F(46)));
 }
 box.addView(r);
 }
@@ -15368,10 +15385,10 @@ buyLevel_I(w){const T328=this;
 let k=J_Game.levelCost_I(w);
 let a=this.line_StringString("Kup następny poziom","Każdy następny kosztuje o 5 monet więcej. Zadania dają poziomy za darmo.");
 this.sm_LinearLayoutStringIOnClickListener(a,(k+" 🪙"),104,new (class  extends A_Object{
-c_(){const T416=this;
+c_(){const T417=this;
 0;
 return this;}
-onClick(v){const T416=this;
+onClick(v){const T417=this;
 if((!J_Game.buyLevel_I(w))){T328.poor_();
 return;
 }
@@ -15385,10 +15402,10 @@ let w=((J_Store.$mode===3)?1:0);
 this.open_String(((w===1)?"Droga opiekuna mrówek":"Droga akwarysty"));
 this.coins_();
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,"Dodatkowe minuty wcielenia",((w===0)?"Dłuższa zabawa jako rybka":"Dłuższa zabawa jako mrówka"),new (class  extends A_Object{
-c_(){const T417=this;
+c_(){const T418=this;
 0;
 return this;}
-onClick(v){const T417=this;
+onClick(v){const T418=this;
 T328.minutes_();
 }
 })().c_());
@@ -15457,10 +15474,10 @@ bx.setGravity(1);
 this.gains_IILinearLayout(w,l,bx);
 b.addView(bx);
 let ok=this.button_StringZOnClickListener("Super!",true,new (class  extends A_Object{
-c_(){const T418=this;
+c_(){const T419=this;
 0;
 return this;}
-onClick(v){const T418=this;
+onClick(v){const T419=this;
 T328.$root.removeView(f);
 J_Till.page_ActivityJRunnable(T328,T328.$opened,null);
 }
@@ -15482,10 +15499,10 @@ this.$over=f;
 }
 done_(){const T328=this;
 this.wide_StringZIOnClickListener("Zamknij",true,20,new (class  extends A_Object{
-c_(){const T419=this;
+c_(){const T420=this;
 0;
 return this;}
-onClick(v){const T419=this;
+onClick(v){const T420=this;
 T328.close_();
 }
 })().c_());
@@ -15521,10 +15538,10 @@ if((!((ok&&am))))n.setText((ok?J_Life.big_String(J_World.$SP[i]):"?"));
 n.setGravity(17);
 b.addView(n);
 b.setOnClickListener(new (class  extends A_Object{
-c_(){const T420=this;
+c_(){const T421=this;
 0;
 return this;}
-onClick(z){const T420=this;
+onClick(z){const T421=this;
 if((!ok)){T328.toast_StringI((am?"Znajdź ją w mrowisku: wybierz lupę i stuknij mrówkę.":"Stuknij taką rybkę w akwarium, a tu się pojawi."),1);
 return;
 }
@@ -15557,10 +15574,10 @@ p.setGravity(17);
 p.setPadding(this.dp_F(14),0,this.dp_F(14),0);
 p.setBackground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),this.bg_IF((-1291307711),22),null));
 p.setOnClickListener(new (class  extends A_Object{
-c_(){const T421=this;
+c_(){const T422=this;
 0;
 return this;}
-onClick(v){const T421=this;
+onClick(v){const T422=this;
 T328.home_();
 T328.drawer_Z(false);
 T328.shop_();
@@ -15572,45 +15589,43 @@ return p;
 moodBox_(){const T328=this;
 this.$mood=new A_LinearLayout(this);
 this.$mood.setGravity(16);
-this.$mood.setPadding(this.dp_F(10),this.dp_F(7),this.dp_F(14),this.dp_F(8));
-this.$mood.setBackground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),this.bg_IF((-1291307711),18),null));
+this.$mood.setPadding(this.dp_F(9),0,this.dp_F(12),0);
+this.$mood.setBackground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),this.bg_IF((-1291307711),22),null));
 this.$mood.setOnClickListener(new (class  extends A_Object{
-c_(){const T422=this;
+c_(){const T423=this;
 0;
 return this;}
-onClick(v){const T422=this;
+onClick(v){const T423=this;
 T328.needs_();
 }
 })().c_());
-this.$mFace=this.raw_FIZString(27,(-1),false,"");
+this.$mFace=this.raw_FIZString(21,(-1),false,"");
+this.$mFace.setMaxLines(1);
 this.$mood.addView(this.$mFace);
 let c=new A_LinearLayout(this);
 c.setOrientation(1);
-let p=new A_LinearLayout_LayoutParams((-2),(-2));
-p.leftMargin=this.dp_F(9);
+let p=new A_LinearLayout_LayoutParams(this.dp_F(48),(-2));
+p.leftMargin=this.dp_F(6);
 this.$mood.addView(c,p);
 this.$mWord=this.raw_FIZString(15,(-1),true,"");
-this.$mWord.setMinWidth(this.dp_F(132));
-c.addView(this.$mWord);
+this.$mWord.setMaxLines(1);
+this.$mWord.setGravity(17);
+c.addView(this.$mWord,new A_LinearLayout_LayoutParams((-1),(-2)));
 let b=new A_FrameLayout(this);
-b.setBackground(this.bg_IF(1090519039,4));
+b.setBackground(this.bg_IF(1090519039,3));
 this.$mBar=new A_View(this);
 b.addView(this.$mBar,new A_FrameLayout_LayoutParams(this.dp_F(1),(-1)));
-let q=new A_LinearLayout_LayoutParams((-1),this.dp_F(7));
-q.topMargin=this.dp_F(4);
+let q=new A_LinearLayout_LayoutParams((-1),this.dp_F(6));
+q.topMargin=this.dp_F(1);
 c.addView(b,q);
-this.$mLack=this.raw_FIZString(12.5,(-9783),false,"");
-this.$mLack.setPadding(0,this.dp_F(4),0,0);
-c.addView(this.$mLack);
-let z=new A_LinearLayout_LayoutParams((-2),(-2));
-z.topMargin=this.dp_F(4);
-z.bottomMargin=this.dp_F(7);
+let z=new A_LinearLayout_LayoutParams((-2),this.dp_F(44));
+z.leftMargin=this.dp_F(6);
 this.$mood.setLayoutParams(z);
 return this.$mood;
 }
 feel_FStringZ(md,lack,ill){const T328=this;
 this.$mood.setVisibility(((this.$fut===0)?0:8));
-let s=(((J_L.t_String(J_Away.word_F(md))+"  ")+Math.round((md*100)))+"%");
+let s=(Math.round((md*100))+"%");
 let l=((lack===null)?"":(((ill?"✚ ":""))+J_L.t_String(lack)));
 if((!$S.contentEquals(J_MainActivity.mina_F(md),this.$mFace.getText())))this.$mFace.setText(J_MainActivity.mina_F(md));
 let col=J_Away.color_F(md);
@@ -15619,10 +15634,10 @@ this.$mWord.setTextColor(col);
 this.$mBar.setBackground(this.bg_IF(col,4));
 }
 if((!$S.contentEquals(s,this.$mWord.getText()))){this.$mWord.setText(s);
-this.$mood.setContentDescription(((J_L.t_String("Nastrój")+": ")+s));
+this.$mood.setContentDescription(((((J_L.t_String("Nastrój")+": ")+J_L.t_String(J_Away.word_F(md)))+", ")+s));
 }
 if((!$S.contentEquals(l,this.$mLack.getText())))this.$mLack.setText(l);
-this.$mLack.setVisibility(((l.length>0)?0:8));
+this.$mLack.setVisibility((((l.length>0)&&(this.$fut===0))?0:8));
 let w=Math.max(this.dp_F(5),Math.round(((this.$mBar.getParent()).getWidth()*Math.min(1,md))));
 let p=this.$mBar.getLayoutParams();
 if(((p.width!==w))){p.width=w;
@@ -15639,11 +15654,17 @@ let c=J_Store.ants_Context(this);
 }
 return r;
 }
+tight_TextViewString(p,s){const T328=this;
+let i=$S.indexOf(s,"   +");
+let w=((p.getPaint().measureText($S.substring(s,0,i))+(0.74*p.getPaint().measureText($S.substring(s,i))))+this.dp_F(28));
+return ((w+this.dp_F(110))>(this.getResources().getDisplayMetrics().widthPixels-this.dp_F(92)|0));
+}
 money_TextView(p){const T328=this;
 let r=this.hourly_();
-let s=(("🪙 "+J_Game.$pearls)+$S.format(J_L.loc_(),(J_L.$en?"   +%.1f/h":"   +%.1f na godz."),[(r[0]+r[1])]));
+let s=(("🪙 "+J_Game.$pearls)+$S.format(J_L.loc_(),(J_L.$en?"   +%.1f/h":"   +%.1f/godz."),[(r[0]+r[1])]));
+if((((p===this.$purse)&&this.tight_TextViewString(p,s))))s=$S.substring(s,0,$S.indexOf(s,"   +"));
 if((!$S.contentEquals(s,p.getText()))){let q=new A_SpannableString(s);
-let i=$S.indexOf(s,"   +");
+let i=(($S.indexOf(s,"   +")<0)?s.length:$S.indexOf(s,"   +"));
 q.setSpan(new A_RelativeSizeSpan(0.74),i,s.length,0);
 q.setSpan(new A_ForegroundColorSpan((-3151120)),i,s.length,0);
 p.setText(q);
@@ -15679,10 +15700,10 @@ this.open_String("Dodatkowe minuty wcielenia");
 this.coins_();
 if((((J_Till.$pay!==null)&&(J_Till.left_ContextZ(this,true)>0)))){let vl=this.line_StringString("Obejrzyj film: 2 minuty",("Zostało dzisiaj: "+J_Till.left_ContextZ(this,true)));
 this.sm_LinearLayoutStringIOnClickListener(vl,"▶",72,new (class  extends A_Object{
-c_(){const T423=this;
+c_(){const T424=this;
 0;
 return this;}
-onClick(q){const T423=this;
+onClick(q){const T424=this;
 T328.video_Z(true);
 }
 })().c_());
@@ -15700,10 +15721,10 @@ for(let i=0;(i<3);i++){let k=i;
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(52),1);
 if(((i>0)))p.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener((((("+"+mn[i])+" min: ")+co[i])+" 🪙"),J_Game.can_I(co[i]),new (class  extends A_Object{
-c_(){const T424=this;
+c_(){const T425=this;
 0;
 return this;}
-onClick(v){const T424=this;
+onClick(v){const T425=this;
 if((!J_Game.minutes_III(W,mn[k],co[k]))){T328.poor_();
 return;
 }
@@ -15738,8 +15759,8 @@ if(((b!==null))){let h0=b.getHeight();
 im.setImageBitmap(A_Bitmap.createBitmap(b,(Math.imul(h0,14)/100|0),(Math.imul(h0,17)/100|0),(Math.imul(h0,72)/100|0),(Math.imul(h0,52)/100|0)));
 }
 }
-catch(x425){x425=$ex(x425);if(x425 instanceof A_OutOfMemoryError){let e=x425;{}
-}else throw x425;}
+catch(x426){x426=$ex(x426);if(x426 instanceof A_OutOfMemoryError){let e=x426;{}
+}else throw x426;}
 c.addView(im,new A_FrameLayout_LayoutParams((-1),(-1)));
 let n=this.text_FIZ(18,(-1),true);
 n.setText((((on?"✓ ":""))+J_L.t_String(J_Room.$NAME[k])));
@@ -15751,28 +15772,28 @@ p.topMargin=this.dp_F(18);
 this.$logList.addView(c,p);
 let r=this.line_StringString((on?"Tu stoi teraz akwarium":(own?"Ten pokój jest Twój":(J_Room.$COST[k]+" 🪙"))),J_Room.$INFO[k]);
 if((!on)){this.sm_LinearLayoutStringIOnClickListener(r,"Podgląd",88,new (class  extends A_Object{
-c_(){const T426=this;
-0;
-return this;}
-onClick(v){const T426=this;
-T328.tryRoom_I(k);
-}
-})().c_());
-this.sm_LinearLayoutStringIOnClickListener(r,(own?"Ustaw":"Kup"),72,new (class  extends A_Object{
 c_(){const T427=this;
 0;
 return this;}
 onClick(v){const T427=this;
+T328.tryRoom_I(k);
+}
+})().c_());
+this.sm_LinearLayoutStringIOnClickListener(r,(own?"Ustaw":"Kup"),72,new (class  extends A_Object{
+c_(){const T428=this;
+0;
+return this;}
+onClick(v){const T428=this;
 T328.takeRoom_I(k);
 }
 })().c_());
 }
 }
 this.wide_StringZIOnClickListener("Wróć",false,20,new (class  extends A_Object{
-c_(){const T428=this;
+c_(){const T429=this;
 0;
 return this;}
-onClick(v){const T428=this;
+onClick(v){const T429=this;
 T328.furnish_();
 }
 })().c_());
@@ -15810,10 +15831,10 @@ b.addView(d);
 let r=new A_LinearLayout(this);
 r.setPadding(0,this.dp_F(12),0,0);
 r.addView(this.button_StringZOnClickListener("Wróć",false,new (class  extends A_Object{
-c_(){const T429=this;
+c_(){const T430=this;
 0;
 return this;}
-onClick(v){const T429=this;
+onClick(v){const T430=this;
 T328.endTry_();
 T328.roomShop_();
 }
@@ -15821,10 +15842,10 @@ T328.roomShop_();
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(52),1);
 q.leftMargin=this.dp_F(10);
 r.addView(this.button_StringZOnClickListener((J_Room.has_I(k)?J_L.t_String("Ustaw"):(((J_L.t_String("Kup")+": ")+J_Room.$COST[k])+" 🪙")),true,new (class  extends A_Object{
-c_(){const T430=this;
+c_(){const T431=this;
 0;
 return this;}
-onClick(v){const T430=this;
+onClick(v){const T431=this;
 T328.takeRoom_I(k);
 }
 })().c_()),q);
@@ -15845,10 +15866,10 @@ this.open_String("Urządzanie akwarium");
 this.coins_();
 this.rebuildCard_();
 this.wide_StringZIOnClickListener(((J_L.t_String("Pokój, w którym stoi akwarium")+": ")+J_L.t_String(J_Room.$NAME[J_Scene.$room])),true,12,new (class  extends A_Object{
-c_(){const T431=this;
+c_(){const T432=this;
 0;
 return this;}
-onClick(v){const T431=this;
+onClick(v){const T432=this;
 T328.roomShop_();
 }
 })().c_());
@@ -15857,10 +15878,10 @@ for(let i=0;(i<J_Lamp.$NAME.length);i++){let k=i;
 let r=this.line_StringString(J_Lamp.$NAME[i],J_Lamp.$INFO[i]);
 let open=(J_Game.lev_I(0)>=J_Lamp.$LEVEL[i]);
 this.sm_LinearLayoutStringIOnClickListener(r,((w.$lamp===i)?(w.$dark?"Napraw":"Świeci"):((w.$lamp>i)?"✓":(!open?("🔒 poz. "+J_Lamp.$LEVEL[i]):(J_Lamp.$COST[i]+" 🪙")))),104,new (class  extends A_Object{
-c_(){const T432=this;
+c_(){const T433=this;
 0;
 return this;}
-onClick(v){const T432=this;
+onClick(v){const T433=this;
 if((((w.$lamp===k)&&w.$dark))){T328.close_();
 T328.go_String("Napraw lampę");
 return;
@@ -15884,10 +15905,10 @@ let own=(w.$wide>i);
 let open=(J_Game.lev_I(0)>=J_Props.$WL[i]);
 let r=this.line_StringString(J_Props.$WN[i],((i===0)?"Mieści się na jednym ekranie":((i===1)?"Przesuwaj palcem w lewo i w prawo":((i===2)?"Ponad dwa razy szersze, miejsce na zamek i statek":((i===3)?"Prawie trzy razy szersze":((i===4)?"Prawie cztery razy szersze":"Jeszcze szersze i miejsce na 6 rybek więcej"))))));
 this.sm_LinearLayoutStringIOnClickListener(r,(on?"Masz":(own?"✓":(!open?("🔒 poz. "+J_Props.$WL[i]):(J_Props.$WC[i]+" 🪙")))),104,new (class  extends A_Object{
-c_(){const T433=this;
+c_(){const T434=this;
 0;
 return this;}
-onClick(v){const T433=this;
+onClick(v){const T434=this;
 if((((w.$wide>=k)||T328.locked_II(J_Props.$WL[k],0))))return;
 if(((w.$wide<(k-1|0)))){T328.toast_StringI("Najpierw kup mniejsze powiększenie.",0);
 return;
@@ -15906,18 +15927,18 @@ T328.say_String("Akwarium jest teraz szersze. Przesuwaj je palcem na boki.");
 }
 this.head_String("Rośliny, kamienie i ozdoby");
 this.wide_StringZIOnClickListener("Sklep z wyposażeniem",false,8,new (class  extends A_Object{
-c_(){const T434=this;
-0;
-return this;}
-onClick(v){const T434=this;
-T328.catalog_I(2);
-}
-})().c_());
-this.wide_StringZIOnClickListener("Ślimaki, krewetki i drobiazgi",false,8,new (class  extends A_Object{
 c_(){const T435=this;
 0;
 return this;}
 onClick(v){const T435=this;
+T328.catalog_I(2);
+}
+})().c_());
+this.wide_StringZIOnClickListener("Ślimaki, krewetki i drobiazgi",false,8,new (class  extends A_Object{
+c_(){const T436=this;
+0;
+return this;}
+onClick(v){const T436=this;
 T328.decorate_();
 }
 })().c_());
@@ -15925,7 +15946,7 @@ this.para_String("W 3D obejrzysz akwarium z każdej strony, przestawisz to, co s
 this.done_();
 }
 static names_ArrayList(l){let b=new A_StringBuilder();
-for(let i436=0,a436=$it(l);i436<a436.length;i436++){let q=a436[i436];{if(((b.length()>0)))b.append(", ");
+for(let i437=0,a437=$it(l);i437<a437.length;i437++){let q=a437[i437];{if(((b.length()>0)))b.append(", ");
 b.append(J_L.t_String(q));
 }
 }
@@ -15981,19 +16002,19 @@ c.addView(this.raw_FIZString(13,(-5647397),false,((((J_L.$en?"Bought one by one:
 let bp=new A_LinearLayout_LayoutParams((-1),this.dp_F(52));
 bp.topMargin=this.dp_F(10);
 c.addView(this.button_StringZOnClickListener((J_Packs.has_I(k)?"Masz":(!can?"Wszystkie trzy już wzięte":((((J_L.$en?"Buy for ":"Kup za "))+J_Packs.$COST[k])+" 🪙"))),(can&&J_Game.can_I(J_Packs.$COST[k])),new (class  extends A_Object{
-c_(){const T437=this;
+c_(){const T438=this;
 0;
 return this;}
-onClick(v){const T437=this;
+onClick(v){const T438=this;
 if((!J_Packs.open_I(k)))return;
 if((!J_Game.can_I(J_Packs.$COST[k]))){T328.poor_();
 return;
 }
 T328.ask_StringRunnable("Kupić ten pakiet? Rybki od razu wprowadzą się do akwarium.",new (class  extends A_Object{
-c_(){const T438=this;
+c_(){const T439=this;
 0;
 return this;}
-run(){const T438=this;
+run(){const T439=this;
 T328.packBuy_I(k);
 }
 })().c_());
@@ -16027,10 +16048,10 @@ let on=(J_Till.$pay!==null);
 this.head_String("Zdobądź monety");
 if(((on&&(J_Till.left_ContextZ(this,false)>0)))){let v=this.line_StringString("Obejrzyj film: 15 monet",("Zostało dzisiaj: "+J_Till.left_ContextZ(this,false)));
 this.sm_LinearLayoutStringIOnClickListener(v,"▶",72,new (class  extends A_Object{
-c_(){const T439=this;
+c_(){const T440=this;
 0;
 return this;}
-onClick(q){const T439=this;
+onClick(q){const T440=this;
 T328.video_Z(false);
 }
 })().c_());
@@ -16040,10 +16061,10 @@ if((J_Till.useless_ContextI(this,k)))continue;
 if(((k===6)))this.head_String("Pakiety na stałe");
 let l=this.line_StringString((J_L.t_String(J_Till.$NAME[k])+(((J_Till.$COINS[k]>0)?((": "+J_Till.$COINS[k])+" 🪙"):""))),J_Till.$INFO[k]);
 this.sm_LinearLayoutStringIOnClickListener(l,"Dokup",104,new (class  extends A_Object{
-c_(){const T440=this;
+c_(){const T441=this;
 0;
 return this;}
-onClick(v){const T440=this;
+onClick(v){const T441=this;
 if((!on)){T328.toast_StringI("Zakupy działają w wersji ze sklepu Google Play.",1);
 return;
 }
@@ -16058,10 +16079,10 @@ video_Z(min){const T328=this;
 if((((J_Till.$pay===null)||(J_Till.left_ContextZ(this,min)<=0))))return;
 let w=((J_Store.$mode===3)?1:0);
 let ok=J_Till.$pay.video_ActivityRunnable(this,new (class  extends A_Object{
-c_(){const T441=this;
+c_(){const T442=this;
 0;
 return this;}
-run(){const T441=this;
+run(){const T442=this;
 J_Till.bump_ContextString(T328,(min?"vmin":"vcoin"));
 if((min))J_Game.minutes_III(w,2,0);
 else J_Game.earn_I(15);
@@ -16092,10 +16113,10 @@ this.para_String((J_L.$en?"The ranking is kept on Google Firebase, which sees yo
 this.para_String("Pogoda: za Twoją zgodą gra bierze przybliżone położenie i wysyła je bez Twoich danych do norweskiego instytutu pogody (MET Norway). Możesz zamiast tego wybrać pogodę ręcznie.");
 if(((J_Till.$pay!==null))){this.para_String("Reklamy i zakupy obsługuje Google. Reklamy nie są dobierane na podstawie Twoich zainteresowań.");
 if((J_Till.$pay.privacyForm_()))this.wide_StringZIOnClickListener("Ustawienia zgody na reklamy",false,10,new (class  extends A_Object{
-c_(){const T442=this;
+c_(){const T443=this;
 0;
 return this;}
-onClick(v){const T442=this;
+onClick(v){const T443=this;
 J_Till.$pay.privacy_Activity(T328);
 }
 })().c_());
@@ -16107,10 +16128,10 @@ let w=this.world_();
 this.open_String("Sklep");
 this.coins_();
 this.two_aStringPick([((w===0)?"✓ Akwarium":"Akwarium"),((w===1)?"✓ Terrarium":"Terrarium")],new (class  extends A_Object{
-c_(){const T443=this;
+c_(){const T444=this;
 0;
 return this;}
-on_I(k){const T443=this;
+on_I(k){const T444=this;
 if(((k===T328.world_())))return;
 T328.enter_I(((k===1)?3:0));
 if(((T328.$setup===null))){T328.shop_();
@@ -16121,53 +16142,53 @@ T328.$log.scrollTo(0,0);
 if(((w===0))){this.rebuildCard_();
 this.head_String("Pakiety");
 if(((((J_Packs.left_()>0)||J_Game.$all))))this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,33,"Pakiety startowe","Legendarna rybka i ozdoby taniej",new (class  extends A_Object{
-c_(){const T444=this;
+c_(){const T445=this;
 0;
 return this;}
-onClick(v){const T444=this;
+onClick(v){const T445=this;
 T328.packs_();
 }
 })().c_());
 this.luxCard_I(0);
 this.head_String("Dla akwarium");
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,18,"Kup rybkę",((J_Game.$promo>0)?"Teraz za pół ceny":"48 gatunków"),new (class  extends A_Object{
-c_(){const T445=this;
+c_(){const T446=this;
 0;
 return this;}
-onClick(v){const T445=this;
+onClick(v){const T446=this;
 T328.close_();
 T328.addFish_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,1,"Rośliny, kamienie i ozdoby","Ponad 70 rzeczy, od 3 monet do zamku za 700",new (class  extends A_Object{
-c_(){const T446=this;
-0;
-return this;}
-onClick(v){const T446=this;
-T328.catalog_I(2);
-}
-})().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,20,"Urządzanie akwarium","Lampy, wielkość, pokoje i drobiazgi",new (class  extends A_Object{
 c_(){const T447=this;
 0;
 return this;}
 onClick(v){const T447=this;
-T328.furnish_();
+T328.catalog_I(2);
 }
 })().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,31,"Pokoje dla akwarium","Osiem miejsc z podglądem",new (class  extends A_Object{
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,20,"Urządzanie akwarium","Lampy, wielkość, pokoje i drobiazgi",new (class  extends A_Object{
 c_(){const T448=this;
 0;
 return this;}
 onClick(v){const T448=this;
-T328.roomShop_();
+T328.furnish_();
 }
 })().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,35,"Efekty na życzenie","Meduza, zorza i fajerwerki",new (class  extends A_Object{
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,31,"Pokoje dla akwarium","Osiem miejsc z podglądem",new (class  extends A_Object{
 c_(){const T449=this;
 0;
 return this;}
 onClick(v){const T449=this;
+T328.roomShop_();
+}
+})().c_());
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,35,"Efekty na życzenie","Meduza, zorza i fajerwerki",new (class  extends A_Object{
+c_(){const T450=this;
+0;
+return this;}
+onClick(v){const T450=this;
 T328.close_();
 T328.fishEvents_();
 }
@@ -16177,34 +16198,34 @@ else {this.head_String("Pakiety");
 this.luxCard_I(1);
 this.head_String("Dla terrarium");
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,24,"Kup mrówki","Pojedynczo albo po kilka, 32 gatunki",new (class  extends A_Object{
-c_(){const T450=this;
-0;
-return this;}
-onClick(v){const T450=this;
-T328.buyAnts_();
-}
-})().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,26,"Gatunki mrówek","Opisy, nowa kolonia i sprzedaż",new (class  extends A_Object{
 c_(){const T451=this;
 0;
 return this;}
 onClick(v){const T451=this;
-T328.antKinds_();
+T328.buyAnts_();
 }
 })().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,31,"Powiększ terrarium","Bez końca: ogrody, żłobki, magazyny, kopalnie",new (class  extends A_Object{
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,26,"Gatunki mrówek","Opisy, nowa kolonia i sprzedaż",new (class  extends A_Object{
 c_(){const T452=this;
 0;
 return this;}
 onClick(v){const T452=this;
-T328.expand_();
+T328.antKinds_();
 }
 })().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,35,"Efekty na życzenie","Deszcz, motyle i świetliki",new (class  extends A_Object{
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,31,"Powiększ terrarium","Bez końca: ogrody, żłobki, magazyny, kopalnie",new (class  extends A_Object{
 c_(){const T453=this;
 0;
 return this;}
 onClick(v){const T453=this;
+T328.expand_();
+}
+})().c_());
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,35,"Efekty na życzenie","Deszcz, motyle i świetliki",new (class  extends A_Object{
+c_(){const T454=this;
+0;
+return this;}
+onClick(v){const T454=this;
 T328.close_();
 T328.antEvents_();
 }
@@ -16225,24 +16246,24 @@ g.setCornerRadius(this.dp_F(22));
 g.setStroke(this.dp_F(2),(-14249));
 c.setBackground(g);
 c.addView(this.raw_FIZString(21,(-1),true,J_L.t_String(((w===0)?"Magia nocy":"Królewski dwór"))));
-for(let i454=0,a454=J_Game.$LUX[w];i454<a454.length;i454++){let k=a454[i454];{let a=this.raw_FIZString(15,(-10390),true,(J_L.t_String(J_Game.$SHOP[k])+((J_Game.has_I(k)?"  ✓":""))));
+for(let i455=0,a455=J_Game.$LUX[w];i455<a455.length;i455++){let k=a455[i455];{let a=this.raw_FIZString(15,(-10390),true,(J_L.t_String(J_Game.$SHOP[k])+((J_Game.has_I(k)?"  ✓":""))));
 a.setPadding(0,this.dp_F(8),0,0);
 c.addView(a);
 c.addView(this.raw_FIZString(13.5,(-1377281),false,J_L.t_String(J_Game.$SHOPD[k])));
 if(((J_Game.has_I(k)&&(k!==3)))){let q=k;
 let on=J_Game.fx_I(k);
 let b=this.button_StringZOnClickListener((on?"Włączone. Stuknij, żeby wyłączyć":"Wyłączone. Stuknij, żeby włączyć"),false,new (class  extends A_Object{
-c_(){const T455=this;
-0;
-return this;}
-onClick(v){const T455=this;
-J_Game.$off=((J_Game.$off^(1<<q))|0);
-J_Store.keep_Context(T328);
-T328.keepAt_Runnable(new (class  extends A_Object{
 c_(){const T456=this;
 0;
 return this;}
-run(){const T456=this;
+onClick(v){const T456=this;
+J_Game.$off=((J_Game.$off^(1<<q))|0);
+J_Store.keep_Context(T328);
+T328.keepAt_Runnable(new (class  extends A_Object{
+c_(){const T457=this;
+0;
+return this;}
+run(){const T457=this;
 T328.shop_();
 }
 })().c_());
@@ -16258,19 +16279,19 @@ c.addView(b,xp);
 let bp=new A_LinearLayout_LayoutParams((-1),this.dp_F(52));
 bp.topMargin=this.dp_F(12);
 c.addView(this.button_StringZOnClickListener(((pr===0)?"Masz":((((J_L.$en?"Buy for ":"Kup za "))+pr)+" 🪙")),((pr>0)&&J_Game.can_I(pr)),new (class  extends A_Object{
-c_(){const T457=this;
+c_(){const T458=this;
 0;
 return this;}
-onClick(v){const T457=this;
+onClick(v){const T458=this;
 if(((pr===0)))return;
 if((!J_Game.can_I(pr))){T328.poor_();
 return;
 }
 T328.ask_StringRunnable((((J_L.t_String(((w===0)?"Magia nocy":"Królewski dwór"))+": ")+pr)+" 🪙?"),new (class  extends A_Object{
-c_(){const T458=this;
+c_(){const T459=this;
 0;
 return this;}
-run(){const T458=this;
+run(){const T459=this;
 T328.luxBuy_I(w);
 }
 })().c_());
@@ -16323,10 +16344,10 @@ let left;
 }
 if(((this.$sweepUi!==null))){if(((left===0))){this.sweepText_String("Czysto!");
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T459=this;
+c_(){const T460=this;
 0;
 return this;}
-run(){const T459=this;
+run(){const T460=this;
 if(((T328.$sweepUi!==null))){T328.quiet_();
 T328.say_String("Góra posprzątana!");
 T328.labels_();
@@ -16390,10 +16411,10 @@ r.setPadding(0,this.dp_F(16),0,0);
 let p=new A_LinearLayout_LayoutParams(this.dp_F(116),this.dp_F(48));
 p.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener(go[k],(v[k]<0.35),new (class  extends A_Object{
-c_(){const T460=this;
+c_(){const T461=this;
 0;
 return this;}
-onClick(w){const T460=this;
+onClick(w){const T461=this;
 T328.close_();
 T328.$tool=(-1);
 T328.go_String(go[q]);
@@ -16421,11 +16442,11 @@ let sv;
 let so;
 {c.census_();
 n=c.$life.$ants.size();
-for(let i461=0,a461=$it(c.$life.$brood);i461<a461.length;i461++){let b=a461[i461];if(((b.$stage===0)))eg++;
+for(let i462=0,a462=$it(c.$life.$brood);i462<a462.length;i462++){let b=a462[i462];if(((b.$stage===0)))eg++;
 else if(((b.$stage===1)))la++;
 else co++;
 }
-for(let i462=0,a462=$it(c.$life.$ants);i462<a462.length;i462++){let a=a462[i462];{let g=J_Life.age_AntJF(a,this.now_(),c.$life.day_());
+for(let i463=0,a463=$it(c.$life.$ants);i463<a463.length;i463++){let a=a463[i463];{let g=J_Life.age_AntJF(a,this.now_(),c.$life.day_());
 if(($eq(g,"młoda")))yo++;
 else if(($eq(g,"stara")))ol++;
 }
@@ -16436,7 +16457,7 @@ hd=c.$hungryDead;
 pc=c.$life.pace_();
 so=c.$life.soon_();
 sv=c.$starve;
-for(let i463=0,a463=$it(c.$items);i463<a463.length;i463++){let i=a463[i463];if((((i.$type===35)&&(i.$up===0))))dead++;
+for(let i464=0,a464=$it(c.$items);i464<a464.length;i464++){let i=a464[i464];if((((i.$type===35)&&(i.$up===0))))dead++;
 }
 }
 this.head_String("Życie kolonii");
@@ -16512,10 +16533,10 @@ this.$pulseJob=false;
 this.open_String("Zadania na dziś");
 {let lf=this.rideLeft_I((ant?1:0));
 this.job_IIStringStringIIZOnClickListener((ant?2:0),(ant?24:15),(ant?"Wciel się w mrówkę":"Wciel się w rybkę"),((lf<3)?"Na dziś koniec. Możesz dokupić minuty za monety.":(("Zostało dziś: "+J_MainActivity.ms_F(lf))+". Każdy poziom daje minutę więcej.")),0,1,false,new (class  extends A_Object{
-c_(){const T464=this;
+c_(){const T465=this;
 0;
 return this;}
-onClick(v){const T464=this;
+onClick(v){const T465=this;
 T328.ride_AntI(null,(-1));
 }
 })().c_());
@@ -16526,10 +16547,10 @@ let ok1=A_Integer.bitCount((pd&31));
 this.stars_II(ok1,5);
 for(let k=0;(k<5);k++){let id=td[k];
 this.job_IIStringStringIIZOnClickListener((ant?2:2),(ant?J_MainActivity.$QIA[id]:J_MainActivity.$QIF[id]),nm[id],nh[id],pr[id],qn[id],((((pd>>k)&1))===1),new (class  extends A_Object{
-c_(){const T465=this;
+c_(){const T466=this;
 0;
 return this;}
-onClick(v){const T465=this;
+onClick(v){const T466=this;
 T328.doIt_I(id);
 }
 })().c_());
@@ -16537,10 +16558,10 @@ T328.doIt_I(id);
 if(((ant?J_Store.ants_Context(this).$vet.on_():J_Store.get_Context(this).$vet.on_()))){this.head_String("Nagłe wezwanie");
 let vr=this.line_StringString((ant?"Jednej mrówce coś dolega":"Jednej rybce coś dolega"),"Sprawdź objawy i wybierz pomoc. Nagroda: do 9 monet");
 this.sm_LinearLayoutStringIOnClickListener(vr,"Zbadaj",92,new (class  extends A_Object{
-c_(){const T466=this;
+c_(){const T467=this;
 0;
 return this;}
-onClick(v){const T466=this;
+onClick(v){const T467=this;
 T328.vet_I((ant?1:0));
 }
 })().c_());
@@ -16549,10 +16570,10 @@ this.head_String("Dodatkowe zadania");
 this.stars_II(A_Integer.bitCount((bd&31)),5);
 for(let k=0;(k<5);k++){let id=bt[k];
 this.job_IIStringStringIIZOnClickListener(2,J_Bonus.$IC[bw][id],J_Bonus.$Q[bw][id],null,bp[id],J_Bonus.$N[bw][id],((((bd>>k)&1))===1),new (class  extends A_Object{
-c_(){const T467=this;
+c_(){const T468=this;
 0;
 return this;}
-onClick(v){const T467=this;
+onClick(v){const T468=this;
 T328.doBonus_I(id);
 }
 })().c_());
@@ -16595,17 +16616,17 @@ if((((this.$over!==null)&&(this.$over.getParent()===this.$root))))this.$root.rem
 J_Game.$wins.clear();
 if(((w===1))){let c=J_Store.ants_Context(this);
 let a=who;
-{if((((a===null)||!c.$life.$ants.contains(a))))for(let i468=0,a468=$it(c.$life.$ants);i468<a468.length;i468++){let q=a468[i468];if(((((!q.$soldier&&(q.$edge===0))&&(q.$it===null))&&(((a===null)||!q.$surf)))))a=q;
+{if((((a===null)||!c.$life.$ants.contains(a))))for(let i469=0,a469=$it(c.$life.$ants);i469<a469.length;i469++){let q=a469[i469];if(((((!q.$soldier&&(q.$edge===0))&&(q.$it===null))&&(((a===null)||!q.$surf)))))a=q;
 }
 c.$life.$follow=null;
 }
 let z=a;
 if(((z===null)))return;
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T469=this;
+c_(){const T470=this;
 0;
 return this;}
-run(){const T469=this;
+run(){const T470=this;
 {T328.$t.$scene.$ride.startAnt_LifeAnt(c.$life,z);
 }
 }
@@ -16614,7 +16635,7 @@ run(){const T469=this;
 else {let id=fid;
 let q=J_Store.get_Context(this);
 {if(((q.byId_I(id)===null))){let b=0;
-for(let i470=0,a470=$it(q.$fish);i470<a470.length;i470++){let f=a470[i470];{let v=(((f.$sp===8)||(f.$sp===5))?0.01:f.scale_J(this.now_()));
+for(let i471=0,a471=$it(q.$fish);i471<a471.length;i471++){let f=a471[i471];{let v=(((f.$sp===8)||(f.$sp===5))?0.01:f.scale_J(this.now_()));
 if(((v>b))){b=v;
 id=f.$id;
 }
@@ -16624,10 +16645,10 @@ id=f.$id;
 }
 let z=id;
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T471=this;
+c_(){const T472=this;
 0;
 return this;}
-run(){const T471=this;
+run(){const T472=this;
 {T328.$t.$scene.$ride.startFish_I(z);
 }
 }
@@ -16648,10 +16669,10 @@ this.$rTime.setBackground(this.bg_IF((-1291307711),22));
 this.$rTime.setPadding(this.dp_F(16),this.dp_F(6),this.dp_F(16),this.dp_F(6));
 f.addView(this.$rTime,this.at_IIIIIII((-2),(-2),51,14,4,0,0));
 let ex=this.round_StringFOnClickListener("✕",20,new (class  extends A_Object{
-c_(){const T472=this;
+c_(){const T473=this;
 0;
 return this;}
-onClick(v){const T472=this;
+onClick(v){const T473=this;
 T328.endRide_();
 }
 })().c_());
@@ -16671,30 +16692,30 @@ this.$rNum=this.raw_FIZString(16,(-14249),true,"");
 this.$rPill.addView(this.$rNum);
 f.addView(this.$rPill,this.at_IIIIIII((-2),(-2),49,12,62,12,0));
 let zd=new A_ScaleGestureDetector(this,new (class  extends A_ScaleGestureDetector_SimpleOnScaleGestureListener{
-c_(){const T473=this;
+c_(){const T474=this;
 super.$c();
 return this;}
-onScale(g){const T473=this;
+onScale(g){const T474=this;
 q.zoom_F((1/Math.max(0.8,Math.min(1.25,g.getScaleFactor()))));
 T328.$t.$boost=(A_System.currentTimeMillis()+2000);
 return true;
 }
 })().c_());
 f.setOnTouchListener(new (class  extends A_Object{
-c_(){const T474=this;
+c_(){const T475=this;
 0;
 return this;}
-onTouch(v,e){const T474=this;
+onTouch(v,e){const T475=this;
 zd.onTouchEvent(e);
 return true;
 }
 })().c_());
 for(let i=0;(i<2);i++){let in$=(i===0);
 let z=this.round_StringFOnClickListener((in$?"+":"−"),24,new (class  extends A_Object{
-c_(){const T475=this;
+c_(){const T476=this;
 0;
 return this;}
-onClick(v){const T475=this;
+onClick(v){const T476=this;
 q.zoom_F((in$?0.84:1.19));
 }
 })().c_());
@@ -16708,10 +16729,10 @@ cl.icon_BitmapI(this.pic_I(2),14);
 cl.set_StringFZZString("Zawołaj",(-1),false,false,null);
 cl.setContentDescription(J_L.t_String("Zawołaj rybki"));
 cl.setOnClickListener(new (class  extends A_Object{
-c_(){const T476=this;
+c_(){const T477=this;
 0;
 return this;}
-onClick(v){const T476=this;
+onClick(v){const T477=this;
 if(((q.$race||q.$hunt)))return;
 q.$callT=6;
 v.performHapticFeedback(1);
@@ -16721,10 +16742,10 @@ f.addView(cl,this.at_IIIIIII(this.dp_F(76),this.dp_F(84),51,0,234,0,0));
 fl.icon_BitmapI(this.pic_I(2),9);
 fl.set_StringFZZString("Za mną",(-1),false,false,null);
 fl.setOnClickListener(new (class  extends A_Object{
-c_(){const T477=this;
+c_(){const T478=this;
 0;
 return this;}
-onClick(v){const T477=this;
+onClick(v){const T478=this;
 if(((q.$race||q.$hunt)))return;
 q.$herd=!q.$herd;
 fl.set_StringFZZString("Za mną",(-1),q.$herd,false,null);
@@ -16734,10 +16755,10 @@ T328.toast_StringI((q.$herd?"Rybki płyną za Tobą.":"Rybki wracają do swoich 
 f.addView(fl,this.at_IIIIIII(this.dp_F(76),this.dp_F(84),51,0,322,0,0));
 }
 let st=new (class  extends J_Stick{
-c_Context(c){const T478=this;
+c_Context(c){const T479=this;
 super.c_Context(c);
 return this;}
-moved_(){const T478=this;
+moved_(){const T479=this;
 q.$jx=this.$jx;
 q.$jy=this.$jy;
 T328.$t.$boost=(A_System.currentTimeMillis()+4000);
@@ -16751,10 +16772,10 @@ bo.$big=(w===0);
 if(((w===0)))bo.icon_BitmapI(this.pic_I(2),18);
 bo.set_StringFZZString(go,(-1),false,false,null);
 bo.setOnTouchListener(new (class  extends A_Object{
-c_(){const T479=this;
+c_(){const T480=this;
 0;
 return this;}
-onTouch(v,e){const T479=this;
+onTouch(v,e){const T480=this;
 let a=e.getActionMasked();
 let d=((a!==1)&&(a!==3));
 q.$boost=d;
@@ -16767,24 +16788,24 @@ let mg=this.$rMaze=new J_Orb().c_Context(this);
 mg.icon_BitmapI(this.pic_I(2),((w===0)?15:10));
 mg.set_StringFZZString(((w===0)?"Wyścig":"Labirynt"),(-1),false,false,null);
 mg.setOnClickListener(new (class  extends A_Object{
-c_(){const T480=this;
+c_(){const T481=this;
 0;
 return this;}
-onClick(v){const T480=this;
+onClick(v){const T481=this;
 if(((q.$w===1))){if((!q.$maze))T328.mazeIntro_();
 else if((!q.$mEnd))T328.mazeHint_();
 return;
 }
 T328.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T481=this;
+c_(){const T482=this;
 0;
 return this;}
-run(){const T481=this;
+run(){const T482=this;
 {let z=J_Store.get_Context(T328);
 {let b=T328.$t.$scene.$bodies.get(q.$fish);
 let g=null;
 let bd=1000000000;
-if(((b!==null)))for(let i482=0,a482=$it(z.$fish);i482<a482.length;i482++){let k=a482[i482];{let o=T328.$t.$scene.$bodies.get(k.$id);
+if(((b!==null)))for(let i483=0,a483=$it(z.$fish);i483<a483.length;i483++){let k=a483[i483];{let o=T328.$t.$scene.$bodies.get(k.$id);
 if(((((k.$id===q.$fish)||(o===null))||(J_World.$BASE[k.$sp]===8))))continue;
 let d=J_Ride.dist_BodyFFF(b,o.$x,o.$y,o.$z);
 if(((d<bd))){bd=d;
@@ -16804,17 +16825,17 @@ this.$rCoin=new J_Orb().c_Context(this);
 this.$rCoin.icon_BitmapI(this.pic_I(2),12);
 this.$rCoin.set_StringFZZString("Monety",(-1),false,false,null);
 this.$rCoin.setOnClickListener(new (class  extends A_Object{
-c_(){const T483=this;
-0;
-return this;}
-onClick(v){const T483=this;
-if((((q.$maze||q.$race)||q.$hunt)))return;
-if(((J_Game.huntsLeft_I(q.$w)===0)))T328.toast_StringI("Dziś zebrano już monety trzy razy. Teraz dostaniesz co piątą.",0);
-T328.$t.post_Runnable(new (class  extends A_Object{
 c_(){const T484=this;
 0;
 return this;}
-run(){const T484=this;
+onClick(v){const T484=this;
+if((((q.$maze||q.$race)||q.$hunt)))return;
+if(((J_Game.huntsLeft_I(q.$w)===0)))T328.toast_StringI("Dziś zebrano już monety trzy razy. Teraz dostaniesz co piątą.",0);
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T485=this;
+0;
+return this;}
+run(){const T485=this;
 if(((q.$w===1))){let c=J_Store.ants_Context(T328);
 {q.huntAnt_Life(c.$life);
 }
@@ -16834,10 +16855,10 @@ this.$rAct=new J_Orb().c_Context(this);
 this.$rAct.$big=true;
 this.$rAct.setVisibility(8);
 this.$rAct.setOnClickListener(new (class  extends A_Object{
-c_(){const T485=this;
+c_(){const T486=this;
 0;
 return this;}
-onClick(v){const T485=this;
+onClick(v){const T486=this;
 q.$press=true;
 v.performHapticFeedback(1);
 }
@@ -16876,10 +16897,10 @@ b.addView(hs,new A_LinearLayout_LayoutParams((-1),0,1));
 let z=hs;
 let zm=mm;
 hs.post(new (class  extends A_Object{
-c_(){const T486=this;
+c_(){const T487=this;
 0;
 return this;}
-run(){const T486=this;
+run(){const T487=this;
 z.scrollTo((((zm.getWidth()-z.getWidth()|0))/2|0),0);
 }
 })().c_());
@@ -16888,26 +16909,26 @@ else b.addView(mm,new A_LinearLayout_LayoutParams((-1),0,1));
 let r=new A_LinearLayout(this);
 r.setPadding(0,this.dp_F(12),0,0);
 r.addView(this.button_StringZOnClickListener("Wróć",false,new (class  extends A_Object{
-c_(){const T487=this;
+c_(){const T488=this;
 0;
 return this;}
-onClick(v){const T487=this;
+onClick(v){const T488=this;
 T328.closeMap_();
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.dp_F(54),1));
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(54),2);
 p.leftMargin=this.dp_F(10);
 r.addView(this.button_StringZOnClickListener("Start labiryntu",true,new (class  extends A_Object{
-c_(){const T488=this;
-0;
-return this;}
-onClick(v){const T488=this;
-T328.closeMap_();
-T328.$t.post_Runnable(new (class  extends A_Object{
 c_(){const T489=this;
 0;
 return this;}
-run(){const T489=this;
+onClick(v){const T489=this;
+T328.closeMap_();
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T490=this;
+0;
+return this;}
+run(){const T490=this;
 let k=J_Store.ants_Context(T328);
 {q.startMaze_Life(k.$life);
 }
@@ -16943,10 +16964,10 @@ f.animate().alpha(1).setDuration(160);
 this.$root.addView(f,new A_FrameLayout_LayoutParams((-1),(-1)));
 this.$mapView=f;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T490=this;
+c_(){const T491=this;
 0;
 return this;}
-run(){const T490=this;
+run(){const T491=this;
 if(((T328.$mapView===f)))T328.closeMap_();
 }
 })().c_(),3160);
@@ -17076,10 +17097,10 @@ dark_Z(on){const T328=this;
 this.$night=on;
 let hr=(this.$night?((this.day_()?23:13)):(-1));
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T491=this;
+c_(){const T492=this;
 0;
 return this;}
-run(){const T491=this;
+run(){const T492=this;
 T328.$t.$scene.$hourOverride=hr;
 }
 })().c_());
@@ -17087,10 +17108,10 @@ let w=J_Store.get_Context(this);
 if((on)){w.bonus_IIJ(4,1,this.now_());
 }
 if((on))this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T492=this;
+c_(){const T493=this;
 0;
 return this;}
-run(){const T492=this;
+run(){const T493=this;
 if((T328.$night))T328.dark_Z(false);
 }
 })().c_(),20000);
@@ -17135,10 +17156,10 @@ this.$logList.addView(r);
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if((((i%2)===1)))q.leftMargin=this.dp_F(8);
 r.addView(this.button_StringZOnClickListener(n[i],false,new (class  extends A_Object{
-c_(){const T493=this;
+c_(){const T494=this;
 0;
 return this;}
-onClick(v){const T493=this;
+onClick(v){const T494=this;
 p.on_I(k);
 }
 })().c_()),q);
@@ -17181,10 +17202,10 @@ for(let g=0;(g<5);g++){this.head_String(hd[g]);
 let v=new A_ArrayList();
 for(let i=0;(i<set[g].length);i++){let id=set[g][i];
 v.add(this.fed_IView(id,this.tile_ZIStringIIOnClickListener(false,id,J_Life.big_String(J_Colony.$IT[id]),J_Game.thing_I(id),J_Game.lev_I(1),new (class  extends A_Object{
-c_(){const T494=this;
+c_(){const T495=this;
 0;
 return this;}
-onClick(x){const T494=this;
+onClick(x){const T495=this;
 T328.$tool=id;
 T328.close_();
 T328.say_String(("Dotknij ziemi, a spadnie tam: "+J_Colony.$IT[id]));
@@ -17195,16 +17216,16 @@ T328.labels_();
 }
 }
 })().c_())));
-for(let i495=0,a495=good;i495<a495.length;i495++){let q=a495[i495];if((((q===id)&&(J_Game.thing_I(id)<=J_Game.lev_I(1)))))this.pulse_View(v.get((v.size()-1|0)));
+for(let i496=0,a496=good;i496<a496.length;i496++){let q=a496[i496];if((((q===id)&&(J_Game.thing_I(id)<=J_Game.lev_I(1)))))this.pulse_View(v.get((v.size()-1|0)));
 }
 }
 this.grid_List(v);
 }
 this.wide_StringZIOnClickListener("Zamknij",false,24,new (class  extends A_Object{
-c_(){const T496=this;
+c_(){const T497=this;
 0;
 return this;}
-onClick(v){const T496=this;
+onClick(v){const T497=this;
 T328.close_();
 }
 })().c_());
@@ -17222,10 +17243,10 @@ on=c.$force;
 if(((((left>0)&&(on>0))||(c.$offLeft>0)))){let run=((left>0)&&(on>0));
 let r=this.line_StringString(J_Colony.$EVT[(run?on:c.$offK)],(run?"Trwa teraz":"Wyłączone"));
 this.sm_LinearLayoutStringIOnClickListener(r,(run?"Wyłącz":"Włącz"),104,new (class  extends A_Object{
-c_(){const T497=this;
+c_(){const T498=this;
 0;
 return this;}
-onClick(v){const T497=this;
+onClick(v){const T498=this;
 {if((run)){c.$offK=on;
 c.$offLeft=left;
 c.$forceTo=0;
@@ -17244,10 +17265,10 @@ this.para_String("Krótki pokaz w terrarium, od minuty do dwóch. W deszczu mró
 let e=[1,2,4,5,3];
 let sec=[60,90,60,120,120];
 this.shows_aStringaIaIIPick(["Deszcz","Wielki chrząszcz","Lot godowy","Motyle","Świetliki"],[1,1,1,1,1],J_Game.$SHOWC,1,new (class  extends A_Object{
-c_(){const T498=this;
+c_(){const T499=this;
 0;
 return this;}
-on_I(k){const T498=this;
+on_I(k){const T499=this;
 {if(((e[k]===1)))c.water_J(T328.now_());
 if(((e[k]===2)))c.quest_IIJ(12,1,T328.now_());
 c.$offLeft=0;
@@ -17265,19 +17286,19 @@ for(let i=0;(i<n.length);i++){let k=i;
 let lk=(J_Game.lev_I(w)<lv[k]);
 let r=this.line_StringString(n[k],(lk?(((J_L.$en?"From level ":"Od poziomu "))+lv[k]):null));
 this.sm_LinearLayoutStringIOnClickListener(r,(lk?"🔒":(cost[k]+" 🪙")),104,new (class  extends A_Object{
-c_(){const T499=this;
+c_(){const T500=this;
 0;
 return this;}
-onClick(v){const T499=this;
+onClick(v){const T500=this;
 if((T328.locked_II(lv[k],w)))return;
 if((!J_Game.can_I(cost[k]))){T328.poor_();
 return;
 }
 T328.ask_StringRunnable((((J_L.t_String(n[k])+": ")+cost[k])+" 🪙?"),new (class  extends A_Object{
-c_(){const T500=this;
+c_(){const T501=this;
 0;
 return this;}
-run(){const T500=this;
+run(){const T501=this;
 if((!J_Game.pay_I(cost[k]))){T328.poor_();
 return;
 }
@@ -17323,10 +17344,10 @@ this.para_String("Niektóre gatunki mogą mieszkać razem, a inne potrzebują os
 let v=new A_ArrayList();
 for(let i=0;(i<J_Kind.$D.length);i++){let k=i;
 let tl=this.tile_ZIStringIIOnClickListener(false,0,"",J_Kind.level_I(k),J_Game.lev_I(1),new (class  extends A_Object{
-c_(){const T501=this;
+c_(){const T502=this;
 0;
 return this;}
-onClick(x){const T501=this;
+onClick(x){const T502=this;
 T328.antKind_I(k);
 }
 })().c_());
@@ -17353,10 +17374,10 @@ for(let i=0;(i<3);i++){let sk=sn[i];
 let sp=new A_LinearLayout_LayoutParams(0,this.dp_F(50),1);
 if(((i>0)))sp.leftMargin=this.dp_F(8);
 let sb=this.button_StringZOnClickListener((((sk+": ")+Math.imul(sk,ad[1]))+" 🪙"),false,new (class  extends A_Object{
-c_(){const T502=this;
+c_(){const T503=this;
 0;
 return this;}
-onClick(z){const T502=this;
+onClick(z){const T503=this;
 let got;
 {got=c.sellSome_IJ(sk,T328.now_());
 }
@@ -17374,18 +17395,18 @@ this.$logList.addView(sr);
 this.head_String("Sprzedaj całe terrarium");
 this.para_String("Mrówki z całym gniazdem trafiają do nowego opiekuna, a Ty zaczynasz z darmową kolonią rudnicy. Świeża kolonia jest warta niewiele, a pełną cenę ma po dziesięciu dniach.");
 this.wide_StringZIOnClickListener(((((J_L.$en?"Sell for ":"Sprzedaj za "))+sum)+" 🪙"),false,8,new (class  extends A_Object{
-c_(){const T503=this;
+c_(){const T504=this;
 0;
 return this;}
-onClick(z){const T503=this;
+onClick(z){const T504=this;
 if(((sum<=0))){T328.toast_StringI("Ta kolonia jest jeszcze za młoda na sprzedaż.",1);
 return;
 }
 T328.ask_StringRunnable("Sprzedać wszystkie mrówki razem z gniazdem?",new (class  extends A_Object{
-c_(){const T504=this;
+c_(){const T505=this;
 0;
 return this;}
-run(){const T504=this;
+run(){const T505=this;
 T328.swapAnts_IZ(0,true);
 }
 })().c_());
@@ -17409,10 +17430,10 @@ this.head_String("Wybierz gatunek");
 let od=$z(J_Kind.$D.length,null);
 for(let i=0;(i<od.length);i++)od[i]=i;
 A_Arrays.sort(od,new (class  extends A_Object{
-c_(){const T505=this;
+c_(){const T506=this;
 0;
 return this;}
-compare(a,b){const T505=this;
+compare(a,b){const T506=this;
 return ((((a===cur)?(-1):J_Kind.level_I(a)))-(((b===cur)?(-1):J_Kind.level_I(b)))|0);
 }
 })().c_());
@@ -17421,16 +17442,16 @@ let no=new A_ArrayList();
 let fit=$z(J_Kind.$D.length,false);
 {for(let i=0;(i<fit.length);i++)fit[i]=c.fits_I(i);
 }
-for(let i506=0,a506=od;i506<a506.length;i506++){let o=a506[i506];{let k=o;
+for(let i507=0,a507=od;i507<a507.length;i507++){let o=a507[i507];{let k=o;
 let lv=((k===cur)?1:J_Kind.level_I(k));
 let pr=J_Kind.single_I(k);
 let ok=fit[k];
 let op=(!ok||(lv<=J_Game.lev_I(1)));
 let tl=this.tile_ZIStringIIOnClickListener(false,0,"",(ok?lv:1),J_Game.lev_I(1),new (class  extends A_Object{
-c_(){const T507=this;
+c_(){const T508=this;
 0;
 return this;}
-onClick(x){const T507=this;
+onClick(x){const T508=this;
 if((ok))T328.buyAnt_II(k,pr);
 else T328.foe_I(k);
 }
@@ -17454,10 +17475,10 @@ this.para_String("Te gatunki walczyłyby z Twoją kolonią. Możesz założyć d
 this.grid_List(no);
 }
 this.wide_StringZIOnClickListener("Nowa kolonia innego gatunku",false,14,new (class  extends A_Object{
-c_(){const T508=this;
+c_(){const T509=this;
 0;
 return this;}
-onClick(x){const T508=this;
+onClick(x){const T509=this;
 T328.antKinds_();
 }
 })().c_());
@@ -17466,10 +17487,10 @@ this.$log.scrollTo(0,0);
 }
 foe_I(k){const T328=this;
 new J_Box().c_Activity(this).setTitle_CharSequence(J_Kind.name_I(k)).setMessage_CharSequence(J_L.t_String("Ten gatunek nie dogada się z mrówkami w Twoim gnieździe. Może mieć tylko własną kolonię.")).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Zobacz gatunek"),new (class  extends A_Object{
-c_(){const T509=this;
+c_(){const T510=this;
 0;
 return this;}
-onClick(d,w){const T509=this;
+onClick(d,w){const T510=this;
 T328.antKind_I(k);
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Zamknij"),null).show_();
@@ -17484,27 +17505,27 @@ if(((room<=0))){this.toast_StringI("Kolonia jest pełna. Zdobądź wyższy pozio
 return;
 }
 this.amount_StringStringViewICostPick(J_Kind.name_I(k),(((J_L.$en?"Room in the nest: ":"Wolnych miejsc w gnieździe: "))+room),this.antIcon_IZ(k,true),room,new (class  extends A_Object{
-c_(){const T510=this;
-0;
-return this;}
-of_I(m){const T510=this;
-return Math.imul(m,J_Kind.single_I(k));
-}
-})().c_(),new (class  extends A_Object{
 c_(){const T511=this;
 0;
 return this;}
-on_I(q){const T511=this;
+of_I(m){const T511=this;
+return Math.imul(m,J_Kind.single_I(k));
+}
+})().c_(),new (class  extends A_Object{
+c_(){const T512=this;
+0;
+return this;}
+on_I(q){const T512=this;
 let got=0;
 {for(let i=0;(i<q);i++)if((((J_Game.can_I(J_Kind.single_I(k))&&(c.invite_IJ(k,T328.now_())!==null))&&J_Game.pay_I(J_Kind.single_I(k)))))got++;
 }
 J_Store.save_Context(T328);
 T328.labels_();
 T328.keepAt_Runnable(new (class  extends A_Object{
-c_(){const T512=this;
+c_(){const T513=this;
 0;
 return this;}
-run(){const T512=this;
+run(){const T513=this;
 if(((pr<0)))T328.antKind_I(k);
 else T328.buyAnts_();
 }
@@ -17518,7 +17539,7 @@ let c=J_Store.ants_Context(this);
 let sum;
 let guests=0;
 {sum=c.worth_J(this.now_());
-for(let i513=0,a513=$it(c.$life.$ants);i513<a513.length;i513++){let a=a513[i513];if(((c.$life.kindOf_Ant(a)===k)))guests++;
+for(let i514=0,a514=$it(c.$life.$ants);i514<a514.length;i514++){let a=a514[i514];if(((c.$life.kindOf_Ant(a)===k)))guests++;
 }
 }
 let q=J_Kind.$N[k];
@@ -17534,7 +17555,7 @@ im.setBackground(this.bg_IF(861390038,24));
 let ip=new A_LinearLayout_LayoutParams((-1),this.dp_F(190));
 ip.topMargin=this.dp_F(12);
 this.$logList.addView(im,ip);
-for(let i514=0,a514=J_MainActivity.rows_StringStringString(q[2],q[3],null);i514<a514.length;i514++){let r=a514[i514];{let t1=this.raw_FIZString(13,(-14249),true,r[1]);
+for(let i515=0,a515=J_MainActivity.rows_StringStringString(q[2],q[3],null);i515<a515.length;i515++){let r=a515[i515];{let t1=this.raw_FIZString(13,(-14249),true,r[1]);
 t1.setPadding(0,this.dp_F(12),0,0);
 this.$logList.addView(t1);
 this.$logList.addView(this.raw_FIZString(16,(-1),false,r[2]));
@@ -17550,10 +17571,10 @@ let one=J_Kind.single_I(k);
 let all=J_Kind.price_I(k);
 let a=this.line_StringString("Dokup mrówki",(J_L.$en?("In your colony: "+guests):("W Twojej kolonii: "+guests)));
 this.sm_LinearLayoutStringIOnClickListener(a,(one+" 🪙"),100,new (class  extends A_Object{
-c_(){const T515=this;
+c_(){const T516=this;
 0;
 return this;}
-onClick(v){const T515=this;
+onClick(v){const T516=this;
 let ft;
 {ft=c.fits_I(k);
 }
@@ -17565,18 +17586,18 @@ T328.buyAnt_II(k,(-1));
 })().c_());
 let b=this.line_StringString("Nowa kolonia tego gatunku",(J_L.$en?((("You sell the old one for "+sum)+". ")+(((sum>=all)?(("You get "+((sum-all|0)))+" back."):(("You pay "+((all-sum|0)))+" more.")))):((("Starą sprzedajesz za "+sum)+". ")+(((sum>=all)?(("Dostajesz "+((sum-all|0)))+"."):(("Dopłacasz "+((all-sum|0)))+"."))))));
 this.sm_LinearLayoutStringIOnClickListener(b,(all+" 🪙"),100,new (class  extends A_Object{
-c_(){const T516=this;
+c_(){const T517=this;
 0;
 return this;}
-onClick(v){const T516=this;
+onClick(v){const T517=this;
 if((!J_Game.can_I((all-sum|0)))){T328.poor_();
 return;
 }
 T328.ask_StringRunnable("Obecne mrówki i ich tunele znikną, a zaczniesz od sześciu robotnic nowego gatunku. Poszerzenia terrarium zostają.",new (class  extends A_Object{
-c_(){const T517=this;
+c_(){const T518=this;
 0;
 return this;}
-run(){const T517=this;
+run(){const T518=this;
 T328.swapAnts_IZ(k,false);
 }
 })().c_());
@@ -17589,10 +17610,10 @@ this.$logList.addView(this.raw_FIZString(16,(-1),false,((fr.length()===0)?J_L.t_
 }
 this.para_String("W naturze różne gatunki zwykle ze sobą walczą, a wspólne gniazda są rzadkie. Gra trochę to upraszcza.");
 this.wide_StringZIOnClickListener("Wróć",false,18,new (class  extends A_Object{
-c_(){const T518=this;
+c_(){const T519=this;
 0;
 return this;}
-onClick(v){const T518=this;
+onClick(v){const T519=this;
 T328.antKinds_();
 }
 })().c_());
@@ -17629,18 +17650,18 @@ let sum;
 this.head_String("Sprzedaj całe akwarium");
 this.para_String("Wszystkie rybki trafiają do nowego domu, a Ty zaczynasz z dwoma młodymi gupikami. Ozdoby, rośliny i wielkość akwarium zostają.");
 this.wide_StringZIOnClickListener(((((J_L.$en?"Sell for ":"Sprzedaj za "))+sum)+" 🪙"),false,8,new (class  extends A_Object{
-c_(){const T519=this;
+c_(){const T520=this;
 0;
 return this;}
-onClick(z){const T519=this;
+onClick(z){const T520=this;
 if(((sum<=0))){T328.toast_StringI("Te rybki są jeszcze za młode na sprzedaż.",1);
 return;
 }
 T328.ask_StringRunnable("Sprzedać wszystkie rybki?",new (class  extends A_Object{
-c_(){const T520=this;
+c_(){const T521=this;
 0;
 return this;}
-run(){const T520=this;
+run(){const T521=this;
 {w.sellAll_J(J_Store.now_I(0));
 }
 J_Store.save_Context(T328);
@@ -17670,10 +17691,10 @@ sum.setGravity(17);
 let qs=[1,5,10,15];
 let qb=$z(4,null);
 let show=new (class  extends A_Object{
-c_(){const T521=this;
+c_(){const T522=this;
 0;
 return this;}
-run(){const T521=this;
+run(){const T522=this;
 num.setText((""+n[0]));
 let p=c.of_I(n[0]);
 sum.setText(((((J_Game.can_I(p)?J_L.t_String("Razem: "):J_L.t_String("Za mało monet: ")))+p)+" 🪙"));
@@ -17688,10 +17709,10 @@ let r=new A_LinearLayout(this);
 r.setGravity(17);
 for(let i=0;(i<2);i++){let d=((i===0)?(-1):1);
 let q=this.round_StringFOnClickListener(((i===0)?"−":"+"),26,new (class  extends A_Object{
-c_(){const T522=this;
+c_(){const T523=this;
 0;
 return this;}
-onClick(v){const T522=this;
+onClick(v){const T523=this;
 n[0]=Math.max(1,Math.min(max,(n[0]+d|0)));
 show.run();
 }
@@ -17705,10 +17726,10 @@ b.addView(r);
 let g=new A_LinearLayout(this);
 for(let i=0;(i<4);i++){let k=qs[i];
 qb[i]=this.button_StringZOnClickListener((""+k),false,new (class  extends A_Object{
-c_(){const T523=this;
+c_(){const T524=this;
 0;
 return this;}
-onClick(v){const T523=this;
+onClick(v){const T524=this;
 if(((k>max))){T328.toast_StringI(((((J_L.$en?"There is room for ":"Zmieści się jeszcze "))+max)+"."),0);
 n[0]=max;
 }
@@ -17729,19 +17750,19 @@ sp.topMargin=this.dp_F(12);
 b.addView(sum,sp);
 show.run();
 new J_Box().c_Activity(this).setTitle_CharSequence(name).setMessage_CharSequence(about).setView_View(b).check_Check(new (class  extends A_Object{
-c_(){const T524=this;
+c_(){const T525=this;
 0;
 return this;}
-ok_(){const T524=this;
+ok_(){const T525=this;
 if((J_Game.can_I(c.of_I(n[0]))))return true;
 T328.poor_();
 return false;
 }
 })().c_()).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Kup"),new (class  extends A_Object{
-c_(){const T525=this;
+c_(){const T526=this;
 0;
 return this;}
-onClick(d,w){const T525=this;
+onClick(d,w){const T526=this;
 go.on_I(n[0]);
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Anuluj"),null).show_();
@@ -17815,10 +17836,10 @@ x.addView(this.raw_FIZString(14,(-12965368),false,((n>0)?(((J_L.$en?"Waiting in 
 c.addView(x,new A_LinearLayout_LayoutParams(0,(-2),1));
 c.addView(this.raw_FIZString(26,(-16506325),true,"›"));
 c.setOnClickListener(new (class  extends A_Object{
-c_(){const T526=this;
+c_(){const T527=this;
 0;
 return this;}
-onClick(v){const T526=this;
+onClick(v){const T527=this;
 T328.arrange_IProp(0,null);
 }
 })().c_());
@@ -17840,10 +17861,10 @@ this.open_String("Wyposażenie akwarium");
 this.coins_();
 let go=new A_LinearLayout(this);
 let gb=this.button_StringZOnClickListener("",true,new (class  extends A_Object{
-c_(){const T527=this;
+c_(){const T528=this;
 0;
 return this;}
-onClick(v){const T527=this;
+onClick(v){const T528=this;
 if(((T328.$arr!==null))){T328.$arr.$tab=Math.min(2,tab);
 T328.$arr.$cur=null;
 T328.$arr.mark_();
@@ -17863,34 +17884,34 @@ for(let i=0;(i<3);i++){let k=i;
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))p.leftMargin=this.dp_F(8);
 tr.addView(this.button_StringZOnClickListener(J_Arrange.$TAB[i],(i===tab),new (class  extends A_Object{
-c_(){const T528=this;
+c_(){const T529=this;
 0;
 return this;}
-onClick(v){const T528=this;
+onClick(v){const T529=this;
 T328.catalog_I(k);
 }
 })().c_()),p);
 }
 this.$logList.addView(tr);
 let v=new A_ArrayList();
-if(((tab===2)))for(let i529=0,a529=J_Kit.$PLANT;i529<a529.length;i529++){let q=a529[i529];{let k=q;
+if(((tab===2)))for(let i530=0,a530=J_Kit.$PLANT;i530<a530.length;i530++){let q=a530[i530];{let k=q;
 v.add(this.good_IStringIIOnClickListener((49+k|0),J_Kit.$PN[k],J_Kit.$PC[k],J_Kit.$PL[k],new (class  extends A_Object{
-c_(){const T530=this;
-0;
-return this;}
-onClick(x){const T530=this;
-T328.amount_StringStringViewICostPick(J_L.t_String(J_Kit.$PN[k]),J_L.t_String(J_Kit.$PI[k]),T328.gearView_I((49+k|0)),(120-T328.boxed_Z(true)|0),new (class  extends A_Object{
 c_(){const T531=this;
 0;
 return this;}
-of_I(n){const T531=this;
-return Math.imul(n,J_Kit.$PC[k]);
-}
-})().c_(),new (class  extends A_Object{
+onClick(x){const T531=this;
+T328.amount_StringStringViewICostPick(J_L.t_String(J_Kit.$PN[k]),J_L.t_String(J_Kit.$PI[k]),T328.gearView_I((49+k|0)),(120-T328.boxed_Z(true)|0),new (class  extends A_Object{
 c_(){const T532=this;
 0;
 return this;}
-on_I(n){const T532=this;
+of_I(n){const T532=this;
+return Math.imul(n,J_Kit.$PC[k]);
+}
+})().c_(),new (class  extends A_Object{
+c_(){const T533=this;
+0;
+return this;}
+on_I(n){const T533=this;
 let w=J_Store.get_Context(T328);
 let got=0;
 let r=new A_Random();
@@ -17916,31 +17937,31 @@ T328.bought_II(got,tab);
 else {let od=$z(J_Props.$NAME.length,null);
 for(let i=0;(i<od.length);i++)od[i]=i;
 A_Arrays.sort(od,new (class  extends A_Object{
-c_(){const T533=this;
+c_(){const T534=this;
 0;
 return this;}
-compare(a,b){const T533=this;
+compare(a,b){const T534=this;
 return (J_Props.$COST[a]-J_Props.$COST[b]|0);
 }
 })().c_());
-for(let i534=0,a534=od;i534<a534.length;i534++){let q=a534[i534];if(((J_Kit.stone_I(q)===((tab===1))))){let k=q;
+for(let i535=0,a535=od;i535<a535.length;i535++){let q=a535[i535];if(((J_Kit.stone_I(q)===((tab===1))))){let k=q;
 v.add(this.good_IStringIIOnClickListener(k,J_Props.$NAME[k],J_Props.$COST[k],J_Props.$LEVEL[k],new (class  extends A_Object{
-c_(){const T535=this;
-0;
-return this;}
-onClick(x){const T535=this;
-T328.amount_StringStringViewICostPick(J_L.t_String(J_Props.$NAME[k]),J_L.t_String(J_Props.$INFO[k]),T328.gearView_I(k),(120-T328.boxed_Z(false)|0),new (class  extends A_Object{
 c_(){const T536=this;
 0;
 return this;}
-of_I(n){const T536=this;
-return Math.imul(n,J_Props.$COST[k]);
-}
-})().c_(),new (class  extends A_Object{
+onClick(x){const T536=this;
+T328.amount_StringStringViewICostPick(J_L.t_String(J_Props.$NAME[k]),J_L.t_String(J_Props.$INFO[k]),T328.gearView_I(k),(120-T328.boxed_Z(false)|0),new (class  extends A_Object{
 c_(){const T537=this;
 0;
 return this;}
-on_I(n){const T537=this;
+of_I(n){const T537=this;
+return Math.imul(n,J_Props.$COST[k]);
+}
+})().c_(),new (class  extends A_Object{
+c_(){const T538=this;
+0;
+return this;}
+on_I(n){const T538=this;
 let w=J_Store.get_Context(T328);
 let got=0;
 let r=new A_Random();
@@ -17963,10 +17984,10 @@ T328.bought_II(got,tab);
 this.grid_List(v);
 if(((tab===0)))this.para_String("Duże budowle potrzebują miejsca. W akwarium 3D schowasz to, co stoi na drodze, nawet stałe dekoracje i skały.");
 if(((this.$arr!==null)))this.wide_StringZIOnClickListener("Wróć do akwarium 3D",true,20,new (class  extends A_Object{
-c_(){const T538=this;
+c_(){const T539=this;
 0;
 return this;}
-onClick(x){const T538=this;
+onClick(x){const T539=this;
 T328.close_();
 }
 })().c_());
@@ -17984,10 +18005,10 @@ return;
 }
 J_Store.save_Context(this);
 this.keepAt_Runnable(new (class  extends A_Object{
-c_(){const T539=this;
+c_(){const T540=this;
 0;
 return this;}
-run(){const T539=this;
+run(){const T540=this;
 T328.catalog_I(tab);
 }
 })().c_());
@@ -18011,10 +18032,10 @@ let p=this.raw_FIZString(13,(-14249),true,(open?(cost+" 🪙"):((("🔒 "+J_L.t_
 p.setGravity(17);
 t.addView(p);
 t.setOnClickListener(new (class  extends A_Object{
-c_(){const T540=this;
+c_(){const T541=this;
 0;
 return this;}
-onClick(q){const T540=this;
+onClick(q){const T541=this;
 if((!open)){T328.locked_II(lv,0);
 return;
 }
@@ -18029,10 +18050,10 @@ let w=J_Store.get_Context(this);
 this.open_String("Kup rybkę");
 this.coins_();
 if(((((J_Packs.left_()>0)||J_Game.$all))))this.wide_StringZIOnClickListener("Pakiety startowe",true,8,new (class  extends A_Object{
-c_(){const T541=this;
+c_(){const T542=this;
 0;
 return this;}
-onClick(v){const T541=this;
+onClick(v){const T542=this;
 T328.packs_();
 }
 })().c_());
@@ -18042,19 +18063,19 @@ let v=new A_ArrayList();
 let od=$z(J_World.$SP.length,null);
 for(let i=0;(i<od.length);i++)od[i]=i;
 A_Arrays.sort(od,new (class  extends A_Object{
-c_(){const T542=this;
+c_(){const T543=this;
 0;
 return this;}
-compare(a,b){const T542=this;
+compare(a,b){const T543=this;
 return (J_Game.$FISH[a]-J_Game.$FISH[b]|0);
 }
 })().c_());
-for(let i543=0,a543=od;i543<a543.length;i543++){let o=a543[i543];{let sp=o;
+for(let i544=0,a544=od;i544<a544.length;i544++){let o=a544[i544];{let sp=o;
 v.add(this.priced_ViewI(this.tile_ZIStringIIOnClickListener(true,sp,J_Life.big_String(J_World.$SP[sp]),J_Game.$FISH[sp],J_Game.lev_I(0),new (class  extends A_Object{
-c_(){const T544=this;
+c_(){const T545=this;
 0;
 return this;}
-onClick(x){const T544=this;
+onClick(x){const T545=this;
 let room;
 {room=(J_World.cap_()-w.$fish.size()|0);
 }
@@ -18062,19 +18083,19 @@ if(((room<=0))){T328.toast_StringI("Brak miejsca. Zdobądź wyższy poziom albo 
 return;
 }
 T328.amount_StringStringViewICostPick(J_Life.big_String(J_L.t_String(J_World.$SP[sp])),((((J_L.$en?"Room for ":"Wolnych miejsc: "))+room)+((J_L.$en?" more":""))),T328.icon_ZIZ(true,sp,true),room,new (class  extends A_Object{
-c_(){const T545=this;
+c_(){const T546=this;
 0;
 return this;}
-of_I(n){const T545=this;
+of_I(n){const T546=this;
 let half=Math.min(n,J_Game.$promo);
 let full=J_World.price_I(sp);
 return (Math.imul(half,((((full+1|0))/2|0)))+Math.imul(((n-half|0)),full)|0);
 }
 })().c_(),new (class  extends A_Object{
-c_(){const T546=this;
+c_(){const T547=this;
 0;
 return this;}
-on_I(n){const T546=this;
+on_I(n){const T547=this;
 let f=null;
 let got=0;
 {for(let i=0;(i<n);i++){let q=w.buy_IJ(sp,J_Store.now_I(0));
@@ -18096,15 +18117,15 @@ T328.close_();
 T328.info_Fish(f);
 let nid=f.$id;
 T328.$h.postDelayed(new (class  extends A_Object{
-c_(){const T547=this;
-0;
-return this;}
-run(){const T547=this;
-T328.$t.post_Runnable(new (class  extends A_Object{
 c_(){const T548=this;
 0;
 return this;}
 run(){const T548=this;
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T549=this;
+0;
+return this;}
+run(){const T549=this;
 let b=T328.$t.$scene.$bodies.get(nid);
 if(((b!==null))){T328.$t.$scene.$fx.burst_FFFIFFFFF(b.$x,b.$y,b.$z,40,1.1,0.1,1,0.75,0.3);
 J_Scene.cheer_BodyIIF(b,0,3,3);
@@ -18122,10 +18143,10 @@ J_Scene.cheer_BodyIIF(b,0,3,3);
 this.grid_List(v);
 this.sellTank_();
 this.wide_StringZIOnClickListener("Zamknij",false,24,new (class  extends A_Object{
-c_(){const T549=this;
+c_(){const T550=this;
 0;
 return this;}
-onClick(v){const T549=this;
+onClick(v){const T550=this;
 T328.close_();
 }
 })().c_());
@@ -18139,20 +18160,20 @@ let bit=[1,2,4,8,16];
 this.head_String("Ozdoby");
 let n=["Skrzynia skarbów","Amfora","Kryształy","Muszla z perłą","Zatopiona wieża"];
 this.wide_StringZIOnClickListener("Urządzanie akwarium",true,8,new (class  extends A_Object{
-c_(){const T550=this;
+c_(){const T551=this;
 0;
 return this;}
-onClick(v){const T550=this;
+onClick(v){const T551=this;
 T328.furnish_();
 }
 })().c_());
 for(let i=0;(i<5);i++){let k=i;
 let r=this.line_StringString(n[i],null);
 this.sm_LinearLayoutStringIOnClickListener(r,((((w.$decor&bit[i]))!==0)?"Tak":"Nie"),72,new (class  extends A_Object{
-c_(){const T551=this;
+c_(){const T552=this;
 0;
 return this;}
-onClick(v){const T551=this;
+onClick(v){const T552=this;
 if((((((w.$decor&bit[k]))===0)&&T328.locked_II(J_Game.$DECOR[k],0))))return;
 {w.$decor=((w.$decor^bit[k])|0);
 }
@@ -18162,19 +18183,19 @@ T328.decorate_();
 })().c_());
 }
 this.wide_StringZIOnClickListener("Rośliny, kamienie i większe ozdoby",false,8,new (class  extends A_Object{
-c_(){const T552=this;
+c_(){const T553=this;
 0;
 return this;}
-onClick(v){const T552=this;
+onClick(v){const T553=this;
 T328.catalog_I(2);
 }
 })().c_());
 this.head_String("Żywe");
 this.two_aStringPick(["Ślimak","Krewetka"],new (class  extends A_Object{
-c_(){const T553=this;
+c_(){const T554=this;
 0;
 return this;}
-on_I(k){const T553=this;
+on_I(k){const T554=this;
 let x;
 {if((((k===0)&&(w.$snails<6)))){w.$snails++;
 x="Po piasku wędruje nowy ślimak.";
@@ -18193,10 +18214,10 @@ T328.say_String(x);
 }
 })().c_());
 this.wide_StringZIOnClickListener("Zamknij",false,24,new (class  extends A_Object{
-c_(){const T554=this;
+c_(){const T555=this;
 0;
 return this;}
-onClick(v){const T554=this;
+onClick(v){const T555=this;
 T328.close_();
 }
 })().c_());
@@ -18219,18 +18240,18 @@ let cost=J_Game.$GUESTC[k];
 let lk=(!have&&(J_Game.lev_I(0)<lv));
 let r=this.line_StringString(n[k],(have?(off?"Wyłączone":(((k===2)||(k===4))?"Włączone, najlepiej widać po zmroku":"Włączone")):(lk?(((J_L.$en?"From level ":"Od poziomu "))+lv):null)));
 this.sm_LinearLayoutStringIOnClickListener(r,(have?(off?"Włącz":"Wyłącz"):(lk?"🔒":(cost+" 🪙"))),104,new (class  extends A_Object{
-c_(){const T555=this;
+c_(){const T556=this;
 0;
 return this;}
-onClick(v){const T555=this;
+onClick(v){const T556=this;
 if((have)){{w.$gOff=((w.$gOff^(1<<k))|0);
 }
 J_Store.save_Context(T328);
 T328.keepAt_Runnable(new (class  extends A_Object{
-c_(){const T556=this;
+c_(){const T557=this;
 0;
 return this;}
-run(){const T556=this;
+run(){const T557=this;
 T328.fishEvents_();
 }
 })().c_());
@@ -18241,10 +18262,10 @@ if((!J_Game.can_I(cost))){T328.poor_();
 return;
 }
 T328.ask_StringRunnable((((J_L.t_String(n[k])+": ")+cost)+" 🪙?"),new (class  extends A_Object{
-c_(){const T557=this;
+c_(){const T558=this;
 0;
 return this;}
-run(){const T557=this;
+run(){const T558=this;
 if((!J_Game.pay_I(cost))){T328.poor_();
 return;
 }
@@ -18269,10 +18290,10 @@ keepAt_Runnable(r){const T328=this;
 let y=this.$log.getScrollY();
 r.run();
 this.$log.post(new (class  extends A_Object{
-c_(){const T558=this;
+c_(){const T559=this;
 0;
 return this;}
-run(){const T558=this;
+run(){const T559=this;
 T328.$log.scrollTo(0,y);
 }
 })().c_());
@@ -18288,15 +18309,15 @@ t.setText(J_L.t_String("Grasz teraz"));
 r.addView(t);
 }
 else {if((((k>0)&&!J_Konto.boss_ContextI(this,k))))this.sm_LinearLayoutStringIOnClickListener(r,"Usuń",76,new (class  extends A_Object{
-c_(){const T559=this;
-0;
-return this;}
-onClick(v){const T559=this;
-T328.ask_StringRunnable((J_L.$en?(("Delete the account "+J_Konto.nick_ContextI(T328,k))+" with its whole save? This cannot be undone."):(("Usunąć konto "+J_Konto.nick_ContextI(T328,k))+" razem z całym zapisem? Tego nie da się cofnąć.")),new (class  extends A_Object{
 c_(){const T560=this;
 0;
 return this;}
-run(){const T560=this;
+onClick(v){const T560=this;
+T328.ask_StringRunnable((J_L.$en?(("Delete the account "+J_Konto.nick_ContextI(T328,k))+" with its whole save? This cannot be undone."):(("Usunąć konto "+J_Konto.nick_ContextI(T328,k))+" razem z całym zapisem? Tego nie da się cofnąć.")),new (class  extends A_Object{
+c_(){const T561=this;
+0;
+return this;}
+run(){const T561=this;
 J_Konto.remove_ContextI(T328,k);
 T328.accounts_();
 }
@@ -18304,36 +18325,36 @@ T328.accounts_();
 }
 })().c_());
 this.sm_LinearLayoutStringIOnClickListener(r,"Wejdź",84,new (class  extends A_Object{
-c_(){const T561=this;
+c_(){const T562=this;
 0;
 return this;}
-onClick(v){const T561=this;
+onClick(v){const T562=this;
 T328.switchTo_I(k);
 }
 })().c_());
 }
 }
 if(((J_Konto.spare_Context(this)>=0)))this.wide_StringZIOnClickListener("Załóż nowe konto",true,16,new (class  extends A_Object{
-c_(){const T562=this;
-0;
-return this;}
-onClick(v){const T562=this;
-let e=J_Box.field_MainActivityStringStringI(T328,J_L.t_String("Twój nick"),"",20);
-new J_Box().c_Activity(T328).setTitle_CharSequence(J_L.t_String("Nowe konto")).setMessage_CharSequence(J_L.t_String("Zacznie od zera. Do obecnego konta wrócisz w każdej chwili.")).setView_View(e).check_Check(new (class  extends A_Object{
 c_(){const T563=this;
 0;
 return this;}
-ok_(){const T563=this;
+onClick(v){const T563=this;
+let e=J_Box.field_MainActivityStringStringI(T328,J_L.t_String("Twój nick"),"",20);
+new J_Box().c_Activity(T328).setTitle_CharSequence(J_L.t_String("Nowe konto")).setMessage_CharSequence(J_L.t_String("Zacznie od zera. Do obecnego konta wrócisz w każdej chwili.")).setView_View(e).check_Check(new (class  extends A_Object{
+c_(){const T564=this;
+0;
+return this;}
+ok_(){const T564=this;
 if((($S.trim($str(e.getText())).length>=2)))return true;
 e.setError(J_L.t_String("Wpisz co najmniej 2 znaki"));
 e.requestFocus();
 return false;
 }
 })().c_()).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Załóż i wejdź"),new (class  extends A_Object{
-c_(){const T564=this;
+c_(){const T565=this;
 0;
 return this;}
-onClick(d,w){const T564=this;
+onClick(d,w){const T565=this;
 let k=J_Konto.add_ContextString(T328,$S.trim($str(e.getText())));
 if(((k>0)))T328.switchTo_I(k);
 }
@@ -18355,20 +18376,20 @@ if((!J_Konto.admin_Context(this)))return;
 this.open_String("Panel admina");
 this.para_String("Działa tylko na tym telefonie i tylko na tym koncie. Sam nick nic nikomu nie daje.");
 this.flip_IStringStringZRunnable(17,"Wszystko za darmo","Otwarte wszystkie poziomy, a zakupy za monety nic nie kosztują",J_Game.$all,new (class  extends A_Object{
-c_(){const T565=this;
+c_(){const T566=this;
 0;
 return this;}
-run(){const T565=this;
+run(){const T566=this;
 J_Store.p_Context(T328).edit().putBoolean("adFree",!J_Game.$all).commit();
 J_Konto.rights_Context(T328);
 T328.boss_();
 }
 })().c_());
 this.flip_IStringStringZRunnable(22,"Bez czekania","Karmienie, woda, koszyk i losowanie od razu",J_World.$now0,new (class  extends A_Object{
-c_(){const T566=this;
+c_(){const T567=this;
 0;
 return this;}
-run(){const T566=this;
+run(){const T567=this;
 J_Store.p_Context(T328).edit().putBoolean("adWait",!J_World.$now0).commit();
 J_Konto.rights_Context(T328);
 T328.boss_();
@@ -18376,10 +18397,10 @@ T328.boss_();
 })().c_());
 let r=this.line_StringString("Dodaj 1000 monet",(((J_L.$en?"You have ":"Masz "))+J_Game.$pearls));
 this.sm_LinearLayoutStringIOnClickListener(r,"+1000",92,new (class  extends A_Object{
-c_(){const T567=this;
+c_(){const T568=this;
 0;
 return this;}
-onClick(v){const T567=this;
+onClick(v){const T568=this;
 J_Game.earn_I(1000);
 J_Store.keep_Context(T328);
 T328.boss_();
@@ -18388,10 +18409,10 @@ T328.boss_();
 for(let i=0;(i<2);i++){let w=i;
 let q=this.line_StringString(((w===0)?"Poziom akwarium":"Poziom terrarium"),((((J_L.$en?"Now ":"Teraz "))+J_Game.$level[w])+((J_L.$en?". This shows in the ranking":". To widać w rankingu"))));
 this.sm_LinearLayoutStringIOnClickListener(q,"+5",92,new (class  extends A_Object{
-c_(){const T568=this;
+c_(){const T569=this;
 0;
 return this;}
-onClick(v){const T568=this;
+onClick(v){const T569=this;
 {J_Game.$level[w]=Math.min(9999,(J_Game.$level[w]+5|0));
 }
 J_Store.keep_Context(T328);
@@ -18401,18 +18422,18 @@ T328.boss_();
 }
 this.para_String("Pakiety za pieniądze i reklamy sprawdzisz w Sklepie: okienko testowe zamiast płatności.");
 this.wide_StringZIOnClickListener("Sklep",false,10,new (class  extends A_Object{
-c_(){const T569=this;
-0;
-return this;}
-onClick(v){const T569=this;
-T328.shop_();
-}
-})().c_());
-this.wide_StringZIOnClickListener("Cofnij testowe pakiety",false,10,new (class  extends A_Object{
 c_(){const T570=this;
 0;
 return this;}
 onClick(v){const T570=this;
+T328.shop_();
+}
+})().c_());
+this.wide_StringZIOnClickListener("Cofnij testowe pakiety",false,10,new (class  extends A_Object{
+c_(){const T571=this;
+0;
+return this;}
+onClick(v){const T571=this;
 J_Konto.undo_Context(T328);
 T328.toast_StringI("Pakiety cofnięte. Możesz testować jeszcze raz.",0);
 T328.boss_();
@@ -18429,10 +18450,10 @@ for(let i=0;(i<2);i++){let en=(i===0);
 let p=new A_LinearLayout_LayoutParams(this.dp_F(94),this.dp_F(46));
 p.leftMargin=this.dp_F(6);
 lr.addView(this.button_StringZOnClickListener((en?"English":"Polski"),(en===J_L.$en),new (class  extends A_Object{
-c_(){const T571=this;
+c_(){const T572=this;
 0;
 return this;}
-onClick(v){const T571=this;
+onClick(v){const T572=this;
 if(((en===J_L.$en)))return;
 T328.lang_Z(en);
 T328.more_();
@@ -18441,70 +18462,70 @@ T328.$log.scrollTo(0,0);
 })().c_()),p);
 }
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,17,"Konta",(J_Konto.nick_ContextI(this,J_Konto.cur_Context(this))+((J_Konto.admin_Context(this)?" 👑":""))),new (class  extends A_Object{
-c_(){const T572=this;
-0;
-return this;}
-onClick(v){const T572=this;
-T328.accounts_();
-}
-})().c_());
-if((J_Konto.admin_Context(this)))this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,"Panel admina","Widzisz go tylko Ty, na tym telefonie",new (class  extends A_Object{
 c_(){const T573=this;
 0;
 return this;}
 onClick(v){const T573=this;
+T328.accounts_();
+}
+})().c_());
+if((J_Konto.admin_Context(this)))this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,"Panel admina","Widzisz go tylko Ty, na tym telefonie",new (class  extends A_Object{
+c_(){const T574=this;
+0;
+return this;}
+onClick(v){const T574=this;
 T328.boss_();
 }
 })().c_());
 this.flip_IStringStringZRunnable(4,"Samouczek","Pasek u góry i mrugające przyciski, przez dwa dni od włączenia",J_Store.tutOn_(),new (class  extends A_Object{
-c_(){const T574=this;
+c_(){const T575=this;
 0;
 return this;}
-run(){const T574=this;
+run(){const T575=this;
 J_Store.tut_ContextZ(T328,!J_Store.tutOn_());
 T328.quiet_();
 }
 })().c_());
 this.flip_IStringStringZRunnable(32,"Komentarze","Na dole ekranu: co się dzieje i dwie poprzednie rzeczy",J_Store.$talk,new (class  extends A_Object{
-c_(){const T575=this;
-0;
-return this;}
-run(){const T575=this;
-J_Store.talk_ContextZ(T328,!J_Store.$talk);
-}
-})().c_());
-this.flip_IStringStringZRunnable(14,"Chmurki nad mrówkami","Minki i znaki: co mrówka czuje i czego potrzebuje",J_Scene.$clouds,new (class  extends A_Object{
 c_(){const T576=this;
 0;
 return this;}
 run(){const T576=this;
+J_Store.talk_ContextZ(T328,!J_Store.$talk);
+}
+})().c_());
+this.flip_IStringStringZRunnable(14,"Chmurki nad mrówkami","Minki i znaki: co mrówka czuje i czego potrzebuje",J_Scene.$clouds,new (class  extends A_Object{
+c_(){const T577=this;
+0;
+return this;}
+run(){const T577=this;
 J_Store.bub_ContextZ(T328,!J_Scene.$clouds);
 }
 })().c_());
 this.head_String(((m===3)?"Twoje terrarium":"Twoje akwarium"));
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,((m===3)?24:18),((m===3)?"Ustawienia kolonii":"Skład i wygląd akwarium"),null,new (class  extends A_Object{
-c_(){const T577=this;
+c_(){const T578=this;
 0;
 return this;}
-onClick(v){const T577=this;
+onClick(v){const T578=this;
 T328.home_();
 T328.editor_();
 }
 })().c_());
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,7,"Pogoda w terrarium",J_Weather.$SET[J_Weather.$set],new (class  extends A_Object{
-c_(){const T578=this;
+c_(){const T579=this;
 0;
 return this;}
-onClick(v){const T578=this;
+onClick(v){const T579=this;
 T328.weather_();
 }
 })().c_());
 let hd=J_Story.held_I(m);
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,22,(hd?((m===3)?"Wznów terrarium":"Wznów akwarium"):((m===3)?"Zatrzymaj terrarium":"Zatrzymaj akwarium")),(hd?"Teraz trwa urlop":"Na czas urlopu: nikt nie głodnieje i nic się nie zmienia"),new (class  extends A_Object{
-c_(){const T579=this;
+c_(){const T580=this;
 0;
 return this;}
-onClick(v){const T579=this;
+onClick(v){const T580=this;
 T328.vacation_();
 }
 })().c_());
@@ -18517,10 +18538,10 @@ for(let i=0;(i<3);i++){let k=i;
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))p.leftMargin=this.dp_F(6);
 r.addView(this.button_StringZOnClickListener(fn[i],(this.$fut===f[i]),new (class  extends A_Object{
-c_(){const T580=this;
+c_(){const T581=this;
 0;
 return this;}
-onClick(v){const T580=this;
+onClick(v){const T581=this;
 T328.$t.$speed=0;
 T328.$tool=(-1);
 if(((T328.$fut!==f[k]))){T328.$fut=((k===0)?30:((k===1)?0:7));
@@ -18534,25 +18555,25 @@ this.$logList.addView(r);
 this.para_String("Podgląd niczego nie zmienia.");
 this.head_String("Obraz i bateria");
 this.flip_IStringStringZRunnable(1,"Tryb oszczędny","Mniej klatek i prostszy obraz",J_Store.$saver,new (class  extends A_Object{
-c_(){const T581=this;
-0;
-return this;}
-run(){const T581=this;
-J_Store.saver_ContextZ(T328,!J_Store.$saver);
-}
-})().c_());
-this.flip_IStringStringZRunnable(22,"Pokaż noc","Pora dnia zawsze zgadza się z zegarem telefonu, także przy szybszym tempie",this.$night,new (class  extends A_Object{
 c_(){const T582=this;
 0;
 return this;}
 run(){const T582=this;
-T328.$night=!T328.$night;
-let hr=(T328.$night?((T328.day_()?23:13)):(-1));
-T328.$t.post_Runnable(new (class  extends A_Object{
+J_Store.saver_ContextZ(T328,!J_Store.$saver);
+}
+})().c_());
+this.flip_IStringStringZRunnable(22,"Pokaż noc","Pora dnia zawsze zgadza się z zegarem telefonu, także przy szybszym tempie",this.$night,new (class  extends A_Object{
 c_(){const T583=this;
 0;
 return this;}
 run(){const T583=this;
+T328.$night=!T328.$night;
+let hr=(T328.$night?((T328.day_()?23:13)):(-1));
+T328.$t.post_Runnable(new (class  extends A_Object{
+c_(){const T584=this;
+0;
+return this;}
+run(){const T584=this;
 T328.$t.$scene.$hourOverride=hr;
 }
 })().c_());
@@ -18565,34 +18586,34 @@ T328.close_();
 })().c_());
 this.head_String("Pomoc i dane");
 this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,21,"Jak to się łączy","Śmieci, woda, tlen, pogoda i jedzenie",new (class  extends A_Object{
-c_(){const T584=this;
-0;
-return this;}
-onClick(v){const T584=this;
-T328.links_();
-}
-})().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,23,"Prywatność","Co gra zapisuje i komu to wysyła",new (class  extends A_Object{
 c_(){const T585=this;
 0;
 return this;}
 onClick(v){const T585=this;
-T328.privacyInfo_();
+T328.links_();
 }
 })().c_());
-this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,19,"Nowa gra","Zacznij od nowa jeden świat albo całą grę",new (class  extends A_Object{
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,23,"Prywatność","Co gra zapisuje i komu to wysyła",new (class  extends A_Object{
 c_(){const T586=this;
 0;
 return this;}
 onClick(v){const T586=this;
+T328.privacyInfo_();
+}
+})().c_());
+this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,19,"Nowa gra","Zacznij od nowa jeden świat albo całą grę",new (class  extends A_Object{
+c_(){const T587=this;
+0;
+return this;}
+onClick(v){const T587=this;
 T328.restart_();
 }
 })().c_());
 let vn="";
 try{vn=this.getPackageManager().getPackageInfo(this.getPackageName(),0).versionName;
 }
-catch(x587){x587=$ex(x587);if(x587 instanceof A_Exception){let e=x587;{}
-}else throw x587;}
+catch(x588){x588=$ex(x588);if(x588 instanceof A_Exception){let e=x588;{}
+}else throw x588;}
 this.$logList.addView(this.raw_FIZString(13,(-5647397),false,(("\nAntaqua "+vn)+J_Update.now_())));
 this.closeBtn_();
 }
@@ -18627,10 +18648,10 @@ this.$t.$colony=c;
 }
 else this.$t.$colony=null;
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T588=this;
+c_(){const T589=this;
 0;
 return this;}
-run(){const T588=this;
+run(){const T589=this;
 T328.$t.$scene.swap_World(q);
 }
 })().c_());
@@ -18687,16 +18708,16 @@ this.para_String("Wybierz mrówkę, a kamera pójdzie za nią. Dwoma palcami prz
 let l;
 let d=new A_ArrayList();
 {l=new A_ArrayList(c.$life.$ants);
-for(let i589=0,a589=$it(l);i589<a589.length;i589++){let a=a589[i589];d.add(((c.$life.work_Ant(a)+"\n")+a.$doing));
+for(let i590=0,a590=$it(l);i590<a590.length;i590++){let a=a590[i590];d.add(((c.$life.work_Ant(a)+"\n")+a.$doing));
 }
 }
 for(let i=0;(i<l.size());i++){let a=l.get(i);
 let r=this.line_StringString(a.name_(),d.get(i));
 this.sm_LinearLayoutStringIOnClickListener(r,"Śledź",92,new (class  extends A_Object{
-c_(){const T590=this;
+c_(){const T591=this;
 0;
 return this;}
-onClick(v){const T590=this;
+onClick(v){const T591=this;
 {c.$life.$follow=a;
 }
 T328.chase_Z(true);
@@ -18705,10 +18726,10 @@ T328.close_();
 })().c_());
 }
 this.wide_StringZIOnClickListener("Zamknij",true,24,new (class  extends A_Object{
-c_(){const T591=this;
+c_(){const T592=this;
 0;
 return this;}
-onClick(v){const T591=this;
+onClick(v){const T592=this;
 T328.close_();
 }
 })().c_());
@@ -18756,10 +18777,10 @@ let bx=x;
 let by=y;
 let fin=(cl&&(this.$msg!==null));
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T592=this;
+c_(){const T593=this;
 0;
 return this;}
-run(){const T592=this;
+run(){const T593=this;
 let q=T328.$t.$scene.world_FFF(bx,by,4.5);
 let e=T328.$t.$scene.$fx;
 e.$wipe=0.22;
@@ -18849,10 +18870,10 @@ cc.bonus_IIJ(4,1,this.now_());
 }
 let gg=g;
 this.show_Runnable(new (class  extends A_Object{
-c_(){const T593=this;
+c_(){const T594=this;
 0;
 return this;}
-run(){const T593=this;
+run(){const T594=this;
 let an=T328.$t.$scene.$ants;
 if(((an!==null)))T328.$t.$scene.$fx.play_IFFFF(3,1.6,gg[0],an.sy_FF(gg[0],gg[1]),gg[1]);
 }
@@ -18916,10 +18937,10 @@ if(((lj!==null))){this.glint_FFFIJ(at[0],at[1],at[2],34,60);
 this.$t.$boost=(A_System.currentTimeMillis()+3000);
 if(((lj[0]===1)))this.coinPop_I(1);
 if(((left===0))){this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T594=this;
+c_(){const T595=this;
 0;
 return this;}
-run(){const T594=this;
+run(){const T595=this;
 if((((T328.$tool===105)||(T328.$tool<0)))){T328.quiet_();
 T328.say_String("Dno posprzątane! Woda dłużej będzie świeża.");
 T328.labels_();
@@ -18949,10 +18970,10 @@ return;
 this.$msg=null;
 this.labels_();
 this.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T595=this;
+c_(){const T596=this;
 0;
 return this;}
-run(){const T595=this;
+run(){const T596=this;
 let q=T328.$t.$scene.world_FFF(x,y,2.5);
 for(let i=0;(i<6);i++)T328.$t.$scene.bubble_FFFF((q[0]+(((Math.random()-0.5))*0.3)),q[1],2.5,(0.02+(Math.random()*0.05)));
 }
@@ -19039,10 +19060,10 @@ this.$logList.addView(this.button_StringZOnClickListener(n,main,l),p);
 }
 closeBtn_(){const T328=this;
 this.wide_StringZIOnClickListener("Zamknij",true,28,new (class  extends A_Object{
-c_(){const T596=this;
+c_(){const T597=this;
 0;
 return this;}
-onClick(v){const T596=this;
+onClick(v){const T597=this;
 T328.$log.setVisibility(8);
 }
 })().c_());
@@ -19077,18 +19098,18 @@ return r;
 }
 flip_IStringStringZRunnable(ic,a,b,on,go){const T328=this;
 let r=this.nav_LinearLayoutIStringStringOnClickListener(this.$logList,ic,a,b,new (class  extends A_Object{
-c_(){const T597=this;
+c_(){const T598=this;
 0;
 return this;}
-onClick(v){const T597=this;
+onClick(v){const T598=this;
 let y=T328.$log.getScrollY();
 go.run();
 if(((T328.$log.getVisibility()===0))){T328.more_();
 T328.$log.post(new (class  extends A_Object{
-c_(){const T598=this;
+c_(){const T599=this;
 0;
 return this;}
-run(){const T598=this;
+run(){const T599=this;
 T328.$log.scrollTo(0,y);
 }
 })().c_());
@@ -19138,37 +19159,37 @@ v.setVideoURI(A_Uri.parse(((("android.resource://"+this.getPackageName())+"/")+i
 v.setZOrderMediaOverlay(true);
 f.addView(v,new A_FrameLayout_LayoutParams((-1),(-1),17));
 let off=new (class  extends A_Object{
-c_(){const T599=this;
+c_(){const T600=this;
 0;
 return this;}
-run(){const T599=this;
+run(){const T600=this;
 v.stopPlayback();
 T328.$root.removeView(f);
 }
 })().c_();
 v.setOnErrorListener(new (class  extends A_Object{
-c_(){const T600=this;
+c_(){const T601=this;
 0;
 return this;}
-onError(p,x,y){const T600=this;
+onError(p,x,y){const T601=this;
 off.run();
 T328.toast_StringI("Film nie chce się otworzyć na tym telefonie.",0);
 return true;
 }
 })().c_());
 v.setOnCompletionListener(new (class  extends A_Object{
-c_(){const T601=this;
+c_(){const T602=this;
 0;
 return this;}
-onCompletion(p){const T601=this;
+onCompletion(p){const T602=this;
 off.run();
 }
 })().c_());
 let x=this.round_StringFOnClickListener("✕",20,new (class  extends A_Object{
-c_(){const T602=this;
+c_(){const T603=this;
 0;
 return this;}
-onClick(b){const T602=this;
+onClick(b){const T603=this;
 off.run();
 }
 })().c_());
@@ -19215,16 +19236,16 @@ res.setPadding(0,this.dp_F(10),0,0);
 let lo=A_Arrays.asList([2,3,4,5]);
 A_Collections.shuffle(lo);
 let end=[false];
-for(let i603=0,a603=$it(lo);i603<a603.length;i603++){let o=a603[i603];{let z=this.button_StringZOnClickListener("",false,null);
+for(let i604=0,a604=$it(lo);i604<a604.length;i604++){let o=a604[i604];{let z=this.button_StringZOnClickListener("",false,null);
 z.setText(J_Info.p_String(k[o]));
 z.setTextSize(16.5);
 z.setPadding(this.dp_F(14),this.dp_F(10),this.dp_F(14),this.dp_F(10));
 z.setMinHeight(this.dp_F(56));
 z.setOnClickListener(new (class  extends A_Object{
-c_(){const T604=this;
+c_(){const T605=this;
 0;
 return this;}
-onClick(b){const T604=this;
+onClick(b){const T605=this;
 if((end[0]))return;
 if(((o!==2))){v.$tries++;
 z.setEnabled(false);
@@ -19256,10 +19277,10 @@ this.$logList.addView(z,p);
 }
 this.$logList.addView(res);
 this.wide_StringZIOnClickListener("Później",false,16,new (class  extends A_Object{
-c_(){const T605=this;
+c_(){const T606=this;
 0;
 return this;}
-onClick(b){const T605=this;
+onClick(b){const T606=this;
 T328.close_();
 }
 })().c_());
@@ -19290,10 +19311,10 @@ this.open_String("Akademia");
 let n=J_Club.count_I(w);
 this.para_String("Prawdziwa wiedza o opiece, bez zmyślania. Każda lekcja mówi też, co w grze jest uproszczone.");
 this.two_aStringPick([((w===0)?"✓ Akwarium":"Akwarium"),((w===1)?"✓ Mrówki":"Mrówki")],new (class  extends A_Object{
-c_(){const T606=this;
+c_(){const T607=this;
 0;
 return this;}
-on_I(k){const T606=this;
+on_I(k){const T607=this;
 T328.academy_I(k);
 }
 })().c_());
@@ -19316,10 +19337,10 @@ let ok=J_Club.passed_I(k);
 let op=(J_Game.lev_I(w)>=lv);
 let r=this.line_StringString(((((i+1|0))+". ")+J_Info.p_String(J_Academy.$L[k][0])),(ok?"Zaliczona":(op?"12 monet i 40 punktów":("Od poziomu "+lv))));
 this.sm_LinearLayoutStringIOnClickListener(r,(ok?"✓":(op?"Czytaj":"🔒")),92,new (class  extends A_Object{
-c_(){const T607=this;
+c_(){const T608=this;
 0;
 return this;}
-onClick(v){const T607=this;
+onClick(v){const T608=this;
 if(((!J_Club.passed_I(k)&&T328.locked_II(lv,w))))return;
 T328.lesson_I(k);
 }
@@ -19343,10 +19364,10 @@ g.addView(this.raw_FIZString(13,(-14249),true,(J_L.$en?"In the game":"W grze")))
 g.addView(this.raw_FIZString(15.5,(-1377281),false,J_Info.p_String(q[2])));
 this.$logList.addView(g,new A_LinearLayout_LayoutParams((-1),(-2)));
 this.wide_StringZIOnClickListener("Czytaj na głos",false,14,new (class  extends A_Object{
-c_(){const T608=this;
+c_(){const T609=this;
 0;
 return this;}
-onClick(v){const T608=this;
+onClick(v){const T609=this;
 T328.speak_String(((((J_Info.p_String(q[0])+". ")+J_Info.p_String(q[1]))+" ")+J_Info.p_String(q[2])));
 }
 })().c_());
@@ -19356,15 +19377,15 @@ let res=this.raw_FIZString(15,(-14249),true," ");
 let lo=A_Arrays.asList([4,5,6]);
 A_Collections.shuffle(lo);
 let end=[false];
-for(let i609=0,a609=$it(lo);i609<a609.length;i609++){let o=a609[i609];{let z=this.button_StringZOnClickListener("",false,null);
+for(let i610=0,a610=$it(lo);i610<a610.length;i610++){let o=a610[i610];{let z=this.button_StringZOnClickListener("",false,null);
 z.setText(J_Info.p_String(q[o]));
 z.setTextSize(16);
 z.setPadding(this.dp_F(14),this.dp_F(10),this.dp_F(14),this.dp_F(10));
 z.setOnClickListener(new (class  extends A_Object{
-c_(){const T610=this;
+c_(){const T611=this;
 0;
 return this;}
-onClick(v){const T610=this;
+onClick(v){const T611=this;
 if((end[0]))return;
 if(((o!==4))){z.setEnabled(false);
 z.setAlpha(0.4);
@@ -19377,10 +19398,10 @@ let nw=J_Club.pass_I(k);
 J_Store.keep_Context(T328);
 res.setText((((J_L.$en?"Yes! Well done!":"Tak! Brawo!"))+((nw?" +12 🪙":""))));
 T328.$h.postDelayed(new (class  extends A_Object{
-c_(){const T611=this;
+c_(){const T612=this;
 0;
 return this;}
-run(){const T611=this;
+run(){const T612=this;
 T328.hush_();
 if(((T328.$log.getVisibility()===0)))T328.academy_I((k/12|0));
 }
@@ -19395,10 +19416,10 @@ this.$logList.addView(z,p);
 }
 this.$logList.addView(res);
 this.wide_StringZIOnClickListener("Wróć",false,14,new (class  extends A_Object{
-c_(){const T612=this;
+c_(){const T613=this;
 0;
 return this;}
-onClick(v){const T612=this;
+onClick(v){const T613=this;
 T328.hush_();
 T328.academy_I((k/12|0));
 }
@@ -19444,10 +19465,10 @@ let d=["Rybki, ozdoby, wielkość i poziom akwarysty","Mrówki, tunele, zapasy i
 for(let i=0;(i<3);i++){let k=i;
 let r=this.line_StringString(n[i],d[i]);
 this.sm_LinearLayoutStringIOnClickListener(r,"Skasuj",92,new (class  extends A_Object{
-c_(){const T613=this;
+c_(){const T614=this;
 0;
 return this;}
-onClick(v){const T613=this;
+onClick(v){const T614=this;
 T328.sure_II(0,k);
 }
 })().c_());
@@ -19458,10 +19479,10 @@ sure_II(step,k){const T328=this;
 let what=J_L.t_String(((k===0)?"akwarium":((k===1)?"terrarium":"cała gra")));
 let q=[(J_L.$en?(("Do you really want to start over: "+what)+"?"):(("Czy na pewno chcesz zacząć od nowa: "+what)+"?")),(J_L.$en?"Do you know that everything you have achieved here will be lost, and a new save will begin?":"Czy wiesz, że wszystko, co tu osiągnąłeś, przepadnie, a zapis zacznie się od nowa?"),(J_L.$en?"Last question. This cannot be undone. Delete for good?":"Ostatnie pytanie. Tego nie da się cofnąć. Skasować na zawsze?")];
 new J_Box().c_Activity(this).setTitle_CharSequence(((((J_L.$en?"Question ":"Pytanie "))+((step+1|0)))+((J_L.$en?" of 3":" z 3")))).setMessage_CharSequence(q[step]).setPositiveButton_CharSequenceOnClickListener(J_L.t_String(((step<2)?"Tak, dalej":"Tak, skasuj na zawsze")),new (class  extends A_Object{
-c_(){const T614=this;
+c_(){const T615=this;
 0;
 return this;}
-onClick(d,w){const T614=this;
+onClick(d,w){const T615=this;
 if(((step<2))){T328.sure_II((step+1|0),k);
 return;
 }
@@ -19575,7 +19596,7 @@ if(((lit>g.$litter)))this.num_StringIIString("Nowe śmieci na dnie",(lit-g.$litt
 }
 let l=this.line_StringString("Nastrój",((lk===null)?"Niczego im nie brakuje":lk));
 l.addView(this.raw_FIZString(18,J_Away.color_F((md/100)),true,((((((was!==md)?(was+"% → "):""))+md)+"% ")+J_MainActivity.mina_F((md/100)))));
-for(let i615=0,a615=$it(nw);i615<a615.length;i615++){let s=a615[i615];this.para_String(("• "+J_L.t_String(s)));
+for(let i616=0,a616=$it(nw);i616<a616.length;i616++){let s=a616[i616];this.para_String(("• "+J_L.t_String(s)));
 }
 }
 num_StringIIString(n,k,col,pre){const T328=this;
@@ -19623,10 +19644,10 @@ this.para_String(((e<2)?"Teraz w głąb.":(((e%2)===0)?"Teraz w prawo.":"Teraz w
 for(let i=0;(i<5);i++){let k=i;
 let r=this.line_StringString(J_MainActivity.$WNG[i],J_MainActivity.$WNGD[i]);
 let b=this.button_StringZOnClickListener("Kop!",go,new (class  extends A_Object{
-c_(){const T616=this;
+c_(){const T617=this;
 0;
 return this;}
-onClick(v){const T616=this;
+onClick(v){const T617=this;
 if((T328.locked_II(lv,1)))return;
 if((!J_Game.can_I(pr))){T328.poor_();
 return;
@@ -19684,10 +19705,10 @@ this.head_String("Cel");
 this.$logList.addView(this.raw_FIZString(16,(-1),false,((((J_Tale.what_I(m)+": ")+Math.min(have,g[1]))+" / ")+g[1])));
 this.bar_FI(Math.min(1,(have/g[1])),(-14249));
 if(((have>=g[1])))this.wide_StringZIOnClickListener(((((J_L.$en?"Turn the page: +":"Przewróć stronę: +"))+g[2])+" 🪙"),true,14,new (class  extends A_Object{
-c_(){const T617=this;
+c_(){const T618=this;
 0;
 return this;}
-onClick(v){const T617=this;
+onClick(v){const T618=this;
 let n;
 {n=J_Tale.claim_IWorldColony(m,w,c);
 }
@@ -19717,10 +19738,10 @@ this.$log.setVisibility(0);
 }
 ask_StringRunnable(q,go){const T328=this;
 new J_Box().c_Activity(this).setMessage_CharSequence(J_L.t_String(q)).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Tak"),new (class  extends A_Object{
-c_(){const T618=this;
+c_(){const T619=this;
 0;
 return this;}
-onClick(d,w){const T618=this;
+onClick(d,w){const T619=this;
 go.run();
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Anuluj"),null).show_();
@@ -19741,10 +19762,10 @@ let r=this.line_StringString(n[i],((d===null)?null:d[i]));
 let q=new A_LinearLayout_LayoutParams(this.dp_F(92),this.dp_F(48));
 q.leftMargin=this.dp_F(6);
 r.addView(this.button_StringZOnClickListener(((i===cur)?"Wybrane":"Wybierz"),(i===cur),new (class  extends A_Object{
-c_(){const T619=this;
+c_(){const T620=this;
 0;
 return this;}
-onClick(v){const T619=this;
+onClick(v){const T620=this;
 p.on_I(k);
 }
 })().c_()),q);
@@ -19768,10 +19789,10 @@ for(let i=0;(i<5);i++){let k=i;
 let q=new A_LinearLayout_LayoutParams(0,this.dp_F(48),1);
 if(((i>0)))q.leftMargin=this.dp_F(6);
 dr.addView(this.button_StringZOnClickListener(en[i],(c.$every===ev[i]),new (class  extends A_Object{
-c_(){const T620=this;
+c_(){const T621=this;
 0;
 return this;}
-onClick(v){const T620=this;
+onClick(v){const T621=this;
 {c.$every=ev[k];
 c.$nextDrop=0;
 }
@@ -19787,24 +19808,24 @@ let a=this.text_FIZ(22,(-1),true);
 a.setText("Nowa kolonia");
 this.$logList.addView(a);
 this.wide_StringZIOnClickListener("Gatunki mrówek",true,10,new (class  extends A_Object{
-c_(){const T621=this;
+c_(){const T622=this;
 0;
 return this;}
-onClick(v){const T621=this;
+onClick(v){const T622=this;
 T328.antKinds_();
 }
 })().c_());
 this.para_String("Tutaj zaczynasz od nowa z tym samym gatunkiem. Poziom i monety zostają.");
 this.wide_StringZIOnClickListener("Załóż nową kolonię",true,14,new (class  extends A_Object{
-c_(){const T622=this;
-0;
-return this;}
-onClick(v){const T622=this;
-T328.ask_StringRunnable("Obecna kolonia i jej tunele znikną.",new (class  extends A_Object{
 c_(){const T623=this;
 0;
 return this;}
-run(){const T623=this;
+onClick(v){const T623=this;
+T328.ask_StringRunnable("Obecna kolonia i jej tunele znikną.",new (class  extends A_Object{
+c_(){const T624=this;
+0;
+return this;}
+run(){const T624=this;
 let nk;
 {nk=J_Colony.found_JIColony(J_Store.now_I(3),c.kind_(),c);
 }
@@ -19816,10 +19837,10 @@ T328.labels_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Zamknij",false,10,new (class  extends A_Object{
-c_(){const T624=this;
+c_(){const T625=this;
 0;
 return this;}
-onClick(v){const T624=this;
+onClick(v){const T625=this;
 T328.$log.setVisibility(8);
 }
 })().c_());
@@ -19834,20 +19855,20 @@ let w=J_Store.get_Context(this);
 this.open_String("Akwarium");
 let n=J_Store.now_I(0);
 this.wide_StringZIOnClickListener("Stwórz nowe akwarium",true,16,new (class  extends A_Object{
-c_(){const T625=this;
+c_(){const T626=this;
 0;
 return this;}
-onClick(v){const T625=this;
+onClick(v){const T626=this;
 T328.builder_();
 T328.$log.scrollTo(0,0);
 }
 })().c_());
 this.head_String("Wygląd akwarium");
 this.pick_aStringaStringIPick(J_Decor.$NAME,J_Decor.$INFO,w.$theme,new (class  extends A_Object{
-c_(){const T626=this;
+c_(){const T627=this;
 0;
 return this;}
-on_I(k){const T626=this;
+on_I(k){const T627=this;
 if((T328.locked_II(J_Game.$THEME[k],0)))return;
 let bk;
 {w.$theme=k;
@@ -19861,12 +19882,12 @@ this.head_String("Mieszkańcy");
 let fs;
 {fs=new A_ArrayList(w.$fish);
 }
-for(let i627=0,a627=$it(fs);i627<a627.length;i627++){let f=a627[i627];{let r=this.line_StringString(f.$name,(((((J_World.$SP[f.$sp]+", ")+J_MainActivity.pl_IStringStringString($i(f.days_J(n)),"dzień","dni","dni"))+", ")+$S.format(J_L.loc_(),"%.1f",[f.cm_J(n)]))+" cm"));
+for(let i628=0,a628=$it(fs);i628<a628.length;i628++){let f=a628[i628];{let r=this.line_StringString(f.$name,(((((J_World.$SP[f.$sp]+", ")+J_MainActivity.pl_IStringStringString($i(f.days_J(n)),"dzień","dni","dni"))+", ")+$S.format(J_L.loc_(),"%.1f",[f.cm_J(n)]))+" cm"));
 this.sm_LinearLayoutStringIOnClickListener(r,"Oddaj",72,new (class  extends A_Object{
-c_(){const T628=this;
+c_(){const T629=this;
 0;
 return this;}
-onClick(v){const T628=this;
+onClick(v){const T629=this;
 {w.drop_Fish(f);
 w.note_JString(J_Store.now_I(0),(((f.$name+" (")+J_World.$SP[f.$sp])+") trafia do nowego domu."));
 }
@@ -19876,27 +19897,27 @@ T328.changed_();
 }
 }
 this.wide_StringZIOnClickListener("Kup rybkę",true,20,new (class  extends A_Object{
-c_(){const T629=this;
+c_(){const T630=this;
 0;
 return this;}
-onClick(v){const T629=this;
+onClick(v){const T630=this;
 T328.close_();
 T328.addFish_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Urządzanie akwarium",false,8,new (class  extends A_Object{
-c_(){const T630=this;
-0;
-return this;}
-onClick(v){const T630=this;
-T328.furnish_();
-}
-})().c_());
-this.wide_StringZIOnClickListener("Zamknij",true,28,new (class  extends A_Object{
 c_(){const T631=this;
 0;
 return this;}
 onClick(v){const T631=this;
+T328.furnish_();
+}
+})().c_());
+this.wide_StringZIOnClickListener("Zamknij",true,28,new (class  extends A_Object{
+c_(){const T632=this;
+0;
+return this;}
+onClick(v){const T632=this;
 T328.$log.setVisibility(8);
 }
 })().c_());
@@ -19904,54 +19925,54 @@ T328.$log.setVisibility(8);
 builder_(){const T328=this;
 this.open_String("Nowe akwarium");
 let sum=0;
-for(let i632=0,a632=this.$cnt;i632<a632.length;i632++){let c=a632[i632];sum=((sum+c|0)|0);
+for(let i633=0,a633=this.$cnt;i633<a633.length;i633++){let c=a633[i633];sum=((sum+c|0)|0);
 }
 let total=sum;
 this.para_String("Zaczynasz od siedmiu młodych rybek. Monety i poziom zostają.");
 this.head_String("Zasady");
 let a=this.line_StringString("Rozmnażanie","Pary składają ikrę i mają młode");
 this.sm_LinearLayoutStringIOnClickListener(a,((((this.$flags&1))===0)?"Tak":"Nie"),72,new (class  extends A_Object{
-c_(){const T633=this;
+c_(){const T634=this;
 0;
 return this;}
-onClick(v){const T633=this;
+onClick(v){const T634=this;
 T328.$flags=((T328.$flags^1)|0);
 T328.builder_();
 }
 })().c_());
 let b=this.line_StringString("Nowi przybysze","Co jakiś czas wprowadzają się nowe gatunki");
 this.sm_LinearLayoutStringIOnClickListener(b,((((this.$flags&2))===0)?"Tak":"Nie"),72,new (class  extends A_Object{
-c_(){const T634=this;
+c_(){const T635=this;
 0;
 return this;}
-onClick(v){const T634=this;
+onClick(v){const T635=this;
 T328.$flags=((T328.$flags^2)|0);
 T328.builder_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Stwórz akwarium",true,28,new (class  extends A_Object{
-c_(){const T635=this;
+c_(){const T636=this;
 0;
 return this;}
-onClick(v){const T635=this;
+onClick(v){const T636=this;
 if(((total===0))){T328.toast_StringI("Dodaj przynajmniej jedną rybkę.",0);
 return;
 }
 T328.ask_StringRunnable("Obecne akwarium i jego rybki znikną.",new (class  extends A_Object{
-c_(){const T636=this;
+c_(){const T637=this;
 0;
 return this;}
-run(){const T636=this;
+run(){const T637=this;
 let n=J_Store.now_I(0);
 let q=J_World.custom_JJaIaIII(n,($lmul(n,31)+7),T328.$cnt,T328.$ages,30,T328.$flags);
 q.inherit_World(J_Store.get_Context(T328));
 J_Store.replace_ContextWorld(T328,q);
 T328.$t.$scene.$w=q;
 T328.$t.post_Runnable(new (class  extends A_Object{
-c_(){const T637=this;
+c_(){const T638=this;
 0;
 return this;}
-run(){const T637=this;
+run(){const T638=this;
 T328.$t.$scene.swap_World(q);
 }
 })().c_());
@@ -19962,10 +19983,10 @@ T328.labels_();
 }
 })().c_());
 this.wide_StringZIOnClickListener("Wróć",false,10,new (class  extends A_Object{
-c_(){const T638=this;
+c_(){const T639=this;
 0;
 return this;}
-onClick(v){const T638=this;
+onClick(v){const T639=this;
 T328.fishList_();
 T328.$log.scrollTo(0,0);
 }
@@ -20014,10 +20035,10 @@ this.labels_();
 if(((this.$start!==null))){let z=this.$start;
 this.$start=null;
 z.animate().alpha(0).scaleX(1.08).scaleY(1.08).setDuration(320).withEndAction(new (class  extends A_Object{
-c_(){const T639=this;
+c_(){const T640=this;
 0;
 return this;}
-run(){const T639=this;
+run(){const T640=this;
 T328.$root.removeView(z);
 }
 })().c_());
@@ -20025,10 +20046,10 @@ T328.$root.removeView(z);
 if((!J_Store.fresh_ContextI(this,((m===3)?1:0))))this.report_();
 if(((((m===3)&&!this.$asked)&&!J_Store.p_Context(this).getBoolean("wAsk",false)))){this.$asked=true;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T640=this;
+c_(){const T641=this;
 0;
 return this;}
-run(){const T640=this;
+run(){const T641=this;
 if((((((((J_Store.$mode===3)&&(T328.$start===null))&&(T328.$rideUi===null))&&(T328.$arr===null))&&T328.$shown)&&(T328.$log.getVisibility()!==0)))){J_Store.p_Context(T328).edit().putBoolean("wAsk",true).apply();
 T328.sky_();
 }
@@ -20063,10 +20084,10 @@ a.setText("Gdy u Ciebie pada, w terrarium też spadnie deszcz albo śnieg, a mr�
 b.addView(a);
 let bt=new A_LinearLayout(this);
 bt.addView(this.button_StringZOnClickListener("Nie teraz",false,new (class  extends A_Object{
-c_(){const T641=this;
+c_(){const T642=this;
 0;
 return this;}
-onClick(v){const T641=this;
+onClick(v){const T642=this;
 T328.$root.removeView(f);
 T328.labels_();
 }
@@ -20074,10 +20095,10 @@ T328.labels_();
 let p=new A_LinearLayout_LayoutParams(0,this.dp_F(52),1);
 p.leftMargin=this.dp_F(8);
 bt.addView(this.button_StringZOnClickListener("Tak, włącz",true,new (class  extends A_Object{
-c_(){const T642=this;
+c_(){const T643=this;
 0;
 return this;}
-onClick(v){const T642=this;
+onClick(v){const T643=this;
 T328.$root.removeView(f);
 T328.auto_();
 }
@@ -20116,10 +20137,10 @@ let d=J_Weather.deg_Z($eq(A_Locale.getDefault().getCountry(),"US"));
 this.para_String(((J_Weather.$set===0)?(J_Weather.fresh_()?((("Teraz: "+J_L.t_String(J_MainActivity.$WN[J_Weather.$kind]))+", ")+d):((J_Net.$why.length>0)?J_Net.$why:"Czekam na pierwszą pogodę.")):("Teraz ustawione ręcznie: "+J_L.t_String(J_Weather.$SET[J_Weather.$set]))));
 for(let i=0;(i<5);i++){let k=i;
 this.wide_StringZIOnClickListener(J_Weather.$SET[i],(J_Weather.$set===i),8,new (class  extends A_Object{
-c_(){const T643=this;
+c_(){const T644=this;
 0;
 return this;}
-onClick(v){const T643=this;
+onClick(v){const T644=this;
 if(((k===0))){T328.close_();
 T328.auto_();
 return;
@@ -20140,9 +20161,9 @@ return false;
 choosePic_(){const T328=this;
 try{this.startActivityForResult(new A_Intent("android.intent.action.GET_CONTENT").setType("image/*").addCategory("android.intent.category.OPENABLE"),8);
 }
-catch(x644){x644=$ex(x644);if(x644 instanceof A_RuntimeException){let e=x644;{this.toast_StringI("Telefon nie otworzył zdjęć.",0);
+catch(x645){x645=$ex(x645);if(x645 instanceof A_RuntimeException){let e=x645;{this.toast_StringI("Telefon nie otworzył zdjęć.",0);
 }
-}else throw x644;}
+}else throw x645;}
 }
 links_(){const T328=this;
 this.open_String("Jak to się łączy");
@@ -20178,7 +20199,7 @@ this.open_String("Historia losowań");
 let n=J_Lucky.$hist.size();
 let sum=0;
 let an=0;
-for(let i645=0,a645=$it(J_Lucky.$hist);i645<a645.length;i645++){let q=a645[i645];if(((q[1]===0)))sum=((sum+(q[2]|0)|0)|0);
+for(let i646=0,a646=$it(J_Lucky.$hist);i646<a646.length;i646++){let q=a646[i646];if(((q[1]===0)))sum=((sum+(q[2]|0)|0)|0);
 else if(((q[1]!==3)))an++;
 }
 if(((n===0)))this.para_String("Jeszcze nic tu nie ma. Zakręć bębnem, a nagroda pojawi się na liście.");
@@ -20246,13 +20267,13 @@ let go=$z(1,null);
 let od=this.raw_FIZString(12.5,(-5647397),false,"");
 let won=$z(1,null);
 d[0]=new (class  extends J_Drum{
-c_ContextaPrizeaBitmap(c,reel,art){const T646=this;
+c_ContextaPrizeaBitmap(c,reel,art){const T647=this;
 super.c_ContextaPrizeaBitmap(c,reel,art);
 return this;}
-click_(){const T646=this;
+click_(){const T647=this;
 this.performHapticFeedback(4);
 }
-stopped_(){const T646=this;
+stopped_(){const T647=this;
 this.performHapticFeedback(0);
 let p=won[0];
 h1.setText(J_Lucky.name_Prize(p));
@@ -20269,10 +20290,10 @@ od.setText((J_L.$en?"Coins are the most common prize. Legendary animals are the 
 od.setGravity(17);
 let can=J_Lucky.ready_();
 go[0]=this.button_StringZOnClickListener((can?"Losuj!":"Zamknij"),true,new (class  extends A_Object{
-c_(){const T647=this;
+c_(){const T648=this;
 0;
 return this;}
-onClick(v){const T647=this;
+onClick(v){const T648=this;
 if((((won[0]!==null)||!J_Lucky.ready_()))){T328.closeLucky_();
 return;
 }
@@ -20296,10 +20317,10 @@ h2.setText((J_L.$en?(((("Next draw in "+Math.trunc(ms/3600000))+" h ")+Math.trun
 }
 b.addView(od);
 {let hb=this.button_StringZOnClickListener("Historia losowań",false,new (class  extends A_Object{
-c_(){const T648=this;
+c_(){const T649=this;
 0;
 return this;}
-onClick(v){const T648=this;
+onClick(v){const T649=this;
 if((((won[0]!==null)&&!d[0].$done)))return;
 T328.closeLucky_();
 T328.draws_();
@@ -20315,10 +20336,10 @@ gp.topMargin=this.dp_F(12);
 b.addView(go[0],gp);
 f.addView(b,new A_FrameLayout_LayoutParams((-1),(-1)));
 let x=this.round_StringFOnClickListener("✕",18,new (class  extends A_Object{
-c_(){const T649=this;
+c_(){const T650=this;
 0;
 return this;}
-onClick(v){const T649=this;
+onClick(v){const T650=this;
 T328.closeLucky_();
 }
 })().c_());
@@ -20437,10 +20458,10 @@ J_Store.tutKeep_Context(this);
 let fin=(J_Guide.step_I(w)===null);
 let nw=(J_Store.$tour[w]===0);
 let again=new (class  extends A_Object{
-c_(){const T650=this;
+c_(){const T651=this;
 0;
 return this;}
-run(){const T650=this;
+run(){const T651=this;
 J_Store.$tour[w]=J_Store.$tour[2]=0;
 J_Store.$tutTo=Math.max(J_Store.$tutTo,(A_System.currentTimeMillis()+86400000));
 J_Store.tutKeep_Context(T328);
@@ -20450,18 +20471,18 @@ T328.labels_();
 })().c_();
 let b=new J_Box().c_Activity(this).setTitle_CharSequence(J_L.t_String((fin?"Powtórzyć samouczek?":"Kontynuować samouczek?"))).setMessage_CharSequence((J_L.t_String(((w===1)?"Oprowadzę Cię po terrarium krok po kroku.":"Oprowadzę Cię po akwarium krok po kroku."))+((fin?"":(((("\n"+((J_L.$en?"Step ":"Krok ")))+((J_Guide.at_I(w)+1|0)))+" / ")+J_Guide.all_I(w))))));
 let ag=new (class  extends A_Object{
-c_(){const T651=this;
-0;
-return this;}
-onClick(d,k){const T651=this;
-again.run();
-}
-})().c_();
-let off=new (class  extends A_Object{
 c_(){const T652=this;
 0;
 return this;}
 onClick(d,k){const T652=this;
+again.run();
+}
+})().c_();
+let off=new (class  extends A_Object{
+c_(){const T653=this;
+0;
+return this;}
+onClick(d,k){const T653=this;
 J_Store.tut_ContextZ(T328,false);
 T328.quiet_();
 T328.say_String("Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.");
@@ -20539,15 +20560,15 @@ this.$root.addView(v,p);
 v.setScaleX(0.3);
 v.setScaleY(0.3);
 v.animate().scaleX(1).scaleY(1).setDuration(260).setInterpolator(new A_OvershootInterpolator(2.4)).withEndAction(new (class  extends A_Object{
-c_(){const T653=this;
-0;
-return this;}
-run(){const T653=this;
-v.animate().translationY((-T328.dp_F(70))).alpha(0).setStartDelay(450).setDuration(600).withEndAction(new (class  extends A_Object{
 c_(){const T654=this;
 0;
 return this;}
 run(){const T654=this;
+v.animate().translationY((-T328.dp_F(70))).alpha(0).setStartDelay(450).setDuration(600).withEndAction(new (class  extends A_Object{
+c_(){const T655=this;
+0;
+return this;}
+run(){const T655=this;
 T328.$root.removeView(v);
 }
 })().c_());
@@ -20557,10 +20578,10 @@ v.performHapticFeedback(1);
 }
 tourShow_(){const T328=this;
 this.$h.postDelayed(new (class  extends A_Object{
-c_(){const T655=this;
+c_(){const T656=this;
 0;
 return this;}
-run(){const T655=this;
+run(){const T656=this;
 if(((!T328.tourOn_()||!T328.opened_())))return;
 let v=T328.stepView_I(T328.tourStep_()[0]);
 let y=0;
@@ -20571,19 +20592,19 @@ T328.$side.smoothScrollTo(0,Math.max(0,(y-T328.dp_F(150)|0)));
 }
 tutOff_(){const T328=this;
 new J_Box().c_Activity(this).setTitle_CharSequence(J_L.t_String("Wyłączyć samouczek?")).setMessage_CharSequence(J_L.t_String("Możesz go ukryć do jutra albo wyłączyć na stałe. Włączysz go ponownie w ustawieniach: menu, Ustawienia, Samouczek.")).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Wyłącz na stałe"),new (class  extends A_Object{
-c_(){const T656=this;
+c_(){const T657=this;
 0;
 return this;}
-onClick(d,k){const T656=this;
+onClick(d,k){const T657=this;
 J_Store.tut_ContextZ(T328,false);
 T328.quiet_();
 T328.say_String("Samouczek wyłączony. Włączysz go znowu: menu, Ustawienia, Samouczek.");
 }
 })().c_()).setNeutralButton_CharSequenceOnClickListener(J_L.t_String("Ukryj do jutra"),new (class  extends A_Object{
-c_(){const T657=this;
+c_(){const T658=this;
 0;
 return this;}
-onClick(d,k){const T657=this;
+onClick(d,k){const T658=this;
 J_Store.$tutHid=J_World.midnight_J(((J_World.real_()+86400000)+3600000));
 J_Store.tutKeep_Context(T328);
 T328.quiet_();
@@ -20599,7 +20620,7 @@ return ((((z===null)||(z.$fx>=0))||(z.$prog>0))?$z(0,null):[[z.cx_(),z.cy_()]]);
 let s=this.$t.$scene;
 let o=new A_ArrayList();
 try{if(((k===5))){let w=this.w_();
-{for(let i658=0,a658=$it(w.$junk);i658<a658.length;i658++){let j=a658[i658];if(((j[5]===0))){let p=s.screen_FFF(j[1],(s.jy_aF(j)+0.1),j[2]);
+{for(let i659=0,a659=$it(w.$junk);i659<a659.length;i659++){let j=a659[i659];if(((j[5]===0))){let p=s.screen_FFF(j[1],(s.jy_aF(j)+0.1),j[2]);
 if(((p!==null)))o.add(p);
 }
 }
@@ -20608,7 +20629,7 @@ if(((p!==null)))o.add(p);
 else if(((k===4))){let b=s.$bodies.get(this.$spId);
 let p=((b===null)?null:s.screen_FFF(b.$x,b.$y,b.$z));
 if(((((((p===null)||(p[1]<(s.$HH*0.16)))||(p[1]>(s.$HH*0.78)))||(p[0]<(s.$W*0.08)))||(p[0]>(s.$W*0.92))))){let bd=1000000000;
-for(let i659=0,a659=$it(s.$bodies.entrySet());i659<a659.length;i659++){let e=a659[i659];{let q=s.screen_FFF(e.getValue().$x,e.getValue().$y,e.getValue().$z);
+for(let i660=0,a660=$it(s.$bodies.entrySet());i660<a660.length;i660++){let e=a660[i660];{let q=s.screen_FFF(e.getValue().$x,e.getValue().$y,e.getValue().$z);
 if(((q===null)))continue;
 let d=$hy((q[0]-(s.$W*0.5)),(q[1]-(s.$HH*0.45)));
 if(((d<bd))){bd=d;
@@ -20623,14 +20644,14 @@ if(((p!==null)))o.add(p);
 else {let an=s.$ants;
 let c=this.colony_();
 if((((an===null)||(an.$nest===null))))return $z(0,null);
-{if(((k===1))){for(let i660=0,a660=$it(c.$items);i660<a660.length;i660++){let i=a660[i660];if(((((i.$up===0)&&(i.$drop<=0))&&i.heavy_()))){let p=s.screen_FFF(i.$x,(an.sy_FF(i.$x,i.$z)+(i.rad_()*0.3)),i.$z);
+{if(((k===1))){for(let i661=0,a661=$it(c.$items);i661<a661.length;i661++){let i=a661[i661];if(((((i.$up===0)&&(i.$drop<=0))&&i.heavy_()))){let p=s.screen_FFF(i.$x,(an.sy_FF(i.$x,i.$z)+(i.rad_()*0.3)),i.$z);
 if(((p!==null)))o.add(p);
 }
 }
 }
 else if(((k===3))){let p=an.spot_I(this.$spId);
 if(((((p===null)||(p[1]<(s.$HH*0.14)))||(p[1]>(s.$HH*0.78))))){this.$spId=(-1);
-for(let i661=0,a661=$it(c.$life.$ants);i661<a661.length;i661++){let a=a661[i661];{let q=an.spot_I(a.$id);
+for(let i662=0,a662=$it(c.$life.$ants);i662<a662.length;i662++){let a=a662[i662];{let q=an.spot_I(a.$id);
 if(((((((q!==null)&&(q[1]>(s.$HH*0.16)))&&(q[1]<(s.$HH*0.7)))&&(q[0]>(s.$W*0.1)))&&(q[0]<(s.$W*0.8))))){this.$spId=a.$id;
 p=q;
 break;
@@ -20646,7 +20667,7 @@ let bd=(-1);
 for(let i=(-6);(i<=6);i++){let x=(i*0.25);
 let z=(-0.95);
 let d=9;
-for(let i662=0,a662=$it(c.$items);i662<a662.length;i662++){let q=a662[i662];if(((q.$up===0)))d=Math.min(d,$hy((q.$x-x),(q.$z-z)));
+for(let i663=0,a663=$it(c.$items);i663<a663.length;i663++){let q=a663[i663];if(((q.$up===0)))d=Math.min(d,$hy((q.$x-x),(q.$z-z)));
 }
 d-=(Math.abs(x)*0.1);
 if(((d>bd))){bd=d;
@@ -20660,8 +20681,8 @@ if(((p!==null)))o.add(p);
 }
 }
 }
-catch(x663){x663=$ex(x663);if(x663 instanceof A_RuntimeException){let e=x663;{}
-}else throw x663;}
+catch(x664){x664=$ex(x664);if(x664 instanceof A_RuntimeException){let e=x664;{}
+}else throw x664;}
 return o.toArray($z(0,null));
 }
 onBackPressed(){const T328=this;
@@ -20781,20 +20802,20 @@ this.$t.gone_();
 }
 class J_MainActivity_T extends A_TextView{
 $raw=null;
-c_Context(c){const T664=this;
+c_Context(c){const T665=this;
 super.$c(c);
 return this;}
-setText(s,b){const T664=this;
+setText(s,b){const T665=this;
 this.$raw=s;
 super.setText(((s===null)?null:J_L.t_String($str(s))),b);
 }
 }
 class J_MainActivity_B extends A_Button{
 $raw=null;
-c_Context(c){const T665=this;
+c_Context(c){const T666=this;
 super.$c(c);
 return this;}
-setText(s,b){const T665=this;
+setText(s,b){const T666=this;
 this.$raw=s;
 super.setText(((s===null)?null:J_L.t_String($str(s))),b);
 }
@@ -20820,7 +20841,7 @@ $up=false;
 $p=null;
 $dn=0;
 $t0=0;
-$i668(){const T668=this;
+$i669(){const T669=this;
 this.$room=new A_ArrayList();
 this.$way=new A_ArrayList();
 this.$name=new A_ArrayList();
@@ -20828,9 +20849,9 @@ this.$goal=new A_HashSet();
 this.$p=new A_Paint(3);
 this.$t0=A_SystemClock.uptimeMillis();
 }
-c_ContextLifeAntIZ(c,l,me,g,labels){const T668=this;
+c_ContextLifeAntIZ(c,l,me,g,labels){const T669=this;
 super.$c(c);
-this.$i668();
+this.$i669();
 this.$labels=labels;
 this.$dn=this.getResources().getDisplayMetrics().density;
 let n=l.$n;
@@ -20845,7 +20866,7 @@ this.$name.add(J_L.t_String(J_Nest.$NAME[k]));
 this.$y0=Math.min(this.$y0,((q[1]-q[3])-0.45));
 if((((g===(-2))?(i===l.queen_()):((g>=0)&&(k===g)))))this.$goal.add((this.$room.size()-1|0));
 }
-for(let i669=0,a669=$it(n.$edges);i669<a669.length;i669++){let e=a669[i669];if(((n.tun_EdgeF(e,l.$d)>=0.95)))this.$way.add(e.$p);
+for(let i670=0,a670=$it(n.$edges);i670<a670.length;i670++){let e=a670[i670];if(((n.tun_EdgeF(e,l.$d)>=0.95)))this.$way.add(e.$p);
 }
 this.$up=(g===(-1));
 if(((me!==null))){this.$top=me.$surf;
@@ -20854,15 +20875,15 @@ this.$ay=(me.$surf?8.29:me.$y);
 }
 this.setContentDescription(J_L.t_String("Mapa mrowiska"));
 return this;}
-want_I(w){const T668=this;
+want_I(w){const T669=this;
 return Math.max(w,Math.round(((((this.$x1-this.$x0))*68)*this.$dn)));
 }
-onMeasure(a,b){const T668=this;
+onMeasure(a,b){const T669=this;
 let w=A_View_MeasureSpec.getSize(a);
 if(((A_View_MeasureSpec.getMode(a)===0)))w=this.want_I(0);
 this.setMeasuredDimension(w,((A_View_MeasureSpec.getMode(b)===1073741824)?A_View_MeasureSpec.getSize(b):Math.round(((w*((this.$y1-this.$y0)))/((this.$x1-this.$x0))))));
 }
-onDraw(c){const T668=this;
+onDraw(c){const T669=this;
 let W=this.getWidth();
 let H=this.getHeight();
 let k=Math.min((W/((this.$x1-this.$x0))),(H/((this.$y1-this.$y0))));
@@ -20887,7 +20908,7 @@ this.$p.setStrokeCap(A_Paint_Cap.ROUND);
 this.$p.setStrokeJoin(A_Paint_Join.ROUND);
 this.$p.setStrokeWidth((0.17*k));
 this.$p.setColor((-13755377));
-for(let i670=0,a670=$it(this.$way);i670<a670.length;i670++){let e=a670[i670];{let q=new A_Path();
+for(let i671=0,a671=$it(this.$way);i671<a671.length;i671++){let e=a671[i671];{let q=new A_Path();
 for(let i=0;(i<e.length);i++){let x=(ox+(e[i][0]*k));
 let y=(oy+(((this.$y1-e[i][1]))*k));
 if(((i===0)))q.moveTo(x,y);
@@ -20926,7 +20947,7 @@ let x=(ox+(q[0]*k));
 let y=(oy+(((this.$y1-q[1]))*k));
 this.text_CanvasStringFFFF(c,this.$name.get(i),x,y,Math.max((1*k),(60*this.$dn)),(this.$labels?10.5:15));
 }
-if((this.$up)){for(let i671=0,a671=J_Nest.$EX;i671<a671.length;i671++){let e=a671[i671];{this.$p.setStyle(A_Paint_Style.STROKE);
+if((this.$up)){for(let i672=0,a672=J_Nest.$EX;i672<a672.length;i672++){let e=a672[i672];{this.$p.setStyle(A_Paint_Style.STROKE);
 this.$p.setStrokeWidth((4*this.$dn));
 this.$p.setColor((-1));
 c.drawCircle((ox+(e*k)),g,(((9+(6*pul)))*this.$dn),this.$p);
@@ -20946,7 +20967,7 @@ this.postInvalidateOnAnimation();
 }
 c.restore();
 }
-text_CanvasStringFFFF(c,s,x,y,w,sp){const T668=this;
+text_CanvasStringFFFF(c,s,x,y,w,sp){const T669=this;
 this.$p.setTextSize((sp*this.getResources().getDisplayMetrics().scaledDensity));
 let a=s;
 let b=null;
@@ -20974,29 +20995,29 @@ $edges=null;
 $adj=null;
 $ext=0;
 $YB=0;
-$i672(){const T672=this;
+$i673(){const T673=this;
 this.$nodes=new A_ArrayList();
 this.$edges=new A_ArrayList();
 this.$adj=new A_ArrayList();
 this.$YB=(-0.75);
 }
-sw_(){const T672=this;
+sw_(){const T673=this;
 return (2.62+(2.3*this.side_()));
 }
-down_(){const T672=this;
+down_(){const T673=this;
 return Math.min(2,this.$ext);
 }
-side_(){const T672=this;
+side_(){const T673=this;
 return ((this.$ext>2)?(((this.$ext-1|0))/2|0):0);
 }
 static slow_I(e){return (1+(0.1*Math.max(0,(e-2|0))));
 }
-c_JI(seed,style){const T672=this;
+c_JI(seed,style){const T673=this;
 this.c_JIIaFaI(seed,style,0,null,null);
 return this;}
-c_JIIaFaI(seed,style,ext,days,wing){const T672=this;
+c_JIIaFaI(seed,style,ext,days,wing){const T673=this;
 0;
-this.$i672();
+this.$i673();
 this.$style=style;
 let r=new A_Random(($lmul(seed,7919)+style));
 for(let i=0;(i<3);i++)this.node_aF([J_Nest.$EX[i],8.17,0,0,0,[(-9),9,17][i]]);
@@ -21020,10 +21041,10 @@ for(let i=0;(i<4);i++){first.get(i)[2]*=((i===0)?0.92:0.84);
 first.get(i)[3]*=0.92;
 }
 A_Collections.sort(c,new (class  extends A_Object{
-c_(){const T673=this;
+c_(){const T674=this;
 0;
 return this;}
-compare(a,b){const T673=this;
+compare(a,b){const T674=this;
 return A_Float.compare(a[4],b[4]);
 }
 })().c_());
@@ -21031,9 +21052,9 @@ c.addAll(0,first);
 let n=c.size();
 let sp=((style===3)?0.8:1);
 let pl=new A_ArrayList();
-for(let i674=0,a674=J_Nest.$PLAN[style];i674<a674.length;i674++){let k=a674[i674];pl.add(k);
+for(let i675=0,a675=J_Nest.$PLAN[style];i675<a675.length;i675++){let k=a675[i675];pl.add(k);
 }
-for(let i675=0,a675=[1,2,7,3];i675<a675.length;i675++){let k=a675[i675];pl.removeO(k);
+for(let i676=0,a676=[1,2,7,3];i676<a676.length;i676++){let k=a676[i676];pl.removeO(k);
 }
 pl.addAll(0,A_Arrays.asList([1,2,7,3]));
 while(((pl.size()<n)))pl.add(7);
@@ -21151,31 +21172,31 @@ if(((best>=0)))this.edge_IIFRandom(best,i,(this.$nodes.get(i)[5]+1.5),q);
 }
 }
 return this;}
-swell_IF(i,f){const T672=this;
+swell_IF(i,f){const T673=this;
 if((((i<3)||(i>=this.$nodes.size()))))return;
 let q=this.$nodes.get(i);
 let lim=Math.max(q[2],((2.4+(((this.side_()>0)?((2.3*this.side_())+0.5):0)))-Math.abs(q[0])));
 q[2]=Math.min(lim,(q[2]*f));
 q[3]=Math.min(0.36,(q[3]*f));
 }
-detour_IIF(a,b,day){const T672=this;
+detour_IIF(a,b,day){const T673=this;
 if(((((((a<3)||(b<3))||(a>=this.$nodes.size()))||(b>=this.$nodes.size()))||(this.link_II(a,b)>=0))))return false;
 this.edge_IIFRandom(a,b,day,new A_Random((Math.imul(a,991)+b|0)));
 return true;
 }
-node_aF(v){const T672=this;
+node_aF(v){const T673=this;
 this.$nodes.add(v);
 this.$adj.add(new A_ArrayList());
 return (this.$nodes.size()-1|0);
 }
-link_II(a,b){const T672=this;
-for(let i676=0,a676=$it(this.$adj.get(a));i676<a676.length;i676++){let e=a676[i676];if((((this.$edges.get(e).$a===b)||(this.$edges.get(e).$b===b))))return e;
+link_II(a,b){const T673=this;
+for(let i677=0,a677=$it(this.$adj.get(a));i677<a677.length;i677++){let e=a677[i677];if((((this.$edges.get(e).$a===b)||(this.$edges.get(e).$b===b))))return e;
 }
 return (-1);
 }
-cross_aFaFIIArrayListI(a,b,ia,ib,c,k){const T672=this;
+cross_aFaFIIArrayListI(a,b,ia,ib,c,k){const T673=this;
 let n=0;
-for(let i677=0,a677=$it(c);i677<a677.length;i677++){let q=a677[i677];{if(((($hy((q[0]-a[0]),(q[1]-a[1]))<0.02)||($hy((q[0]-b[0]),(q[1]-b[1]))<0.02))))continue;
+for(let i678=0,a678=$it(c);i678<a678.length;i678++){let q=a678[i678];{if(((($hy((q[0]-a[0]),(q[1]-a[1]))<0.02)||($hy((q[0]-b[0]),(q[1]-b[1]))<0.02))))continue;
 for(let s=1;(s<16);s++){let t=(s/16);
 let x=(a[0]+(((b[0]-a[0]))*t));
 let y=(a[1]+(((b[1]-a[1]))*t));
@@ -21189,7 +21210,7 @@ break;
 }
 return n;
 }
-edge_IIFRandom(a,b,day,r){const T672=this;
+edge_IIFRandom(a,b,day,r){const T673=this;
 let e=new J_Nest_Edge().c_();
 e.$a=a;
 e.$b=b;
@@ -21251,20 +21272,20 @@ return h;
 }
 static cl_F(v){return ((v<0)?0:((v>1)?1:v));
 }
-tun_EdgeF(e,d){const T672=this;
+tun_EdgeF(e,d){const T673=this;
 return J_Nest.cl_F((((d-e.$day))/0.9));
 }
-cham_IF(i,d){const T672=this;
+cham_IF(i,d){const T673=this;
 let a=J_Nest.cl_F(((((d-this.$nodes.get(i)[5])-0.75))/1));
 return ((a*a)*((3-(2*a))));
 }
-ready_IF(i,d){const T672=this;
+ready_IF(i,d){const T673=this;
 return (d>=(this.$nodes.get(i)[5]+(((i<3)?0.9:1.7))));
 }
-kind_I(i){const T672=this;
+kind_I(i){const T673=this;
 return $i(this.$nodes.get(i)[4]);
 }
-path_IIF(from,to,d){const T672=this;
+path_IIF(from,to,d){const T673=this;
 let open=this.ready_IF(to,d);
 let n=this.$nodes.size();
 let ds=new Float32Array(n);
@@ -21276,7 +21297,7 @@ while(true){let u=(-1);
 for(let i=0;(i<n);i++)if((((!dn[i]&&(ds[i]<100000000))&&(((u<0)||(ds[i]<ds[u]))))))u=i;
 if((((u<0)||(u===to))))break;
 dn[u]=true;
-for(let i678=0,a678=$it(this.$adj.get(u));i678<a678.length;i678++){let ei=a678[i678];{let e=this.$edges.get(ei);
+for(let i679=0,a679=$it(this.$adj.get(u));i679<a679.length;i679++){let ei=a679[i679];{let e=this.$edges.get(ei);
 let v=((e.$a===u)?e.$b:e.$a);
 if((((this.tun_EdgeF(e,d)<0.999)&&((((v!==to)||open)||(e.$day>(this.$nodes.get(to)[5]+0.01)))))))continue;
 let c=((ds[u]+e.$len)+((((this.kind_I(v)===0)&&(v!==to))?60:0)));
@@ -21303,12 +21324,12 @@ $b=0;
 $day=0;
 $p=null;
 $len=0;
-c_(){const T679=this;
+c_(){const T680=this;
 0;
 return this;}
 }
 class J_Net extends A_Object{
-c_(){const T680=this;
+c_(){const T681=this;
 0;
 return this;}
 static allowed_Context(c){return (c.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION")===0);
@@ -21317,10 +21338,10 @@ static locate_Context(c){let n=A_System.currentTimeMillis();
 if(((!J_Net.allowed_Context(c)||((n-J_Net.$placed)<21600000))))return;
 J_Net.$placed=n;
 J_Web.place_Place(new (class  extends A_Object{
-c_(){const T681=this;
+c_(){const T682=this;
 0;
 return this;}
-at_DD(a,b){const T681=this;
+at_DD(a,b){const T682=this;
 J_Weather.$lat=(Math.round((a*100))/100);
 J_Weather.$lon=(Math.round((b*100))/100);
 J_Net.refresh_ContextZ(c,true);
@@ -21333,10 +21354,10 @@ J_Net.$busy=true;
 J_Net.$tried=n;
 let c=c0;
 J_Web.call_StringStringStringDone("GET",((("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+$ds((Math.round((J_Weather.$lat*100))/100)))+"&lon=")+$ds((Math.round((J_Weather.$lon*100))/100))),null,new (class  extends A_Object{
-c_(){const T682=this;
+c_(){const T683=this;
 0;
 return this;}
-done_IString(k,s){const T682=this;
+done_IString(k,s){const T683=this;
 J_Net.$busy=false;
 if((((k!==200)&&(k!==203)))){J_Net.$why=((k===0)?"Nie udało się pobrać pogody. Sprawdź internet.":("Serwer pogody odpowiedział: "+k));
 return;
@@ -21364,10 +21385,10 @@ J_Weather.settle_();
 J_Net.$why="";
 J_Store.weather_Context(c);
 }
-catch(x683){x683=$ex(x683);if(x683 instanceof A_Exception){let e=x683;{J_Net.$why="Nie udało się pobrać pogody. Sprawdź internet.";
+catch(x684){x684=$ex(x684);if(x684 instanceof A_Exception){let e=x684;{J_Net.$why="Nie udało się pobrać pogody. Sprawdź internet.";
 A_Log.w("Akwarium","pogoda",e);
 }
-}else throw x683;}
+}else throw x684;}
 }
 })().c_());
 }
@@ -21381,22 +21402,22 @@ $thanks=0;
 $heralds=0;
 $seen=0;
 $flash=null;
-$i684(){const T684=this;
+$i685(){const T685=this;
 this.$flash=new A_ArrayList();
 }
-c_Life(l){const T684=this;
+c_Life(l){const T685=this;
 0;
-this.$i684();
+this.$i685();
 this.$l=l;
 this.$prev=(-1);
 return this;}
 static meat_I(t){return (((t===4)||(t===10))||(t===29));
 }
-hungry_(){const T684=this;
+hungry_(){const T685=this;
 return (this.$l.$c.want_I(1)<0.5);
 }
-meat_Z(known){const T684=this;
-for(let i685=0,a685=$it(this.$l.$c.$items);i685<a685.length;i685++){let i=a685[i685];if((((J_News.meat_I(i.$type)&&J_News.ok_Item(i))&&((i.$st!==0)===known))))return i;
+meat_Z(known){const T685=this;
+for(let i686=0,a686=$it(this.$l.$c.$items);i686<a686.length;i686++){let i=a686[i686];if((((J_News.meat_I(i.$type)&&J_News.ok_Item(i))&&((i.$st!==0)===known))))return i;
 }
 return null;
 }
@@ -21404,13 +21425,13 @@ static ok_Item(i){return (((((i!==null)&&(i.$up===0))&&(i.$drop<=0))&&(i.$amt>0)
 }
 static calm_Ant(a){return ((!(((a.$task===11)&&(a.$step===3)))&&(a.$task!==4))&&(a.$task!==14));
 }
-mine_Ant(a){const T684=this;
+mine_Ant(a){const T685=this;
 return (((this.$l.$ride!==null)&&this.$l.$ride.$on)&&(a===this.$l.$me));
 }
-valid_Ant(a){const T684=this;
+valid_Ant(a){const T685=this;
 return ((a.$nk===0)?(J_News.ok_Item(a.$ni)&&this.$l.$c.$items.contains(a.$ni)):((a.$nk===1)?(this.$l.$ev===1):((a.$nk===2)?(this.$l.$ev!==1):((a.$nk===3)?(this.$l.$ev===2):((a.$nk===4)&&(this.$l.$c.$pan.full_()<0.2))))));
 }
-learn_AntIItemF(a,k,i,t){const T684=this;
+learn_AntIItemF(a,k,i,t){const T685=this;
 a.$nk=k;
 a.$ni=i;
 a.$nT=t;
@@ -21418,14 +21439,14 @@ a.$told=0;
 }
 static knows_AntIItem(a,k,i){return ((a.$nk===k)&&(a.$ni===i));
 }
-sym_IItem(k,i){const T684=this;
+sym_IItem(k,i){const T685=this;
 return ((k===0)?(100+i.$type|0):((k===1)?5:((k===2)?3:((k===3)?104:101))));
 }
-tell_IItem(k,i){const T684=this;
+tell_IItem(k,i){const T685=this;
 return ((k===0)?((((J_News.meat_I(i.$type)&&this.hungry_())?"Woła: jest mięso dla larw! Na górze leży: ":"Opowiada, co leży na górze: "))+J_Colony.$IT[i.$type]):((k===1)?"Ostrzega towarzyszkę: na górze pada":((k===2)?"Przynosi dobrą wieść: już nie pada":((k===3)?"Bije na alarm: chrząszcz przy wejściu!":"Mówi, że w spiżarni kończy się jedzenie"))));
 }
-tick_F(dt){const T684=this;
-for(let i686=0,a686=$it(this.$l.$ants);i686<a686.length;i686++){let a=a686[i686];{if(((a.$chat>0)))a.$chat-=dt;
+tick_F(dt){const T685=this;
+for(let i687=0,a687=$it(this.$l.$ants);i687<a687.length;i687++){let a=a687[i687];{if(((a.$chat>0)))a.$chat-=dt;
 if(((a.$nT>0)))a.$nT-=dt;
 if((((a.$re>0)&&((a.$re-=dt)<=0))))this.answer_Ant(a);
 }
@@ -21449,14 +21470,14 @@ else if(((e!==1)))this.spy_AntFZ(a,q,h);
 }
 else if(((((((a.$task===22)&&(a.$edge===0))&&(a.$nT<=0))&&(a.$nk!==4))&&(this.$l.$c.$pan.full_()<0.12))))this.learn_AntIItemF(a,4,null,50);
 }
-for(let i687=0,a687=$it(this.$l.$c.$items);i687<a687.length;i687++){let i=a687[i687];{if(((i.$glow>0)))i.$glow-=q;
+for(let i688=0,a688=$it(this.$l.$c.$items);i688<a688.length;i688++){let i=a688[i688];{if(((i.$glow>0)))i.$glow-=q;
 if(((((e!==1)&&(i.$st===1))&&i.$team.isEmpty())))i.$lost+=(q*3);
 }
 }
 if(((e!==1))){let b=this.$l.blocker_();
 if(((b!==null))){let w=null;
 let wd=1.6;
-for(let i688=0,a688=$it(this.$l.$ants);i688<a688.length;i688++){let a=a688[i688];if(((((a.$surf&&(a.$it===null))&&!this.mine_Ant(a))&&((this.$l.spare_Ant(a)||(a.$task===10)))))){let g=$hy((a.$x-b.$x),(a.$z-b.$z));
+for(let i689=0,a689=$it(this.$l.$ants);i689<a689.length;i689++){let a=a689[i689];if(((((a.$surf&&(a.$it===null))&&!this.mine_Ant(a))&&((this.$l.spare_Ant(a)||(a.$task===10)))))){let g=$hy((a.$x-b.$x),(a.$z-b.$z));
 if(((g<wd))){wd=g;
 w=a;
 }
@@ -21472,7 +21493,7 @@ continue;
 }
 let b=null;
 let bd=(((((a.$nk===0)&&(a.$ni!==null))&&J_News.meat_I(a.$ni.$type))&&h)?0.52:0.36);
-for(let i689=0,a689=$it(this.$l.$ants);i689<a689.length;i689++){let o=a689[i689];{if((((((((((o===a)||o.$surf)||(o.$chat>0))||(o.$re>0))||J_News.knows_AntIItem(o,a.$nk,a.$ni))||!J_News.calm_Ant(o))||this.mine_Ant(o))||!(((((a.$edge===0)&&(o.$edge===0))&&(a.$node===o.$node))||(Math.abs(a.$edge)===Math.abs(o.$edge)))))))continue;
+for(let i690=0,a690=$it(this.$l.$ants);i690<a690.length;i690++){let o=a690[i690];{if((((((((((o===a)||o.$surf)||(o.$chat>0))||(o.$re>0))||J_News.knows_AntIItem(o,a.$nk,a.$ni))||!J_News.calm_Ant(o))||this.mine_Ant(o))||!(((((a.$edge===0)&&(o.$edge===0))&&(a.$node===o.$node))||(Math.abs(a.$edge)===Math.abs(o.$edge)))))))continue;
 let g=$hy((o.$x-a.$x),(o.$y-a.$y));
 if(((g<bd))){bd=g;
 b=o;
@@ -21482,9 +21503,9 @@ b=o;
 if(((b!==null)))this.chat_AntAntF(a,b,0.8);
 }
 }
-spy_AntFZ(a,q,h){const T684=this;
+spy_AntFZ(a,q,h){const T685=this;
 if(((((a.$task===4)||(a.$task===3))||(a.$task===14))))return;
-for(let i690=0,a690=$it(this.$l.$c.$items);i690<a690.length;i690++){let i=a690[i690];{if((((((!J_News.ok_Item(i)||i.heavy_())||(i.$type===5))||(i.$type===6))||J_News.knows_AntIItem(a,0,i))))continue;
+for(let i691=0,a691=$it(this.$l.$c.$items);i691<a691.length;i691++){let i=a691[i691];{if((((((!J_News.ok_Item(i)||i.heavy_())||(i.$type===5))||(i.$type===6))||J_News.knows_AntIItem(a,0,i))))continue;
 let m=(J_News.meat_I(i.$type)&&h);
 if(((($hy((i.$x-a.$x),(i.$z-a.$z))>(i.rad_()+((m?1.9:((this.$l.$c.want_I(0)<0.5)?1.3:0.8)))))||(this.$l.$rn.nextFloat()>(q*((m?2.6:1.4)))))))continue;
 if(((((((i.$st===0)&&i.$team.isEmpty())&&(a.$it===null))&&(a.$carry<0))&&((((a.$task===1)||this.$l.spare_Ant(a))||(a.$task===10)))))){this.$l.idle_Ant(a);
@@ -21495,7 +21516,7 @@ return;
 }
 }
 }
-found_AntItem(a,i){const T684=this;
+found_AntItem(a,i){const T685=this;
 i.$st=1;
 i.$team.add(a);
 a.$it=i;
@@ -21509,7 +21530,7 @@ this.$l.emo_AntIIF(a,1,2,2);
 this.learn_AntIItemF(a,0,i,120);
 this.$l.rim_AntItemF(a,i,0.02);
 }
-chat_AntAntF(a,b,late){const T684=this;
+chat_AntAntF(a,b,late){const T685=this;
 this.$chats++;
 a.$told++;
 a.$chat=1.6;
@@ -21523,7 +21544,7 @@ b.$re=late;
 b.$from=a.name_();
 if((((b.$edge===0)&&(b.$wait<late))))b.$wait=late;
 }
-answer_Ant(a){const T684=this;
+answer_Ant(a){const T685=this;
 if((((!this.valid_Ant(a)||this.mine_Ant(a))||a.$surf)))return;
 let c=this.$l.$c;
 let i=a.$ni;
@@ -21581,23 +21602,23 @@ this.$l.wander_Ant(a);
 }
 }
 }
-going_Item(i){const T684=this;
+going_Item(i){const T685=this;
 let k=0;
-for(let i691=0,a691=$it(this.$l.$ants);i691<a691.length;i691++){let a=a691[i691];if(((((a.$task===1)&&a.$toSurf)&&(a.$ni===i))))k++;
+for(let i692=0,a692=$it(this.$l.$ants);i692<a692.length;i692++){let a=a692[i692];if(((((a.$task===1)&&a.$toSurf)&&(a.$ni===i))))k++;
 }
 return k;
 }
-announce_AntItem(a,i){const T684=this;
+announce_AntItem(a,i){const T685=this;
 this.learn_AntIItemF(a,0,i,90);
 let k=0;
-for(let i692=0,a692=$it(this.$l.$ants);i692<a692.length;i692++){let o=a692[i692];if(((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&!J_News.knows_AntIItem(o,0,i))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<9))))this.chat_AntAntF(a,o,(0.6+(0.25*k++)));
+for(let i693=0,a693=$it(this.$l.$ants);i693<a693.length;i693++){let o=a693[i693];if(((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&!J_News.knows_AntIItem(o,0,i))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<9))))this.chat_AntAntF(a,o,(0.6+(0.25*k++)));
 }
 if((((!J_News.meat_I(i.$type)||!this.hungry_())||(this.$l.count_I(23)>0))))return;
 let nb=this.$l.near_II(3,3);
 if(((nb<0)))return;
 let g=null;
 let bd=1000000000;
-for(let i693=0,a693=$it(this.$l.$ants);i693<a693.length;i693++){let o=a693[i693];if(((((((((o!==a)&&!o.$surf)&&!o.$soldier)&&(o.$it===null))&&(o.$br===null))&&this.$l.spare_Ant(o))&&!this.mine_Ant(o)))){let e=$hy((o.$x-a.$x),(o.$y-a.$y));
+for(let i694=0,a694=$it(this.$l.$ants);i694<a694.length;i694++){let o=a694[i694];if(((((((((o!==a)&&!o.$surf)&&!o.$soldier)&&(o.$it===null))&&(o.$br===null))&&this.$l.spare_Ant(o))&&!this.mine_Ant(o)))){let e=$hy((o.$x-a.$x),(o.$y-a.$y));
 if(((e<bd))){bd=e;
 g=o;
 }
@@ -21612,7 +21633,7 @@ this.$l.goNode_AntI(g,nb);
 this.$heralds++;
 }
 }
-deliver_Ant(a){const T684=this;
+deliver_Ant(a){const T685=this;
 if(((a.$step===2))){a.$step=0;
 if((((((a.$nk===0)&&this.valid_Ant(a))&&(a.$told<30))&&(this.$l.$rn.nextFloat()<0.75)))){a.say_String("Biegnie z wieścią do następnej komnaty");
 this.$l.goNode_AntI(a,this.$l.crowd_Ant(a));
@@ -21621,7 +21642,7 @@ return;
 }
 if(((a.$step===0))){a.$step=1;
 if((((a.$nk===0)&&this.valid_Ant(a)))){let k=0;
-for(let i694=0,a694=$it(this.$l.$ants);i694<a694.length;i694++){let o=a694[i694];if((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<7))))this.chat_AntAntF(a,o,(0.5+(0.3*k++)));
+for(let i695=0,a695=$it(this.$l.$ants);i695<a695.length;i695++){let o=a695[i695];if((((((((((o!==a)&&!o.$surf)&&(o.$edge===0))&&(o.$node===a.$node))&&(o.$re<=0))&&J_News.calm_Ant(o))&&!this.mine_Ant(o))&&(k<7))))this.chat_AntAntF(a,o,(0.5+(0.3*k++)));
 }
 a.say_String("Mówi nianiom: idzie mięso dla larw!");
 this.$l.emo_AntIIF(a,0,(100+a.$ni.$type|0),3);
@@ -21633,25 +21654,25 @@ return;
 }
 this.$l.idle_Ant(a);
 }
-goal_(){const T684=this;
+goal_(){const T685=this;
 let b=(this.hungry_()?this.meat_Z(false):null);
-if(((b===null)))for(let i695=0,a695=$it(this.$l.$c.$items);i695<a695.length;i695++){let i=a695[i695];if(((((i.$tip&&(i.$st===0))&&J_News.ok_Item(i))&&!i.heavy_())))b=i;
+if(((b===null)))for(let i696=0,a696=$it(this.$l.$c.$items);i696<a696.length;i696++){let i=a696[i696];if(((((i.$tip&&(i.$st===0))&&J_News.ok_Item(i))&&!i.heavy_())))b=i;
 }
 return b;
 }
-left_(){const T684=this;
+left_(){const T685=this;
 return J_World.rest_JJ(this.$l.$c.$flyAt,3600000);
 }
-flyer_(){const T684=this;
-for(let i696=0,a696=$it(this.$l.$ants);i696<a696.length;i696++){let a=a696[i696];if(((a.$task===24)))return a;
+flyer_(){const T685=this;
+for(let i697=0,a697=$it(this.$l.$ants);i697<a697.length;i697++){let a=a697[i697];if(((a.$task===24)))return a;
 }
 return null;
 }
-launch_(){const T684=this;
+launch_(){const T685=this;
 if((((this.$l.$ev===1)||(this.flyer_()!==null))))return null;
 let b=null;
 let bs=1000000000;
-for(let i697=0,a697=$it(this.$l.$ants);i697<a697.length;i697++){let a=a697[i697];{if((((((((this.mine_Ant(a)||a.$soldier)||(a.$it!==null))||(a.$br!==null))||(a.$carry>=0))||a.$dig)||((a.$task===11)&&(a.$step===3)))))continue;
+for(let i698=0,a698=$it(this.$l.$ants);i698<a698.length;i698++){let a=a698[i698];{if((((((((this.mine_Ant(a)||a.$soldier)||(a.$it!==null))||(a.$br!==null))||(a.$carry>=0))||a.$dig)||((a.$task===11)&&(a.$step===3)))))continue;
 let s=(a.$surf?0:(2+((8.15-a.$y))));
 if(((s<bs))){bs=s;
 b=a;
@@ -21691,11 +21712,11 @@ this.$l.$c.note_JString(this.$l.$now,(b.name_()+" dostała skrzydła i sprawdza 
 this.$flash.add([b.$x,b.$z,0]);
 return b;
 }
-value_Item(i){const T684=this;
+value_Item(i){const T685=this;
 let v=(J_News.meat_I(i.$type)?(this.hungry_()?100:30):(J_Pantry.edible_I(i.$type)?((this.$l.$c.want_I(0)<0.5)?60:25):5));
 return ((v+(((i.$st===0)?40:0))|0)+Math.min(15,(i.$amt/2|0))|0);
 }
-fly_AntF(a,dt){const T684=this;
+fly_AntF(a,dt){const T685=this;
 a.$timer-=dt;
 a.$wait=0;
 a.$busy=true;
@@ -21706,7 +21727,7 @@ if(((a.$step===0))){let t=(10-a.$timer);
 x=(2.05*Math.sin(((t*1.26)+((((a.$id%2)===0)?0:3.14)))));
 z=((-0.78)+(0.52*Math.sin((t*2.3))));
 h=(0.8+(0.1*Math.sin((t*3.1))));
-for(let i698=0,a698=$it(this.$l.$c.$items);i698<a698.length;i698++){let i=a698[i698];if(((((((((!i.$tip&&(i.$up===0))&&(i.$drop<=0))&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(i.$amt>0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<0.62)))){i.$tip=true;
+for(let i699=0,a699=$it(this.$l.$c.$items);i699<a699.length;i699++){let i=a699[i699];if(((((((((!i.$tip&&(i.$up===0))&&(i.$drop<=0))&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(i.$amt>0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<0.62)))){i.$tip=true;
 i.$glow=6;
 this.$seen++;
 this.$flash.add([i.$x,i.$z,1]);
@@ -21715,7 +21736,7 @@ a.say_String(("Widzi z powietrza: "+J_Colony.$IT[i.$type]));
 }
 }
 if(((a.$timer<=0))){let b=null;
-for(let i699=0,a699=$it(this.$l.$c.$items);i699<a699.length;i699++){let i=a699[i699];if((((((J_News.ok_Item(i)&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(((b===null)||(this.value_Item(i)>this.value_Item(b)))))))b=i;
+for(let i700=0,a700=$it(this.$l.$c.$items);i700<a700.length;i700++){let i=a700[i700];if((((((J_News.ok_Item(i)&&!i.heavy_())&&(i.$type!==5))&&(i.$type!==6))&&(((b===null)||(this.value_Item(i)>this.value_Item(b)))))))b=i;
 }
 a.$step=1;
 a.$timer=3;
@@ -21752,7 +21773,7 @@ a.$hs=true;
 }
 a.$alt+=(((h-a.$alt))*Math.min(1,(dt*(((a.$step===0)?2.2:3.5)))));
 }
-land_Ant(a){const T684=this;
+land_Ant(a){const T685=this;
 a.$wing=false;
 a.$alt=0;
 this.$flash.add([a.$x,a.$z,0]);
@@ -21790,27 +21811,27 @@ $dn=0;
 $press=0;
 $big=false;
 $blink=false;
-$i700(){const T700=this;
+$i701(){const T701=this;
 this.$cut=new A_Rect();
 this.$name="";
 this.$val=(-1);
 this.$shown=(-1);
 this.$p=new A_Paint(3);
 }
-c_Context(c){const T700=this;
+c_Context(c){const T701=this;
 super.$c(c);
-this.$i700();
+this.$i701();
 this.$dn=this.getResources().getDisplayMetrics().density;
 this.setClickable(true);
 this.$p.setTypeface(A_Typeface.create("sans-serif-medium",0));
 return this;}
-icon_BitmapI(b,k){const T700=this;
+icon_BitmapI(b,k){const T701=this;
 this.$pic=b;
 if(((b!==null))){let c=(b.getWidth()/6|0);
 this.$cut.set(Math.imul((k%6),c),Math.imul((k/6|0),c),(Math.imul((k%6),c)+c|0),(Math.imul((k/6|0),c)+c|0));
 }
 }
-set_StringFZZString(n,v,on,off,badge){const T700=this;
+set_StringFZZString(n,v,on,off,badge){const T701=this;
 if(((((($eq(n,this.$name)&&(Math.abs((v-this.$val))<0.004))&&(on===this.$on))&&(off===this.$off))&&(((badge===null)?(this.$badge===null):$eq(badge,this.$badge))))))return;
 this.$name=n;
 this.$val=v;
@@ -21821,20 +21842,20 @@ this.$badge=badge;
 this.setContentDescription((J_L.t_String(n)+(((v>=0)?((" "+Math.round((v*100)))+"%"):""))));
 this.invalidate();
 }
-blink_Z(v){const T700=this;
+blink_Z(v){const T701=this;
 if(((v!==this.$blink))){this.$blink=v;
 this.invalidate();
 }
 }
 static col_F(v){return ((v>0.6)?(-7351985):((v>0.35)?(-14249):(-38062)));
 }
-onTouchEvent(e){const T700=this;
+onTouchEvent(e){const T701=this;
 let a=e.getActionMasked();
 this.$press=(((a===0)||(a===2))?1:0);
 this.invalidate();
 return super.onTouchEvent(e);
 }
-onDraw(g){const T700=this;
+onDraw(g){const T701=this;
 let R=Math.min((this.getWidth()*0.46),(((this.$big?46:30))*this.$dn));
 let cx=(this.getWidth()/2);
 let cy=(R+(5*this.$dn));
@@ -21893,7 +21914,7 @@ if(((low||this.$blink)))this.postInvalidateDelayed(33);
 }
 }
 class J_Packs extends A_Object{
-c_(){const T701=this;
+c_(){const T702=this;
 0;
 return this;}
 static left_(){return Math.max(0,(3-A_Integer.bitCount(J_Packs.$taken)|0));
@@ -21903,7 +21924,7 @@ static has_I(k){return ((((J_Packs.$taken>>k)&1))===1);
 static open_I(k){return (!J_Packs.has_I(k)&&(((J_Packs.left_()>0)||J_Game.$all)));
 }
 static count_I(k){let n=0;
-for(let i702=0,a702=J_Packs.$FISH[k];i702<a702.length;i702++){let f=a702[i702];n=((n+f[1]|0)|0);
+for(let i703=0,a703=J_Packs.$FISH[k];i703<a703.length;i703++){let f=a703[i703];n=((n+f[1]|0)|0);
 }
 return n;
 }
@@ -21912,13 +21933,13 @@ for(let k=0;(k<J_Packs.$COST.length);k++)if((J_Packs.has_I(k)))n=((n+J_Packs.cou
 return n;
 }
 static value_I(k){let v=J_Props.$COST[J_Packs.$PROP[k]];
-for(let i703=0,a703=J_Packs.$FISH[k];i703<a703.length;i703++){let f=a703[i703];v=((v+Math.imul(J_World.price_I(f[0]),f[1])|0)|0);
+for(let i704=0,a704=J_Packs.$FISH[k];i704<a704.length;i704++){let f=a704[i704];v=((v+Math.imul(J_World.price_I(f[0]),f[1])|0)|0);
 }
 return v;
 }
 static buy_IWorldJ(k,w,now){if(((!J_Packs.open_I(k)||!J_Game.pay_I(J_Packs.$COST[k]))))return (-1);
 J_Packs.$taken=((J_Packs.$taken|(1<<k))|0);
-for(let i704=0,a704=J_Packs.$FISH[k];i704<a704.length;i704++){let f=a704[i704];for(let i=0;(i<f[1]);i++)w.add_IIJI(f[0],1,now,i);
+for(let i705=0,a705=J_Packs.$FISH[k];i705<a705.length;i705++){let f=a705[i705];for(let i=0;(i<f[1]);i++)w.add_IIJI(f[0],1,now,i);
 }
 w.$decor=((w.$decor|J_Packs.$DECOR[k])|0);
 if(((k===0)))w.$snails=Math.min(5,(w.$snails+2|0));
@@ -21954,33 +21975,33 @@ $open=null;
 $any=false;
 $meat=false;
 $out=null;
-$i705(){const T705=this;
+$i706(){const T706=this;
 this.$bins=new A_TreeMap();
 this.$rn=new A_Random(5);
 this.$open=$z(16,false);
 this.$out=new Float32Array(3);
 }
-c_Colony(c){const T705=this;
+c_Colony(c){const T706=this;
 0;
-this.$i705();
+this.$i706();
 this.$c=c;
 return this;}
-nd_I(i){const T705=this;
+nd_I(i){const T706=this;
 return this.$c.$nest.$nodes.get(i);
 }
 static edible_I(type){return (((type>=0)&&(type<=30))&&((((type<5)||((type>6)&&(type<15)))||(type>22))));
 }
-larder_I(i){const T705=this;
+larder_I(i){const T706=this;
 let k=this.$c.$nest.kind_I(i);
 return (((((i===3)||(k===2))||(k===5))||(k===6))||(k===4));
 }
-ready_I(i){const T705=this;
+ready_I(i){const T706=this;
 return (this.larder_I(i)&&this.$c.$nest.ready_IF(i,this.$c.$life.$d));
 }
-cap_I(i){const T705=this;
+cap_I(i){const T706=this;
 return ((i===3)?16:Math.round(((Math.min(54,(this.nd_I(i)[2]*95))*((J_Game.lv_II(1,11)?1.3:1)))*(((this.$c.$nest.kind_I(i)===4)?0.55:1)))));
 }
-bin_I(i){const T705=this;
+bin_I(i){const T706=this;
 let b=this.$bins.get(i);
 if(((b===null))){b=new J_Pantry_Bin().c_();
 b.$node=i;
@@ -21988,22 +22009,22 @@ this.$bins.put(i,b);
 }
 return b;
 }
-size_I(i){const T705=this;
+size_I(i){const T706=this;
 let b=this.$bins.get(i);
 return ((b===null)?0:b.$bits.size());
 }
-count_(){const T705=this;
+count_(){const T706=this;
 let n=0;
-for(let i706=0,a706=$it(this.$bins.values());i706<a706.length;i706++){let b=a706[i706];n=((n+b.$bits.size()|0)|0);
+for(let i707=0,a707=$it(this.$bins.values());i707<a707.length;i707++){let b=a707[i707];n=((n+b.$bits.size()|0)|0);
 }
 return n;
 }
-room_(){const T705=this;
+room_(){const T706=this;
 let n=0;
 for(let i=3;(i<this.$c.$nest.$nodes.size());i++)if((this.ready_I(i)))n=((n+this.cap_I(i)|0)|0);
 return Math.max(1,n);
 }
-full_(){const T705=this;
+full_(){const T706=this;
 return Math.min(1,(this.count_()/this.room_()));
 }
 static home_I(type){{switch((J_Colony.$CAT[type])){
@@ -22013,13 +22034,13 @@ case 4: return 6;
 default: return 5;
 }}
 }
-coming_IAnt(i,me){const T705=this;
+coming_IAnt(i,me){const T706=this;
 let k=0;
-for(let i707=0,a707=$it(this.$c.$life.$ants);i707<a707.length;i707++){let a=a707[i707];if((((((a!==me)&&(a.$goal===i))&&J_Pantry.edible_I(a.$carry))&&(((((a.$task===2)||(a.$task===12))||(a.$task===16))||(a.$task===13))))))k++;
+for(let i708=0,a708=$it(this.$c.$life.$ants);i708<a708.length;i708++){let a=a708[i708];if((((((a!==me)&&(a.$goal===i))&&J_Pantry.edible_I(a.$carry))&&(((((a.$task===2)||(a.$task===12))||(a.$task===16))||(a.$task===13))))))k++;
 }
 return k;
 }
-look_(){const T705=this;
+look_(){const T706=this;
 A_Arrays.fill(this.$open,false);
 this.$any=false;
 for(let i=3;(i<this.$c.$nest.$nodes.size());i++)if(((this.larder_I(i)&&this.free_IAnt(i,null)))){let k=this.$c.$nest.kind_I(i);
@@ -22029,16 +22050,16 @@ if(((k!==4)))this.$any=true;
 this.$meat=false;
 for(let i=3;((i<this.$c.$nest.$nodes.size())&&!this.$meat);i++)if((((this.larder_I(i)&&(this.$c.$nest.kind_I(i)!==4))&&this.free_IAntI(i,null,4))))this.$meat=true;
 }
-fits_I(type){const T705=this;
+fits_I(type){const T706=this;
 return ((this.$any||(J_Food.meat_I(type)&&this.$meat))||((J_Colony.$CAT[type]===0)&&this.$open[4]));
 }
-free_IAntI(i,me,type){const T705=this;
+free_IAntI(i,me,type){const T706=this;
 return (J_Food.meat_I(type)?(((this.ready_I(i)&&((this.size_I(i)+this.coming_IAnt(i,me)|0)<(this.cap_I(i)*1.22)))&&(this.$c.$stock[4]<((((this.$c.$pop*0.2)+3))*1.6)))||this.free_IAnt(i,me)):this.free_IAnt(i,me));
 }
-free_IAnt(i,me){const T705=this;
+free_IAnt(i,me){const T706=this;
 return (this.ready_I(i)&&((this.size_I(i)+this.coming_IAnt(i,me)|0)<this.cap_I(i)));
 }
-choose_IIAnt(type,from,me){const T705=this;
+choose_IIAnt(type,from,me){const T706=this;
 let h=J_Pantry.home_I(type);
 let b=(-1);
 let bs=1000000000;
@@ -22054,12 +22075,12 @@ return b;
 }
 static like_II(type,pref){return ((pref===4)?(J_Food.meat_I(type)||(type===9)):((pref===3)?J_Food.work_I(type):(J_Colony.$CAT[type]===pref)));
 }
-nearest_II(from,pref){const T705=this;
+nearest_II(from,pref){const T706=this;
 let b=(-1);
 let bs=1000000000;
-for(let i708=0,a708=$it(this.$bins.values());i708<a708.length;i708++){let q=a708[i708];{if(((q.$bits.isEmpty()||!this.ready_I(q.$node))))continue;
+for(let i709=0,a709=$it(this.$bins.values());i709<a709.length;i709++){let q=a709[i709];{if(((q.$bits.isEmpty()||!this.ready_I(q.$node))))continue;
 let ok=(pref<0);
-if((!ok))for(let i709=0,a709=$it(q.$bits);i709<a709.length;i709++){let t=a709[i709];if((J_Pantry.like_II(t.$type,pref))){ok=true;
+if((!ok))for(let i710=0,a710=$it(q.$bits);i710<a710.length;i710++){let t=a710[i710];if((J_Pantry.like_II(t.$type,pref))){ok=true;
 break;
 }
 }
@@ -22071,13 +22092,13 @@ b=q.$node;
 }
 return b;
 }
-floor_IF(i,x){const T705=this;
+floor_IF(i,x){const T706=this;
 let u=(((x-this.nd_I(i)[0]))/this.nd_I(i)[2]);
 return ((this.nd_I(i)[1]-((this.nd_I(i)[3]*0.74)*Math.sqrt(Math.max(0,(1-(u*u))))))+0.004);
 }
 static rad_I(t){return (((t===0)||(t===14))?0.024:(((t===1)||(t===12))?0.021:0.026));
 }
-add_IIFFZ(type,node,x,y,fall){const T705=this;
+add_IIFFZ(type,node,x,y,fall){const T706=this;
 if((!J_Pantry.edible_I(type)))return;
 let b=this.bin_I(node);
 let t=new J_Pantry_Bit().c_();
@@ -22085,7 +22106,7 @@ t.$type=type;
 t.$r=J_Pantry.rad_I(type);
 t.$rot=(this.$rn.nextFloat()*6.28);
 let k=new Int32Array(3);
-for(let i710=0,a710=$it(b.$bits);i710<a710.length;i710++){let q=a710[i710];k[q.$row]++;
+for(let i711=0,a711=$it(b.$bits);i711<a711.length;i711++){let q=a711[i711];k[q.$row]++;
 }
 let r0=this.$rn.nextInt(3);
 t.$row=r0;
@@ -22111,25 +22132,25 @@ b.$bits.add(t);
 this.wake_Bin(b);
 this.$c.$stock[J_Colony.$CAT[type]]+=0.35;
 }
-top_BinBitF(b,t,x){const T705=this;
+top_BinBitF(b,t,x){const T706=this;
 let y=(this.floor_IF(b.$node,x)+t.$r);
-for(let i711=0,a711=$it(b.$bits);i711<a711.length;i711++){let q=a711[i711];if((((q!==t)&&(q.$row===t.$row)))){let d=Math.abs((q.$x-x));
+for(let i712=0,a712=$it(b.$bits);i712<a712.length;i712++){let q=a712[i712];if((((q!==t)&&(q.$row===t.$row)))){let d=Math.abs((q.$x-x));
 let R=(q.$r+t.$r);
 if(((d<R)))y=Math.max(y,(q.$y+Math.sqrt(((R*R)-(d*d)))));
 }
 }
 return y;
 }
-wake_Bin(b){const T705=this;
+wake_Bin(b){const T706=this;
 b.$calm=0;
 b.$age=0;
 }
-bite_IFFII(node,x,share,pref,who){const T705=this;
+bite_IFFII(node,x,share,pref,who){const T706=this;
 let b=this.$bins.get(node);
 if((((b===null)||b.$bits.isEmpty())))return (-1);
 let m=null;
 let bs=(-1000000000);
-for(let i712=0,a712=$it(b.$bits);i712<a712.length;i712++){let t=a712[i712];{let s=((((t.$y*6)-(Math.abs((t.$x-x))*1.5))+(((1-t.$amt))*2))+((J_Pantry.like_II(t.$type,pref)?3:0)));
+for(let i713=0,a713=$it(b.$bits);i713<a713.length;i713++){let t=a713[i713];{let s=((((t.$y*6)-(Math.abs((t.$x-x))*1.5))+(((1-t.$amt))*2))+((J_Pantry.like_II(t.$type,pref)?3:0)));
 if(((s>bs))){bs=s;
 m=t;
 }
@@ -22149,11 +22170,11 @@ this.$debt=Math.max((-1),(this.$debt-(e*0.35)));
 }
 return m.$type;
 }
-step_F(dt){const T705=this;
+step_F(dt){const T706=this;
 if((((this.$tick-=dt)<=0))){this.$tick=0.5;
 this.look_();
 }
-for(let i713=0,a713=$it(this.$bins.values());i713<a713.length;i713++){let b=a713[i713];{for(let i714=0,a714=$it(b.$bits);i714<a714.length;i714++){let t=a714[i714];if(((t.$grow<1)))t.$grow=Math.min(1,(t.$grow+(dt*1.6)));
+for(let i714=0,a714=$it(this.$bins.values());i714<a714.length;i714++){let b=a714[i714];{for(let i715=0,a715=$it(b.$bits);i715<a715.length;i715++){let t=a715[i715];if(((t.$grow<1)))t.$grow=Math.min(1,(t.$grow+(dt*1.6)));
 }
 if((((b.$calm>0.4)||b.$bits.isEmpty())))continue;
 b.$age+=dt;
@@ -22162,7 +22183,7 @@ let h=(dt/n);
 let mv=0;
 let X=this.nd_I(b.$node)[0];
 let rx=(this.nd_I(b.$node)[2]*0.86);
-for(let s=0;(s<n);s++){for(let i715=0,a715=$it(b.$bits);i715<a715.length;i715++){let t=a715[i715];{let vx=(((t.$x-t.$px))*0.965);
+for(let s=0;(s<n);s++){for(let i716=0,a716=$it(b.$bits);i716<a716.length;i716++){let t=a716[i716];{let vx=(((t.$x-t.$px))*0.965);
 let vy=(((t.$y-t.$py))*0.985);
 t.$px=t.$x;
 t.$py=t.$y;
@@ -22191,7 +22212,7 @@ v.$x+=(dx*k);
 v.$y+=(dy*k);
 }
 }
-for(let i716=0,a716=$it(b.$bits);i716<a716.length;i716++){let t=a716[i716];{t.$x=Math.max((X-rx),Math.min((X+rx),t.$x));
+for(let i717=0,a717=$it(b.$bits);i717<a717.length;i717++){let t=a717[i717];{t.$x=Math.max((X-rx),Math.min((X+rx),t.$x));
 let f=(this.floor_IF(b.$node,t.$x)+J_Pantry.size_Bit(t));
 if(((t.$y<f))){t.$y=f;
 t.$px+=(((t.$x-t.$px))*0.16);
@@ -22202,7 +22223,7 @@ t.$x-=(g*6.0E-4);
 }
 }
 }
-for(let i717=0,a717=$it(b.$bits);i717<a717.length;i717++){let t=a717[i717];mv=Math.max(mv,(Math.abs((t.$x-t.$px))+Math.abs((t.$y-t.$py))));
+for(let i718=0,a718=$it(b.$bits);i718<a718.length;i718++){let t=a718[i718];mv=Math.max(mv,(Math.abs((t.$x-t.$px))+Math.abs((t.$y-t.$py))));
 }
 if((((mv<0.0012)||(b.$age>5))))b.$calm+=dt;
 else b.$calm=0;
@@ -22213,19 +22234,19 @@ static scale_Bit(t){return (((0.52+(0.48*t.$amt)))*t.$grow);
 }
 static size_Bit(t){return (t.$r*((0.52+(0.48*t.$amt))));
 }
-sum_I(cat){const T705=this;
+sum_I(cat){const T706=this;
 let s=0;
-for(let i718=0,a718=$it(this.$bins.values());i718<a718.length;i718++){let b=a718[i718];for(let i719=0,a719=$it(b.$bits);i719<a719.length;i719++){let t=a719[i719];if(((J_Colony.$CAT[t.$type]===cat)))s+=t.$amt;
+for(let i719=0,a719=$it(this.$bins.values());i719<a719.length;i719++){let b=a719[i719];for(let i720=0,a720=$it(b.$bits);i720<a720.length;i720++){let t=a720[i720];if(((J_Colony.$CAT[t.$type]===cat)))s+=t.$amt;
 }
 }
 return (s*0.35);
 }
-sync_(){const T705=this;
-for(let i720=0,a720=J_Pantry.$FOOD;i720<a720.length;i720++){let k=a720[i720];{let want=this.$c.$stock[k];
+sync_(){const T706=this;
+for(let i721=0,a721=J_Pantry.$FOOD;i721<a721.length;i721++){let k=a721[i721];{let want=this.$c.$stock[k];
 let have=this.sum_I(k);
 let df=(want-have);
 if(((df<(-0.001)))){let e=((-df)/0.35);
-for(let i721=0,a721=$it(this.$bins.values());i721<a721.length;i721++){let b=a721[i721];for(let i=(b.$bits.size()-1|0);((i>=0)&&(e>0.001));i--){let t=b.$bits.get(i);
+for(let i722=0,a722=$it(this.$bins.values());i722<a722.length;i722++){let b=a722[i722];for(let i=(b.$bits.size()-1|0);((i>=0)&&(e>0.001));i--){let t=b.$bits.get(i);
 if(((J_Colony.$CAT[t.$type]!==k)))continue;
 let g=Math.min(t.$amt,e);
 t.$amt-=g;
@@ -22245,14 +22266,14 @@ this.$c.$stock[k]=this.sum_I(k);
 }
 }
 }
-kinds_I(node){const T705=this;
+kinds_I(node){const T706=this;
 let k=new Int32Array(31);
-for(let i722=0,a722=$it(this.$bins.values());i722<a722.length;i722++){let b=a722[i722];if((((node<0)||(b.$node===node))))for(let i723=0,a723=$it(b.$bits);i723<a723.length;i723++){let t=a723[i723];k[t.$type]++;
+for(let i723=0,a723=$it(this.$bins.values());i723<a723.length;i723++){let b=a723[i723];if((((node<0)||(b.$node===node))))for(let i724=0,a724=$it(b.$bits);i724<a724.length;i724++){let t=a724[i724];k[t.$type]++;
 }
 }
 return k;
 }
-list_I(node){const T705=this;
+list_I(node){const T706=this;
 let k=this.kinds_I(node);
 let s=new A_StringBuilder();
 for(let n=0;(n<4);n++){let m=0;
@@ -22263,13 +22284,13 @@ k[m]=0;
 }
 return $str(s);
 }
-save_StringBuilder(b){const T705=this;
+save_StringBuilder(b){const T706=this;
 b.append(((((((((("\nP|"+this.$in)+"|")+$fs(this.$out[0]))+"|")+$fs(this.$out[1]))+"|")+$fs(this.$out[2]))+"|")+$fs(this.$debt)));
-for(let i724=0,a724=$it(this.$bins.values());i724<a724.length;i724++){let q=a724[i724];for(let i725=0,a725=$it(q.$bits);i725<a725.length;i725++){let t=a725[i725];b.append("|").append(q.$node).append(",").append(t.$type).append(",").append(Math.round((t.$amt*100))).append(",").append(t.$row).append(",").append(Math.round((((t.$x-this.nd_I(q.$node)[0]))*1000))).append(",").append(Math.round((((t.$y-this.nd_I(q.$node)[1]))*1000)));
+for(let i725=0,a725=$it(this.$bins.values());i725<a725.length;i725++){let q=a725[i725];for(let i726=0,a726=$it(q.$bits);i726<a726.length;i726++){let t=a726[i726];b.append("|").append(q.$node).append(",").append(t.$type).append(",").append(Math.round((t.$amt*100))).append(",").append(t.$row).append(",").append(Math.round((((t.$x-this.nd_I(q.$node)[0]))*1000))).append(",").append(Math.round((((t.$y-this.nd_I(q.$node)[1]))*1000)));
 }
 }
 }
-load_aString(a){const T705=this;
+load_aString(a){const T706=this;
 this.$in=A_Integer.parseInt(a[1]);
 for(let i=0;(i<3);i++)this.$out[i]=A_Float.parseFloat(a[(2+i|0)]);
 this.$debt=A_Float.parseFloat(a[5]);
@@ -22298,13 +22319,13 @@ $py=0;
 $r=0;
 $rot=0;
 $grow=0;
-$i726(){const T726=this;
+$i727(){const T727=this;
 this.$amt=1;
 this.$grow=1;
 }
-c_(){const T726=this;
+c_(){const T727=this;
 0;
-this.$i726();
+this.$i727();
 return this;}
 }
 class J_Pantry_Bin extends A_Object{
@@ -22312,12 +22333,12 @@ $node=0;
 $bits=null;
 $calm=0;
 $age=0;
-$i727(){const T727=this;
+$i728(){const T728=this;
 this.$bits=new A_ArrayList();
 }
-c_(){const T727=this;
+c_(){const T728=this;
 0;
-this.$i727();
+this.$i728();
 return this;}
 }
 class J_Play extends A_Object{
@@ -22359,25 +22380,25 @@ $ax=0;
 $ay=0;
 $adx=0;
 $ady=0;
-$i728(){const T728=this;
+$i729(){const T729=this;
 this.$sx=new Float32Array(5);
 this.$sy=new Float32Array(5);
 this.$spots=new A_ArrayList();
 this.$tap=(-9999);
 }
-c_Scene(s){const T728=this;
+c_Scene(s){const T729=this;
 0;
-this.$i728();
+this.$i729();
 this.$s=s;
 return this;}
-clear_(){const T728=this;
+clear_(){const T729=this;
 this.$n=0;
 this.$spots.clear();
 this.$act=0;
 this.$actT=0;
 this.$on=false;
 }
-go_IFFFFFString(k,t,x,y,dx,dy,name){const T728=this;
+go_IFFFFFString(k,t,x,y,dx,dy,name){const T729=this;
 this.$act=k;
 this.$actT=t;
 this.$ax=x;
@@ -22388,7 +22409,7 @@ this.$back=true;
 this.$did=name;
 if(((k!==5)))this.$spots.clear();
 }
-touch_IIaFaFJ(a,cnt,X,Y,now){const T728=this;
+touch_IIaFaFJ(a,cnt,X,Y,now){const T729=this;
 this.$on=true;
 let W=Math.max(1,this.$s.$W);
 cnt=Math.min(5,cnt);
@@ -22471,7 +22492,7 @@ for(let i=0;(i<cnt);i++){this.$sx[i]=X[i];
 this.$sy[i]=Y[i];
 }
 }
-aim_BodyFFFFFF(b,x,y,z,v,dt,ease){const T728=this;
+aim_BodyFFFFFF(b,x,y,z,v,dt,ease){const T729=this;
 let T=(this.$s.$TW-0.35);
 x=J_Scene.cl_FFF(x,(-T),T);
 z=J_Scene.cl_FFF(z,(-4.4),2.7);
@@ -22491,7 +22512,7 @@ b.$hold=0;
 b.$prey=(-1);
 b.$scare=0;
 }
-step_WorldF(w,dt){const T728=this;
+step_WorldF(w,dt){const T729=this;
 this.$clock+=dt;
 this.$kiss=Math.max(0,(this.$kiss-dt));
 let r=this.$s.$ride;
@@ -22516,7 +22537,7 @@ let c=new Int32Array(k);
 let j=0;
 let near=null;
 let nd=1000000000;
-for(let i729=0,a729=$it(w.$fish);i729<a729.length;i729++){let f=a729[i729];{let b=this.$s.$bodies.get(f.$id);
+for(let i730=0,a730=$it(w.$fish);i730<a730.length;i730++){let f=a730[i730];{let b=this.$s.$bodies.get(f.$id);
 if((((((b===null)||b.$stuck)||(J_World.$BASE[f.$sp]===8))||(b.$st===14))))continue;
 let h=(j++%k);
 let i=c[h]++;
@@ -22560,13 +22581,13 @@ if((((this.$act===0)&&(this.$still>1.2))))this.$did="Buziak!";
 if(((this.$act===5)))for(let i=0;(i<9);i++)this.$s.bubble_FFFF((near.$x+(((this.$s.$rn.nextFloat()-0.5))*0.6)),near.$y,near.$z,(0.02+(this.$s.$rn.nextFloat()*0.05)));
 }
 if(((((this.$act===3)&&(this.$actT>2.4))&&((this.$actT-dt)<=2.4)))){let m=0;
-for(let i730=0,a730=$it(w.$fish);i730<a730.length;i730++){let f=a730[i730];{let b=this.$s.$bodies.get(f.$id);
+for(let i731=0,a731=$it(w.$fish);i731<a731.length;i731++){let f=a731[i731];{let b=this.$s.$bodies.get(f.$id);
 if((((b!==null)&&(m++<5))))J_Scene.cheer_BodyIIF(b,0,3,2);
 }
 }
 }
 }
-follow_WorldRideF(w,r,dt){const T728=this;
+follow_WorldRideF(w,r,dt){const T729=this;
 let p=this.$s.$bodies.get(r.$fish);
 if(((p===null)))return;
 let me=w.byId_I(r.$fish);
@@ -22578,7 +22599,7 @@ let i=0;
 let best=1000000000;
 let near=null;
 let call=(r.$callT>0);
-for(let i731=0,a731=$it(w.$fish);i731<a731.length;i731++){let f=a731[i731];{if((((f.$id===r.$fish)||(i>=((call?16:12))))))continue;
+for(let i732=0,a732=$it(w.$fish);i732<a732.length;i732++){let f=a732[i732];{if((((f.$id===r.$fish)||(i>=((call?16:12))))))continue;
 let b=this.$s.$bodies.get(f.$id);
 if((((((b===null)||b.$stuck)||(J_World.$BASE[f.$sp]===8))||(b.$st===14))))continue;
 let hu=J_Scene.hue_I((f.$id+41|0));
@@ -22613,9 +22634,9 @@ if(((((near!==null)&&(best<0.7))&&(this.$kiss<=0)))){this.$kiss=(call?0.7:5);
 J_Scene.cheer_BodyIIF(near,0,3,2);
 }
 }
-points_(){const T728=this;
+points_(){const T729=this;
 if(((!this.$on||this.$s.$ride.$on)))return;
-for(let i732=0,a732=$it(this.$spots);i732<a732.length;i732++){let q=a732[i732];{let g=this.$s.world_FFF(q[0],q[1],1.8);
+for(let i733=0,a733=$it(this.$spots);i733<a733.length;i733++){let q=a733[i733];{let g=this.$s.world_FFF(q[0],q[1],1.8);
 let k=(Math.min(1,q[2])*((0.35+(0.15*Math.sin((this.$clock*5))))));
 this.$s.pt_FFFFFFFFF(g[0],g[1],g[2],0.55,(0.9*k),(0.62*k),(0.22*k),1,0);
 this.$s.pt_FFFFFFFFF(g[0],g[1],g[2],0.16,(1.2*k),(1*k),(0.6*k),1,0);
@@ -22659,7 +22680,7 @@ $aoK=0;
 $bloom=0;
 $sat=0;
 $con=0;
-$i733(){const T733=this;
+$i734(){const T734=this;
 this.$o=new Int32Array(1);
 this.$fade=1;
 this.$focus=11;
@@ -22690,9 +22711,9 @@ return z[0];
 static ok_String(n){let st=A_GLES20.glCheckFramebufferStatus(36160);
 if(((st!==36053)))throw new A_RuntimeException(((("fbo "+n)+" ")+st));
 }
-c_SceneII(sc,W,HH){const T733=this;
+c_SceneII(sc,W,HH){const T734=this;
 0;
-this.$i733();
+this.$i734();
 this.$s=sc;
 this.$w=W;
 this.$h=HH;
@@ -22739,16 +22760,16 @@ this.$pC=new J_Scene_Prog().c_StringStringStringaI("attribute vec2 aP;varying ve
 finally{A_GLES20.glBindFramebuffer(36160,this.$o[0]);
 }
 return this;}
-free_(){const T733=this;
+free_(){const T734=this;
 A_GLES20.glDeleteTextures(6,[this.$col,this.$dep,this.$hf,this.$ao,this.$b1,this.$b2],0);
 A_GLES20.glDeleteRenderbuffers(2,[this.$msC,this.$msD],0);
 A_GLES20.glDeleteFramebuffers(6,[this.$msFb,this.$rsFb,this.$hfFb,this.$aoFb,this.$b1Fb,this.$b2Fb],0);
 }
-begin_(){const T733=this;
+begin_(){const T734=this;
 A_GLES20.glGetIntegerv(36006,this.$o,0);
 A_GLES20.glBindFramebuffer(36160,this.$msFb);
 }
-go_ProgIII(p,fb,W,H){const T733=this;
+go_ProgIII(p,fb,W,H){const T734=this;
 A_GLES20.glBindFramebuffer(36160,fb);
 A_GLES20.glViewport(0,0,W,H);
 this.$s.$cur=p;
@@ -22758,14 +22779,14 @@ else A_GLES20.glDisableVertexAttribArray(i);
 A_GLES20.glBindBuffer(34962,this.$s.$quad);
 this.$s.ptr_();
 }
-t_II(u,id){const T733=this;
+t_II(u,id){const T734=this;
 A_GLES20.glActiveTexture((33984+u|0));
 A_GLES20.glBindTexture(3553,id);
 }
-quad_(){const T733=this;
+quad_(){const T734=this;
 A_GLES20.glDrawArrays(5,0,4);
 }
-end_Z(lite){const T733=this;
+end_Z(lite){const T734=this;
 A_GLES20.glBindFramebuffer(36008,this.$msFb);
 A_GLES20.glBindFramebuffer(36009,this.$rsFb);
 A_GLES30.glBlitFramebuffer(0,0,this.$w,this.$h,0,0,this.$w,this.$h,16384,9728);
@@ -22833,14 +22854,14 @@ for(let i=3;(i>=0);i--)this.t_II(i,0);
 A_GLES20.glEnable(2929);
 A_GLES20.glDepthMask(true);
 }
-lens_Prog(p){const T733=this;
+lens_Prog(p){const T734=this;
 p.f_StringF("uFo",this.$focus);
 p.f_StringF("uRa",this.$range);
 p.f_StringF("uBl",this.$blur);
 }
 }
 class J_Props extends A_Object{
-c_(){const T734=this;
+c_(){const T735=this;
 0;
 return this;}
 static more_IaString(k,a){let r=A_Arrays.copyOf(a,(a.length+J_Kit.$D.length|0));
@@ -22860,7 +22881,7 @@ A_System.arraycopy(b,0,r,a.length,b.length);
 return r;
 }
 static high_I(t){let h=((t===1)?1.6:0.1);
-for(let i735=0,a735=J_Props.$WALL[t];i735<a735.length;i735++){let q=a735[i735];h=Math.max(h,q[4]);
+for(let i736=0,a736=J_Props.$WALL[t];i736<a736.length;i736++){let q=a736[i736];h=Math.max(h,q[4]);
 }
 return h;
 }
@@ -22899,7 +22920,7 @@ if((((b===null)||(c.size()<b.size()))))b=c;
 }
 return b;
 }
-static push_WorldBodyF(w,b,r){for(let i736=0,a736=$it(w.$props);i736<a736.length;i736++){let p=a736[i736];{let dx=(b.$x-p.$x);
+static push_WorldBodyF(w,b,r){for(let i737=0,a737=$it(w.$props);i737<a737.length;i737++){let p=a737[i737];{let dx=(b.$x-p.$x);
 let dz=(b.$z-p.$z);
 let Rq=(J_Props.$RAD[p.$type]+0.9);
 if((((((dx*dx)+(dz*dz))>(Rq*Rq))||(J_Props.$RAD[p.$type]<0.2))))continue;
@@ -22919,7 +22940,7 @@ z=((z/d)*t);
 }
 }
 }
-else for(let i737=0,a737=J_Props.$WALL[p.$type];i737<a737.length;i737++){let q=a737[i737];{let ax=Math.max(q[0],Math.min(q[3],x));
+else for(let i738=0,a738=J_Props.$WALL[p.$type];i738<a738.length;i738++){let q=a738[i738];{let ax=Math.max(q[0],Math.min(q[3],x));
 let ay=Math.max(q[1],Math.min(q[4],y));
 let az=Math.max(q[2],Math.min(q[5],z));
 let ex=(x-ax);
@@ -23029,7 +23050,7 @@ c[i]=J_Props.p_aD([((-Math.cos(a))*0.92),((-0.05)+(Math.sin(a)*1.92)),(0.06*Math
 g.tube_aaDDDIIDDaDaDDD(c,0.34,0.34,70,26,0.2,4,J_Props.p_aD([0.42,0.4,0.36]),J_Props.p_aD([0.5,0.48,0.42]),0,1);
 break;
 }
-case 5: for(let i738=0,a738=w;i738<a738.length;i738++){let q=a738[i738];{let x=(((q[0]+q[3]))/2);
+case 5: for(let i739=0,a739=w;i739<a739.length;i739++){let q=a739[i739];{let x=(((q[0]+q[3]))/2);
 let z=(((q[2]+q[5]))/2);
 g.tube_aaDDDIIDDaDaDDD(J_Geo.c_aaD([J_Props.p_aD([x,0,z]),J_Props.p_aD([x,(q[4]*0.5),z]),J_Props.p_aD([x,(q[4]-0.1),z])]),0.15,0.125,30,18,0.05,x,J_Props.p_aD([0.7,0.67,0.6]),J_Props.p_aD([0.74,0.71,0.64]),0,1);
 g.box_DDDDDDaDD((x-0.2),0,(z-0.2),(x+0.2),0.1,(z+0.2),J_Props.p_aD([0.66,0.63,0.56]),0);
@@ -23111,14 +23132,14 @@ $sink=0;
 $kx=0;
 $kz=0;
 $ky=0;
-$i739(){const T739=this;
+$i740(){const T740=this;
 this.$kx=1000000000;
 }
-c_(){const T739=this;
+c_(){const T740=this;
 0;
-this.$i739();
+this.$i740();
 return this;}
-y_(){const T739=this;
+y_(){const T740=this;
 if((((this.$kx!==this.$x)||(this.$kz!==this.$z)))){let r=(J_Props.$RAD[this.$type]*0.72);
 let m=J_Geo.floor0_DD(this.$x,this.$z);
 for(let i=0;(i<8);i++)m=Math.min(m,J_Geo.floor0_DD((this.$x+(Math.cos((i*0.7854))*r)),(this.$z+(Math.sin((i*0.7854))*r))));
@@ -23130,7 +23151,7 @@ return (((this.$ky+J_Geo.$lift)-0.02)-this.$sink);
 }
 }
 class J_Rank extends A_Object{
-c_(){const T740=this;
+c_(){const T741=this;
 0;
 return this;}
 static drop_String(id){if(((!J_Rank.$on||(id.length!==24))))return;
@@ -23149,10 +23170,10 @@ return;
 J_Rank.$at=n;
 let c=c0.getApplicationContext();
 J_Web.call_StringStringStringDone("GET",("https://raw.githubusercontent.com/gusman111-lang/antaqua/main/ranking.json?t="+Math.trunc(A_System.currentTimeMillis()/600000)),null,new (class  extends A_Object{
-c_(){const T741=this;
+c_(){const T742=this;
 0;
 return this;}
-done_IString(k,s){const T741=this;
+done_IString(k,s){const T742=this;
 if(((k===404))){J_Rank.$on=false;
 return;
 }
@@ -23163,10 +23184,10 @@ try{J_Rank.$base=J_Rank.check_String(new A_JSONObject(s).getString("adres"));
 J_Rank.$on=true;
 J_Rank.send_ContextZ(c,true);
 }
-catch(x742){x742=$ex(x742);if(x742 instanceof A_Exception){let e=x742;{J_Rank.$at=0;
+catch(x743){x743=$ex(x743);if(x743 instanceof A_Exception){let e=x743;{J_Rank.$at=0;
 A_Log.w("Akwarium","ranking",e);
 }
-}else throw x742;}
+}else throw x743;}
 }
 })().c_());
 }
@@ -23192,20 +23213,20 @@ if((((((J_Rank.$on&&!J_Rank.$asked)&&!J_Rank.p_Context(a).getBoolean("pytany",fa
 static join_MainActivityRunnable(a,then){J_Rank.$asked=true;
 let e=J_Box.field_MainActivityStringStringI(a,J_L.t_String("Twój nick"),J_Rank.p_Context(a).getString("nick",""),20);
 new J_Box().c_Activity(a).setTitle_CharSequence(J_L.t_String("Wpisz swój nick")).setMessage_CharSequence(J_Info.p_String("Trwa test gry. Testerzy i autor zobaczą Twój nick, poziomy, liczbę mrówek, czas gry, wersję oraz daty dołączenia i ostatniej gry.\n\nWpisz pseudonim, nie nazwisko. Możesz się wypisać w każdej chwili.|The game is being tested. Testers and the author will see your nickname, levels, number of ants, play time, version, and the dates you joined and last played.\n\nUse a nickname, not your real name. You can leave at any time.")).setView_View(e).setCancelable_Z(false).check_Check(new (class  extends A_Object{
-c_(){const T743=this;
+c_(){const T744=this;
 0;
 return this;}
-ok_(){const T743=this;
+ok_(){const T744=this;
 if((($S.trim($str(e.getText())).length>=2)))return true;
 e.setError(J_L.t_String("Wpisz co najmniej 2 znaki"));
 e.requestFocus();
 return false;
 }
 })().c_()).setPositiveButton_CharSequenceOnClickListener(J_L.t_String("Dołącz"),new (class  extends A_Object{
-c_(){const T744=this;
+c_(){const T745=this;
 0;
 return this;}
-onClick(d,k){const T744=this;
+onClick(d,k){const T745=this;
 let s=J_Rank.p_Context(a);
 let x=s.edit().putBoolean("pytany",true).putBoolean("jest",true).putString("nick",$S.trim($str(e.getText())));
 if(((s.getString("id","")==="")))x.putString("id",J_Rank.id_()).putLong("od",A_System.currentTimeMillis());
@@ -23215,10 +23236,10 @@ J_Rank.send_ContextZ(a,true);
 if(((then!==null)))then.run();
 }
 })().c_()).setNegativeButton_CharSequenceOnClickListener(J_L.t_String("Nie, dziękuję"),new (class  extends A_Object{
-c_(){const T745=this;
+c_(){const T746=this;
 0;
 return this;}
-onClick(d,k){const T745=this;
+onClick(d,k){const T746=this;
 J_Rank.p_Context(a).edit().putBoolean("pytany",true).apply();
 }
 })().c_()).show_();
@@ -23226,7 +23247,7 @@ J_Rank.p_Context(a).edit().putBoolean("pytany",true).apply();
 static id_(){let b=new Int8Array(12);
 new A_SecureRandom().nextBytes(b);
 let s=new A_StringBuilder();
-for(let i746=0,a746=b;i746<a746.length;i746++){let x=a746[i746];s.append($S.format("%02x",[(x&255)]));
+for(let i747=0,a747=b;i747<a747.length;i747++){let x=a747[i747];s.append($S.format("%02x",[(x&255)]));
 }
 return $str(s);
 }
@@ -23240,24 +23261,24 @@ let u=(((J_Rank.$base+"/gracze/")+s.getString("id",""))+".json");
 let b;
 try{b=J_Rank.row_StringIIIJJString(s.getString("nick","?"),J_Game.$level[0],J_Game.$level[1],J_Game.ants_(),Math.trunc(s.getLong("czas",0)/60000),s.getLong("od",n),J_Rank.ver_Context(c));
 }
-catch(x747){x747=$ex(x747);if(x747 instanceof A_JSONException){let e=x747;{J_Rank.$busy=false;
+catch(x748){x748=$ex(x748);if(x748 instanceof A_JSONException){let e=x748;{J_Rank.$busy=false;
 return;
 }
-}else throw x747;}
+}else throw x748;}
 J_Web.call_StringStringStringDone("PUT",u,b,new (class  extends A_Object{
-c_(){const T748=this;
+c_(){const T749=this;
 0;
 return this;}
-done_IString(k,s){const T748=this;
+done_IString(k,s){const T749=this;
 J_Rank.$busy=false;
 }
 })().c_());
 }
 static ver_Context(c){try{return (""+c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionName);
 }
-catch(x749){x749=$ex(x749);if(x749 instanceof A_Exception){let e=x749;{return "?";
+catch(x750){x750=$ex(x750);if(x750 instanceof A_Exception){let e=x750;{return "?";
 }
-}else throw x749;}
+}else throw x750;}
 }
 static row_StringIIIJJString(nick,a,m,ants,min,from,v){return $str(new A_JSONObject().put("n",nick).put("a",a).put("m",m).put("i",ants).put("c",min).put("s",from).put("w",v).put("t",new A_JSONObject().put(".sv","timestamp")));
 }
@@ -23281,10 +23302,10 @@ q.$t=x.optLong("t");
 l.add(q);
 }
 A_Collections.sort(l,new (class  extends A_Object{
-c_(){const T750=this;
+c_(){const T751=this;
 0;
 return this;}
-compare(x,y){const T750=this;
+compare(x,y){const T751=this;
 let d=(((y.$a+y.$m|0)-x.$a|0)-x.$m|0);
 return ((d!==0)?d:((x.$c!==y.$c)?(((y.$c>x.$c)?1:(-1))):$S.compareToIgnoreCase(x.$n,y.$n)));
 }
@@ -23303,21 +23324,21 @@ let me=a.$logList.getChildAt(0);
 let my=J_Rank.p_Context(a).getString("id","-");
 J_Rank.send_ContextZ(a,true);
 new A_Handler().postDelayed(new (class  extends A_Object{
-c_(){const T751=this;
-0;
-return this;}
-run(){const T751=this;
-J_Web.call_StringStringStringDone("GET",(J_Rank.$base+"/gracze.json"),null,new (class  extends A_Object{
 c_(){const T752=this;
 0;
 return this;}
-done_IString(k,s){const T752=this;
+run(){const T752=this;
+J_Web.call_StringStringStringDone("GET",(J_Rank.$base+"/gracze.json"),null,new (class  extends A_Object{
+c_(){const T753=this;
+0;
+return this;}
+done_IString(k,s){const T753=this;
 let l=null;
 try{if(((k===200)))l=J_Rank.read_String(s);
 }
-catch(x753){x753=$ex(x753);if(x753 instanceof A_Exception){let e=x753;{A_Log.w("Akwarium","ranking",e);
+catch(x754){x754=$ex(x754);if(x754 instanceof A_Exception){let e=x754;{A_Log.w("Akwarium","ranking",e);
 }
-}else throw x753;}
+}else throw x754;}
 if((((a.$logList.getChildAt(0)!==me)||(a.$log.getVisibility()!==0))))return;
 J_Rank.table_MainActivityListString(a,l,my);
 }
@@ -23329,50 +23350,50 @@ static table_MainActivityListString(a,l,my){a.open_String("Ranking testerów");
 if(((l===null)))a.para_String("Nie udało się pobrać rankingu. Sprawdź internet i spróbuj ponownie.");
 else {let now=A_System.currentTimeMillis();
 let d=0;
-for(let i754=0,a754=$it(l);i754<a754.length;i754++){let q=a754[i754];if((((now-q.$t)<86400000)))d++;
+for(let i755=0,a755=$it(l);i755<a755.length;i755++){let q=a755[i755];if((((now-q.$t)<86400000)))d++;
 }
 a.$logList.addView(a.raw_FIZString(16,(-14249),true,(((J_L.$en?((("Joined: "+l.size())+". Played in the last 24 hours: ")+d):((("Dołączyło: "+l.size())+". Grało w ostatniej dobie: ")+d)))+"\n")));
 let n=0;
-for(let i755=0,a755=$it(l);i755<a755.length;i755++){let q=a755[i755];{if(((++n>200)))break;
+for(let i756=0,a756=$it(l);i756<a756.length;i756++){let q=a756[i756];{if(((++n>200)))break;
 a.$logList.addView(a.raw_FIZString(18,($eq(q.$id,my)?(-14249):(-1)),true,((n+". ")+q.$n)));
 a.$logList.addView(a.raw_FIZString(14,(-3151120),false,(((((((((((J_L.$en?(((((("Aquarium: level "+q.$a)+" · Ants: level ")+q.$m)+"\nRoom for ")+q.$i)+" ants · Played: "):(((((("Akwarium: poziom "+q.$a)+" · Mrówki: poziom ")+q.$m)+"\nMiejsce na ")+q.$i)+" mrówek · Czas gry: ")))+J_Rank.time_J(q.$c))+"\n")+((J_L.$en?"Joined: ":"Dołączył(a): ")))+A_DateFormat.getDateInstance(3).format(new A_Date(q.$s)))+" · ")+J_Rank.ago_JJ(q.$t,now))+" · v")+q.$w)+"\n")));
 }
 }
 }
 let again=new (class  extends A_Object{
-c_(){const T756=this;
+c_(){const T757=this;
 0;
 return this;}
-run(){const T756=this;
+run(){const T757=this;
 J_Rank.show_MainActivity(a);
 }
 })().c_();
 a.wide_StringZIOnClickListener("Odśwież",false,10,new (class  extends A_Object{
-c_(){const T757=this;
-0;
-return this;}
-onClick(v){const T757=this;
-J_Rank.show_MainActivity(a);
-}
-})().c_());
-a.wide_StringZIOnClickListener((J_Rank.in_Context(a)?"Zmień pseudonim":"Dołącz do rankingu"),false,10,new (class  extends A_Object{
 c_(){const T758=this;
 0;
 return this;}
 onClick(v){const T758=this;
-J_Rank.join_MainActivityRunnable(a,again);
+J_Rank.show_MainActivity(a);
 }
 })().c_());
-if((J_Rank.in_Context(a)))a.wide_StringZIOnClickListener("Wypisz mnie i usuń moje dane",false,10,new (class  extends A_Object{
+a.wide_StringZIOnClickListener((J_Rank.in_Context(a)?"Zmień pseudonim":"Dołącz do rankingu"),false,10,new (class  extends A_Object{
 c_(){const T759=this;
 0;
 return this;}
 onClick(v){const T759=this;
-a.ask_StringRunnable("Wypisać Cię z rankingu i usunąć Twój wiersz?",new (class  extends A_Object{
+J_Rank.join_MainActivityRunnable(a,again);
+}
+})().c_());
+if((J_Rank.in_Context(a)))a.wide_StringZIOnClickListener("Wypisz mnie i usuń moje dane",false,10,new (class  extends A_Object{
 c_(){const T760=this;
 0;
 return this;}
-run(){const T760=this;
+onClick(v){const T760=this;
+a.ask_StringRunnable("Wypisać Cię z rankingu i usunąć Twój wiersz?",new (class  extends A_Object{
+c_(){const T761=this;
+0;
+return this;}
+run(){const T761=this;
 J_Rank.leave_MainActivityRunnable(a,again);
 }
 })().c_());
@@ -23383,10 +23404,10 @@ a.closeBtn_();
 static leave_MainActivityRunnable(a,then){let u=(((J_Rank.$base+"/gracze/")+J_Rank.p_Context(a).getString("id",""))+".json");
 J_Rank.p_Context(a).edit().putBoolean("jest",false).commit();
 J_Web.call_StringStringStringDone("DELETE",u,null,new (class  extends A_Object{
-c_(){const T761=this;
+c_(){const T762=this;
 0;
 return this;}
-done_IString(k,s){const T761=this;
+done_IString(k,s){const T762=this;
 let ok=(k===200);
 if((ok))J_Rank.p_Context(a).edit().remove("id").remove("nick").commit();
 else {J_Rank.p_Context(a).edit().putBoolean("jest",true).commit();
@@ -23407,7 +23428,7 @@ $i=0;
 $c=0;
 $s=0;
 $t=0;
-c_(){const T762=this;
+c_(){const T763=this;
 0;
 return this;}
 }
@@ -23516,7 +23537,7 @@ $sandT=0;
 $mLawn=null;
 $mTuft=null;
 $roofW=0;
-$i763(){const T763=this;
+$i764(){const T764=this;
 this.$fish=(-1);
 this.$rn=new A_Random();
 this.$trail=new A_ArrayList();
@@ -23533,14 +23554,14 @@ this.$bk=1;
 this.$sandT=(-1);
 this.$roofW=(-1);
 }
-c_Scene(s){const T763=this;
+c_Scene(s){const T764=this;
 0;
-this.$i763();
+this.$i764();
 this.$s=s;
 return this;}
 static limit_I(w){return (Math.imul(Math.min(30,(4+J_Game.$level[w]|0)),60)+J_Game.more_I(w)|0);
 }
-start_I(w){const T763=this;
+start_I(w){const T764=this;
 this.$w=w;
 this.$herd=false;
 this.$callT=0;
@@ -23578,7 +23599,7 @@ this.$s.$fx.$kind=0;
 this.$s.$uz=1;
 this.$s.$ux=this.$s.$uy=0;
 }
-startFish_I(id){const T763=this;
+startFish_I(id){const T764=this;
 this.start_I(0);
 this.$fish=id;
 let b=this.$s.$bodies.get(id);
@@ -23589,7 +23610,7 @@ this.$yaw=Math.atan2(b.$fz,b.$fx);
 this.$pitch=0;
 this.$on=true;
 }
-startAnt_LifeAnt(l,a){const T763=this;
+startAnt_LifeAnt(l,a){const T764=this;
 if(((a.$carry>=0))){if((J_Pantry.edible_I(a.$carry)))l.$c.stored_IJ(a.$carry,l.$now);
 a.$carry=(-1);
 }
@@ -23611,7 +23632,7 @@ l.$me=a;
 l.$ride=this;
 this.$on=true;
 }
-stop_Life(l){const T763=this;
+stop_Life(l){const T764=this;
 if((!this.$on))return;
 if(((this.$hunt&&!this.$hEnd)))this.payHunt_();
 this.$hunt=false;
@@ -23654,12 +23675,12 @@ this.$ant=null;
 this.$fish=(-1);
 this.$s.aim_FFF(1,0,0);
 }
-push_FF(x,y){const T763=this;
+push_FF(x,y){const T764=this;
 this.$jx=x;
 this.$jy=y;
 this.$raw=true;
 }
-tick_F(dt){const T763=this;
+tick_F(dt){const T764=this;
 if((this.$halt)){this.$jx=this.$jy=0;
 this.$boost=this.$press=false;
 return;
@@ -23671,7 +23692,7 @@ J_Game.ride_IF(this.$w,dt);
 this.$pulse+=dt;
 if(((this.$cool>0)))this.$cool-=dt;
 }
-did_I(need){const T763=this;
+did_I(need){const T764=this;
 if((((this.$step>=J_Ride.$GOAL[this.$w].length)||(this.$step!==need))))return;
 this.$got++;
 if(((this.$got>=J_Ride.$NEED[this.$w][this.$step]))){J_Game.win_StringIII(J_Ride.$GOAL[this.$w][this.$step],1,1,8);
@@ -23682,7 +23703,7 @@ this.$got=0;
 this.$ring=null;
 }
 }
-near_LifeFF(l,x,y){const T763=this;
+near_LifeFF(l,x,y){const T764=this;
 let o=null;
 let bd=1000000000;
 for(let i=0;(i<l.$n.$edges.size());i++){let e=l.$n.$edges.get(i);
@@ -23706,7 +23727,7 @@ o=[(i+1|0),(((k+u))/14),X,Y,d,(dx/q),(dy/q)];
 }
 return o;
 }
-fit_LifeFF(l,x,y){const T763=this;
+fit_LifeFF(l,x,y){const T764=this;
 let bx=x;
 let by=y;
 let bd=1000000000;
@@ -23755,7 +23776,7 @@ by=(Y+((((y-Y))/d)*w));
 }
 return [bx,by];
 }
-guide_LifeAntF(l,a,want){const T763=this;
+guide_LifeAntF(l,a,want){const T764=this;
 let room=(l.inRoom_FF(a.$x,a.$y)>=0);
 let c=Math.cos(want);
 let n=Math.sin(want);
@@ -23791,7 +23812,7 @@ bw=Math.atan2(dy,dx);
 }
 return bw;
 }
-drive_LifeAntF(l,a,dt){const T763=this;
+drive_LifeAntF(l,a,dt){const T764=this;
 a.$energy=Math.max(0.5,a.$energy);
 a.$task=15;
 a.$busy=false;
@@ -23818,7 +23839,7 @@ let Y=((Math.sin(a.$hd)*this.$sp)*dt);
 a.$ph+=0;
 if((a.$surf)){let x=J_Scene.cl_FFF((a.$x+X),(0.06-l.$n.sw_()),(l.$n.sw_()-0.06));
 let z=J_Scene.cl_FFF((a.$z+Y),(-3.2),(-0.05));
-for(let i764=0,a764=$it(l.$c.$items);i764<a764.length;i764++){let i=a764[i764];{if(((((i.$drop<0.02)||(i.$drop>0.2))||(i.$up>0))))continue;
+for(let i765=0,a765=$it(l.$c.$items);i765<a765.length;i765++){let i=a765[i765];{if(((((i.$drop<0.02)||(i.$drop>0.2))||(i.$up>0))))continue;
 let R=((i.rad_()*0.92)+0.055);
 let dx=(x-i.$x);
 let dz=(z-i.$z);
@@ -23891,24 +23912,24 @@ if((this.$press)){this.$press=false;
 this.use_LifeAnt(l,a);
 }
 }
-larva_LifeAnt(l,a){const T763=this;
-for(let i765=0,a765=$it(l.$brood);i765<a765.length;i765++){let b=a765[i765];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
+larva_LifeAnt(l,a){const T764=this;
+for(let i766=0,a766=$it(l.$brood);i766<a766.length;i766++){let b=a766[i766];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
 if((($hy(((q[0]+(b.$ox*q[2]))-a.$x),((q[1]+(b.$oy*q[3]))-a.$y))<0.22)))return b;
 }
 }
 return null;
 }
-food_LifeAnt(l,a){const T763=this;
-for(let i766=0,a766=$it(l.$c.$items);i766<a766.length;i766++){let i=a766[i766];if((((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0))&&(i.$up===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.17)))))return i;
+food_LifeAnt(l,a){const T764=this;
+for(let i767=0,a767=$it(l.$c.$items);i767<a767.length;i767++){let i=a767[i767];if((((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0))&&(i.$up===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.17)))))return i;
 }
 return null;
 }
-junk_LifeAnt(l,a){const T763=this;
-for(let i767=0,a767=$it(l.$c.$items);i767<a767.length;i767++){let i=a767[i767];if(((((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0))&&(i.$sink===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.22)))))return i;
+junk_LifeAnt(l,a){const T764=this;
+for(let i768=0,a768=$it(l.$c.$items);i768<a768.length;i768++){let i=a768[i768];if(((((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0))&&(i.$sink===0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.22)))))return i;
 }
 return null;
 }
-face_LifeAnt(l,a){const T763=this;
+face_LifeAnt(l,a){const T764=this;
 if(((a.$surf||(l.inRoom_FF(a.$x,a.$y)>=0))))return false;
 let t=this.near_LifeFF(l,a.$x,a.$y);
 if(((t===null)))return false;
@@ -23916,9 +23937,9 @@ let e=l.$n.$edges.get(($i(t[0])-1|0));
 let f=l.$n.tun_EdgeF(e,l.$d);
 return ((f<1)&&((((f-t[1]))*e.$len)<0.16));
 }
-pull_LifeItemF(l,i,dt){const T763=this;
+pull_LifeItemF(l,i,dt){const T764=this;
 let k=0;
-for(let i768=0,a768=$it(i.$team);i768<a768.length;i768++){let o=a768[i768];if((((o.$surf&&(o.$task===4))&&($hy((o.$x-i.$x),(o.$z-i.$z))<(i.rad_()+0.22)))))k++;
+for(let i769=0,a769=$it(i.$team);i769<a769.length;i769++){let o=a769[i769];if((((o.$surf&&(o.$task===4))&&($hy((o.$x-i.$x),(o.$z-i.$z))<(i.rad_()+0.22)))))k++;
 }
 this.$here=k;
 i.$here=k;
@@ -23927,7 +23948,7 @@ if(((i.$st!==4))){i.$st=2;
 if((((k>=this.$want)||((i.$wait>14)&&(k>=2))))){i.$st=4;
 i.$lifters=k;
 i.$path.clear();
-for(let i769=0,a769=$it(i.$team);i769<a769.length;i769++){let o=a769[i769];{o.$lifts++;
+for(let i770=0,a770=$it(i.$team);i770<a770.length;i770++){let o=a770[i770];{o.$lifts++;
 l.emo_AntIIF(o,0,3,2.5);
 o.say_String(("Niesie razem z graczem: "+J_Colony.$IT[i.$type]));
 }
@@ -23951,10 +23972,10 @@ i.$z=J_Scene.cl_FFF((i.$z+((dz/d)*v)),(-3),(-0.12));
 if(((v>0.002)))i.$rot+=(J_Scene.ang_F(((-Math.atan2(dz,dx))-i.$rot))*Math.min(1,(dt*0.8)));
 }
 }
-pal_LifeAnt(l,a){const T763=this;
+pal_LifeAnt(l,a){const T764=this;
 let b=null;
 let bd=0.3;
-for(let i770=0,a770=$it(l.$ants);i770<a770.length;i770++){let o=a770[i770];if(((((o!==a)&&(o.$surf===a.$surf))&&!this.$met.contains(o.$id)))){let d=$hy((o.$x-a.$x),(a.$surf?(o.$z-a.$z):(o.$y-a.$y)));
+for(let i771=0,a771=$it(l.$ants);i771<a771.length;i771++){let o=a771[i771];if(((((o!==a)&&(o.$surf===a.$surf))&&!this.$met.contains(o.$id)))){let d=$hy((o.$x-a.$x),(a.$surf?(o.$z-a.$z):(o.$y-a.$y)));
 if(((d<bd))){bd=d;
 b=o;
 }
@@ -23962,7 +23983,7 @@ b=o;
 }
 return b;
 }
-find_LifeAnt(l,a){const T763=this;
+find_LifeAnt(l,a){const T764=this;
 if(((this.$haul!==null)))return ((this.$haul.$st!==4)?0:((Math.abs(this.$haul.$x)>1.55)?10:11));
 if((((a.$surf&&(a.$carry<0))&&(this.junk_LifeAnt(l,a)!==null))))return 9;
 if((this.face_LifeAnt(l,a)))return 12;
@@ -23976,11 +23997,11 @@ if(((q&&(this.$step<=2))))return 4;
 if((((a.$surf&&(a.$carry<0))&&(this.food_LifeAnt(l,a)!==null))))return 1;
 if((((((n>=0)&&(a.$carry<0))&&(l.$c.$pan.size_I(n)>0))&&(this.$step!==4))))return 6;
 if(((this.pal_LifeAnt(l,a)!==null)))return 7;
-if(((a.$surf&&(a.$carry>=0))))for(let i771=0,a771=$it(l.$c.$items);i771<a771.length;i771++){let i=a771[i771];if(((((J_Pantry.edible_I(i.$type)&&(i.$amt>3))&&(i.$drop<=0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.2)))))return 9;
+if(((a.$surf&&(a.$carry>=0))))for(let i772=0,a772=$it(l.$c.$items);i772<a772.length;i772++){let i=a772[i772];if(((((J_Pantry.edible_I(i.$type)&&(i.$amt>3))&&(i.$drop<=0))&&($hy((i.$x-a.$x),(i.$z-a.$z))<(i.rad_()+0.2)))))return 9;
 }
 return (q?4:0);
 }
-use_LifeAnt(l,a){const T763=this;
+use_LifeAnt(l,a){const T764=this;
 {switch((this.$act)){
 case 1: {let i=this.food_LifeAnt(l,a);
 if(((i===null)))return;
@@ -24038,7 +24059,7 @@ l.emo_AntIIF(a,1,1,3);
 this.$s.$fx.play_IFFFF(3,1.6,a.$x,((l.$c.$nest===null)?8.15:this.$ground),a.$z);
 return;
 }
-for(let i772=0,a772=$it(l.$c.$items);i772<a772.length;i772++){let f=a772[i772];if((((J_Pantry.edible_I(f.$type)&&(f.$amt>3))&&($hy((f.$x-a.$x),(f.$z-a.$z))<(f.rad_()+0.2))))){f.$st=6;
+for(let i773=0,a773=$it(l.$c.$items);i773<a773.length;i773++){let f=a773[i773];if((((J_Pantry.edible_I(f.$type)&&(f.$amt>3))&&($hy((f.$x-a.$x),(f.$z-a.$z))<(f.rad_()+0.2))))){f.$st=6;
 f.$smell=8;
 l.call_AntItemI(a,f,6);
 l.emo_AntIIF(a,1,1,3);
@@ -24093,11 +24114,11 @@ break;
 }
 }}
 }
-aim_LifeAnt(l,a){const T763=this;
+aim_LifeAnt(l,a){const T764=this;
 if((this.$hunt)){if(((this.$hEnd||(this.$hSlow<5))))return null;
 let c=null;
 let bd=1000000000;
-for(let i773=0,a773=this.$coin;i773<a773.length;i773++){let q=a773[i773];if(((q[4]>0))){let d=($hy((q[0]-a.$x),((((q[3]===1)?9.15:q[1]))-((a.$surf?9.15:a.$y))))+(((((q[3]===1))!==a.$surf)?3:0)));
+for(let i774=0,a774=this.$coin;i774<a774.length;i774++){let q=a774[i774];if(((q[4]>0))){let d=($hy((q[0]-a.$x),((((q[3]===1)?9.15:q[1]))-((a.$surf?9.15:a.$y))))+(((((q[3]===1))!==a.$surf)?3:0)));
 if(((d<bd))){bd=d;
 c=q;
 }
@@ -24109,7 +24130,7 @@ if((this.$maze))return ((this.$mEnd||!this.$help)?null:this.mazeAim_Life(l));
 if(((this.$haul!==null)))return ((this.$haul.$st===4)?[1,((((this.$haul.$x<0)?(-1):1))*((l.$n.sw_()-0.55))),(-0.95),(-1)]:null);
 if(((this.$step===5))){let b=null;
 let bd=1000000000;
-for(let i774=0,a774=$it(l.$c.$items);i774<a774.length;i774++){let i=a774[i774];if(((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
+for(let i775=0,a775=$it(l.$c.$items);i775<a775.length;i775++){let i=a775[i775];if(((((i.heavy_()&&(i.$st!==5))&&(i.$drop<=0))&&(i.$up===0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
 if(((d<bd))){bd=d;
 b=i;
 }
@@ -24123,7 +24144,7 @@ return [1,b.$x,b.$z,(-1)];
 }
 if(((this.$step===0))){let b=null;
 let bd=1000000000;
-for(let i775=0,a775=$it(l.$c.$items);i775<a775.length;i775++){let i=a775[i775];if((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
+for(let i776=0,a776=$it(l.$c.$items);i776<a776.length;i776++){let i=a776[i776];if((((J_Pantry.edible_I(i.$type)&&(i.$amt>0))&&(i.$drop<=0)))){let d=$hy((i.$x-a.$x),(i.$z-a.$z));
 if(((d<bd))){bd=d;
 b=i;
 }
@@ -24145,7 +24166,7 @@ if(((this.$step===2)))return [0,l.$qx,l.$qy,l.queen_()];
 if(((this.$step===3))){if(((a.$carry<0))){let f=l.$c.$pan.nearest_II(l.queen_(),4);
 return ((f<0)?null:[0,l.nd_I(f)[0],l.nd_I(f)[1],f]);
 }
-for(let i776=0,a776=$it(l.$brood);i776<a776.length;i776++){let b=a776[i776];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
+for(let i777=0,a777=$it(l.$brood);i777<a777.length;i777++){let b=a777[i777];if((((b.$stage===1)&&(b.$node>=0)))){let q=l.nd_I(b.$node);
 return [0,(q[0]+(b.$ox*q[2])),(q[1]+(b.$oy*q[3])),b.$node];
 }
 }
@@ -24154,7 +24175,7 @@ this.$got=0;
 }
 return null;
 }
-route_LifeAnt(l,a){const T763=this;
+route_LifeAnt(l,a){const T764=this;
 this.$trail.clear();
 this.$rest=0.16;
 let g=this.aim_LifeAnt(l,a);
@@ -24168,7 +24189,7 @@ gz=(-0.13000001);
 let p=l.plan_FFFFItem(a.$x,a.$z,gx,gz,null);
 let x=a.$x;
 let z=a.$z;
-for(let i777=0,a777=$it(p);i777<a777.length;i777++){let q=a777[i777];{this.seg_FFFFI(x,z,q[0],q[1],1);
+for(let i778=0,a778=$it(p);i778<a778.length;i778++){let q=a778[i778];{this.seg_FFFFI(x,z,q[0],q[1],1);
 x=q[0];
 z=q[1];
 }
@@ -24203,7 +24224,7 @@ y=e.$p[i][1];
 }
 }
 let in$=(n>=0);
-for(let i778=0,a778=$it(w);i778<a778.length;i778++){let c=a778[i778];{let e=l.$n.$edges.get((Math.abs(c)-1|0));
+for(let i779=0,a779=$it(w);i779<a779.length;i779++){let c=a779[i779];{let e=l.$n.$edges.get((Math.abs(c)-1|0));
 for(let i=0;(i<=14);i++){let q=e.$p[((c>0)?i:(14-i|0))];
 if((in$)){let m=l.nd_I(n);
 let U=(((q[0]-m[0]))/m[2]);
@@ -24220,7 +24241,7 @@ if(((this.$trail.size()>70)))return;
 }
 if(((g[0]===0)))this.seg_FFFFI(x,y,g[1],g[2],0);
 }
-gate_LifeIF(l,node,x){const T763=this;
+gate_LifeIF(l,node,x){const T764=this;
 let b=0;
 let bd=1000000000;
 for(let e=0;(e<3);e++){if(((J_Nest.open_IF(e,l.$d)<0.9)))continue;
@@ -24233,7 +24254,7 @@ b=e;
 }
 return b;
 }
-seg_FFFFI(x,y,X,Y,surf){const T763=this;
+seg_FFFFI(x,y,X,Y,surf){const T764=this;
 let L=$hy((X-x),(Y-y));
 let d=0.09;
 while((((this.$rest<=L)&&(this.$trail.size()<80)))){let u=(this.$rest/Math.max(1.0E-5,L));
@@ -24242,7 +24263,7 @@ this.$rest+=d;
 }
 this.$rest-=L;
 }
-startRace_FishBody(f,b){const T763=this;
+startRace_FishBody(f,b){const T764=this;
 if(((((f===null)||this.$race)||this.$hunt)))return;
 let o=this.$s.$bodies.get(f.$id);
 if(((o===null)))return;
@@ -24276,13 +24297,13 @@ this.$raceT=0;
 this.$race=true;
 J_Scene.cheer_BodyIIF(o,0,1,2);
 }
-ring_IaFaF(i,q,p){const T763=this;
+ring_IaFaF(i,q,p){const T764=this;
 let dx=(q[0]-p[0]);
 let dz=(q[2]-p[2]);
 let l=($hy(dx,dz)+0.01);
 this.$gate[i]=[q[0],q[1],q[2],(dx/l),(dz/l)];
 }
-rivalSwim_BodyFF(b,sc,dt){const T763=this;
+rivalSwim_BodyFF(b,sc,dt){const T764=this;
 let v=((this.$cd>0)?0:(1.36*((((this.$his-this.$my|0)>=2)?0.72:((this.$his>this.$my)?0.92:(((this.$my-this.$his|0)>=2)?1.22:1.06))))));
 if(((this.$his>=this.$gate.length)))v=0.3;
 let t=this.$gate[Math.min(this.$his,(this.$gate.length-1|0))];
@@ -24319,7 +24340,7 @@ this.$s.$fx.burst_FFFIFFFFF(t[0],t[1],t[2],14,0.7,0.05,0.6,0.8,1);
 if((((this.$his===this.$gate.length)&&(this.$place===0))))this.finish_IBody(2,b);
 }
 }
-finish_IBody(p,b){const T763=this;
+finish_IBody(p,b){const T764=this;
 this.$place=p;
 this.$endT=4;
 if(((p===1))){this.$won=J_Game.prize_II(0,8);
@@ -24329,7 +24350,7 @@ J_Scene.cheer_BodyIIF(b,0,3,3);
 }
 else this.$won=0;
 }
-racing_BodyF(b,dt){const T763=this;
+racing_BodyF(b,dt){const T764=this;
 if(((this.$cd>0)))this.$cd-=dt;
 else if(((this.$place===0)))this.$raceT+=dt;
 if((((this.$place!==0)&&((this.$endT-=dt)<=0)))){this.$race=false;
@@ -24346,10 +24367,10 @@ if(((J_Ride.dist_BodyFFF(b,g[0],g[1],g[2])<0.95))){this.$s.$fx.burst_FFFIFFFFF(g
 if(((++this.$my>=this.$gate.length)))this.finish_IBody(1,b);
 }
 }
-goalNow_(){const T763=this;
+goalNow_(){const T764=this;
 return ((this.$goals===null)?(-9):this.$goals[Math.min(this.$mi,(this.$goals.length-1|0))]);
 }
-begin_(){const T763=this;
+begin_(){const T764=this;
 this.$hunt=true;
 this.$hEnd=false;
 this.$hT=60;
@@ -24359,7 +24380,7 @@ this.$trail.clear();
 this.$tr=0;
 this.$won=0;
 }
-huntFish_Body(b){const T763=this;
+huntFish_Body(b){const T764=this;
 if(((this.$hunt||this.$race)))return;
 this.$coin=$z(20,null);
 for(let i=0;(i<20);i++){let best=null;
@@ -24376,7 +24397,7 @@ this.$coin[i]=[best[0],best[1],best[2],0,1,0];
 this.$old.clear();
 this.begin_();
 }
-huntAnt_Life(l){const T763=this;
+huntAnt_Life(l){const T764=this;
 if((((this.$hunt||this.$maze)||(this.$ant===null))))return;
 let c=new A_ArrayList();
 for(let i=3;(i<l.$n.$nodes.size());i++)if((l.ready_I(i))){let q=l.nd_I(i);
@@ -24399,7 +24420,7 @@ let bs=1000000000;
 for(let k=0;(k<14);k++){let q=c.get(this.$rn.nextInt(c.size()));
 let d=$hy((q[0]-ox),(q[1]-oy));
 let m=9;
-for(let i779=0,a779=$it(o);i779<a779.length;i779++){let z=a779[i779];if(((z[3]===0)))m=Math.min(m,$hy((z[0]-q[0]),(z[1]-q[1])));
+for(let i780=0,a780=$it(o);i780<a780.length;i780++){let z=a780[i780];if(((z[3]===0)))m=Math.min(m,$hy((z[0]-q[0]),(z[1]-q[1])));
 }
 let s0=(d+(((m<0.28)?20:0)));
 if(((s0<bs))){bs=s0;
@@ -24412,7 +24433,7 @@ if(((bs<20)))o.add(b);
 this.$coin=o.toArray($z(0,null));
 this.begin_();
 }
-hunting_FFFZF(x,y,z,surf,dt){const T763=this;
+hunting_FFFZF(x,y,z,surf,dt){const T764=this;
 if(((this.$halt||!this.$hunt)))return;
 if((this.$hEnd)){if((((this.$hEndT-=dt)<=0))){this.$hunt=false;
 this.$coin=null;
@@ -24424,7 +24445,7 @@ this.$hT-=dt;
 this.$hSlow+=dt;
 let b=((this.$w===0)?this.$s.$bodies.get(this.$fish):null);
 let left=0;
-for(let i780=0,a780=this.$coin;i780<a780.length;i780++){let c=a780[i780];{if(((c[4]<=0)))continue;
+for(let i781=0,a781=this.$coin;i781<a781.length;i781++){let c=a781[i781];{if(((c[4]<=0)))continue;
 left++;
 let hit=((this.$w===0)?(((Math.pow((c[0]-x),2)+Math.pow((c[1]-y),2))+Math.pow((c[2]-z),2))<0.52):((((c[3]===1))===surf)&&($hy((c[0]-x),(((surf?c[2]:c[1]))-y))<0.19)));
 if((!hit))continue;
@@ -24441,7 +24462,7 @@ else this.$s.$fx.burst_FFFIFFFFF(c[0],(surf?(this.$ground+0.12):c[1]),(surf?c[2]
 }
 if((((this.$hT<=0)||(left===0))))this.payHunt_();
 }
-payHunt_(){const T763=this;
+payHunt_(){const T764=this;
 if(((!this.$hunt||this.$hEnd)))return;
 this.$hEnd=true;
 this.$hEndT=5;
@@ -24462,7 +24483,7 @@ q.ball_DDDDDDIIDDDaDD(0,0,0,0.95,0.95,0.085,12,32,0,1,0,c,4);
 q.ball_DDDDDDIIDDDaDD(0,0,0,0.42,0.42,0.16,10,20,0,1,0,h,4);
 return J_Scene.up_Geo(q);
 }
-coins_Ants(g){const T763=this;
+coins_Ants(g){const T764=this;
 if((((!this.$hunt||(this.$coin===null))||this.$hEnd)))return;
 if(((this.$mCoin===null)))this.$mCoin=J_Ride.coinMesh_();
 let q=this.$s.$S;
@@ -24497,7 +24518,7 @@ this.$s.el_II(0,this.$mCoin.$n);
 }
 q.f_StringF("uLight",1);
 }
-startMaze_Life(l){const T763=this;
+startMaze_Life(l){const T764=this;
 if(((this.$maze||this.$hunt)))return;
 let k=new A_ArrayList();
 for(let i=3;(i<l.$n.$nodes.size());i++)if(((l.ready_I(i)&&(i!==l.queen_())))){let q=l.$n.kind_I(i);
@@ -24520,11 +24541,11 @@ this.$maze=true;
 this.$trail.clear();
 this.$tr=0;
 }
-mazeText_Life(l){const T763=this;
+mazeText_Life(l){const T764=this;
 let g=this.$goals[Math.min(this.$mi,(this.$goals.length-1|0))];
 return ((this.$mi===0)?"Najpierw wyjdź na górę":((g===(-1))?"Wróć na górę":((g===(-2))?"Znajdź królową":(J_L.t_String("Znajdź: ")+J_L.t_String(J_Nest.$NAME[g])))));
 }
-mazing_LifeAntF(l,a,dt){const T763=this;
+mazing_LifeAntF(l,a,dt){const T764=this;
 if((this.$halt))return;
 this.$gT+=dt;
 if(((this.$mi>0)))this.$mT+=dt;
@@ -24547,7 +24568,7 @@ this.$won=J_Game.prize_II(1,8);
 l.$c.bonus_IIJ(9,1,l.$now);
 }
 }
-mazeAim_Life(l){const T763=this;
+mazeAim_Life(l){const T764=this;
 let g=this.$goals[this.$mi];
 if(((g===(-1))))return [1,((l.$me===null)?0:l.$me.$x),(-0.7),(-1)];
 let b=l.queen_();
@@ -24561,7 +24582,7 @@ b=i;
 }
 return ((b<0)?null:[0,l.nd_I(b)[0],l.nd_I(b)[1],b]);
 }
-spot_BodyFZ(b,min,floor){const T763=this;
+spot_BodyFZ(b,min,floor){const T764=this;
 let best=null;
 let bs=(-1000000000);
 for(let q=0;(q<50);q++){let X=(((this.$rn.nextFloat()-0.5))*(((2*this.$s.$TW)-0.6)));
@@ -24569,14 +24590,14 @@ let Z=((-4.2)+(this.$rn.nextFloat()*6.9));
 let f=J_Geo.floor_DD(X,Z);
 let Y=(floor?(f+0.3):((f+1)+(this.$rn.nextFloat()*(((8.6-f)-1)))));
 let in$=false;
-for(let i781=0,a781=this.$s.$rk;i781<a781.length;i781++){let r=a781[i781];if(((((Math.pow((((X-r[0]))/((r[3]+0.5))),2)+Math.pow((((Z-r[2]))/((r[5]+0.5))),2))<1)&&(Y<(((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55))+r[4])+0.5)))))in$=true;
+for(let i782=0,a782=this.$s.$rk;i782<a782.length;i782++){let r=a782[i782];if(((((Math.pow((((X-r[0]))/((r[3]+0.5))),2)+Math.pow((((Z-r[2]))/((r[5]+0.5))),2))<1)&&(Y<(((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55))+r[4])+0.5)))))in$=true;
 }
 if((in$))continue;
 let d=J_Ride.dist_BodyFFF(b,X,Y,Z);
 let m=(((Math.min(d,6.5)*1.2)+(((d<min)?(-20):0)))+(this.$rn.nextFloat()*2));
-for(let i782=0,a782=$it(this.$s.$w.$props);i782<a782.length;i782++){let p=a782[i782];if(((($hy((p.$x-X),(p.$z-Z))<(J_Props.$RAD[p.$type]+0.3))&&(Y<(J_Geo.floor_DD(p.$x,p.$z)+4)))))m-=30;
+for(let i783=0,a783=$it(this.$s.$w.$props);i783<a783.length;i783++){let p=a783[i783];if(((($hy((p.$x-X),(p.$z-Z))<(J_Props.$RAD[p.$type]+0.3))&&(Y<(J_Geo.floor_DD(p.$x,p.$z)+4)))))m-=30;
 }
-for(let i783=0,a783=$it(this.$old);i783<a783.length;i783++){let o=a783[i783];m-=(3/((0.4+Math.sqrt((((((o[0]-X))*((o[0]-X)))+(((o[1]-Y))*((o[1]-Y))))+(((o[2]-Z))*((o[2]-Z))))))));
+for(let i784=0,a784=$it(this.$old);i784<a784.length;i784++){let o=a784[i784];m-=(3/((0.4+Math.sqrt((((((o[0]-X))*((o[0]-X)))+(((o[1]-Y))*((o[1]-Y))))+(((o[2]-Z))*((o[2]-Z))))))));
 }
 if(((m>bs))){bs=m;
 best=[X,Y,Z];
@@ -24589,11 +24610,11 @@ return best;
 }
 static dist_BodyFFF(b,x,y,z){return Math.sqrt((((((x-b.$x))*((x-b.$x)))+(((y-b.$y))*((y-b.$y))))+(((z-b.$z))*((z-b.$z)))));
 }
-target_Body(b){const T763=this;
+target_Body(b){const T764=this;
 if((this.$hunt)){if(((this.$hEnd||(this.$coin===null))))return null;
 let c=null;
 let m=1000000000;
-for(let i784=0,a784=this.$coin;i784<a784.length;i784++){let q=a784[i784];if(((q[4]>0))){let d=J_Ride.dist_BodyFFF(b,q[0],q[1],q[2]);
+for(let i785=0,a785=this.$coin;i785<a785.length;i785++){let q=a785[i785];if(((q[4]>0))){let d=J_Ride.dist_BodyFFF(b,q[0],q[1],q[2]);
 if(((d<m))){m=d;
 c=q;
 }
@@ -24608,14 +24629,14 @@ if(((this.$step===5)))return this.$fly;
 if(((this.$step===6)))return (this.$holds?this.$nest:this.$shell);
 let t=null;
 let bd=1000000000;
-if(((((this.$step===1)&&(this.$crumb!==null))||((this.$step===4)&&(this.$pops!==null)))))for(let i785=0,a785=((this.$step===1)?this.$crumb:this.$pops);i785<a785.length;i785++){let f=a785[i785];{if(((f[4]<=0)))continue;
+if(((((this.$step===1)&&(this.$crumb!==null))||((this.$step===4)&&(this.$pops!==null)))))for(let i786=0,a786=((this.$step===1)?this.$crumb:this.$pops);i786<a786.length;i786++){let f=a786[i786];{if(((f[4]<=0)))continue;
 let d=J_Ride.dist_BodyFFF(b,f[0],f[1],f[2]);
 if(((d<bd))){bd=d;
 t=f;
 }
 }
 }
-if(((this.$step===2)))for(let i786=0,a786=$it(this.$s.$w.$fish);i786<a786.length;i786++){let f=a786[i786];{let o=this.$s.$bodies.get(f.$id);
+if(((this.$step===2)))for(let i787=0,a787=$it(this.$s.$w.$fish);i787<a787.length;i787++){let f=a787[i787];{let o=this.$s.$bodies.get(f.$id);
 if(((((o===null)||(o===b))||this.$met.contains(f.$id))))continue;
 let d=J_Ride.dist_BodyFFF(b,o.$x,o.$y,o.$z);
 if(((d<bd))){bd=d;
@@ -24625,13 +24646,13 @@ t=[o.$x,o.$y,o.$z];
 }
 return t;
 }
-games_BodyFFFFF(b,sc,nx,ny,nz,dt){const T763=this;
+games_BodyFFFFF(b,sc,nx,ny,nz,dt){const T764=this;
 if(((this.$step===4))){if(((this.$pops===null))){this.$pops=$z(7,null);
 for(let i=0;(i<7);i++){let q=this.spot_BodyFZ(b,2,false);
 this.$pops[i]=[q[0],q[1],q[2],(this.$rn.nextFloat()*6),1];
 }
 }
-for(let i787=0,a787=this.$pops;i787<a787.length;i787++){let p=a787[i787];{p[1]+=(dt*0.42);
+for(let i788=0,a788=this.$pops;i788<a788.length;i788++){let p=a788[i788];{p[1]+=(dt*0.42);
 p[0]+=((dt*0.22)*Math.sin(((this.$pulse*1.3)+p[3])));
 if((((p[1]>9.3)||(p[4]<=0)))){let q=this.spot_BodyFZ(b,3,true);
 p[0]=q[0];
@@ -24691,7 +24712,7 @@ this.did_I(6);
 }
 }
 }
-swim_WorldBodyFF(w,b,sc,dt){const T763=this;
+swim_WorldBodyFF(w,b,sc,dt){const T764=this;
 let v=(((0.95+(0.25*sc)))*1.55);
 let m=Math.min(1,$hy(this.$jx,this.$jy));
 let ex=(this.$jx*((0.35+(0.65*Math.abs(this.$jx)))));
@@ -24726,7 +24747,7 @@ this.$s.$fx.burst_FFFIFFFFF((b.$x+((b.$fx*sc)*0.4)),b.$y,(b.$z+((b.$fz*sc)*0.4))
 this.$knock-=dt;
 }
 J_Props.push_WorldBodyF(w,b,0.2);
-for(let i788=0,a788=this.$s.$rk;i788<a788.length;i788++){let r=a788[i788];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
+for(let i789=0,a789=this.$s.$rk;i789<a789.length;i789++){let r=a789[i789];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
 let X=((((b.$x-r[0]))/((r[3]+(sc*0.1)))));
 let Y=((((b.$y-ry))/((r[4]+(sc*0.1)))));
 let Z=((((b.$z-r[2]))/((r[5]+(sc*0.1)))));
@@ -24777,7 +24798,7 @@ for(let q=0;(q<5);q++){let z=this.spot_BodyFZ(b,2.4,false);
 this.$crumb[q]=[z[0],z[1],z[2],(this.$rn.nextFloat()*6),1];
 }
 }
-for(let i789=0,a789=this.$crumb;i789<a789.length;i789++){let f=a789[i789];if(((((f[4]>0)&&(this.$step===1))&&(((Math.pow((f[0]-nx),2)+Math.pow((f[1]-ny),2))+Math.pow((f[2]-nz),2))<Math.pow((0.34+(sc*0.28)),2))))){f[4]=0;
+for(let i790=0,a790=this.$crumb;i790<a790.length;i790++){let f=a790[i790];if(((((f[4]>0)&&(this.$step===1))&&(((Math.pow((f[0]-nx),2)+Math.pow((f[1]-ny),2))+Math.pow((f[2]-nz),2))<Math.pow((0.34+(sc*0.28)),2))))){f[4]=0;
 this.$s.$fx.burst_FFFIFFFFF(f[0],f[1],f[2],34,0.9,0.07,1,0.66,0.2);
 J_Scene.cheer_BodyIIF(b,0,7,1.6);
 this.did_I(1);
@@ -24793,7 +24814,7 @@ J_Scene.cheer_BodyIIF(b,0,7,1.4);
 this.games_BodyFFFFF(b,sc,nx,ny,nz,dt);
 let pal=null;
 let bd=(0.75+(sc*0.5));
-for(let i790=0,a790=$it(w.$fish);i790<a790.length;i790++){let f=a790[i790];{let o=this.$s.$bodies.get(f.$id);
+for(let i791=0,a791=$it(w.$fish);i791<a791.length;i791++){let f=a791[i791];{let o=this.$s.$bodies.get(f.$id);
 if(((((o===null)||(o===b))||this.$met.contains(f.$id))))continue;
 let d=Math.sqrt((((((o.$x-b.$x))*((o.$x-b.$x)))+(((o.$y-b.$y))*((o.$y-b.$y))))+(((o.$z-b.$z))*((o.$z-b.$z)))));
 if(((d<bd))){bd=d;
@@ -24804,7 +24825,7 @@ pal=f;
 let run=null;
 if(((pal!==null)))this.$act=7;
 else {bd=(1+(sc*0.5));
-for(let i791=0,a791=$it(w.$fish);i791<a791.length;i791++){let f=a791[i791];{let o=this.$s.$bodies.get(f.$id);
+for(let i792=0,a792=$it(w.$fish);i792<a792.length;i792++){let f=a792[i792];{let o=this.$s.$bodies.get(f.$id);
 if(((((o===null)||(o===b))||!this.$met.contains(f.$id))))continue;
 let d=J_Ride.dist_BodyFFF(b,o.$x,o.$y,o.$z);
 if(((d<bd))){bd=d;
@@ -24835,14 +24856,14 @@ this.$pearl=null;
 }
 }
 }
-hoop_Body(b){const T763=this;
+hoop_Body(b){const T764=this;
 let q=this.spot_BodyFZ(b,3.2,false);
 let dx=(q[0]-b.$x);
 let dz=(q[2]-b.$z);
 let l=($hy(dx,dz)+0.01);
 this.$ring=[q[0],J_Scene.cl_FFF(q[1],2.2,8.5),q[2],(dx/l),(dz/l)];
 }
-look_FFFFFFF(tx,ty,tz,gx,gy,gz,dt){const T763=this;
+look_FFFFFFF(tx,ty,tz,gx,gy,gz,dt){const T764=this;
 this.$k=Math.min(1,(this.$k+(dt*0.8)));
 let q=Math.min(1,(dt*((2.2+(3.2*this.$k)))));
 if((((this.$away<=0)&&(this.$k<=dt)))){this.$px=this.$s.$ex;
@@ -24863,7 +24884,7 @@ this.$az+=(((gz-this.$az))*e);
 this.$s.$lens=0;
 this.$s.eye_FFFFFF(this.$px,this.$py,this.$pz,this.$ax,this.$ay,this.$az);
 }
-clear_FF(x,z){const T763=this;
+clear_FF(x,z){const T764=this;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return 1;
 let dx=(b.$x-this.$px);
@@ -24873,8 +24894,8 @@ let u=J_Scene.cl_FFF(((((((x-this.$px))*dx)+(((z-this.$pz))*dz)))/l),(-0.15),0.8
 let d=$hy(((x-this.$px)-(dx*u)),((z-this.$pz)-(dz*u)));
 return J_Scene.cl_FFF((((d-0.45))/0.75),0,1);
 }
-seen_FFFBody(X,Y,Z,b){const T763=this;
-for(let i792=0,a792=this.$s.$rk;i792<a792.length;i792++){let r=a792[i792];if(((r[3]>0.33))){let ry=(J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55));
+seen_FFFBody(X,Y,Z,b){const T764=this;
+for(let i793=0,a793=this.$s.$rk;i793<a793.length;i793++){let r=a793[i793];if(((r[3]>0.33))){let ry=(J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55));
 for(let i=0;(i<=10);i++){let u=((i/10)*0.9);
 let m=((0.45*((1-u)))+0.1);
 let x=((((X+(((b.$x-X))*u))-r[0]))/((r[3]+m)));
@@ -24885,7 +24906,7 @@ if((((((x*x)+(y*y))+(z*z))<1)))return false;
 }
 }
 if((((this.$s.$theme===0)&&!J_Ride.free_FFFBodyDDDD(X,Y,Z,b,(-2.35),(-2.2),1,2.3))))return false;
-for(let i793=0,a793=$it(this.$s.$w.$props);i793<a793.length;i793++){let p=a793[i793];if(((((((p.$type>=2)&&(p.$type!==3))&&(p.$type!==5))&&($hy((b.$x-p.$x),(b.$z-p.$z))>(J_Props.$RAD[p.$type]*0.75)))&&!J_Ride.free_FFFBodyDDDD(X,Y,Z,b,p.$x,p.$z,(J_Props.$RAD[p.$type]*0.75),((p.$type===8)?4.4:((p.$type===7)?4.2:2.6))))))return false;
+for(let i794=0,a794=$it(this.$s.$w.$props);i794<a794.length;i794++){let p=a794[i794];if(((((((p.$type>=2)&&(p.$type!==3))&&(p.$type!==5))&&($hy((b.$x-p.$x),(b.$z-p.$z))>(J_Props.$RAD[p.$type]*0.75)))&&!J_Ride.free_FFFBodyDDDD(X,Y,Z,b,p.$x,p.$z,(J_Props.$RAD[p.$type]*0.75),((p.$type===8)?4.4:((p.$type===7)?4.2:2.6))))))return false;
 }
 return ((((((this.$s.$w.$decor&16))===0)||(this.$s.$theme===2))||(this.$s.$theme===4))||J_Ride.free_FFFBodyDDDD(X,Y,Z,b,J_Scene.$TX[this.$s.$theme],(-5),0.85,4.4));
 }
@@ -24895,19 +24916,19 @@ if(((((Y+(((b.$y-Y))*u))<top)&&($hy(((X+(((b.$x-X))*u))-x),((Z+(((b.$z-Z))*u))-z
 }
 return true;
 }
-inside_Body(b){const T763=this;
-for(let i794=0,a794=$it(this.$s.$w.$props);i794<a794.length;i794++){let p=a794[i794];if(((((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))&&($hy((b.$x-p.$x),(b.$z-p.$z))<(J_Props.$RAD[p.$type]*0.72)))&&(b.$y<(J_Geo.floor_DD(p.$x,p.$z)+(((p.$type===7)?3.3:((p.$type===9)?1:1.9))))))))return true;
+inside_Body(b){const T764=this;
+for(let i795=0,a795=$it(this.$s.$w.$props);i795<a795.length;i795++){let p=a795[i795];if(((((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))&&($hy((b.$x-p.$x),(b.$z-p.$z))<(J_Props.$RAD[p.$type]*0.72)))&&(b.$y<(J_Geo.floor_DD(p.$x,p.$z)+(((p.$type===7)?3.3:((p.$type===9)?1:1.9))))))))return true;
 }
 return false;
 }
-zoom_F(k){const T763=this;
+zoom_F(k){const T764=this;
 this.$zm=J_Scene.cl_FFF((this.$zm*k),0.65,1.9);
 }
-fishCam_F(dt){const T763=this;
+fishCam_F(dt){const T764=this;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return;
 let sc=0.8;
-for(let i795=0,a795=$it(this.$s.$w.$fish);i795<a795.length;i795++){let f=a795[i795];if(((f.$id===this.$fish)))sc=f.scale_J(this.$s.$nowMs);
+for(let i796=0,a796=$it(this.$s.$w.$fish);i796<a796.length;i796++){let f=a796[i796];if(((f.$id===this.$fish)))sc=f.scale_J(this.$s.$nowMs);
 }
 let d=(((3+(sc*2.2)))*this.$zm);
 let h=(((0.8+(sc*0.55)))*((0.45+(0.55*this.$zm))));
@@ -24937,7 +24958,7 @@ let Z=J_Scene.cl_FFF((b.$z-(fz*d)),(-7),7.5);
 let Y=Math.max((J_Geo.floor_DD(J_Scene.cl_FFF(X,((-this.$s.$TW)-2),(this.$s.$TW+2)),J_Scene.cl_FFF(Z,(-6.5),6))+0.55),(((b.$y+h)+this.$up0)-((this.$pitch*0.4)*d)));
 this.look_FFFFFFF(X,Math.min(10.4,Y),Z,(b.$x+(fx*1.4)),((b.$y+(this.$pitch*0.9))+0.05),(b.$z+(fz*1.4)),dt);
 }
-upv_FFFF(x,y,z,dt){const T763=this;
+upv_FFFF(x,y,z,dt){const T764=this;
 let q=Math.min(1,(dt*3.2));
 this.$ux+=(((x-this.$ux))*q);
 this.$uy+=(((y-this.$uy))*q);
@@ -24947,7 +24968,7 @@ this.$s.$upx=(this.$ux/l);
 this.$s.$upy=(this.$uy/l);
 this.$s.$upz=(this.$uz/l);
 }
-antCam_AntsF(g,dt){const T763=this;
+antCam_AntsF(g,dt){const T764=this;
 let a=this.$ant;
 if(((a===null)))return;
 let p=g.$pose.get(a.$id);
@@ -24986,7 +25007,7 @@ d=(dd-(0.42*hk));
 this.look_FFFFFFF((p.$x-(c*d)),(p.$y-(n*d)),(base+this.$hi),(p.$x+(c*((0.34-(0.16*hk))))),(p.$y+(n*((0.34-(0.16*hk))))),(p.$z+0.05),dt);
 }
 }
-meshes_(){const T763=this;
+meshes_(){const T764=this;
 if(((this.$mRing!==null)))return;
 let g=new J_Geo().c_I(10);
 let r=$z(49,null);
@@ -25012,7 +25033,7 @@ g.ball_DDDDDDIIDDDaDD(0.09,0.07,0.02,0.07,0.06,0.07,9,12,0.2,3,2,J_Geo.p_aD([1,0
 g.ball_DDDDDDIIDDDaDD((-0.08),(-0.05),0.06,0.07,0.07,0.06,9,12,0.2,3,7,J_Geo.p_aD([0.95,0.48,0.14]),9);
 this.$mCrumb=J_Scene.up_Geo(g);
 }
-glass_(){const T763=this;
+glass_(){const T764=this;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return;
 let X=(this.$s.$TW+0.45);
@@ -25072,7 +25093,7 @@ A_GLES20.glDepthMask(true);
 A_GLES20.glDisable(3042);
 this.$s.$S.f_StringF("uLight",2.2);
 }
-solids_(){const T763=this;
+solids_(){const T764=this;
 if(((!this.$on||(this.$w!==0))))return;
 this.meshes_();
 if((((this.$mSand===null)||(this.$sandT!==(((this.$s.$theme+Math.imul(10,this.$s.$wide)|0)+Math.imul(1000,this.$s.$sandOn)|0)+Math.imul(100000,this.$s.$liftOn)|0))))){J_Scene.kill_Mesh(this.$mSand);
@@ -25121,9 +25142,9 @@ q.f_StringFFF("uS",c,c,c);
 this.$s.bind_Mesh(this.$mRing);
 this.$s.el_II(0,this.$mRing.$n);
 }
-if((((this.$crumb!==null)&&(this.$step===1))))for(let i796=0,a796=this.$crumb;i796<a796.length;i796++){let f=a796[i796];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mCrumb,f[0],(f[1]+(0.06*Math.sin(((this.$pulse*2)+f[3])))),f[2],((this.$pulse*0.8)+f[3]),0,(1+(0.06*Math.sin(((this.$pulse*5)+f[3])))),0,2.4);
+if((((this.$crumb!==null)&&(this.$step===1))))for(let i797=0,a797=this.$crumb;i797<a797.length;i797++){let f=a797[i797];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mCrumb,f[0],(f[1]+(0.06*Math.sin(((this.$pulse*2)+f[3])))),f[2],((this.$pulse*0.8)+f[3]),0,(1+(0.06*Math.sin(((this.$pulse*5)+f[3])))),0,2.4);
 }
-if((((this.$pops!==null)&&(this.$step===4))))for(let i797=0,a797=this.$pops;i797<a797.length;i797++){let f=a797[i797];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mPop,f[0],f[1],f[2],(this.$pulse+f[3]),0,(1+(0.07*Math.sin(((this.$pulse*4)+f[3])))),0,1.5);
+if((((this.$pops!==null)&&(this.$step===4))))for(let i798=0,a798=this.$pops;i798<a798.length;i798++){let f=a798[i798];if(((f[4]>0)))this.$s.solid_MeshFFFFFFFF(this.$mPop,f[0],f[1],f[2],(this.$pulse+f[3]),0,(1+(0.07*Math.sin(((this.$pulse*4)+f[3])))),0,1.5);
 }
 if((((this.$shell!==null)&&(this.$step===6))))this.$s.solid_MeshFFFFFFFF(this.$mPearl,this.$shell[0],(this.$shell[1]-0.12),this.$shell[2],this.$pulse,0,(this.$holds?0.62:1.1),0,2.2);
 if(((((this.$nest!==null)&&(this.$step===6))&&this.$holds))){let q=this.$s.$S;
@@ -25142,7 +25163,7 @@ this.$s.el_II(0,this.$mRing.$n);
 if((((this.$pearl!==null)&&(this.$step===3))))this.$s.solid_MeshFFFFFFFF(this.$mPearl,this.$pearl[0],(this.$pearl[1]-0.16),this.$pearl[2],this.$pulse,0,1.2,0,2.2);
 this.$s.$S.f_StringF("uLight",1);
 }
-horizon_(){const T763=this;
+horizon_(){const T764=this;
 if(((this.$uz>0.5))){let ex=(this.$ax-this.$px);
 let ey=(this.$ay-this.$py);
 let k=($hy(ex,ey)+1.0E-4);
@@ -25163,7 +25184,7 @@ let Y=8.75;
 let W=((((v[3]*X)+(v[7]*Y))+(v[11]*Z))+v[15]);
 return ((W<0.1)?0:((((((v[1]*X)+(v[5]*Y))+(v[9]*Z))+v[13]))/W));
 }
-lawn_Ants(g){const T763=this;
+lawn_Ants(g){const T764=this;
 if(((((this.$uy<0.55)||(this.$ant===null))||!this.$ant.$surf)))return;
 if(((this.$mLawn===null))){let q=new J_Geo().c_I(10);
 let n=48;
@@ -25198,7 +25219,7 @@ q.tube_aaDDDIIDDaDaDDD(J_Geo.c_aaD([J_Geo.p_aD([x,(y-0.05),z]),J_Geo.p_aD([(x+((
 }
 return J_Scene.up_Geo(q);
 }
-roof_Ants(g){const T763=this;
+roof_Ants(g){const T764=this;
 if(((this.$on&&(this.$w===1)))){this.lawn_Ants(g);
 this.coins_Ants(g);
 }
@@ -25211,7 +25232,7 @@ let B=(g.$nest.$YB+0.03);
 let T=8.129999;
 let R=34;
 let r=[[(-R),(B-R),(-X),(T+R)],[X,(B-R),R,(T+R)],[(-X),(B-R),X,B],[(-X),T,X,(T+R)]];
-for(let i798=0,a798=r;i798<a798.length;i798++){let k=a798[i798];{let b=q.$nv;
+for(let i799=0,a799=r;i799<a799.length;i799++){let k=a799[i799];{let b=q.$nv;
 let nx=22;
 let ny=30;
 for(let i=0;(i<=ny);i++)for(let m=0;(m<=nx);m++){let u=(m/nx);
@@ -25234,9 +25255,9 @@ this.$mRoof=J_Scene.up_Geo(q);
 }
 this.$s.solid_MeshFFFFFFFF(this.$mRoof,0,0,0,0,0,1,0,1);
 }
-points_Ants(g){const T763=this;
+points_Ants(g){const T764=this;
 if((!this.$on))return;
-if((((this.$w===1)&&(g!==null)))){if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i799=0,a799=this.$coin;i799<a799.length;i799++){let c=a799[i799];if(((c[4]>0))){let u=(c[3]===1);
+if((((this.$w===1)&&(g!==null)))){if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i800=0,a800=this.$coin;i800<a800.length;i800++){let c=a800[i800];if(((c[4]>0))){let u=(c[3]===1);
 this.$s.pt_FFFFFFFFF(c[0],(u?(g.sy_FF(c[0],c[2])+0.09):c[1]),(u?c[2]:(g.wall_FF(c[0],c[1])+0.1)),0.2,0.62,0.44,0.09,1,0);
 }
 }
@@ -25253,9 +25274,9 @@ return;
 let b=this.$s.$bodies.get(this.$fish);
 if(((b===null)))return;
 let t=this.target_Body(b);
-if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i800=0,a800=this.$coin;i800<a800.length;i800++){let f=a800[i800];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.6,0.42,0.3,0.06,1,0);
+if((((this.$hunt&&(this.$coin!==null))&&!this.$hEnd)))for(let i801=0,a801=this.$coin;i801<a801.length;i801++){let f=a801[i801];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.6,0.42,0.3,0.06,1,0);
 }
-if((((!this.$hunt&&(this.$step===1))&&(this.$crumb!==null))))for(let i801=0,a801=this.$crumb;i801<a801.length;i801++){let f=a801[i801];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.55,0.42,0.24,0.06,1,0);
+if((((!this.$hunt&&(this.$step===1))&&(this.$crumb!==null))))for(let i802=0,a802=this.$crumb;i802<a802.length;i802++){let f=a802[i802];if(((f[4]>0)))this.$s.pt_FFFFFFFFF(f[0],f[1],f[2],0.55,0.42,0.24,0.06,1,0);
 }
 if((((!this.$hunt&&(this.$step===5))&&(this.$fly!==null)))){this.$s.pt_FFFFFFFFF(this.$fly[0],this.$fly[1],this.$fly[2],(1.1+(0.2*Math.sin((this.$pulse*7)))),0.55,0.48,0.12,1,0);
 this.$s.pt_FFFFFFFFF(this.$fly[0],this.$fly[1],this.$fly[2],0.32,1.4,1.3,0.8,1,0);
@@ -25274,7 +25295,7 @@ this.$s.pt_FFFFFFFFF((b.$x+(dx*u)),(b.$y+(dy*u)),(b.$z+(dz*u)),0.075,(1*a),(0.75
 }
 }
 class J_Room extends A_Object{
-c_(){const T802=this;
+c_(){const T803=this;
 0;
 return this;}
 static rgb_I(c){return [((((c>>16)&255))/255),((((c>>8)&255))/255),(((c&255))/255)];
@@ -25467,7 +25488,7 @@ $rooms=false;
 $mLamp=null;
 $mTube=null;
 $lampK=0;
-$i803(){const T803=this;
+$i804(){const T804=this;
 this.$rn=new A_Random();
 this.$lp=new Float32Array(16);
 this.$swarm=14;
@@ -25538,24 +25559,24 @@ this.$pics=J_Scene.$any;
 this.$roomOn=(-1);
 this.$lampK=(-1);
 }
-emote_(){const T803=this;
+emote_(){const T804=this;
 if(((this.$em===null)))this.$em=new J_Emote().c_Scene(this);
 return this.$em;
 }
-c_World(w){const T803=this;
+c_World(w){const T804=this;
 0;
-this.$i803();
+this.$i804();
 this.$w=w;
 if(((w!==null))){this.$fresh=w.$fresh;
 this.$murk=w.$dirt;
 }
-for(let i804=0,a804=this.$mote;i804<a804.length;i804++){let m=a804[i804];{m[0]=((this.$rn.nextFloat()*12)-6);
+for(let i805=0,a805=this.$mote;i805<a805.length;i805++){let m=a805[i805];{m[0]=((this.$rn.nextFloat()*12)-6);
 m[1]=(this.$rn.nextFloat()*11);
 m[2]=((this.$rn.nextFloat()*9)-5);
 m[3]=(this.$rn.nextFloat()*6.28);
 }
 }
-for(let i805=0,a805=this.$bub;i805<a805.length;i805++){let b=a805[i805];b[1]=99;
+for(let i806=0,a806=this.$bub;i806<a806.length;i806++){let b=a806[i806];b[1]=99;
 }
 return this;}
 static buf_IBufferI(t,b,bytes){let i=new Int32Array(1);
@@ -25578,7 +25599,7 @@ m.$vb=J_Scene.buf_IBufferI(34962,f,Math.imul(Math.imul(g.$nv,g.$st),4));
 m.$ib=J_Scene.buf_IBufferI(34963,s,Math.imul(g.$ni,2));
 return m;
 }
-create_(){const T803=this;
+create_(){const T804=this;
 this.$pT=null;
 A_Arrays.fill(this.$prop,null);
 this.$mLamp=this.$mTube=null;
@@ -25651,19 +25672,19 @@ let i=new Int32Array(1);
 A_GLES20.glGenBuffers(1,i,0);
 this.$ptb=i[0];
 }
-size_II(a,b){const T803=this;
+size_II(a,b){const T804=this;
 this.$W=Math.max(1,a);
 this.$HH=Math.max(1,b);
 this.$asp=(this.$W/this.$HH);
 }
-half_F(z){const T803=this;
+half_F(z){const T804=this;
 return (((((((this.$mode===0)?(14+this.$out):11))-z))*0.4663)*Math.max(0.4,Math.min(1.1,this.$asp)));
 }
 static cl_FFF(v,a,b){return ((v<a)?a:((v>b)?b:v));
 }
 static hue_I(i){return (J_Geo.hash_III(i,7,3));
 }
-shadow_FFFFFF(x,y,z,a,b,c){const T803=this;
+shadow_FFFFFF(x,y,z,a,b,c){const T804=this;
 let Lz=J_Geo.nz_aD(J_Geo.p_aD([0.25,1,0.35]));
 let Lx=J_Geo.nz_aD(J_Geo.x_aDaD(J_Geo.p_aD([0,0,1]),Lz));
 let Ly=J_Geo.x_aDaD(Lz,Lx);
@@ -25674,7 +25695,7 @@ this.$lp[(12+i|0)]=(((-((((M[i][0]*x)+(M[i][1]*y))+(M[i][2]*z))))/rg[i]));
 }
 this.$lp[15]=1;
 }
-flush_(){const T803=this;
+flush_(){const T804=this;
 this.$pb.position(0);
 this.use_ProgF(this.$pQ,0);
 A_GLES20.glEnable(3042);
@@ -25684,10 +25705,10 @@ A_GLES20.glBufferData(34962,Math.imul(this.$np,36),this.$pb,35048);
 this.ptr_();
 A_GLES20.glDrawArrays(0,0,this.$np);
 }
-light_F(h){const T803=this;
+light_F(h){const T804=this;
 this.light_aaFF(J_Scene.$KEY,h);
 }
-light_aaFF(KEY,h){const T803=this;
+light_aaFF(KEY,h){const T804=this;
 let i=0;
 while((((i<(KEY.length-2|0))&&(KEY[(i+1|0)][0]<h))))i++;
 let a=KEY[i];
@@ -25701,7 +25722,7 @@ this.$amb[k]=(a[(10+k|0)]+(((b[(10+k|0)]-a[(10+k|0)]))*t));
 }
 this.$night=(a[13]+(((b[13]-a[13]))*t));
 }
-use_ProgF(p,aur){const T803=this;
+use_ProgF(p,aur){const T804=this;
 this.$cur=p;
 A_GLES20.glUseProgram(p.$id);
 for(let i=0;(i<7);i++)if(((i<p.$sz.length)))A_GLES20.glEnableVertexAttribArray(i);
@@ -25724,27 +25745,27 @@ p.f_StringFF("uRes",this.$W,this.$HH);
 p.f_StringF("uAur",aur);
 if(((!this.$depth&&(((p===this.$pS)||(p===this.$pP))))))this.box_Prog(p);
 }
-bind_Mesh(m){const T803=this;
+bind_Mesh(m){const T804=this;
 A_GLES20.glBindBuffer(34962,m.$vb);
 A_GLES20.glBindBuffer(34963,m.$ib);
 this.ptr_();
 }
-ptr_(){const T803=this;
+ptr_(){const T804=this;
 let s=0;
 let o=0;
-for(let i806=0,a806=this.$cur.$sz;i806<a806.length;i806++){let k=a806[i806];s=((s+k|0)|0);
+for(let i807=0,a807=this.$cur.$sz;i807<a807.length;i807++){let k=a807[i807];s=((s+k|0)|0);
 }
 for(let i=0;(i<this.$cur.$sz.length);i++){A_GLES20.glVertexAttribPointer(i,this.$cur.$sz[i],5126,false,Math.imul(s,4),Math.imul(o,4));
 o=((o+this.$cur.$sz[i]|0)|0);
 }
 }
-el32_I(n){const T803=this;
+el32_I(n){const T804=this;
 A_GLES20.glDrawElements(4,n,5125,0);
 }
-el_II(a,b){const T803=this;
+el_II(a,b){const T804=this;
 A_GLES20.glDrawElements(4,(b-a|0),5123,Math.imul(a,2));
 }
-solid_MeshFFFFFFFF(m,x,y,z,yaw,pitch,s,moss,light){const T803=this;
+solid_MeshFFFFFFFF(m,x,y,z,yaw,pitch,s,moss,light){const T804=this;
 let c=Math.cos(yaw);
 let d=Math.sin(yaw);
 let e=Math.cos(pitch);
@@ -25761,19 +25782,19 @@ this.el_II(0,m.$n);
 }
 static reach_F(tw){return (2*Math.max(0.6,(tw-1.5)));
 }
-tiles_TestZ(t,home){const T803=this;
+tiles_TestZ(t,home){const T804=this;
 this.$tlT=t;
 this.$tlHome=home;
 this.$bad=(((t===null)||home)?new A_HashSet():t.$keys);
 this.$tlUp=true;
 }
-warn_Object(key){const T803=this;
+warn_Object(key){const T804=this;
 let on=((!this.$depth&&(this.$edK>0.3))&&this.$bad.contains(key));
 if(((on!==this.$warned))){this.$warned=on;
 this.$cur.f_StringF("uBad",(on?1:0));
 }
 }
-warnOn_Prog(p){const T803=this;
+warnOn_Prog(p){const T804=this;
 let t=this.$tlT;
 if(((((this.$depth||(t===null))||(t.$f===null))||(this.$edK<0.3))))return;
 let f=t.$f;
@@ -25782,7 +25803,7 @@ let b=(((f.$b0+f.$b1))/2);
 A_GLES20.glUniform4f(p.l_String("uFo"),((f.$x+(a*f.$c))+(b*f.$s)),((f.$z-(a*f.$s))+(b*f.$c)),((((f.$a1-f.$a0))/2)+0.05),((((f.$b1-f.$b0))/2)+0.05));
 A_GLES20.glUniform4f(p.l_String("uFr"),f.$c,f.$s,0,0);
 }
-tileDraw_(){const T803=this;
+tileDraw_(){const T804=this;
 let t=this.$tlT;
 if(((t===null)))return;
 if(((this.$pT===null))){this.$pT=new J_Scene_Prog().c_StringStringStringaI("attribute vec3 aP;attribute vec4 aC;uniform mat4 uVP;varying vec4 vC;void main(){vC=aC;gl_Position=uVP*vec4(aP,1.);}","precision mediump float;varying vec4 vC;uniform float uA;void main(){gl_FragColor=vec4(vC.rgb,vC.a*uA);}","aP,aC",[3,4]);
@@ -25806,7 +25827,7 @@ let f=A_ByteBuffer.allocateDirect(Math.imul(Math.imul(Math.imul(Math.max(1,n),6)
 let q=[0,1,2,0,2,3];
 let k=[[(-h),(-h)],[h,(-h)],[h,h],[(-h),h]];
 for(let i=0;(i<n);i++){let ok=(this.$tlHome||(t.$tile[(Math.imul(i,3)+2|0)]>0));
-for(let i807=0,a807=q;i807<a807.length;i807++){let v=a807[i807];{let x=((t.$tile[Math.imul(i,3)]+(k[v][0]*c))+(k[v][1]*d));
+for(let i808=0,a808=q;i808<a808.length;i808++){let v=a808[i808];{let x=((t.$tile[Math.imul(i,3)]+(k[v][0]*c))+(k[v][1]*d));
 let z=((t.$tile[(Math.imul(i,3)+1|0)]-(k[v][0]*d))+(k[v][1]*c));
 f.put(x).put((J_Geo.floor_DD(x,z)+0.05)).put(z).put((ok?0.12:1)).put((ok?0.92:0.1)).put((ok?0.3:0.06)).put((ok?0.62:0.88));
 }
@@ -25827,16 +25848,16 @@ this.$pT.f_StringF("uA",0.42);
 A_GLES20.glDrawArrays(4,0,this.$tlN);
 A_GLES20.glEnable(2929);
 }
-glow_(){const T803=this;
+glow_(){const T804=this;
 return (1.45+(0.3*Math.sin((this.$time*5))));
 }
-lit_II(kind,id){const T803=this;
+lit_II(kind,id){const T804=this;
 return (((this.$selKind===kind)&&(this.$selId===id))?this.glow_():1);
 }
-puff_II(kind,id){const T803=this;
+puff_II(kind,id){const T804=this;
 return (((this.$selKind===kind)&&(this.$selId===id))?(1+(0.05*((this.glow_()-1)))):1);
 }
-orbit_FFFFFF(yaw,pit,dist,x,y,z){const T803=this;
+orbit_FFFFFF(yaw,pit,dist,x,y,z){const T804=this;
 this.$eYaw=yaw;
 this.$ePit=J_Scene.cl_FFF(pit,0.04,1.52);
 this.$eDist=J_Scene.cl_FFF(dist,2.6,Math.max((24+(this.$TW*2.6)),(this.fit_()*1.5)));
@@ -25844,18 +25865,18 @@ this.$eX=J_Scene.cl_FFF(x,(-this.$TW),this.$TW);
 this.$eY=J_Scene.cl_FFF(y,0,7);
 this.$eZ=J_Scene.cl_FFF(z,(-5),3.6);
 }
-fit_(){const T803=this;
+fit_(){const T804=this;
 return ((((this.$TW+0.75))/((0.4663*J_Scene.cl_FFF(this.$asp,0.3,1.1))))+4.6);
 }
-front_(){const T803=this;
+front_(){const T804=this;
 this.orbit_FFFFFF(0,0.13,Math.min(((((this.fit_()-4.6))*1.36)+4.6),54),0,3,(-0.8));
 }
-aside_(){const T803=this;
+aside_(){const T804=this;
 let o=(this.$sideK*J_Scene.smooth_F(this.$edK));
 for(let i=0;(i<4);i++)this.$vp[Math.imul(i,4)]+=(o*this.$vp[(Math.imul(i,4)+3|0)]);
 for(let i=0;(i<3);i++)this.$rz[i]-=(this.$rx[i]*o);
 }
-begin_(){const T803=this;
+begin_(){const T804=this;
 this.$kYaw=0;
 this.$kPit=0.16;
 this.$kDist=13;
@@ -25865,7 +25886,7 @@ this.$kZ=(-0.8);
 this.front_();
 this.$edit=true;
 }
-ray_FF(sx,sy){const T803=this;
+ray_FF(sx,sy){const T804=this;
 let nx=(((sx/this.$W)*2)-1);
 let ny=(1-((sy/this.$HH)*2));
 let x=((this.$rz[0]+(this.$rx[0]*nx))+(this.$ry[0]*ny));
@@ -25874,7 +25895,7 @@ let z=((this.$rz[2]+(this.$rx[2]*nx))+(this.$ry[2]*ny));
 let l=Math.sqrt((((x*x)+(y*y))+(z*z)));
 return [this.$ex,this.$ey,this.$ez,(x/l),(y/l),(z/l)];
 }
-sandAt_FF(sx,sy){const T803=this;
+sandAt_FF(sx,sy){const T804=this;
 let nx=(((sx/this.$W)*2)-1);
 let ny=(1-((sy/this.$HH)*2));
 let dx=((this.$rz[0]+(this.$rx[0]*nx))+(this.$ry[0]*ny));
@@ -25888,7 +25909,7 @@ if(((y<(-3))))return null;
 }
 return null;
 }
-model_(){const T803=this;
+model_(){const T804=this;
 let X=(this.$TW+0.5);
 let B=(-1.05);
 if(((this.$skirt===null))){let g=new J_Geo().c_I(10);
@@ -25929,7 +25950,7 @@ this.$glass=J_Scene.up_Geo(g);
 this.solid_MeshFFFFFFFF(this.$skirt,0,0,0,0,0,1,0,1);
 this.solid_MeshFFFFFFFF(this.$glass,0,0,0,0,0,1,0,1.6);
 }
-ringDraw_(){const T803=this;
+ringDraw_(){const T804=this;
 let r=this.$ring;
 if(((r===null)))return;
 let ok=(r[3]>0);
@@ -25940,7 +25961,7 @@ let z=(r[1]+(Math.sin(a)*r[2]));
 this.pt_FFFFFFFFF(x,(J_Geo.floor_DD(x,z)+0.06),z,0.075,(ok?0.1:1),(ok?1:0.12),(ok?0.35:0.08),1,0);
 }
 }
-camera_(){const T803=this;
+camera_(){const T804=this;
 if((((this.$edK<=0)&&!this.$ride.$on)))this.$near=0.25;
 if(((this.$edK>0))){let q=Math.min(1,(this.$dtL*9));
 let g=J_Scene.smooth_F(this.$edK);
@@ -25968,7 +25989,7 @@ let k=J_Scene.smooth_F(this.$sw);
 let a=(1-k);
 this.eye_FFFFFF(((this.$cx*a)+(this.$swx*k)),((((this.$cy+0.45))*a)+(9.7*k)),((14*a)+(0.15*k)),(((this.$cx*0.8)*a)+(this.$swx*k)),((((5.05+(((this.$cy-5))*0.4)))*a)+(0.3*k)),(((-1)*a)-(0.95*k)));
 }
-eye_FFFFFF(px,py,pz,ax,ay,az){const T803=this;
+eye_FFFFFF(px,py,pz,ax,ay,az){const T804=this;
 this.$ex=px;
 this.$ey=py;
 this.$ez=pz;
@@ -25997,7 +26018,7 @@ this.$vp[(Math.imul(i,4)+2|0)]=(((r2[i]*A)+(((i===3)?B:0))));
 this.$vp[(Math.imul(i,4)+3|0)]=(-r2[i]);
 }
 }
-loupe_FFF(z,x,y){const T803=this;
+loupe_FFF(z,x,y){const T804=this;
 if(((z<1.003)))return;
 let m=(1-(1/z));
 x=J_Scene.cl_FFF(x,(-m),m);
@@ -26010,13 +26031,13 @@ for(let i=0;(i<4);i++){this.$vp[Math.imul(i,4)]=(z*((this.$vp[Math.imul(i,4)]-(x
 this.$vp[(Math.imul(i,4)+1|0)]=(z*((this.$vp[(Math.imul(i,4)+1|0)]-(y*this.$vp[(Math.imul(i,4)+3|0)]))));
 }
 }
-farOut_(){const T803=this;
+farOut_(){const T804=this;
 return Math.min(32,(13+(((this.$TW-4.6))*2.6)));
 }
-zoom_(){const T803=this;
+zoom_(){const T804=this;
 return ((this.$uz>1.003)?this.$uz:(1/((1+(this.$outT/12)))));
 }
-aim_FFF(z,x,y){const T803=this;
+aim_FFF(z,x,y){const T804=this;
 this.$outT=((((z<0.985)&&(this.$mode===0))&&!this.$ride.$on)?Math.min(this.farOut_(),((((1/Math.max(0.24,z))-1))*12)):0);
 z=J_Scene.cl_FFF(z,1,7);
 if(((z<1.04))){this.$uz=1;
@@ -26028,7 +26049,7 @@ this.$uz=z;
 this.$ux=J_Scene.cl_FFF(x,(-m),m);
 this.$uy=J_Scene.cl_FFF(y,(-m),m);
 }
-world_FFF(sx,sy,z){const T803=this;
+world_FFF(sx,sy,z){const T804=this;
 let nx=(((sx/this.$W)*2)-1);
 let ny=(1-((sy/this.$HH)*2));
 let a=[(this.$vp[0]-(nx*this.$vp[3])),(this.$vp[4]-(nx*this.$vp[7])),(((-((this.$vp[8]-(nx*this.$vp[11]))))*z)-((this.$vp[12]-(nx*this.$vp[15]))))];
@@ -26036,7 +26057,7 @@ let b=[(this.$vp[1]-(ny*this.$vp[3])),(this.$vp[5]-(ny*this.$vp[7])),(((-((this.
 let d=((a[0]*b[1])-(a[1]*b[0]));
 return [(((((a[2]*b[1])-(a[1]*b[2])))/d)),(((((a[0]*b[2])-(a[2]*b[0])))/d)),z];
 }
-touch_FFZ(sx,sy,feed){const T803=this;
+touch_FFZ(sx,sy,feed){const T804=this;
 if(((this.$mode===3))){let k=this.$col;
 if((((feed&&(this.$ants!==null))&&(k!==null))))return;
 }
@@ -26044,7 +26065,7 @@ let p=this.world_FFF(sx,sy,1);
 this.$tgx=p[0];
 this.$tgy=p[1];
 this.$tgz=p[2];
-if(((!feed&&!this.$stroke))){for(let i808=0,a808=$it(this.$bodies.values());i808<a808.length;i808++){let b=a808[i808];{let ex=(b.$x-p[0]);
+if(((!feed&&!this.$stroke))){for(let i809=0,a809=$it(this.$bodies.values());i809<a809.length;i809++){let b=a809[i809];{let ex=(b.$x-p[0]);
 let ey=(b.$y-p[1]);
 let e=$hy(ex,ey);
 if((((e<1)&&!b.$stuck))){b.$scare=(0.5+(this.$rn.nextFloat()*0.5));
@@ -26059,16 +26080,16 @@ this.$tga=(feed?0:1);
 if((feed)){for(let i=0;((i<6)&&(this.$food.size()<40));i++)this.$food.add([(p[0]+(((this.$rn.nextFloat()-0.5))*0.6)),(p[1]+(((this.$rn.nextFloat()-0.5))*0.3)),((p[2]+(this.$rn.nextFloat()*1.2))-0.8),(this.$rn.nextFloat()*6),0]);
 {this.$w.feed_J(this.$nowMs);
 let k=0;
-for(let i809=0,a809=$it(this.$bodies.values());i809<a809.length;i809++){let b=a809[i809];if((((b.$et<=0)&&(k++<3))))J_Scene.cheer_BodyIIF(b,0,((k===1)?3:7),2.6);
+for(let i810=0,a810=$it(this.$bodies.values());i810<a810.length;i810++){let b=a810[i810];if((((b.$et<=0)&&(k++<3))))J_Scene.cheer_BodyIIF(b,0,((k===1)?3:7),2.6);
 }
 }
 }
 }
-pick_FF(sx,sy){const T803=this;
+pick_FF(sx,sy){const T804=this;
 let best=(-1);
 let bd=1000000000;
 if(((this.$mode>0)))return (-1);
-{for(let i810=0,a810=$it(this.$w.$fish);i810<a810.length;i810++){let f=a810[i810];{let b=this.$bodies.get(f.$id);
+{for(let i811=0,a811=$it(this.$w.$fish);i811<a811.length;i811++){let f=a811[i811];{let b=this.$bodies.get(f.$id);
 if(((b===null)))continue;
 let q=((((this.$vp[3]*b.$x)+(this.$vp[7]*b.$y))+(this.$vp[11]*b.$z))+this.$vp[15]);
 let X=((((((((((this.$vp[0]*b.$x)+(this.$vp[4]*b.$y))+(this.$vp[8]*b.$z))+this.$vp[12]))/q)*0.5)+0.5))*this.$W);
@@ -26083,26 +26104,26 @@ best=f.$id;
 }
 return best;
 }
-home_WorldBodyFishF(w,b,f,s){const T803=this;
+home_WorldBodyFishF(w,b,f,s){const T804=this;
 let sp=J_World.$BASE[f.$sp];
 let key=((Math.imul(w.$plants.size(),100)+Math.imul(w.$props.size(),10)|0)+this.$theme|0);
 if(((b.$hk===key)))return;
 b.$hk=key;
 let l=new A_ArrayList();
 let up=((sp===5)?(0.08+(s*0.12)):(0.3+(s*0.38)));
-for(let i811=0,a811=$it(w.$props);i811<a811.length;i811++){let p=a811[i811];if((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))){let y=((J_Geo.floor_DD(p.$x,p.$z)+up)+0.12);
+for(let i812=0,a812=$it(w.$props);i812<a812.length;i812++){let p=a812[i812];if((((((p.$type===1)||(p.$type===2))||(p.$type===7))||(p.$type===9)))){let y=((J_Geo.floor_DD(p.$x,p.$z)+up)+0.12);
 if(((s<0.95))){l.add([p.$x,y,p.$z]);
 l.add([p.$x,y,p.$z]);
 }
 l.add([(p.$x+(J_Props.$RAD[p.$type]*1.15)),y,(p.$z+0.35)]);
 }
 }
-for(let i812=0,a812=this.$rk;i812<a812.length;i812++){let r=a812[i812];if((((r[3]>0.33)&&(r[2]>(-4.2)))))for(let k=(-1);(k<=1);k=((k+2|0)|0)){let x=((r[0]+(k*(((r[3]*1.05)+(s*0.5))))));
+for(let i813=0,a813=this.$rk;i813<a813.length;i813++){let r=a813[i813];if((((r[3]>0.33)&&(r[2]>(-4.2)))))for(let k=(-1);(k<=1);k=((k+2|0)|0)){let x=((r[0]+(k*(((r[3]*1.05)+(s*0.5))))));
 let z=Math.min(1.6,((r[2]+(r[5]*0.7))+0.25));
 if(((Math.abs(x)<(this.$TW-0.3))))l.add([x,(J_Geo.floor_DD(x,z)+up),z]);
 }
 }
-if(((((sp!==5)&&(sp!==6))&&(sp!==4))))for(let i813=0,a813=$it(w.$plants);i813<a813.length;i813++){let p=a813[i813];if((((p.$z>(-4.2))&&(p.$type!==3)))){let x=(p.$x+(((J_Scene.hue_I((f.$id+p.$seed|0))>0.5)?0.28:(-0.28))));
+if(((((sp!==5)&&(sp!==6))&&(sp!==4))))for(let i814=0,a814=$it(w.$plants);i814<a814.length;i814++){let p=a814[i814];if((((p.$z>(-4.2))&&(p.$type!==3)))){let x=(p.$x+(((J_Scene.hue_I((f.$id+p.$seed|0))>0.5)?0.28:(-0.28))));
 let z=Math.min(1.8,((p.$z+0.28)+(s*0.2)));
 let h=((((sp===3)||(sp===12))||(sp===0))?1.6:0.8);
 l.add([x,((J_Geo.floor_DD(x,z)+up)+(h*((0.4+(0.6*J_Scene.hue_I((f.$id+3|0))))))),z]);
@@ -26114,7 +26135,7 @@ b.$hx=(q[0]+(((J_Scene.hue_I((f.$id+21|0))-0.5))*0.3));
 b.$hy=q[1];
 b.$hz=q[2];
 }
-dig_BodyF(b,s){const T803=this;
+dig_BodyF(b,s){const T804=this;
 b.$st=13;
 let a=(this.$rn.nextFloat()*6.283);
 let r=(0.25+(this.$rn.nextFloat()*0.7));
@@ -26124,7 +26145,7 @@ b.$ty=((J_Geo.floor_DD(b.$tx,b.$tz)+0.16)+(s*0.3));
 b.$hold=(1+(this.$rn.nextFloat()*2.2));
 b.$t=12;
 }
-hide_WorldBodyFishFF(w,b,f,s,t){const T803=this;
+hide_WorldBodyFishFF(w,b,f,s,t){const T804=this;
 this.home_WorldBodyFishF(w,b,f,s);
 b.$st=14;
 b.$tx=b.$hx;
@@ -26135,7 +26156,7 @@ b.$t=(14+t);
 }
 static shoals_I(sp){return (J_Breed.group_I(sp)===4);
 }
-newTarget_WorldBodyFishFF(w,b,f,s,gr){const T803=this;
+newTarget_WorldBodyFishFF(w,b,f,s,gr){const T804=this;
 if((((b.$st===13)&&(--b.$hops>0)))){this.dig_BodyF(b,s);
 return;
 }
@@ -26186,7 +26207,7 @@ b.$hold=(2+(this.$rn.nextFloat()*4));
 b.$t=16;
 return;
 }
-for(let i814=0,a814=$it(w.$eggs);i814<a814.length;i814++){let e=a814[i814];if((((((((e.$ma===f.$id)||(e.$pa===f.$id)))&&!J_Breed.carried_I(e.$sp))&&(J_Breed.type_I(e.$sp)!==1))&&(this.$rn.nextFloat()<0.8)))){b.$st=6;
+for(let i815=0,a815=$it(w.$eggs);i815<a815.length;i815++){let e=a815[i815];if((((((((e.$ma===f.$id)||(e.$pa===f.$id)))&&!J_Breed.carried_I(e.$sp))&&(J_Breed.type_I(e.$sp)!==1))&&(this.$rn.nextFloat()<0.8)))){b.$st=6;
 b.$tx=(e.$x+(((this.$rn.nextFloat()-0.5))*0.9));
 b.$tz=Math.min(far,((e.$z+0.25)+(this.$rn.nextFloat()*0.4)));
 b.$ty=Math.max(((J_Geo.floor_DD(b.$tx,b.$tz)+0.3)+(s*0.4)),((e.$y+0.2)+(s*0.2)));
@@ -26197,7 +26218,7 @@ return;
 }
 if((J_Scene.shoals_I(f.$sp))){let L=null;
 let n=0;
-for(let i815=0,a815=$it(w.$fish);i815<a815.length;i815++){let k=a815[i815];if((((k.$sp===f.$sp)&&(this.$bodies.get(k.$id)!==null)))){n++;
+for(let i816=0,a816=$it(w.$fish);i816<a816.length;i816++){let k=a816[i816];if((((k.$sp===f.$sp)&&(this.$bodies.get(k.$id)!==null)))){n++;
 if((((L===null)||(k.$id<L.$id))))L=k;
 }
 }
@@ -26212,7 +26233,7 @@ return;
 }
 }
 if((((((f.$male&&!J_Scene.shoals_I(f.$sp))&&(f.grow_J(this.$nowMs)>0.9))&&(w.mood_()>0.5))&&(this.$rn.nextFloat()<0.1)))){let o=null;
-for(let i816=0,a816=$it(w.$fish);i816<a816.length;i816++){let k=a816[i816];{let z=this.$bodies.get(k.$id);
+for(let i817=0,a817=$it(w.$fish);i817<a817.length;i817++){let k=a817[i817];{let z=this.$bodies.get(k.$id);
 if(((((((((k.$sp===f.$sp)&&!k.$male)&&(z!==null))&&!z.$stuck)&&(z.$scare<=0))&&(k.grow_J(this.$nowMs)>0.9))&&($hy((z.$x-b.$x),(z.$y-b.$y))<4)))){o=k;
 break;
 }
@@ -26256,7 +26277,7 @@ return;
 }
 if(((((((((sp===6)&&(q<0.34))||((sp===3)&&(q<0.12)))||((sp===14)&&(q<0.25)))||((sp===7)&&(q<0.14))))&&(w.$fish.size()>1)))){let o=null;
 let bd=9;
-for(let i817=0,a817=$it(w.$fish);i817<a817.length;i817++){let k=a817[i817];{let z=this.$bodies.get(k.$id);
+for(let i818=0,a818=$it(w.$fish);i818<a818.length;i818++){let k=a818[i818];{let z=this.$bodies.get(k.$id);
 if(((((k===f)||(z===null))||(k.$sp===8))))continue;
 let e=$hy((z.$x-b.$x),(z.$y-b.$y));
 if(((e<bd))){bd=e;
@@ -26303,7 +26324,7 @@ b.$t=14;
 }
 else if((((q>0.66)&&(q<0.84))))b.$hold=(1.5+(this.$rn.nextFloat()*4));
 }
-puff_FFFI(x,y,z,n){const T803=this;
+puff_FFFI(x,y,z,n){const T804=this;
 for(let i=0;((i<n)&&(this.$sparks.size()<420));i++){let s=new J_Scene_Spark().c_();
 s.$ty=4;
 s.$x=x;
@@ -26321,7 +26342,7 @@ static ang_F(a){while(((a>3.141592653589793)))a-=6.283185307179586;
 while(((a<(-3.141592653589793))))a+=6.283185307179586;
 return a;
 }
-glass_WorldBodyFishFF(w,b,F,s,dt){const T803=this;
+glass_WorldBodyFishFF(w,b,F,s,dt){const T804=this;
 b.$rest-=dt;
 if((b.$stuck)){let gz=3.7;
 if(((b.$st===11)))gz=b.$tz;
@@ -26382,7 +26403,7 @@ b.$fy=(Math.abs(b.$fy)+0.5);
 b.$vx=b.$vy=b.$vz=b.$u=0;
 }
 }
-move_WorldBodyFishFFFF(w,b,F,s,gr,dt,slow){const T803=this;
+move_WorldBodyFishFFFF(w,b,F,s,gr,dt,slow){const T804=this;
 let sp=J_World.$BASE[F.$sp];
 let id=F.$id;
 if(((sp===8))){this.glass_WorldBodyFishFF(w,b,F,s,dt);
@@ -26508,7 +26529,7 @@ else v=(base*1.2);
 let kx=(dx/((d+1.0E-4)));
 let ky=(dy/((d+1.0E-4)));
 let kz=(dz/((d+1.0E-4)));
-if((((b.$st!==4)||(b.$scare>0))))for(let i818=0,a818=$it(this.$bodies.values());i818<a818.length;i818++){let o=a818[i818];if((((o!==b)&&!o.$stuck))){let ex=(b.$x-o.$x);
+if((((b.$st!==4)||(b.$scare>0))))for(let i819=0,a819=$it(this.$bodies.values());i819<a819.length;i819++){let o=a819[i819];if((((o!==b)&&!o.$stuck))){let ex=(b.$x-o.$x);
 let ey=(b.$y-o.$y);
 let ez=(b.$z-o.$z);
 let e=(Math.sqrt((((ex*ex)+(ey*ey))+(ez*ez)))+0.01);
@@ -26520,7 +26541,7 @@ kz+=(ez*p);
 }
 }
 }
-for(let i819=0,a819=this.$rk;i819<a819.length;i819++){let r=a819[i819];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
+for(let i820=0,a820=this.$rk;i820<a820.length;i820++){let r=a820[i820];if(((r[3]>0.33))){let ry=((J_Geo.floor_DD(r[0],r[2])+(r[1]*0.55)));
 let ex=((((b.$x-r[0]))/((r[3]+(s*0.45)))));
 let ey=((((b.$y-ry))/((r[4]+(s*0.35)))));
 let ez=((((b.$z-r[2]))/((r[5]+(s*0.45)))));
@@ -26572,7 +26593,7 @@ let amp=(still?((b.$st===12)?0.06:0.16):(hurry?1.25:(0.22+(0.62*beat))));
 b.$am+=(((amp-b.$am))*Math.min(1,(dt*4)));
 b.$ph+=((dt*((still?((b.$st===12)?1.1:2.4):(((2.8+(beat*5.2))+(b.$u*4.5))+((hurry?7:0))))))/sz);
 }
-fishDraw_MeshBodyFZ(m,b,s,fins){const T803=this;
+fishDraw_MeshBodyFZ(m,b,s,fins){const T804=this;
 let f=[b.$fx,b.$fy,b.$fz];
 let r=J_Geo.nz_aD(J_Geo.x_aDaD(f,((b.$up!==null)?J_Geo.p_aD([b.$up[0],b.$up[1],b.$up[2]]):J_Geo.p_aD([0,1,0]))));
 let u=J_Geo.x_aDaD(r,f);
@@ -26591,7 +26612,7 @@ else this.el_II(0,m.$split);
 }
 static sq_F(c){return (c*c);
 }
-look_Fish(f){const T803=this;
+look_Fish(f){const T804=this;
 let p=this.$X;
 let c=f.$c;
 p.f_StringFFF("uA",J_Scene.sq_F(c[0]),J_Scene.sq_F(c[1]),J_Scene.sq_F(c[2]));
@@ -26607,12 +26628,12 @@ p.f_StringF("uYg",J_Scene.cl_FFF(Math.max((1.25-(g*1.6)),(((bq!==null)&&(bq.$st=
 p.f_StringF("uFn",(((f.$fin*((0.55+(0.45*g))))*(((f.$sp===0)?(1+(((f.giant_J(this.$nowMs)-1))*0.1)):1)))*((((f.$sp===0)&&!f.$male)?0.62:(((f.$sp===3)&&!f.$male)?0.6:1)))));
 p.f_StringF("uFinP",1);
 }
-pt_FFFFFFFFF(x,y,z,s,r,g,b,a,ty){const T803=this;
+pt_FFFFFFFFF(x,y,z,s,r,g,b,a,ty){const T804=this;
 if(((this.$np>=2590)))return;
 this.$pb.put(x).put(y).put(z).put(r).put(g).put(b).put(a).put(s).put(ty);
 this.$np++;
 }
-burst_FFFIFF(x,y,z,n,h,v){const T803=this;
+burst_FFFIFF(x,y,z,n,h,v){const T804=this;
 for(let i=0;((i<n)&&(this.$sparks.size()<420));i++){let s=new J_Scene_Spark().c_();
 let a=(this.$rn.nextDouble()*6.283);
 let c=((this.$rn.nextDouble()*2)-1);
@@ -26633,8 +26654,8 @@ s.$s=(0.05+(this.$rn.nextFloat()*0.045));
 this.$sparks.add(s);
 }
 }
-bubble_FFFF(x,y,z,r){const T803=this;
-for(let i820=0,a820=this.$bub;i820<a820.length;i820++){let b=a820[i820];if(((b[1]>11.5))){b[0]=x;
+bubble_FFFF(x,y,z,r){const T804=this;
+for(let i821=0,a821=this.$bub;i821<a821.length;i821++){let b=a821[i821];if(((b[1]>11.5))){b[0]=x;
 b[1]=y;
 b[2]=z;
 b[3]=r;
@@ -26643,15 +26664,15 @@ return;
 }
 }
 }
-draw_FJFF(dt,now,tx,ty){const T803=this;
+draw_FJFF(dt,now,tx,ty){const T804=this;
 if(((((this.$es3&&!this.$postBad)&&(this.$W>8))&&((((this.$post===null)||(this.$post.$w!==this.$W))||(this.$post.$h!==this.$HH)))))){if(((this.$post!==null)))this.$post.free_();
 this.$post=null;
 try{this.$post=new J_Post().c_SceneII(this,this.$W,this.$HH);
 }
-catch(x821){x821=$ex(x821);if(x821 instanceof A_RuntimeException){let e=x821;{this.$postBad=true;
+catch(x822){x822=$ex(x822);if(x822 instanceof A_RuntimeException){let e=x822;{this.$postBad=true;
 A_System.err.println(("post: "+e.getMessage()));
 }
-}else throw x821;}
+}else throw x822;}
 }
 let p=(((this.$post!==null)&&!this.$postBad)&&(this.$W>8));
 if((p)){let q=J_Scene.$LOOK[this.$mode];
@@ -26680,7 +26701,7 @@ this.draw0_FJFF(dt,now,tx,ty);
 if((p)){this.$post.end_Z(this.$lite);
 }
 }
-draw0_FJFF(dt,now,tx,ty){const T803=this;
+draw0_FJFF(dt,now,tx,ty){const T804=this;
 dt=J_Scene.cl_FFF(dt,0,0.1);
 this.$time+=dt;
 this.$nowMs=now;
@@ -26741,7 +26762,7 @@ let q=this.$w;
 }
 static kill_Mesh(m){if(((m!==null)))A_GLES20.glDeleteBuffers(2,[m.$vb,m.$ib],0);
 }
-theme_I(t){const T803=this;
+theme_I(t){const T804=this;
 t=Math.max(0,Math.min((J_Decor.$NAME.length-1|0),t));
 this.$theme=t;
 if(((this.$w===null))){this.$rk=J_Decor.$ROCK[t];
@@ -26757,14 +26778,14 @@ this.$TW=J_Props.$HALF[wd];
 if((this.$dry))return;
 let all=((t!==this.$built)||(wd!==this.$wide));
 let pk=0;
-for(let i822=0,a822=this.$rk;i822<a822.length;i822++){let r=a822[i822];if(((r.length<7)))pk+=((r[0]*3.1)+(r[2]*7.7));
+for(let i823=0,a823=this.$rk;i823<a823.length;i823++){let r=a823[i823];if(((r.length<7)))pk+=((r[0]*3.1)+(r[2]*7.7));
 }
 let peb=(all||((this.$edK<0.5)&&(Math.abs((pk-this.$pebAt))>0.001)));
-if((all)){for(let i823=0,a823=this.$deco;i823<a823.length;i823++){let m=a823[i823];J_Scene.kill_Mesh(m);
+if((all)){for(let i824=0,a824=this.$deco;i824<a824.length;i824++){let m=a824[i824];J_Scene.kill_Mesh(m);
 }
-for(let i824=0,a824=this.$stone;i824<a824.length;i824++){let m=a824[i824];J_Scene.kill_Mesh(m);
+for(let i825=0,a825=this.$stone;i825<a825.length;i825++){let m=a825[i825];J_Scene.kill_Mesh(m);
 }
-for(let i825=0,a825=this.$part;i825<a825.length;i825++){let m=a825[i825];J_Scene.kill_Mesh(m);
+for(let i826=0,a826=this.$part;i826<a826.length;i826++){let m=a826[i826];J_Scene.kill_Mesh(m);
 }
 this.$part=$z(J_Decor.$PART[t].length,null);
 for(let i=0;(i<this.$part.length);i++){let q=J_Decor.part_II(t,i);
@@ -26795,7 +26816,7 @@ this.$wide=wd;
 this.$sandOn=sc;
 this.$liftOn=lf;
 }
-swap_World(n){const T803=this;
+swap_World(n){const T804=this;
 this.$fresh=n.$fresh;
 this.$murk=n.$dirt;
 this.$w=n;
@@ -26804,7 +26825,7 @@ this.$food.clear();
 this.$shoal.clear();
 this.$giant=null;
 }
-frame_WorldFJ(w,dt,now){const T803=this;
+frame_WorldFJ(w,dt,now){const T804=this;
 let aur=(w.vis_I(5)?(0.05+(this.$night*0.3)):0);
 this.$gust=(1+(0.5*Math.pow((0.5+(0.5*Math.sin((this.$time*0.071)))),6)));
 if((!this.$dry))this.roomLoad_();
@@ -26856,7 +26877,7 @@ this.$P=this.$dP;
 this.$X=this.$dX;
 this.opaque_WorldJF(w,now,0);
 this.use_ProgF(this.$X,0);
-for(let i826=0,a826=$it(this.$ord);i826<a826.length;i826++){let o=a826[i826];{let f=o[0];
+for(let i827=0,a827=$it(this.$ord);i827<a827.length;i827++){let o=a827[i827];{let f=o[0];
 this.look_Fish(f);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],false);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],true);
@@ -26872,7 +26893,7 @@ A_GLES20.glViewport(0,0,this.$W,this.$HH);
 this.reset_FFF(0,0,0);
 this.use_ProgF(this.$X,aur);
 if((!bare))this.guests_WorldFZ(w,0,false);
-for(let i827=0,a827=$it(this.$ord);i827<a827.length;i827++){let o=a827[i827];{let f=o[0];
+for(let i828=0,a828=$it(this.$ord);i828<a828.length;i828++){let o=a828[i828];{let f=o[0];
 this.look_Fish(f);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],false);
 }
@@ -26886,7 +26907,7 @@ A_GLES20.glDepthMask(true);
 A_GLES20.glEnable(3042);
 A_GLES20.glBlendFunc(770,771);
 if((!bare))this.guests_WorldFZ(w,0,true);
-for(let i828=0,a828=$it(this.$ord);i828<a828.length;i828++){let o=a828[i828];{let f=o[0];
+for(let i829=0,a829=$it(this.$ord);i829<a829.length;i829++){let o=a829[i829];{let f=o[0];
 this.look_Fish(f);
 this.fishDraw_MeshBodyFZ(this.$fm[J_World.$BASE[f.$sp]],o[1],o[2],true);
 }
@@ -26930,8 +26951,8 @@ A_GLES20.glDepthMask(true);
 A_GLES20.glEnable(2929);
 }
 }
-feel_WorldF(w,dt){const T803=this;
-for(let i829=0,a829=$it(this.$bodies.values());i829<a829.length;i829++){let b=a829[i829];if(((b.$et>0))){b.$et-=dt;
+feel_WorldF(w,dt){const T804=this;
+for(let i830=0,a830=$it(this.$bodies.values());i830<a830.length;i830++){let b=a830[i830];if(((b.$et>0))){b.$et-=dt;
 b.$ea=Math.min(1,(b.$ea+(dt*5)));
 }
 }
@@ -26947,7 +26968,7 @@ if(((this.$night>0.8)))J_Scene.cheer_BodyIIF(b,(-1),4,3);
 else if((((w.want_I(k)<0.38)&&(this.$rn.nextFloat()<0.75))))J_Scene.cheer_BodyIIF(b,2,J_Scene.$NICON[k],3.4);
 else J_Scene.cheer_BodyIIF(b,((m>0.6)?0:((m>0.38)?1:2)),(((m>0.6)&&(this.$rn.nextFloat()<0.35))?3:(-1)),2.8);
 }
-quick_I(k){const T803=this;
+quick_I(k){const T804=this;
 if(((this.$mode===0))){if(((k===1))){let q=this.world_FFF((this.$W*0.5),(this.$HH*0.17),2);
 this.$fx.play_IFFFF(11,2.4,q[0],q[1],2);
 let p=this.world_FFF((this.$W*0.45),(this.$HH*0.3),1);
@@ -26957,7 +26978,7 @@ else if(((k===2)))this.$fx.play_IFFFF(12,3,0,0,0);
 }
 else if(((k===3)))this.$fx.play_IFFFF(1,3.6,0,0,0);
 }
-litter_WorldF(w,dt){const T803=this;
+litter_WorldF(w,dt){const T804=this;
 if((w.$junk.isEmpty()))return;
 if(((this.$mJunk===null))){this.$mJunk=$z(6,null);
 let rd=[0.8,0.14,0.12];
@@ -27011,10 +27032,10 @@ this.solid_MeshFFFFFFFF(this.$mJunk[$i(j[0])],x,y,j[2],(j[3]+(sw*this.$time)),tl
 if((((j[4]>0.1)&&(this.$rn.nextFloat()<(dt*5)))))this.bubble_FFFF(x,(y+0.1),j[2],(0.012+(this.$rn.nextFloat()*0.02)));
 }
 }
-jy_aF(j){const T803=this;
+jy_aF(j){const T804=this;
 return (((J_Geo.floor_DD(j[1],j[2])+0.02)+j[4])+((j[5]*j[5])*9));
 }
-screen_FFF(x,y,z){const T803=this;
+screen_FFF(x,y,z){const T804=this;
 let v=this.$vp;
 let q=((((v[3]*x)+(v[7]*y))+(v[11]*z))+v[15]);
 if(((q<0.05)))return null;
@@ -27022,10 +27043,10 @@ let a=((((((((((v[0]*x)+(v[4]*y))+(v[8]*z))+v[12]))/q)*0.5)+0.5))*this.$W);
 let b=(((0.5-(((((((v[1]*x)+(v[5]*y))+(v[9]*z))+v[13]))/q)*0.5)))*this.$HH);
 return (((((a<0)||(b<0))||(a>this.$W))||(b>this.$HH))?null:[a,b]);
 }
-litterAt_WorldFF(w,sx,sy){const T803=this;
+litterAt_WorldFF(w,sx,sy){const T804=this;
 let b=null;
 let bd=(this.$W*0.1);
-for(let i830=0,a830=$it(w.$junk);i830<a830.length;i830++){let j=a830[i830];{if(((j[5]>0)))continue;
+for(let i831=0,a831=$it(w.$junk);i831<a831.length;i831++){let j=a831[i831];{if(((j[5]>0)))continue;
 let p=this.screen_FFF(j[1],(this.jy_aF(j)+0.08),j[2]);
 if(((p===null)))continue;
 let d=$hy((p[0]-sx),(p[1]-sy));
@@ -27036,7 +27057,7 @@ b=j;
 }
 return b;
 }
-plain_(){const T803=this;
+plain_(){const T804=this;
 this.$S.f_StringF("uMoss",0);
 this.$S.f_StringF("uLight",1);
 this.$S.f_StringF("uFlap",0);
@@ -27051,9 +27072,9 @@ b.$sym=sym;
 b.$et=t;
 b.$ea=0;
 }
-moods_WorldJ(w,now){const T803=this;
+moods_WorldJ(w,now){const T804=this;
 let any=w.$vet.on_();
-for(let i831=0,a831=$it(this.$bodies.values());i831<a831.length;i831++){let b=a831[i831];any=!!(any|(b.$et>0));
+for(let i832=0,a832=$it(this.$bodies.values());i832<a832.length;i832++){let b=a832[i832];any=!!(any|(b.$et>0));
 }
 if((!any))return;
 A_GLES20.glDisable(3042);
@@ -27074,7 +27095,7 @@ let k=((3.6/Math.pow(this.$gz,0.5))*((1+(0.06*Math.sin((this.$time*4))))));
 this.emote_().draw_FFFFIIMeshF((b.$x+(0.1*k)),((b.$y+(sz*0.38))+(0.2*k)),Math.min((b.$z+0.9),5),k,2,9,null,1);
 }
 }
-for(let i832=0,a832=$it(w.$fish);i832<a832.length;i832++){let f=a832[i832];{let b=this.$bodies.get(f.$id);
+for(let i833=0,a833=$it(w.$fish);i833<a833.length;i833++){let f=a833[i833];{let b=this.$bodies.get(f.$id);
 if((((b===null)||(b.$et<=0))))continue;
 let sz=f.scale_J(now);
 let k=Math.min(b.$ea,Math.min(1,(b.$et*3)));
@@ -27083,7 +27104,7 @@ if(((k>0.05)))this.emote_().draw_FFFFIIMeshF(((b.$x+((0.25*k)*0.5))+(sz*0.2)),((
 }
 }
 }
-reset_FFF(r,g,b){const T803=this;
+reset_FFF(r,g,b){const T804=this;
 A_GLES20.glDisable(3042);
 A_GLES20.glDepthMask(true);
 A_GLES20.glEnable(2929);
@@ -27092,7 +27113,7 @@ A_GLES20.glDisable(2884);
 A_GLES20.glClearColor(r,g,b,1);
 A_GLES20.glClear(16640);
 }
-roomLoad_(){const T803=this;
+roomLoad_(){const T804=this;
 let k=((J_Scene.$roomTry>=0)?J_Scene.$roomTry:J_Scene.$room);
 if(((((this.$pics===null)||(k===this.$roomOn))||(this.$roomFail>3))))return;
 if(((this.$roomTex===0))){let z=new Int32Array(1);
@@ -27111,7 +27132,7 @@ this.$rooms=true;
 }
 else this.$roomFail++;
 }
-box_Prog(p){const T803=this;
+box_Prog(p){const T804=this;
 let X=(this.$TW+0.51);
 if((((this.$edK>0.4)&&(this.$mode===0)))){p.f_StringFFF("uBx",X,(-5.21),3.81);
 return;
@@ -27119,7 +27140,7 @@ return;
 if(((this.$rooms&&(this.$mode===0))))p.f_StringFFF("uBx",X,(-5.21),((this.$ride.$on||(this.$out>0.03))?3.81:99));
 else p.f_StringFFF("uBx",0,0,0);
 }
-back_FF(aur,ray){const T803=this;
+back_FF(aur,ray){const T804=this;
 this.use_ProgF(this.$pB,aur);
 this.$pB.f_StringF("uRo",(((this.$edK>0.4)&&(this.$mode===0))?(-1):(this.$rooms?1:0)));
 A_GLES20.glUniform1i(this.$pB.l_String("uRm"),1);
@@ -27141,7 +27162,7 @@ this.$pB.f_StringF("uPx",((-this.$cx)*0.035));
 this.$pB.f_StringF("uRay",ray);
 A_GLES20.glDrawArrays(5,0,4);
 }
-leaf_MeshIFFFFFFF(m,type,x,y,z,rot,g,mx,sd){const T803=this;
+leaf_MeshIFFFFFFF(m,type,x,y,z,rot,g,mx,sd){const T804=this;
 if(((this.$ride.$on&&(this.$ride.$w===0)))){let cl=this.$ride.clear_FF(x,z);
 if(((cl<0.06)))return;
 g*=cl;
@@ -27158,7 +27179,7 @@ this.$P.f_StringF("uSd",sd);
 this.bind_Mesh(m);
 this.el_II(0,m.$n);
 }
-pm_II(type,v){const T803=this;
+pm_II(type,v){const T804=this;
 let key=(Math.imul(type,10)+v|0);
 let m=this.$plants.get(key);
 if(((m===null)))this.$plants.put(key,m=J_Scene.up_Geo(((type>10)?J_Kit.leaf_II(type,v):J_Geo.plant_II(type,v))));
@@ -27168,7 +27189,7 @@ static low_DDD(x,z,r){let m=J_Geo.floor0_DD(x,z);
 for(let i=0;(i<8);i++)m=Math.min(m,J_Geo.floor0_DD((x+(Math.cos((i*0.7854))*r)),(z+(Math.sin((i*0.7854))*r))));
 return m;
 }
-opaque_WorldJF(w,now,aur){const T803=this;
+opaque_WorldJF(w,now,aur){const T804=this;
 let age=w.day_J(now);
 let moss=J_Scene.cl_FFF((0.3+(age/40)),0,1);
 this.use_ProgF(this.$S,aur);
@@ -27186,7 +27207,7 @@ if(((this.$part[i]!==null))){let m=w.at_II(9,i);
 let rt=((this.$theme===0)&&(i===1));
 this.solid_MeshFFFFFFFF(this.$part[i],m[0],((J_Scene.low_DDD(m[0],m[1],(rt?0.5:0.62))+J_Geo.$lift)+((rt?0.02:0.05))),m[1],m[2],0,1,(rt?ms:dm),this.lit_II(6,i));
 }
-else for(let i833=0,a833=this.$deco;i833<a833.length;i833++){let q=a833[i833];this.solid_MeshFFFFFFFF(q,0,J_Geo.$lift,0,0,0,1,((this.$theme===1)?0:dm),this.lit_II(6,i));
+else for(let i834=0,a834=this.$deco;i834<a834.length;i834++){let q=a834[i834];this.solid_MeshFFFFFFFF(q,0,J_Geo.$lift,0,0,0,1,((this.$theme===1)?0:dm),this.lit_II(6,i));
 }
 }
 }
@@ -27277,17 +27298,17 @@ this.warn_Object((3000+i|0));
 this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),($i(f[3])%3)),$i(f[0]),m[0],(J_Geo.floor_DD(m[0],m[1])-0.04),m[1],m[2],((this.$theme===1)?(0.45+(0.55*gg)):gg),(f[4]*this.puff_II(3,i)),f[1]);
 }
 }
-for(let i834=0,a834=$it(w.$plants);i834<a834.length;i834++){let p=a834[i834];if(((w.seen_Plant(p)&&((p.$own||!this.hides_WorldPlant(w,p)))))){this.warn_Object(p);
+for(let i835=0,a835=$it(w.$plants);i835<a835.length;i835++){let p=a835[i835];if(((w.seen_Plant(p)&&((p.$own||!this.hides_WorldPlant(w,p)))))){this.warn_Object(p);
 this.leaf_MeshIFFFFFFF(this.pm_II(p.$type,(p.$seed%3)),p.$type,p.$x,(J_Geo.floor_DD(p.$x,p.$z)-0.03),p.$z,p.$rot,p.g_J(now),((p.$max*J_Kit.$PS[p.$type])*(((this.$sel===p)?(1+(0.05*((this.glow_()-1)))):1))),(p.$seed%6.28));
 }
 }
-if((((this.$theme!==1)&&(this.$edK<0.5))))for(let i835=0,a835=J_Scene.$FAR;i835<a835.length;i835++){let f=a835[i835];this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),1),$i(f[0]),f[1],(J_Geo.floor_DD(f[1],f[2])-0.05),f[2],f[1],f[3],f[4],f[1]);
+if((((this.$theme!==1)&&(this.$edK<0.5))))for(let i836=0,a836=J_Scene.$FAR;i836<a836.length;i836++){let f=a836[i836];this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),1),$i(f[0]),f[1],(J_Geo.floor_DD(f[1],f[2])-0.05),f[2],f[1],f[3],f[4],f[1]);
 }
 {let G=w.wilds_();
 for(let i=0;(i<G.length);i++)if((!w.gone_II(2,i))){let f=G[i];
 let m=w.at_II(2,i);
 let in$=false;
-for(let i836=0,a836=$it(w.$props);i836<a836.length;i836++){let p=a836[i836];in$=!!(in$|(($hy((p.$x-m[0]),(p.$z-m[1]))<(J_Props.$RAD[p.$type]*0.9))&&!w.$moved.containsKey(w.key_II(2,i))));
+for(let i837=0,a837=$it(w.$props);i837<a837.length;i837++){let p=a837[i837];in$=!!(in$|(($hy((p.$x-m[0]),(p.$z-m[1]))<(J_Props.$RAD[p.$type]*0.9))&&!w.$moved.containsKey(w.key_II(2,i))));
 }
 if((!in$))this.warn_Object((4000+i|0));
 if((!in$))this.leaf_MeshIFFFFFFF(this.pm_II($i(f[0]),(i%3)),$i(f[0]),m[0],(J_Geo.floor_DD(m[0],m[1])-0.04),m[1],m[2],0.8,(f[4]*this.puff_II(4,i)),i);
@@ -27301,15 +27322,15 @@ if((((this.$rk.length>0)&&(w.$sand===0))))this.solid_MeshFFFFFFFF(this.$pebbles,
 this.solid_MeshFFFFFFFF(this.$ground,0,J_Geo.$lift,0,0,0,1,((w.$sand===0)?moss:0),1);
 if(((!this.$depth&&(((this.$edK>0.01)||(this.$out>0.03))))))this.model_();
 }
-hides_WorldPlant(w,p){const T803=this;
+hides_WorldPlant(w,p){const T804=this;
 if((((p.$type===3)||w.bald_())))return false;
-for(let i837=0,a837=this.$rk;i837<a837.length;i837++){let q=a837[i837];if(((((q.length>6)&&(Math.abs((p.$x-q[0]))<((q[3]*(((p.$type===4)?0.5:1.05)))+0.15)))&&(p.$z>(q[2]-0.6)))))return true;
+for(let i838=0,a838=this.$rk;i838<a838.length;i838++){let q=a838[i838];if(((((q.length>6)&&(Math.abs((p.$x-q[0]))<((q[3]*(((p.$type===4)?0.5:1.05)))+0.15)))&&(p.$z>(q[2]-0.6)))))return true;
 }
 return false;
 }
-life_WorldFJ(w,dt,now){const T803=this;
+life_WorldFJ(w,dt,now){const T804=this;
 let slow=(1-(this.$night*0.5));
-for(let i838=0,a838=$it(this.$bodies.values());i838<a838.length;i838++){let b=a838[i838];b.$seen=false;
+for(let i839=0,a839=$it(this.$bodies.values());i839<a839.length;i839++){let b=a839[i839];b.$seen=false;
 }
 this.$ord.clear();
 let lead=null;
@@ -27323,7 +27344,7 @@ let Y=(4.5+(this.$rn.nextFloat()*3));
 let Z=((-1.5)+(this.$rn.nextFloat()*2));
 for(let i=0;((i<26)&&(this.$food.size()<46));i++)this.$food.add([(X+(this.$rn.nextGaussian()*0.5)),(Y+(this.$rn.nextGaussian()*0.4)),(Z+(this.$rn.nextGaussian()*0.4)),(this.$rn.nextFloat()*6),0,1]);
 }
-for(let i839=0,a839=$it(w.$fish);i839<a839.length;i839++){let f=a839[i839];{let b=this.$bodies.get(f.$id);
+for(let i840=0,a840=$it(w.$fish);i840<a840.length;i840++){let f=a840[i840];{let b=this.$bodies.get(f.$id);
 let s=f.scale_J(now);
 let g=f.grow_J(now);
 if(((b===null))){b=new J_Scene_Body().c_();
@@ -27393,17 +27414,17 @@ if(((this.$rn.nextFloat()<(dt*0.015))))this.bubble_FFFF((b.$x+((b.$fx*s)*0.5)),b
 }
 for(let i=this.$bodies.values().iterator();i.hasNext();)if((!i.next().$seen))i.remove();
 A_Collections.sort(this.$ord,new (class  extends A_Object{
-c_(){const T840=this;
+c_(){const T841=this;
 0;
 return this;}
-compare(a,b){const T840=this;
+compare(a,b){const T841=this;
 return A_Float.compare((a[1]).$z,(b[1]).$z);
 }
 })().c_());
 this.$X=this.$pX;
 this.guestsMove_WorldF(w,dt);
 }
-lampDraw_(){const T803=this;
+lampDraw_(){const T804=this;
 let k=this.$w.$lamp;
 if((((this.$mLamp===null)||(this.$lampK!==k)))){J_Scene.kill_Mesh(this.$mLamp);
 J_Scene.kill_Mesh(this.$mTube);
@@ -27434,7 +27455,7 @@ this.solid_MeshFFFFFFFF(this.$mLamp,x,y,z,0,0,1,0,1);
 this.solid_MeshFFFFFFFF(this.$mTube,x,y,z,0,0,1,0,(0.25+((b*b)*(((k===0)?3.2:4.2)))));
 this.$S.f_StringF("uLight",1);
 }
-pumpDraw_(){const T803=this;
+pumpDraw_(){const T804=this;
 if(((this.$mPump===null))){let g=new J_Geo().c_I(10);
 let gr=[0.36,0.4,0.44];
 let hs=[0.16,0.24,0.26];
@@ -27452,7 +27473,7 @@ this.solid_MeshFFFFFFFF(this.$mPump,2.15,(J_Geo.floor_DD(2.15,0.55)-0.01),0.55,0
 }
 static smooth_F(t){return ((t*t)*((3-(2*t))));
 }
-guestsMove_WorldF(w,dt){const T803=this;
+guestsMove_WorldF(w,dt){const T804=this;
 if((w.vis_I(2))){if((this.$shoal.isEmpty()))for(let i=0;(i<44);i++){let b=new J_Scene_Body().c_();
 b.$tx=(((this.$rn.nextFloat()-0.5))*3.8);
 b.$ty=(((this.$rn.nextFloat()-0.5))*2);
@@ -27465,7 +27486,7 @@ let t=(this.$time*0.085);
 let Xs=(Math.sin(t)*5.2);
 let Y=(6.1+(1.4*Math.sin((t*1.7))));
 let v=((Math.cos(t)>=0)?1:(-1));
-for(let i841=0,a841=$it(this.$shoal);i841<a841.length;i841++){let b=a841[i841];{b.$x=((Xs+b.$tx)+(0.2*Math.sin(((this.$time*0.7)+(b.$ty*4)))));
+for(let i842=0,a842=$it(this.$shoal);i842<a842.length;i842++){let b=a842[i842];{b.$x=((Xs+b.$tx)+(0.2*Math.sin(((this.$time*0.7)+(b.$ty*4)))));
 b.$y=((Y+b.$ty)+(0.12*Math.sin(((this.$time*1.3)+(b.$tx*3)))));
 b.$z=((-2.6)+b.$tz);
 b.$bd+=(((v-b.$bd))*Math.min(1,(dt*2)));
@@ -27496,7 +27517,7 @@ b.$ph+=(dt*2.3);
 }
 else this.$giant=null;
 }
-guests_WorldFZ(w,dt,fins){const T803=this;
+guests_WorldFZ(w,dt,fins){const T804=this;
 let p=this.$X;
 p.f_StringF("uFinP",1);
 p.f_StringF("uYg",0);
@@ -27506,7 +27527,7 @@ p.f_StringFFF("uB",0.62,0.66,0.66);
 p.f_StringFFF("uC",0.45,0.52,0.54);
 p.f_StringF("uPat",6);
 p.f_StringF("uGl",0);
-for(let i842=0,a842=$it(this.$shoal);i842<a842.length;i842++){let b=a842[i842];{p.f_StringF("uSd",b.$tx);
+for(let i843=0,a843=$it(this.$shoal);i843<a843.length;i843++){let b=a843[i843];{p.f_StringF("uSd",b.$tx);
 let q=b.$bd;
 b.$bd=0;
 this.fishDraw_MeshBodyFZ(this.$fm[1],b,0.5,fins);
@@ -27524,7 +27545,7 @@ p.f_StringF("uFn",1.25);
 this.fishDraw_MeshBodyFZ(this.$fm[4],this.$giant,2.3,fins);
 }
 }
-points_WorldFJ(w,dt,now){const T803=this;
+points_WorldFJ(w,dt,now){const T804=this;
 this.$np=0;
 this.$pb.clear();
 if(((this.$edK>0.5))){this.ringDraw_();
@@ -27551,7 +27572,7 @@ let y=((J_Scene.hue_I((i+400|0))*10)+(Math.sin(((t*2)+Math.imul(i,3)))*0.5));
 let a=(((0.2+(this.$night*0.8)))*Math.pow((0.5+(0.5*Math.sin(((this.$time*((0.6+J_Scene.hue_I(i))))+i)))),3));
 this.pt_FFFFFFFFF(x,y,((J_Scene.hue_I((i+600|0))*7)-5),(0.022+(0.02*J_Scene.hue_I((i+5|0)))),(0.15*a),(0.85*a),a,1,0);
 }
-for(let i843=0,a843=$it(w.$fish);i843<a843.length;i843++){let f=a843[i843];if(((f.$glow&&(this.$night>0.2)))){let b=this.$bodies.get(f.$id);
+for(let i844=0,a844=$it(w.$fish);i844<a844.length;i844++){let f=a844[i844];if(((f.$glow&&(this.$night>0.2)))){let b=this.$bodies.get(f.$id);
 if(((b!==null)))this.pt_FFFFFFFFF(b.$x,b.$y,(b.$z-0.05),(f.scale_J(now)*1.5),((J_Scene.sq_F(f.$c[6])*0.22)*this.$night),((J_Scene.sq_F(f.$c[7])*0.22)*this.$night),((J_Scene.sq_F(f.$c[8])*0.22)*this.$night),1,0);
 }
 }
@@ -27570,14 +27591,14 @@ this.pt_FFFFFFFFF(gX,(J_Geo.floor_DD(gX,gZ)+q[1]),gZ,q[3],(0.42*this.$night),(0.
 if((((((w.$decor&4))!==0)&&(this.$theme===0)))){this.pt_FFFFFFFFF(0.05,1.2,(-2.3),1.5,(0.05*this.$night),(0.12*this.$night),(0.28*this.$night),1,0);
 this.pt_FFFFFFFFF(1.95,1.3,(-2.4),1.3,(0.08*this.$night),(0.08*this.$night),(0.26*this.$night),1,0);
 }
-for(let i844=0,a844=$it(w.$props);i844<a844.length;i844++){let q=a844[i844];if(((q.$type===3))){let y=(q.y_()+2.2);
+for(let i845=0,a845=$it(w.$props);i845<a845.length;i845++){let q=a845[i845];if(((q.$type===3))){let y=(q.y_()+2.2);
 let k=(0.12+(0.55*this.$night));
 this.pt_FFFFFFFFF(q.$x,y,(q.$z+0.05),2.6,(0.6*k),(0.42*k),(0.16*k),1,0);
 this.pt_FFFFFFFFF(q.$x,y,(q.$z+0.1),0.8,(1*k),(0.8*k),(0.4*k),1,0);
 }
 }
 if(((((((w.$decor&16))!==0)&&(this.$theme!==2))&&(this.$theme!==4))))this.pt_FFFFFFFFF(w.at_II(3,3)[0],3,(w.at_II(3,3)[1]+0.6),2.4,(0.16*this.$night),(0.08*this.$night),(0.02*this.$night),1,0);
-for(let i845=0,a845=$it(w.$eggs);i845<a845.length;i845++){let e=a845[i845];if((!J_Breed.carried_I(e.$sp)))for(let i=0;(i<22);i++){let a=(i*2.4);
+for(let i846=0,a846=$it(w.$eggs);i846<a846.length;i846++){let e=a846[i846];if((!J_Breed.carried_I(e.$sp)))for(let i=0;(i<22);i++){let a=(i*2.4);
 let R=(0.033*Math.sqrt(i));
 let gl=(0.55+(0.45*((this.$sun[1]/1.9))));
 if((e.$gold))this.pt_FFFFFFFFF((e.$x+((Math.cos(a)*R))),(e.$y+((Math.sin(a)*R))),(e.$z+0.3),0.0066,(1*gl),(0.74*gl),(0.22*gl),0.95,2);
@@ -27600,7 +27621,7 @@ this.pt_FFFFFFFFF(f[0],f[1],f[2],0.0055,((0.75*dim)*1.5),((0.62*dim)*1.5),((0.5*
 else this.pt_FFFFFFFFF(f[0],f[1],f[2],0.0105,((0.75*dim)*1.5),((0.42*dim)*1.5),((0.18*dim)*1.5),1,3);
 }
 if(((this.$rn.nextFloat()<(dt*0.8))))this.bubble_FFFF(((-2)+(this.$rn.nextFloat()*0.08)),0.9,(-1.3),(0.012+(this.$rn.nextFloat()*0.025)));
-for(let i846=0,a846=this.$bub;i846<a846.length;i846++){let b=a846[i846];if(((b[1]<=11.5))){b[1]+=(dt*((0.75+(b[3]*9))));
+for(let i847=0,a847=this.$bub;i847<a847.length;i847++){let b=a847[i847];if(((b[1]<=11.5))){b[1]+=(dt*((0.75+(b[3]*9))));
 let x=(b[0]+(0.06*Math.sin((((this.$time*3)+b[4])+(b[1]*2)))));
 this.pt_FFFFFFFFF(x,b[1],b[2],(b[3]*0.95),(((0.55*dim)*1.6)+0.05),(((0.8*dim)*1.6)+0.05),(((0.9*dim)*1.6)+0.08),0.85,1);
 }
@@ -27639,12 +27660,12 @@ class J_Scene_Prog extends A_Object{
 $id=0;
 $u=null;
 $sz=null;
-$i847(){const T847=this;
+$i848(){const T848=this;
 this.$u=new A_HashMap();
 }
-c_StringStringStringaI(v,f,at,sizes){const T847=this;
+c_StringStringStringaI(v,f,at,sizes){const T848=this;
 0;
-this.$i847();
+this.$i848();
 this.$sz=sizes;
 this.$id=A_GLES20.glCreateProgram();
 A_GLES20.glAttachShader(this.$id,J_Scene_Prog.sh_IString(35633,v));
@@ -27664,21 +27685,21 @@ A_GLES20.glGetShaderiv(h,35713,r,0);
 if(((r[0]===0)))throw new A_RuntimeException(("shader "+A_GLES20.glGetShaderInfoLog(h)));
 return h;
 }
-l_String(n){const T847=this;
+l_String(n){const T848=this;
 let i=this.$u.get(n);
 if(((i===null)))this.$u.put(n,i=A_GLES20.glGetUniformLocation(this.$id,n));
 return i;
 }
-f_StringF(n,a){const T847=this;
+f_StringF(n,a){const T848=this;
 A_GLES20.glUniform1f(this.l_String(n),a);
 }
-f_StringFF(n,a,b){const T847=this;
+f_StringFF(n,a,b){const T848=this;
 A_GLES20.glUniform2f(this.l_String(n),a,b);
 }
-f_StringFFF(n,a,b,c){const T847=this;
+f_StringFFF(n,a,b,c){const T848=this;
 A_GLES20.glUniform3f(this.l_String(n),a,b,c);
 }
-f_StringaF(n,c){const T847=this;
+f_StringaF(n,c){const T848=this;
 A_GLES20.glUniform3f(this.l_String(n),c[0],c[1],c[2]);
 }
 }
@@ -27688,7 +27709,7 @@ $ib=0;
 $n=0;
 $split=0;
 $st=0;
-c_(){const T848=this;
+c_(){const T849=this;
 0;
 return this;}
 }
@@ -27735,16 +27756,16 @@ $face=0;
 $sym=0;
 $et=0;
 $ea=0;
-$i849(){const T849=this;
+$i850(){const T850=this;
 this.$fx=1;
 this.$prey=(-1);
 this.$hk=(-1);
 this.$face=(-1);
 this.$sym=(-1);
 }
-c_(){const T849=this;
+c_(){const T850=this;
 0;
-this.$i849();
+this.$i850();
 return this;}
 }
 class J_Scene_Spark extends A_Object{
@@ -27761,7 +27782,7 @@ $r=0;
 $g=0;
 $b=0;
 $s=0;
-c_(){const T850=this;
+c_(){const T851=this;
 0;
 return this;}
 }
@@ -27775,32 +27796,32 @@ $room=0;
 $theme=0;
 $kind=0;
 $n=null;
-$i852(){const T852=this;
+$i853(){const T853=this;
 this.$n=new Int32Array(48);
 }
-c_MainActivityI(a,w){const T852=this;
+c_MainActivityI(a,w){const T853=this;
 0;
-this.$i852();
+this.$i853();
 this.$a=a;
 this.$w=w;
 this.$n[0]=4;
 return this;}
-steps_(){const T852=this;
+steps_(){const T853=this;
 return ((this.$w===1)?2:4);
 }
-sum_(){const T852=this;
+sum_(){const T853=this;
 let s=0;
-for(let i853=0,a853=this.$n;i853<a853.length;i853++){let q=a853[i853];s=((s+q|0)|0);
+for(let i854=0,a854=this.$n;i854<a854.length;i854++){let q=a854[i854];s=((s+q|0)|0);
 }
 return s;
 }
-kinds_(){const T852=this;
+kinds_(){const T853=this;
 let s=0;
-for(let i854=0,a854=this.$n;i854<a854.length;i854++){let q=a854[i854];if(((q>0)))s++;
+for(let i855=0,a855=this.$n;i855<a855.length;i855++){let q=a855[i855];if(((q>0)))s++;
 }
 return s;
 }
-back_(){const T852=this;
+back_(){const T853=this;
 if(((this.$step>0))){this.$step--;
 this.show_();
 }
@@ -27809,7 +27830,7 @@ this.$a.close_();
 this.$a.chooser_();
 }
 }
-show_(){const T852=this;
+show_(){const T853=this;
 let t=((this.$w===1)?["Jakie mrówki zamieszkają?","Zaczynamy!"]:["Gdzie stanie akwarium?","Jaki wystrój wybierasz?","Kto zamieszka w wodzie?","Zaczynamy!"]);
 this.$a.open_String(t[this.$step]);
 this.$a.$logList.addView(this.$a.raw_FIZString(14,(-14249),true,(((((J_L.$en?"New game, step ":"Nowa gra, krok "))+((this.$step+1|0)))+((J_L.$en?" of ":" z ")))+this.steps_())));
@@ -27823,27 +27844,27 @@ else this.last_();
 let r=new A_LinearLayout(this.$a);
 r.setPadding(0,this.$a.dp_F(24),0,0);
 r.addView(this.$a.button_StringZOnClickListener("Wróć",false,new (class  extends A_Object{
-c_(){const T855=this;
+c_(){const T856=this;
 0;
 return this;}
-onClick(v){const T855=this;
-T852.back_();
+onClick(v){const T856=this;
+T853.back_();
 }
 })().c_()),new A_LinearLayout_LayoutParams(0,this.$a.dp_F(56),1));
 let p=new A_LinearLayout_LayoutParams(0,this.$a.dp_F(56),2);
 p.leftMargin=this.$a.dp_F(10);
 r.addView(this.$a.button_StringZOnClickListener(((this.$step===(this.steps_()-1|0))?"Zaczynamy":"Dalej"),true,new (class  extends A_Object{
-c_(){const T856=this;
+c_(){const T857=this;
 0;
 return this;}
-onClick(v){const T856=this;
-T852.next_();
+onClick(v){const T857=this;
+T853.next_();
 }
 })().c_()),p);
 this.$a.$logList.addView(r);
 this.$a.$log.scrollTo(0,0);
 }
-next_(){const T852=this;
+next_(){const T853=this;
 if(((((this.$w===0)&&(this.$step===2))&&(this.sum_()===0)))){this.$a.toast_StringI("Wybierz przynajmniej jedną rybkę.",0);
 return;
 }
@@ -27854,7 +27875,7 @@ return;
 if(((this.$w===1)))this.startAnts_();
 else this.startFish_();
 }
-card_ViewIStringStringZZRunnable(pic,h,name,sub,on,open,r){const T852=this;
+card_ViewIStringStringZZRunnable(pic,h,name,sub,on,open,r){const T853=this;
 let c=new A_LinearLayout(this.$a);
 c.setOrientation(1);
 c.setPadding(this.$a.dp_F(6),this.$a.dp_F(6),this.$a.dp_F(6),this.$a.dp_F(9));
@@ -27873,16 +27894,16 @@ let s=this.$a.raw_FIZString(12,(open?(-14249):(-5647397)),false,sub);
 s.setGravity(17);
 c.addView(s);
 c.setOnClickListener(new (class  extends A_Object{
-c_(){const T857=this;
+c_(){const T858=this;
 0;
 return this;}
-onClick(v){const T857=this;
+onClick(v){const T858=this;
 r.run();
 }
 })().c_());
 return c;
 }
-photo_StringZ(res,half){const T852=this;
+photo_StringZ(res,half){const T853=this;
 let v=new A_ImageView(this.$a);
 v.setScaleType(A_ImageView_ScaleType.CENTER_CROP);
 let id=this.$a.getResources().getIdentifier(res,"drawable",this.$a.getPackageName());
@@ -27894,17 +27915,17 @@ let b=A_BitmapFactory.decodeResource(this.$a.getResources(),id,o);
 if((((b!==null)&&half)))b=A_Bitmap.createBitmap(b,0,0,b.getHeight(),((Math.imul(b.getHeight(),3)/4|0)+(b.getHeight()/8|0)|0));
 v.setImageBitmap(b);
 v.setOutlineProvider(new (class  extends A_ViewOutlineProvider{
-c_(){const T858=this;
+c_(){const T859=this;
 super.$c();
 return this;}
-getOutline(q,l){const T858=this;
-l.setRoundRect(0,0,q.getWidth(),q.getHeight(),T852.$a.dp_F(13));
+getOutline(q,l){const T859=this;
+l.setRoundRect(0,0,q.getWidth(),q.getHeight(),T853.$a.dp_F(13));
 }
 })().c_());
 v.setClipToOutline(true);
 return v;
 }
-pairs_ArrayList(v){const T852=this;
+pairs_ArrayList(v){const T853=this;
 for(let i=0;(i<v.size());i=((i+2|0)|0)){let r=new A_LinearLayout(this.$a);
 r.setPadding(0,this.$a.dp_F(10),0,0);
 for(let k=0;(k<2);k++){let p=new A_LinearLayout_LayoutParams(0,(-1),1);
@@ -27916,50 +27937,50 @@ this.$a.$logList.addView(r);
 }
 static p_StringString(pl,en){return (J_L.$en?en:pl);
 }
-later_String(s){const T852=this;
+later_String(s){const T853=this;
 this.$a.toast_StringI(s,0);
 }
-rooms_(){const T852=this;
+rooms_(){const T853=this;
 this.$a.para_String("Dwa miejsca są za darmo. Resztę kupisz później w sklepie i możesz przenosić akwarium, kiedy chcesz.");
 let v=new A_ArrayList();
 for(let i=0;(i<J_Room.$NAME.length);i++){let k=i;
 let f=((k<2)||J_Room.has_I(k));
 v.add(this.card_ViewIStringStringZZRunnable(this.photo_StringZ(("pokoj"+k),true),112,J_L.t_String(J_Room.$NAME[k]),(f?J_Setup.p_StringString("za darmo","free"):(("🔒 "+J_Room.$COST[k])+" 🪙")),(this.$room===k),f,new (class  extends A_Object{
-c_(){const T859=this;
+c_(){const T860=this;
 0;
 return this;}
-run(){const T859=this;
-if((!f)){T852.later_String("Ten pokój kupisz później za monety.");
+run(){const T860=this;
+if((!f)){T853.later_String("Ten pokój kupisz później za monety.");
 return;
 }
-T852.$room=k;
-T852.keep_();
+T853.$room=k;
+T853.keep_();
 }
 })().c_()));
 }
 this.pairs_ArrayList(v);
 }
-themes_(){const T852=this;
+themes_(){const T853=this;
 this.$a.para_String("Dwa wystroje są za darmo, następne odblokujesz z poziomami. Akwarium na start mieści się na jednym ekranie, a większe kupisz za monety.");
 let v=new A_ArrayList();
 for(let i=0;(i<J_Decor.$NAME.length);i++){let k=i;
 let f=((k<2)||(J_Game.lev_I(0)>=J_Game.$THEME[k]));
 v.add(this.card_ViewIStringStringZZRunnable(this.photo_StringZ(("motyw"+k),false),128,J_L.t_String(J_Decor.$NAME[k]),(f?J_Setup.p_StringString("za darmo","free"):(("🔒 "+J_Setup.p_StringString("poziom ","level "))+J_Game.$THEME[k])),(this.$theme===k),f,new (class  extends A_Object{
-c_(){const T860=this;
+c_(){const T861=this;
 0;
 return this;}
-run(){const T860=this;
-if((!f)){T852.later_String("Ten wystrój odblokujesz na wyższym poziomie.");
+run(){const T861=this;
+if((!f)){T853.later_String("Ten wystrój odblokujesz na wyższym poziomie.");
 return;
 }
-T852.$theme=k;
-T852.keep_();
+T853.$theme=k;
+T853.keep_();
 }
 })().c_()));
 }
 this.pairs_ArrayList(v);
 }
-fish_(){const T852=this;
+fish_(){const T853=this;
 this.$a.para_String("Wybierz do dwóch gatunków i razem do sześciu rybek. To prezent na start, następne kupisz za monety.");
 this.$a.para_String("Młode będą tylko wtedy, gdy w akwarium są samiec i samica tego samego gatunku, czyli co najmniej dwie rybki.");
 this.$a.$logList.addView(this.$a.raw_FIZString(18,(-14249),true,(((J_Setup.p_StringString("Wybrane: ","Chosen: ")+this.sum_())+J_Setup.p_StringString(" z "," of "))+6)));
@@ -27977,20 +27998,20 @@ c.addView(this.$a.raw_FIZString(12,(-5647397),false,J_Info.p_String(J_Info.$FISH
 r.addView(c,new A_LinearLayout_LayoutParams(0,(-2),1));
 for(let d=(-1);(d<=1);d=((d+2|0)|0)){let q=d;
 let b=this.$a.round_StringFOnClickListener(((d<0)?"−":"+"),22,new (class  extends A_Object{
-c_(){const T861=this;
+c_(){const T862=this;
 0;
 return this;}
-onClick(v){const T861=this;
-if(((q<0))){if(((T852.$n[k]>0)))T852.$n[k]--;
+onClick(v){const T862=this;
+if(((q<0))){if(((T853.$n[k]>0)))T853.$n[k]--;
 }
-else if((((T852.$n[k]===0)&&(T852.kinds_()>=2)))){T852.later_String("Na start wybierasz dwa gatunki. Najpierw odejmij inny.");
+else if((((T853.$n[k]===0)&&(T853.kinds_()>=2)))){T853.later_String("Na start wybierasz dwa gatunki. Najpierw odejmij inny.");
 return;
 }
-else if(((T852.sum_()>=6))){T852.later_String("Na start możesz mieć sześć rybek.");
+else if(((T853.sum_()>=6))){T853.later_String("Na start możesz mieć sześć rybek.");
 return;
 }
-else T852.$n[k]++;
-T852.keep_();
+else T853.$n[k]++;
+T853.keep_();
 }
 })().c_());
 b.setPadding(0,0,0,0);
@@ -28005,24 +28026,24 @@ p.topMargin=this.$a.dp_F(10);
 this.$a.$logList.addView(r,p);
 }
 }
-ants_(){const T852=this;
+ants_(){const T853=this;
 this.$a.para_String("Dwa gatunki są za darmo. Następne odblokujesz z poziomami, a później możesz założyć nową kolonię albo dokupić pojedyncze mrówki.");
 let v=new A_ArrayList();
-for(let i862=0,a862=[0,3,1,5,4,2];i862<a862.length;i862++){let k=a862[i862];{let q=k;
+for(let i863=0,a863=[0,3,1,5,4,2];i863<a863.length;i863++){let k=a863[i863];{let q=k;
 let own=false;
-for(let i863=0,a863=J_Setup.$ANTS;i863<a863.length;i863++){let z=a863[i863];own=!!(own|(z===k));
+for(let i864=0,a864=J_Setup.$ANTS;i864<a864.length;i864++){let z=a864[i864];own=!!(own|(z===k));
 }
 let f=own;
 v.add(this.card_ViewIStringStringZZRunnable(this.$a.antIcon_IZ(k,true),104,J_Kind.name_I(k),(f?J_Setup.p_StringString("za darmo","free"):(("🔒 "+J_Setup.p_StringString("poziom ","level "))+J_Kind.level_I(k))),(this.$kind===k),f,new (class  extends A_Object{
-c_(){const T864=this;
+c_(){const T865=this;
 0;
 return this;}
-run(){const T864=this;
-if((!f)){T852.later_String("Ten gatunek odblokujesz na wyższym poziomie.");
+run(){const T865=this;
+if((!f)){T853.later_String("Ten gatunek odblokujesz na wyższym poziomie.");
 return;
 }
-T852.$kind=q;
-T852.keep_();
+T853.$kind=q;
+T853.keep_();
 }
 })().c_()));
 }
@@ -28030,19 +28051,19 @@ T852.keep_();
 this.pairs_ArrayList(v);
 this.$a.para_String(("💡 "+J_Info.p_String(J_Kind.$N[this.$kind][4])));
 }
-keep_(){const T852=this;
+keep_(){const T853=this;
 let y=this.$a.$log.getScrollY();
 this.show_();
 this.$a.$log.post(new (class  extends A_Object{
-c_(){const T865=this;
+c_(){const T866=this;
 0;
 return this;}
-run(){const T865=this;
-T852.$a.$log.scrollTo(0,y);
+run(){const T866=this;
+T853.$a.$log.scrollTo(0,y);
 }
 })().c_());
 }
-row_ViewStringString(i,x,y){const T852=this;
+row_ViewStringString(i,x,y){const T853=this;
 let r=new A_LinearLayout(this.$a);
 r.setGravity(16);
 r.setPadding(0,this.$a.dp_F(12),0,0);
@@ -28055,7 +28076,7 @@ c.addView(this.$a.raw_FIZString(18,(-1),true,y));
 r.addView(c,new A_LinearLayout_LayoutParams(0,(-2),1));
 this.$a.$logList.addView(r);
 }
-last_(){const T852=this;
+last_(){const T853=this;
 if(((this.$w===1))){this.row_ViewStringString(this.$a.antIcon_IZ(this.$kind,true),J_Setup.p_StringString("Gatunek","Species"),J_Kind.name_I(this.$kind));
 this.$a.para_String("Kolonia zaczyna od królowej i sześciu robotnic. Same nie zdobędą dość jedzenia, więc zrzucaj im coś kilka razy dziennie.");
 this.$a.para_String("Mięso daje nowe mrówki, a słodkie siłę do pracy. Im więcej mrówek, tym szybciej wpadają monety.");
@@ -28068,7 +28089,7 @@ this.$a.para_String("Karm rybki kilka razy dziennie, włączaj pompkę i dbaj o 
 if((((this.$w===0)&&(J_Game.$promo>0))))this.$a.para_String("Trzy pierwsze rybki w sklepie kupisz za pół ceny.");
 this.$a.para_String("Samouczek na górze ekranu pokaże, gdzie co jest. Za każdy krok dostajesz monety, a na koniec darmową rybkę.");
 }
-done_I(m){const T852=this;
+done_I(m){const T853=this;
 this.$a.$setup=null;
 J_Store.p_Context(this.$a).edit().putBoolean(("new"+this.$w),false).putLong(((this.$w===1)?"bAs":"bFs"),(-1)).apply();
 J_Store.save_Context(this.$a);
@@ -28080,7 +28101,7 @@ this.$a.close_();
 if(((J_Store.$mode!==m)))this.$a.enter_I(m);
 this.$a.labels_();
 }
-startFish_(){const T852=this;
+startFish_(){const T853=this;
 J_Game.$homes=((J_Game.$homes|(1<<this.$room))|0);
 J_Scene.$roomTry=(-1);
 J_Scene.$room=this.$room;
@@ -28091,25 +28112,25 @@ q.$theme=this.$theme;
 J_Store.replace_ContextWorld(this.$a,q);
 this.done_I(0);
 }
-startAnts_(){const T852=this;
+startAnts_(){const T853=this;
 let c=J_Colony.create_JIIII(J_Store.now_I(3),30,5,J_Kind.style_I(this.$kind),1);
 c.$kind=this.$kind;
 c.$seed=Math.abs((Math.trunc(A_System.nanoTime()/1000)%100000));
 c.$nest=new J_Nest().c_JI(c.$seed,c.$style);
 c.$life.$n=c.$nest;
-for(let i866=0,a866=$it(c.$life.$ants);i866<a866.length;i866++){let q=a866[i866];c.$life.look_Ant(q);
+for(let i867=0,a867=$it(c.$life.$ants);i867<a867.length;i867++){let q=a867[i867];c.$life.look_Ant(q);
 }
 J_Store.ants_ContextColony(this.$a,c);
 this.done_I(3);
 }
 }
 class J_Shaders extends A_Object{
-c_(){const T867=this;
+c_(){const T868=this;
 0;
 return this;}
 }
 class J_Sky extends A_Object{
-c_(){const T868=this;
+c_(){const T869=this;
 0;
 return this;}
 }
@@ -28124,7 +28145,7 @@ $lng=null;
 $how=null;
 $tools=null;
 $film=null;
-$i869(){const T869=this;
+$i870(){const T870=this;
 this.$live=$z(2,null);
 this.$tag=$z(2,null);
 this.$card=$z(2,null);
@@ -28132,9 +28153,9 @@ this.$lng=$z(2,null);
 this.$how=$z(2,null);
 this.$film=$z(2,null);
 }
-c_MainActivity(a){const T869=this;
+c_MainActivity(a){const T870=this;
 super.$c(a);
-this.$i869();
+this.$i870();
 this.$a=a;
 this.setClickable(true);
 this.setBackground(new A_GradientDrawable(A_GradientDrawable_Orientation.TOP_BOTTOM,[(-15902104),(-16438731),(-13952496)]));
@@ -28146,10 +28167,10 @@ let lg=new A_LinearLayout(a);
 lg.setBackground(a.bg_IF(1090519039,24));
 for(let i=0;(i<2);i++){let en=(i===0);
 this.$lng[i]=a.button_StringZOnClickListener((en?"English":"Polski"),false,new (class  extends A_Object{
-c_(){const T870=this;
+c_(){const T871=this;
 0;
 return this;}
-onClick(v){const T870=this;
+onClick(v){const T871=this;
 a.lang_Z(en);
 }
 })().c_());
@@ -28203,10 +28224,10 @@ c.addView(this.$tag[i],tp);
 c.setForeground(new A_RippleDrawable(A_ColorStateList.valueOf(1090519039),null,a.bg_IF((-1),28)));
 c.setContentDescription(J_L.t_String(J_Start.$NAME[i]));
 let fm=a.button_StringZOnClickListener(("▶ "+J_L.t_String("Zobacz film")),false,new (class  extends A_Object{
-c_(){const T871=this;
+c_(){const T872=this;
 0;
 return this;}
-onClick(v){const T871=this;
+onClick(v){const T872=this;
 a.movie_I(((m===3)?1:0));
 }
 })().c_());
@@ -28217,10 +28238,10 @@ let fp=new A_FrameLayout_LayoutParams((-2),a.dp_F(44),51);
 fp.setMargins(a.dp_F(12),a.dp_F(10),0,0);
 c.addView(fm,fp);
 c.setOnClickListener(new (class  extends A_Object{
-c_(){const T872=this;
+c_(){const T873=this;
 0;
 return this;}
-onClick(v){const T872=this;
+onClick(v){const T873=this;
 a.enter_I(m);
 }
 })().c_());
@@ -28234,17 +28255,17 @@ this.$card[i].setTranslationY(a.dp_F(60));
 this.$card[i].animate().alpha(1).translationY(0).setStartDelay((120+Math.imul(i,140)|0)).setDuration(480).setInterpolator(new A_DecelerateInterpolator(1.8));
 }
 return this;}
-pad_II(t,b){const T869=this;
+pad_II(t,b){const T870=this;
 this.$box.setPadding(this.$a.dp_F(18),t,this.$a.dp_F(18),b);
 }
-refresh_(){const T869=this;
+refresh_(){const T870=this;
 if(((this.$purse!==null)))this.$a.money_TextView(this.$purse);
 for(let i=0;(i<2);i++){let on=(((i===0))===J_L.$en);
 this.$lng[i].setTextColor((on?(-16506325):(-1377281)));
 this.$lng[i].setBackground(this.$a.bg_IF((on?(-14249):0),24));
 this.$lng[i].setSelected(on);
 }
-for(let i873=0,a873=this.$film;i873<a873.length;i873++){let b=a873[i873];if(((b!==null)))b.setText(("▶ "+J_L.t_String("Zobacz film")));
+for(let i874=0,a874=this.$film;i874<a874.length;i874++){let b=a874[i874];if(((b!==null)))b.setText(("▶ "+J_L.t_String("Zobacz film")));
 }
 let w=J_Store.get_Context(this.$a);
 let x;
@@ -28269,18 +28290,18 @@ $jy=0;
 $held=false;
 $p=null;
 $dn=0;
-$i874(){const T874=this;
+$i875(){const T875=this;
 this.$p=new A_Paint(1);
 }
-c_Context(c){const T874=this;
+c_Context(c){const T875=this;
 super.$c(c);
-this.$i874();
+this.$i875();
 this.$dn=this.getResources().getDisplayMetrics().density;
 this.setContentDescription(J_L.t_String("Drążek"));
 return this;}
-moved_(){const T874=this;
+moved_(){const T875=this;
 }
-onTouchEvent(e){const T874=this;
+onTouchEvent(e){const T875=this;
 let a=e.getActionMasked();
 if((((a===1)||(a===3)))){this.$jx=this.$jy=0;
 this.$held=false;
@@ -28300,7 +28321,7 @@ this.moved_();
 this.invalidate();
 return true;
 }
-onDraw(g){const T874=this;
+onDraw(g){const T875=this;
 let cx=(this.getWidth()/2);
 let cy=(this.getHeight()/2);
 let R=(this.getWidth()*0.46);
@@ -28335,7 +28356,7 @@ g.drawCircle(x,y,(r*0.55),this.$p);
 }
 }
 class J_Store extends A_Object{
-c_(){const T875=this;
+c_(){const T876=this;
 0;
 return this;}
 static p_Context(c){return c.getApplicationContext().getSharedPreferences(("cfg"+J_Konto.x_Context(c)),0);
@@ -28428,7 +28449,7 @@ static solo_ContextZ(c,v){J_Store.p_Context(c).edit().putBoolean("solo",v).apply
 }
 static polish_Context(c){return J_Store.polish_StringStringString(J_Web.langs_(),"",A_TimeZone.getDefault().getID());
 }
-static polish_StringStringString(all,sim,zone){for(let i876=0,a876=$S.split($S.replaceAll(all,"[\\[\\] ]",""),",");i876<a876.length;i876++){let s=a876[i876];if((((($eq(s,"pl")||$S.startsWith(s,"pl_"))||$S.startsWith(s,"pl-"))||$S.matches(s,"[a-z]+[_-]PL.*"))))return true;
+static polish_StringStringString(all,sim,zone){for(let i877=0,a877=$S.split($S.replaceAll(all,"[\\[\\] ]",""),",");i877<a877.length;i877++){let s=a877[i877];if((((($eq(s,"pl")||$S.startsWith(s,"pl_"))||$S.startsWith(s,"pl-"))||$S.matches(s,"[a-z]+[_-]PL.*"))))return true;
 }
 return (($S.equalsIgnoreCase("pl",sim)||$eq("Europe/Warsaw",zone))||$eq("Poland",zone));
 }
@@ -28491,9 +28512,9 @@ if((f.exists()))f.renameTo(b);
 t.renameTo(f);
 J_Store.$saved=A_System.currentTimeMillis();
 }
-catch(x877){x877=$ex(x877);if(x877 instanceof A_IOException){let e=x877;{A_Log.w("Akwarium",e);
+catch(x878){x878=$ex(x878);if(x878 instanceof A_IOException){let e=x878;{A_Log.w("Akwarium",e);
 }
-}else throw x877;}
+}else throw x878;}
 }
 static replace_ContextWorld(c,w){J_Store.$world=w;
 J_Store.save_Context(c);
@@ -28529,13 +28550,13 @@ i.readFully(b);
 i.close();
 return $S.make(b,"UTF-8");
 }
-catch(x878){x878=$ex(x878);if(x878 instanceof A_IOException){let e=x878;{return null;
+catch(x879){x879=$ex(x879);if(x879 instanceof A_IOException){let e=x879;{return null;
 }
-}else throw x878;}
+}else throw x879;}
 }
 }
 class J_Story extends A_Object{
-c_(){const T879=this;
+c_(){const T880=this;
 0;
 return this;}
 static held_I(m){return ((((m===3)?J_Story.$hA:J_Story.$hF))>0);
@@ -28586,7 +28607,7 @@ static age_JJ(start,now){return Math.max(0,(((now-start))/86400000));
 }
 }
 class J_Tale extends A_Object{
-c_(){const T880=this;
+c_(){const T881=this;
 0;
 return this;}
 static goal_I(w){let i=J_Tale.$at[w];
@@ -28609,7 +28630,7 @@ case 2: return (J_Game.$st[8]|0);
 case 3: return (J_Game.$st[5]|0);
 case 4: return w.$lamp;
 case 5: {let b=0;
-for(let i881=0,a881=$it(w.$fish);i881<a881.length;i881++){let f=a881[i881];b=$lor(b,$lshl(1,f.$sp));
+for(let i882=0,a882=$it(w.$fish);i882<a882.length;i882++){let f=a882[i882];b=$lor(b,$lshl(1,f.$sp));
 }
 return A_Long.bitCount(b);
 }
@@ -28619,7 +28640,7 @@ case 8: return w.$wide;
 case 9: return (J_Game.$st[14]|0);
 case 10: return (J_Game.$st[6]|0);
 case 11: {let n=0;
-for(let i882=0,a882=$it(w.$fish);i882<a882.length;i882++){let f=a882[i882];if(((J_Game.$FISH[f.$sp]>=20)))n++;
+for(let i883=0,a883=$it(w.$fish);i883<a883.length;i883++){let f=a883[i883];if(((J_Game.$FISH[f.$sp]>=20)))n++;
 }
 return n;
 }
@@ -28651,7 +28672,7 @@ return n;
 }
 }
 class J_Till extends A_Object{
-c_(){const T883=this;
+c_(){const T884=this;
 0;
 return this;}
 static boost_Context(c){return ((J_Till.owned_ContextI(c,8)||J_Till.owned_ContextI(c,7))?2:(J_Till.owned_ContextI(c,6)?1.5:1));
@@ -28723,7 +28744,7 @@ static left_ContextZ(c,min){return Math.max(0,(((min?3:5))-J_Till.count_ContextS
 class J_Till_Pay extends A_Object{
 }
 class J_Update extends A_Object{
-c_(){const T885=this;
+c_(){const T886=this;
 0;
 return this;}
 static now_(){return " (iPhone)";
@@ -28744,43 +28765,43 @@ $cured=0;
 $who=0;
 $at=0;
 $day=0;
-$i886(){const T886=this;
+$i887(){const T887=this;
 this.$kind=(-1);
 this.$last=(-1);
 }
-c_I(w){const T886=this;
+c_I(w){const T887=this;
 0;
-this.$i886();
+this.$i887();
 this.$w=w;
 return this;}
-on_(){const T886=this;
+on_(){const T887=this;
 return (this.$kind>=0);
 }
-due_RandomI(r,age){const T886=this;
+due_RandomI(r,age){const T887=this;
 let d=J_World.today_();
 if((((this.on_()||(d===this.$day))||(age<3))))return false;
 this.$day=d;
 return (r.nextFloat()<0.6);
 }
-start_IJ(k,id){const T886=this;
+start_IJ(k,id){const T887=this;
 this.$kind=k;
 this.$last=k;
 this.$who=id;
 this.$at=J_World.real_();
 this.$tries=0;
 }
-pick_RandomI(r,hint){const T886=this;
+pick_RandomI(r,hint){const T887=this;
 let n=J_Vet.$C[this.$w].length;
 let k=(((hint>=0)&&(hint!==this.$last))?hint:r.nextInt(n));
 return ((k===this.$last)?(((k+1|0))%n):k);
 }
-late_(){const T886=this;
+late_(){const T887=this;
 return (this.on_()&&((J_World.real_()-this.$at)>172800000));
 }
-end_(){const T886=this;
+end_(){const T887=this;
 this.$kind=(-1);
 }
-heal_(){const T886=this;
+heal_(){const T887=this;
 let c=Math.max(2,(9-Math.imul(2,this.$tries)|0));
 this.$kind=(-1);
 this.$cured++;
@@ -28789,10 +28810,10 @@ J_Game.xp_II(this.$w,25);
 J_Game.stat_II(16,1);
 return c;
 }
-save_(){const T886=this;
+save_(){const T887=this;
 return ((((((((((((("\nV|"+this.$kind)+"|")+this.$last)+"|")+this.$tries)+"|")+this.$cured)+"|")+this.$who)+"|")+this.$at)+"|")+this.$day);
 }
-load_aString(a){const T886=this;
+load_aString(a){const T887=this;
 this.$kind=A_Integer.parseInt(a[1]);
 this.$last=A_Integer.parseInt(a[2]);
 this.$tries=A_Integer.parseInt(a[3]);
@@ -28804,7 +28825,7 @@ if(((this.$kind>=J_Vet.$C[this.$w].length)))this.$kind=(-1);
 }
 }
 class J_Weather extends A_Object{
-c_(){const T887=this;
+c_(){const T888=this;
 0;
 return this;}
 static fresh_(){let k=(A_System.currentTimeMillis()-J_Weather.$at);
@@ -28867,12 +28888,12 @@ J_Weather.$lat=A_Double.parseDouble(a[6]);
 J_Weather.$lon=A_Double.parseDouble(a[7]);
 if(((a.length>8)))J_Weather.$cover=A_Float.parseFloat(a[8]);
 }
-catch(x888){x888=$ex(x888);if(x888 instanceof A_RuntimeException){let e=x888;{}
-}else throw x888;}
+catch(x889){x889=$ex(x889);if(x889 instanceof A_RuntimeException){let e=x889;{}
+}else throw x889;}
 }
 }
 class J_Web extends A_Object{
-c_(){const T889=this;
+c_(){const T890=this;
 0;
 return this;}
 static call_StringStringStringDone(how,url,body,d){d.done_IString(0,null);
@@ -28891,7 +28912,7 @@ class J_Web_Done extends A_Object{
 class J_Web_Place extends A_Object{
 }
 class J_Widget extends A_Object{
-c_(){const T892=this;
+c_(){const T893=this;
 0;
 return this;}
 static refresh_ContextZ(c,force){}
@@ -28960,7 +28981,7 @@ $notes=null;
 $gOn=0;
 $gOff=0;
 $vet=null;
-$i893(){const T893=this;
+$i894(){const T894=this;
 this.$props=new A_ArrayList();
 this.$boxP=new A_ArrayList();
 this.$boxG=new A_ArrayList();
@@ -28988,35 +29009,35 @@ this.$plants=new A_ArrayList();
 this.$notes=new A_ArrayList();
 this.$vet=new J_Vet().c_I(0);
 }
-c_(){const T893=this;
+c_(){const T894=this;
 0;
-this.$i893();
+this.$i894();
 return this;}
-key_II(kind,i){const T893=this;
+key_II(kind,i){const T894=this;
 return ((Math.imul(this.$theme,1000)+Math.imul(kind,100)|0)+i|0);
 }
-gone_II(kind,i){const T893=this;
+gone_II(kind,i){const T894=this;
 let m=this.$moved.get(this.key_II(kind,i));
 return ((m!==null)&&(m[3]>0));
 }
-bald_(){const T893=this;
+bald_(){const T894=this;
 for(let i=0;(i<J_Decor.$PART[this.$theme].length);i++)if((!this.gone_II(9,i)))return false;
 return true;
 }
-bald_Z(b){const T893=this;
+bald_Z(b){const T894=this;
 this.$rev++;
 for(let i=0;(i<J_Decor.$PART[this.$theme].length);i++)if((b))this.$moved.put(this.key_II(9,i),[J_Decor.$PART[this.$theme][i][0],J_Decor.$PART[this.$theme][i][1],J_Decor.$PART[this.$theme][i][2],1]);
 else this.$moved.remove(this.key_II(9,i));
 }
-home_II(kind,i){const T893=this;
+home_II(kind,i){const T894=this;
 this.$rev++;
 this.$moved.remove(this.key_II(kind,i));
 }
-shift_IIFFFZ(kind,i,x,z,rot,hide){const T893=this;
+shift_IIFFFZ(kind,i,x,z,rot,hide){const T894=this;
 this.$rev++;
 this.$moved.put(this.key_II(kind,i),[x,z,rot,(hide?1:0)]);
 }
-at_II(kind,i){const T893=this;
+at_II(kind,i){const T894=this;
 let m=this.$moved.get(this.key_II(kind,i));
 if(((m!==null)))return m;
 if(((kind===0))){let r=J_Decor.$ROCK[this.$theme][i];
@@ -29027,7 +29048,7 @@ if(((kind===3)))return ((i===3)?[J_Scene.$TX[this.$theme],(-5),0.4]:J_World.$SPO
 let g=((kind===1)?J_Decor.$GREEN[this.$theme][i]:this.wilds_()[i]);
 return [g[1],g[2],g[3]];
 }
-rk_(){const T893=this;
+rk_(){const T894=this;
 if((((this.$rkRev!==this.$rev)||(this.$rkT!==this.$theme)))){let l=new A_ArrayList();
 let r=J_Decor.$ROCK[this.$theme];
 let id=new Int32Array(r.length);
@@ -29054,14 +29075,14 @@ this.$rkT=this.$theme;
 }
 return this.$rkC;
 }
-rkId_(){const T893=this;
+rkId_(){const T894=this;
 this.rk_();
 return this.$rkI;
 }
-fix_(){const T893=this;
+fix_(){const T894=this;
 return this.fix_I((-1));
 }
-fix_I(but){const T893=this;
+fix_I(but){const T894=this;
 let l=new A_ArrayList();
 let f=J_Props.$FIX[this.$theme];
 for(let i=0;(i<f.length);i++){let o=J_Decor.owner_II(this.$theme,i);
@@ -29072,7 +29093,7 @@ l.add([((f[i][0]+m[0])-c[0]),((f[i][1]+m[1])-c[1]),f[i][2]]);
 }
 return l.toArray($z(0,null));
 }
-wilds_(){const T893=this;
+wilds_(){const T894=this;
 if(((this.$wildK===(Math.imul(this.$wide,10)+this.$theme|0))))return this.$wildC;
 let tw=J_Props.$HALF[this.$wide];
 let n=((tw>5)?$i(((tw*2.6))):0);
@@ -29081,10 +29102,10 @@ for(let i=0;(i<n);i++)o[i]=[((this.$theme===1)?7:[0,1,2,4,0,7][(i%6)]),(((((i%2)
 this.$wildK=(Math.imul(this.$wide,10)+this.$theme|0);
 return this.$wildC=o;
 }
-seen_Plant(p){const T893=this;
+seen_Plant(p){const T894=this;
 return (p.$own||(this.$theme!==1));
 }
-inherit_World(o){const T893=this;
+inherit_World(o){const T894=this;
 this.$wide=o.$wide;
 J_World.$more=this.$wide;
 this.$theme=o.$theme;
@@ -29094,15 +29115,15 @@ this.$sands=o.$sands;
 this.$lifts=o.$lifts;
 this.$boxP.addAll(o.$boxP);
 this.$boxP.addAll(o.$props);
-for(let i894=0,a894=$it(this.$boxP);i894<a894.length;i894++){let p=a894[i894];p.$sink=0;
+for(let i895=0,a895=$it(this.$boxP);i895<a895.length;i895++){let p=a895[i895];p.$sink=0;
 }
 this.$boxG.addAll(o.$boxG);
-for(let i895=0,a895=$it(o.$plants);i895<a895.length;i895++){let p=a895[i895];if((p.$own))this.$boxG.add(p);
+for(let i896=0,a896=$it(o.$plants);i896<a896.length;i896++){let p=a896[i896];if((p.$own))this.$boxG.add(p);
 }
 }
-wage_(){const T893=this;
+wage_(){const T894=this;
 let s=0;
-for(let i896=0,a896=$it(this.$fish);i896<a896.length;i896++){let f=a896[i896];s+=(0.7+(0.3*Math.min(2,f.giant_J(this.$last))));
+for(let i897=0,a897=$it(this.$fish);i897<a897.length;i897++){let f=a897[i897];s+=(0.7+(0.3*Math.min(2,f.giant_J(this.$last))));
 }
 return J_Game.wage_IFF(0,this.mood_(),s);
 }
@@ -29117,15 +29138,15 @@ static cost_I(sp){return ((J_Game.$promo>0)?(((J_World.price_I(sp)+1|0))/2|0):J_
 static worth_FishJ(f,now){let a=((f.days_J(now)*f.$k)-J_World.ripeDays_I(f.$sp));
 return Math.round(((J_World.price_I(f.$sp)*((2.2+(1.3*Math.max(0,Math.min(1,(a/25)))))))*((f.$glow?1.5:1))));
 }
-total_J(now){const T893=this;
+total_J(now){const T894=this;
 let s=0;
-for(let i897=0,a897=$it(this.$fish);i897<a897.length;i897++){let f=a897[i897];{let r=J_World.ripe_FishJ(f,now);
+for(let i898=0,a898=$it(this.$fish);i898<a898.length;i898++){let f=a898[i898];{let r=J_World.ripe_FishJ(f,now);
 s+=((r>=1)?J_World.worth_FishJ(f,now):(((J_World.price_I(f.$sp)*0.5)*r)*r));
 }
 }
 return Math.round(s);
 }
-sellAll_J(now){const T893=this;
+sellAll_J(now){const T894=this;
 let m=this.total_J(now);
 J_Game.earn_I(m);
 J_Game.stat_II(6,this.$fish.size());
@@ -29136,12 +29157,12 @@ this.add_IIJI(0,0,now,1);
 this.note_JString(now,(("Całe akwarium trafia do nowego domu. Dostajesz monety: "+m)+"."));
 return m;
 }
-buy_IJ(sp,now){const T893=this;
+buy_IJ(sp,now){const T894=this;
 if(((((this.$fish.size()>=J_World.cap_())||(J_Game.lev_I(0)<J_Game.$FISH[sp]))||!J_Game.pay_I(J_World.cost_I(sp)))))return null;
 if(((J_Game.$promo>0)))J_Game.$promo--;
 let bm=0;
 let bf=0;
-for(let i898=0,a898=$it(this.$fish);i898<a898.length;i898++){let q=a898[i898];if(((q.$sp===sp))){if((q.$male))bm++;
+for(let i899=0,a899=$it(this.$fish);i899<a899.length;i899++){let q=a899[i899];if(((q.$sp===sp))){if((q.$male))bm++;
 else bf++;
 }
 }
@@ -29150,7 +29171,7 @@ f.$fo=false;
 this.note_JString(now,(((("Wprowadza się "+f.$name)+" (")+J_World.$SP[sp])+")."));
 return f;
 }
-sell_FishJ(f,now){const T893=this;
+sell_FishJ(f,now){const T894=this;
 if(((((J_World.ripe_FishJ(f,now)<1)||(this.$fish.size()<=2))||!this.$fish.contains(f))))return 0;
 let m=J_World.worth_FishJ(f,now);
 this.$fish.removeO(f);
@@ -29159,51 +29180,51 @@ J_Game.stat_II(6,1);
 this.note_JString(now,(((((f.$name+" (")+J_World.$SP[f.$sp])+") trafia do nowego domu. Dostajesz monety: ")+m)+"."));
 return m;
 }
-bonus_IIJ(id,n,now){const T893=this;
+bonus_IIJ(id,n,now){const T894=this;
 this.roll_J(now);
 this.prize_IJ(this.$bon.hit_IIZ(id,n,this.$demo),now);
 }
-prize_IJ(k,now){const T893=this;
+prize_IJ(k,now){const T894=this;
 if(((k===0)))return;
-for(let i899=0,a899=$it(this.$fish);i899<a899.length;i899++){let f=a899[i899];f.$born-=$tl((($lmul(3600000,(((k===2)?5:1)))/f.$k)));
+for(let i900=0,a900=$it(this.$fish);i900<a900.length;i900++){let f=a900[i900];f.$born-=$tl((($lmul(3600000,(((k===2)?5:1)))/f.$k)));
 }
 if(((k===2)))this.note_JString(now,"Wszystkie dodatkowe zadania zrobione! Rybki dostają premię.");
 }
-slots_(){const T893=this;
+slots_(){const T894=this;
 return Math.min(12,(3+(J_Game.$level[0]/2|0)|0));
 }
-litter_(){const T893=this;
+litter_(){const T894=this;
 let n=0;
-for(let i900=0,a900=$it(this.$junk);i900<a900.length;i900++){let j=a900[i900];if(((j[5]===0)))n++;
+for(let i901=0,a901=$it(this.$junk);i901<a901.length;i901++){let j=a901[i901];if(((j[5]===0)))n++;
 }
 return n;
 }
-open_FF(x,z){const T893=this;
+open_FF(x,z){const T894=this;
 if(((((Math.abs(x)>(J_Props.$HALF[this.$wide]-0.55))||(z<(-3.7)))||(z>1.7))))return false;
-for(let i901=0,a901=$it(this.$props);i901<a901.length;i901++){let p=a901[i901];if(((($hy((p.$x-x),(p.$z-z))<((J_Props.$RAD[p.$type]*0.95)+0.2))&&(((J_Props.$RAD[p.$type]<1.6)||J_Kit.hit_PropFFF(p,x,z,0.3))))))return false;
+for(let i902=0,a902=$it(this.$props);i902<a902.length;i902++){let p=a902[i902];if(((($hy((p.$x-x),(p.$z-z))<((J_Props.$RAD[p.$type]*0.95)+0.2))&&(((J_Props.$RAD[p.$type]<1.6)||J_Kit.hit_PropFFF(p,x,z,0.3))))))return false;
 }
-for(let i902=0,a902=this.fix_();i902<a902.length;i902++){let f=a902[i902];if((($hy((f[0]-x),(f[1]-z))<(f[2]+0.2))))return false;
+for(let i903=0,a903=this.fix_();i903<a903.length;i903++){let f=a903[i903];if((($hy((f[0]-x),(f[1]-z))<(f[2]+0.2))))return false;
 }
-for(let i903=0,a903=this.rk_();i903<a903.length;i903++){let q=a903[i903];if((($hy((((x-q[0]))/((q[3]+0.25))),(((z-q[2]))/((q[5]+0.25))))<1)))return false;
+for(let i904=0,a904=this.rk_();i904<a904.length;i904++){let q=a904[i904];if((($hy((((x-q[0]))/((q[3]+0.25))),(((z-q[2]))/((q[5]+0.25))))<1)))return false;
 }
 for(let k=0;(k<3);k++)if(((((this.$decor&J_Kit.$BB[k]))!==0))){let m=this.at_II(3,k);
 if((($hy((x-m[0]),(z-m[1]))<(J_Kit.$BR[k]+0.3))))return false;
 }
 return true;
 }
-bare_(){const T893=this;
+bare_(){const T894=this;
 let hw=(J_Props.$HALF[this.$wide]-0.55);
 for(let i=0;(i<80);i++){let x=((((this.r_()*2)-1))*hw);
 let z=((-3.7)+(this.r_()*5.4));
 if((!this.open_FF(x,z)))continue;
 let near=false;
-for(let i904=0,a904=$it(this.$junk);i904<a904.length;i904++){let j=a904[i904];near=!!(near|($hy((j[1]-x),(j[2]-z))<0.6));
+for(let i905=0,a905=$it(this.$junk);i905<a905.length;i905++){let j=a905[i905];near=!!(near|($hy((j[1]-x),(j[2]-z))<0.6));
 }
 if((!near))return [x,z];
 }
 return [(((this.r_()-0.5))*3),1.2];
 }
-fall_J(now){const T893=this;
+fall_J(now){const T894=this;
 if(((this.litter_()>=this.slots_())))return;
 let k=$i(((this.r_()*6)));
 let q=this.bare_();
@@ -29211,7 +29232,7 @@ this.$junk.add([k,q[0],q[1],(this.r_()*6.28),9.6,0]);
 this.note_JString(now,(("Do wody wpada: "+J_World.$JUNK[k])+"."));
 if(((this.litter_()===this.slots_())))this.note_JString(now,"Na dnie nie ma już miejsca. Posprzątaj, żeby móc nakarmić rybki.");
 }
-pickUp_aFJ(j,now){const T893=this;
+pickUp_aFJ(j,now){const T894=this;
 if(((j[5]>0)))return;
 j[5]=0.001;
 this.note_JString(now,(("Do kosza trafia: "+J_World.$JUNK[$i(j[0])])+"."));
@@ -29240,33 +29261,33 @@ let g=$tl(((gap/J_Story.mul_I(0))));
 let k=((at+g)-J_World.real_());
 return (((k>g)||(k<0))?0:k);
 }
-glassLeft_(){const T893=this;
+glassLeft_(){const T894=this;
 return J_World.wait_JJ(this.$cleanAt,21600000);
 }
-waterLeft_(){const T893=this;
+waterLeft_(){const T894=this;
 return J_World.wait_JJ(this.$waterAt,43200000);
 }
-cleaned_(){const T893=this;
+cleaned_(){const T894=this;
 return (this.glassLeft_()>0);
 }
-watered_(){const T893=this;
+watered_(){const T894=this;
 return (this.waterLeft_()>0);
 }
 static run_(){return Math.trunc($lmul($lmul(((J_Game.lv_II(0,11)?4:3)),3600000),J_Story.$tF)/10);
 }
-pumpLeft_J(now){const T893=this;
+pumpLeft_J(now){const T894=this;
 return Math.trunc($lmul(Math.max(0,(this.$pumpTo-now)),10)/J_Story.$tF);
 }
-pump_J(now){const T893=this;
+pump_J(now){const T894=this;
 return (now<this.$pumpTo);
 }
-done_(){const T893=this;
+done_(){const T894=this;
 return A_Integer.bitCount((this.$paid&31));
 }
-cared_(){const T893=this;
+cared_(){const T894=this;
 return ((0.5*this.$care)+((0.5*this.done_())/5));
 }
-want_I(k){const T893=this;
+want_I(k){const T894=this;
 {switch((k)){
 case 0: return this.$fill;
 case 1: return (1-this.$dirt);
@@ -29275,7 +29296,7 @@ case 3: return this.$oxy;
 default: return Math.min(1,(0.15+(0.9*this.cared_())));
 }}
 }
-mood_(){const T893=this;
+mood_(){const T894=this;
 let a=0;
 let m=1;
 let w=[0.28,0.22,0.18,0.2,0.12];
@@ -29285,19 +29306,19 @@ m=Math.min(m,v);
 }
 return (((a*((0.75+(0.25*Math.min(1,(m*2.5))))))*((this.$vet.on_()?0.88:1)))*((this.$dark?0.85:1)));
 }
-worst_(){const T893=this;
+worst_(){const T894=this;
 let b=0;
 for(let k=1;(k<5);k++)if(((this.want_I(k)<this.want_I(b))))b=k;
 return b;
 }
-lampTick_J(now){const T893=this;
+lampTick_J(now){const T894=this;
 if(((this.$demo||this.$dark)))return;
 if(((this.$lampAt===0)))this.$lampAt=(now+86400000);
 if(((now>=this.$lampAt))){this.$dark=true;
 this.note_JString(now,"Lampa się zepsuła. W akwarium zrobiło się ciemno, napraw ją.");
 }
 }
-lampFix_J(now){const T893=this;
+lampFix_J(now){const T894=this;
 this.$dark=false;
 this.$lampAt=J_Lamp.next_IFJ(this.$lamp,this.r_(),now);
 this.note_JString(now,"Lampa znowu świeci!");
@@ -29305,16 +29326,16 @@ if((!this.$demo)){J_Game.xp_II(0,8);
 J_Game.gain_I(1);
 }
 }
-lampBuy_IJ(k,now){const T893=this;
+lampBuy_IJ(k,now){const T894=this;
 this.$lamp=k;
 this.$dark=false;
 this.$lampAt=J_Lamp.next_IFJ(k,this.r_(),now);
 this.note_JString(now,"Nad akwarium świeci nowa lampa.");
 }
-appetite_(){const T893=this;
+appetite_(){const T894=this;
 return (this.$demo?1:((((((J_Game.$level[0]<=3)?0.7:1))*2)*((0.8+Math.min(0.4,(0.02*this.$fish.size())))))*((J_Game.lv_II(0,6)?0.8:1))));
 }
-hours_IJ(k,now){const T893=this;
+hours_IJ(k,now){const T894=this;
 let t=J_Story.mul_I(0);
 {switch((k)){
 case 0: return (((this.$fill/this.appetite_())*24)/t);
@@ -29324,7 +29345,7 @@ case 3: return ((((this.$oxy/2.2)*24)/t)+((this.pump_J(now)?(this.pumpLeft_J(now
 default: return (-1);
 }}
 }
-tank_JF(now,dt){const T893=this;
+tank_JF(now,dt){const T894=this;
 if((J_Story.held_I(0)))return;
 if(((this.$pumpTo>(now+43200000))))this.$pumpTo=(now+J_World.run_());
 if((((this.$pumpTo>0)&&(now>=this.$pumpTo)))){this.$pumpTo=0;
@@ -29347,15 +29368,15 @@ this.$fill=Math.max(0,(this.$fill-((dt*this.appetite_())*J_Game.night_J((now-J_S
 this.$oxy=(this.pump_J(now)?Math.min(1,(this.$oxy+(dt*9))):Math.max(0,(this.$oxy-(dt*2.2))));
 let lt=this.litter_();
 this.$fresh=Math.max(0,(this.$fresh-((dt*0.03)*lt)));
-for(let i905=0,a905=$it(this.$junk);i905<a905.length;i905++){let j=a905[i905];if((((j[0]===5)&&(j[5]===0))))this.$dirt=Math.min(1,(this.$dirt+(dt*0.05)));
+for(let i906=0,a906=$it(this.$junk);i906<a906.length;i906++){let j=a906[i906];if((((j[0]===5)&&(j[5]===0))))this.$dirt=Math.min(1,(this.$dirt+(dt*0.05)));
 }
 this.$oxy=Math.max(0,Math.min(1,((this.$oxy-((dt*0.5)*Math.max(0,(this.$dirt-0.4))))+((dt*0.02)*this.$plants.size()))));
 if(((this.r_()<(dt*4.2))))this.fall_J(now);
 let g=(((0.55+(0.6*this.mood_())))*((this.$demo?1:(((1+(0.03*Math.min(12,(J_Game.$level[0]-1|0))))+((J_Game.lv_II(0,18)?0.1:0)))+((this.$dark?(-0.1):J_Lamp.$GROW[this.$lamp]))))));
-for(let i906=0,a906=$it(this.$fish);i906<a906.length;i906++){let f=a906[i906];f.$born+=$tl((((dt*86400000)*((1-g)))));
+for(let i907=0,a907=$it(this.$fish);i907<a907.length;i907++){let f=a907[i907];f.$born+=$tl((((dt*86400000)*((1-g)))));
 }
 }
-roll_J(now){const T893=this;
+roll_J(now){const T894=this;
 if(((J_Story.held_I(0)&&(this.$qDay>=0))))return;
 let q=Math.trunc(J_World.midnight_J((now-J_Story.sk_I(0)))/3600000);
 if(((q===this.$qDay)))return;
@@ -29374,7 +29395,7 @@ A_Collections.shuffle(l,rn);
 this.$bon.roll_Random(new A_Random(($lmul(q,31)+this.$start)));
 this.$todo=[(((Math.trunc(q/24)%2)===0)?0:3),1,2,l.get(0),l.get(1)];
 }
-quest_IIJ(id,n,now){const T893=this;
+quest_IIJ(id,n,now){const T894=this;
 this.roll_J(now);
 for(let k=0;(k<5);k++)if((((this.$todo[k]===id)&&((((this.$paid>>k)&1))===0)))){this.$prog[id]=Math.min(J_World.$QN[id],(this.$prog[id]+n|0));
 if(((this.$prog[id]<J_World.$QN[id]))){if(((!this.$demo&&(J_World.$QN[id]<=3))))J_Game.win_StringII(J_World.$Q[id],this.$prog[id],J_World.$QN[id]);
@@ -29382,14 +29403,14 @@ return;
 }
 this.$paid=((this.$paid|(1<<k))|0);
 if((!this.$demo))J_Game.win_StringII(J_World.$Q[id],1,1);
-for(let i907=0,a907=$it(this.$fish);i907<a907.length;i907++){let f=a907[i907];f.$born-=$tl(((7200000/f.$k)));
+for(let i908=0,a908=$it(this.$fish);i908<a908.length;i908++){let f=a908[i908];f.$born-=$tl(((7200000/f.$k)));
 }
 this.note_JString(now,((("Zadanie wykonane: "+$S.toLowerCase($S.substring(J_World.$Q[id],0,1)))+$S.substring(J_World.$Q[id],1))+"."));
 if((!this.$demo)){J_Game.xp_II(0,20);
 J_Game.gain_I(4);
 J_Game.stat_II(0,1);
 }
-if(((this.done_()===5))){for(let i908=0,a908=$it(this.$fish);i908<a908.length;i908++){let f=a908[i908];f.$born-=$tl(((21600000/f.$k)));
+if(((this.done_()===5))){for(let i909=0,a909=$it(this.$fish);i909<a909.length;i909++){let f=a909[i909];f.$born-=$tl(((21600000/f.$k)));
 }
 this.note_JString(now,"Wszystkie zadania na dziś zrobione! Rybki rosną jak na drożdżach.");
 if((!this.$demo)){J_Game.xp_II(0,60);
@@ -29400,12 +29421,12 @@ J_Game.stat_II(15,1);
 return;
 }
 }
-mini_J(now){const T893=this;
+mini_J(now){const T894=this;
 this.$miniAt=J_World.real_();
 this.$fill=Math.min(1,(this.$fill+0.08));
 this.note_JString(now,"Mała porcja z widżetu. Rybki już ją zjadają.");
 }
-feed_J(now){const T893=this;
+feed_J(now){const T894=this;
 let n=A_System.currentTimeMillis();
 this.$fed=now;
 if(((this.$fill>0.97))){this.$fresh=Math.max(0,(this.$fresh-0.02));
@@ -29417,7 +29438,7 @@ if((((n-this.$bite)>1500))){this.$bite=n;
 this.quest_IIJ(1,1,now);
 }
 }
-wipe_FJ(k,now){const T893=this;
+wipe_FJ(k,now){const T894=this;
 let a=this.$dirt;
 this.$dirt=Math.max(0,(this.$dirt-(k*((J_Game.lv_II(0,3)?2:1)))));
 if((((a>0.02)&&(this.$dirt<=0.02)))){this.$dirt=0;
@@ -29431,36 +29452,36 @@ this.quest_IIJ(0,1,now);
 this.bonus_IIJ(5,1,now);
 }
 }
-scrub_FF(part,from){const T893=this;
+scrub_FF(part,from){const T894=this;
 this.$dirt=Math.max(0.021,(this.$dirt-(part*from)));
 }
-shine_J(now){const T893=this;
+shine_J(now){const T894=this;
 this.$dirt=Math.max(this.$dirt,0.021);
 this.wipe_FJ(1,now);
 }
-change_J(now){const T893=this;
+change_J(now){const T894=this;
 this.$fresh=1;
 this.$waterAt=J_World.real_();
 this.$oxy=Math.min(1,(this.$oxy+0.15));
 this.note_JString(now,"Świeża woda w akwarium. Rybki od razu żwawsze.");
 this.quest_IIJ(3,1,now);
 }
-start_J(now){const T893=this;
+start_J(now){const T894=this;
 this.$pumpTo=(now+J_World.run_());
 this.note_JString(now,"Pompka włączona. Za kilka godzin sama się wyłączy.");
 this.quest_IIJ(2,1,now);
 }
-r_(){const T893=this;
+r_(){const T894=this;
 let z=((this.$rng|0)+1831565813|0);
 this.$rng=z;
 let q=Math.imul(((z^(z>>>15|0))),((1|z)));
 q=((q+Math.imul(((q^(q>>>7|0))),((61|q)))|0)^q);
 return (((((q^(q>>>14|0)))>>>8|0))/16777216);
 }
-ri_I(n){const T893=this;
+ri_I(n){const T894=this;
 return $i(((this.r_()*n)));
 }
-g_(){const T893=this;
+g_(){const T894=this;
 return (((((this.r_()+this.r_())+this.r_())-1.5))*1.2);
 }
 static create_JJ(now,seed){let w=new J_World().c_();
@@ -29480,7 +29501,7 @@ f.$name=w.name_Z(f.$male);
 f.$fo=true;
 }
 let p=[[0,(-2.3),(-3.4)],[0,2.5,(-4.3)],[1,1.55,(-1.5)],[3,(-0.1),(-0.35)],[3,(-1.75),1.05],[2,(-1.5),(-1.7)],[4,(-1.15),0.15]];
-for(let i909=0,a909=p;i909<a909.length;i909++){let q=a909[i909];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
+for(let i910=0,a910=p;i910<a910.length;i910++){let q=a910[i910];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
 }
 w.more_J(now);
 w.note_JString(now,"Akwarium ożyło! Pierwszych 7 młodych rybek poznaje nowy dom.");
@@ -29505,13 +29526,13 @@ for(let s=0;(s<J_World.$SP.length);s++)for(let i=0;((i<n[s])&&(c<48));i++){w.add
 c++;
 }
 let p=[[0,(-2.3),(-3.4)],[0,2.5,(-4.3)],[1,1.55,(-1.5)],[3,(-0.1),(-0.35)],[3,(-1.75),1.05],[2,(-1.5),(-1.7)],[4,(-1.15),0.15]];
-for(let i910=0,a910=p;i910<a910.length;i910++){let q=a910[i910];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
+for(let i911=0,a911=p;i911<a911.length;i911++){let q=a911[i911];w.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
 }
 w.more_J(now);
 w.note_JString(now,(("Twoje akwarium ożyło! Mieszka w nim "+c)+(((c===1)?" rybka.":(((((c%10)>=2)&&((c%10)<=4))&&(((c<12)||(c>14))))?" rybki.":" rybek.")))));
 return w;
 }
-add_IIJI(s,age,now,i){const T893=this;
+add_IIJI(s,age,now,i){const T894=this;
 let f=this.wild_IJF(s,now,(J_World.$AGE[age]+(this.r_()*0.6)));
 f.$male=((i%2)===0);
 f.$name=this.name_Z(f.$male);
@@ -29519,17 +29540,17 @@ f.$fo=true;
 f.$meal=(now+172800000);
 return f;
 }
-drop_Fish(f){const T893=this;
+drop_Fish(f){const T894=this;
 this.$fish.removeO(f);
 }
-hunt_J(now){const T893=this;
+hunt_J(now){const T894=this;
 for(let i=0;(i<this.$fish.size());i++){let f=this.$fish.get(i);
 if(((((J_World.$BASE[f.$sp]!==7)||(now<f.$meal))||((f.days_J(now)*f.$k)<3))))continue;
 let v=null;
-for(let i911=0,a911=$it(this.$fish);i911<a911.length;i911++){let o=a911[i911];if((((((J_World.$BASE[o.$sp]!==7)&&(o.$sp!==8))&&(o.scale_J(now)<(f.scale_J(now)*0.8)))&&(((v===null)||(o.scale_J(now)<v.scale_J(now)))))))v=o;
+for(let i912=0,a912=$it(this.$fish);i912<a912.length;i912++){let o=a912[i912];if((((((J_World.$BASE[o.$sp]!==7)&&(o.$sp!==8))&&(o.scale_J(now)<(f.scale_J(now)*0.8)))&&(((v===null)||(o.scale_J(now)<v.scale_J(now)))))))v=o;
 }
 let left=0;
-for(let i912=0,a912=$it(this.$fish);i912<a912.length;i912++){let o=a912[i912];if(((J_World.$BASE[o.$sp]!==7)))left++;
+for(let i913=0,a913=$it(this.$fish);i913<a913.length;i913++){let o=a913[i913];if(((J_World.$BASE[o.$sp]!==7)))left++;
 }
 if((((v===null)||(left<=4)))){f.$meal=(now+86400000);
 continue;
@@ -29541,15 +29562,15 @@ this.note_JString(now,(((((((f.$name+" (drapieżnik) ")+((f.$male?"upolował":"u
 return;
 }
 }
-more_J(now){const T893=this;
+more_J(now){const T894=this;
 let p=[[0,(-3.1),(-5)],[0,1.3,(-5.8)],[4,0.5,(-1.2)],[4,(-2.05),(-0.45)],[3,1.75,(-0.35)],[3,(-0.75),1.75],[1,(-2.75),(-3)],[2,2.8,(-3.5)],[7,(-0.7),(-3.3)],[3,1.7,1.35]];
-for(let i913=0,a913=p;i913<a913.length;i913++){let q=a913[i913];this.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
+for(let i914=0,a914=p;i914<a914.length;i914++){let q=a914[i914];this.plant_IFFJ($i(q[0]),q[1],q[2],(now-129600000));
 }
 }
-vis_I(v){const T893=this;
+vis_I(v){const T894=this;
 return ((this.here_I(v))&&((((this.$gOff>>(v-1|0))&1))===0));
 }
-here_I(v){const T893=this;
+here_I(v){const T894=this;
 return (((this.$visitor===v)||(this.$visitor2===v))||((((this.$gOn>>(v-1|0))&1))===1));
 }
 static midnight_J(t){let c=A_Calendar.getInstance();
@@ -29560,38 +29581,38 @@ c.set(13,0);
 c.set(14,0);
 return c.getTimeInMillis();
 }
-day_J(now){const T893=this;
+day_J(now){const T894=this;
 return ((Math.round((((J_World.midnight_J(now)-this.$start))/86400000))|0)+1|0);
 }
-note_JString(t,s){const T893=this;
+note_JString(t,s){const T894=this;
 if((!this.$demo))J_Game.see_String(s);
 this.$notes.add(new J_World_Note().c_JString(t,s));
 while(((this.$notes.size()>160)))this.$notes.remove(0);
 }
-name_Z(m){const T893=this;
+name_Z(m){const T894=this;
 let a=(m?J_World.$M:J_World.$F);
 for(let k=0;(k<14);k++){let n=a[this.ri_I(a.length)];
 if(((this.find_String(n)===null)))return n;
 }
 return ((a[this.ri_I(a.length)]+" ")+((2+this.ri_I(8)|0)));
 }
-find_String(n){const T893=this;
-for(let i914=0,a914=$it(this.$fish);i914<a914.length;i914++){let f=a914[i914];if(($eq(f.$name,n)))return f;
+find_String(n){const T894=this;
+for(let i915=0,a915=$it(this.$fish);i915<a915.length;i915++){let f=a915[i915];if(($eq(f.$name,n)))return f;
 }
 return null;
 }
-byId_I(id){const T893=this;
-for(let i915=0,a915=$it(this.$fish);i915<a915.length;i915++){let f=a915[i915];if(((f.$id===id)))return f;
+byId_I(id){const T894=this;
+for(let i916=0,a916=$it(this.$fish);i916<a916.length;i916++){let f=a916[i916];if(((f.$id===id)))return f;
 }
 return null;
 }
-count_I(sp){const T893=this;
+count_I(sp){const T894=this;
 let n=0;
-for(let i916=0,a916=$it(this.$fish);i916<a916.length;i916++){let f=a916[i916];if(((f.$sp===sp)))n++;
+for(let i917=0,a917=$it(this.$fish);i917<a917.length;i917++){let f=a917[i917];if(((f.$sp===sp)))n++;
 }
 return n;
 }
-plant_IFFJ(type,x,z,at){const T893=this;
+plant_IFFJ(type,x,z,at){const T894=this;
 let p=new J_World_Plant().c_();
 p.$type=type;
 p.$x=x;
@@ -29611,11 +29632,11 @@ o[i]=(l-(a*Math.max((-1),Math.min(Math.min((k-3),(9-k)),1))));
 }
 return o;
 }
-col_FishIFFF(f,i,h,s,l){const T893=this;
+col_FishIFFF(f,i,h,s,l){const T894=this;
 let c=J_World.hsl_FFF(h,s,l);
 A_System.arraycopy(c,0,f.$c,Math.imul(i,3),3);
 }
-wild_IJF(sp,now,ageDays){const T893=this;
+wild_IJF(sp,now,ageDays){const T894=this;
 let f=new J_World_Fish().c_();
 f.$id=this.$nextId++;
 f.$sp=sp;
@@ -29901,7 +29922,7 @@ f.$pat=5;
 this.$fish.add(f);
 return f;
 }
-child_EggsJ(e,now){const T893=this;
+child_EggsJ(e,now){const T894=this;
 let a=this.byId_I(e.$ma);
 let b=this.byId_I(e.$pa);
 let f=this.wild_IJF(e.$sp,now,0);
@@ -29921,7 +29942,7 @@ f.$glow=(((a.$glow&&b.$glow)||(((a.$glow||b.$glow))&&(this.r_()<0.5)))||(this.r_
 }
 return f;
 }
-advance_J(now){const T893=this;
+advance_J(now){const T894=this;
 if(((now<this.$last))){this.$last=now;
 return;
 }
@@ -29931,7 +29952,7 @@ this.$last=nx;
 this.step_JF(nx,dt);
 }
 }
-step_JF(now,dt){const T893=this;
+step_JF(now,dt){const T894=this;
 this.tank_JF(now,dt);
 let d=this.day_J(now);
 while(((this.$dayDone<d))){this.$dayDone++;
@@ -29965,7 +29986,7 @@ if(((sp!==null)))this.note_JString(now,((("Rzadkość! "+sp.$name)+((sp.$male?" 
 }
 this.hunt_J(now);
 let pv=(now-$tl(((dt*86400000))));
-for(let i917=0,a917=$it(this.$fish);i917<a917.length;i917++){let f=a917[i917];{if((!f.founder_()))continue;
+for(let i918=0,a918=$it(this.$fish);i918<a918.length;i918++){let f=a918[i918];{if((!f.founder_()))continue;
 let c0=f.cm_J(pv);
 let c1=f.cm_J(now);
 for(let k=5;(k<=60);k=((k+5|0)|0))if((((c0<k)&&(c1>=k))))this.note_JString(now,(((f.$name+" ma już ")+k)+" cm!"));
@@ -29989,10 +30010,10 @@ if(((this.$cool[s]===0)))this.$cool[s]=(now+$tl(((ev2*((0.25+(0.2*this.r_())))))
 if(((now>=this.$cool[s])))this.lay_IJZ(s,now,false);
 }
 }
-turn_IJ(s,now){const T893=this;
+turn_IJ(s,now){const T894=this;
 let b=null;
 let n=0;
-for(let i918=0,a918=$it(this.$fish);i918<a918.length;i918++){let f=a918[i918];if(((f.$sp===s))){if((!f.$male))return;
+for(let i919=0,a919=$it(this.$fish);i919<a919.length;i919++){let f=a919[i919];if(((f.$sp===s))){if((!f.$male))return;
 if((f.adult_J(now))){n++;
 if((((b===null)||(f.scale_J(now)>b.scale_J(now)))))b=f;
 }
@@ -30002,10 +30023,10 @@ if(((n<2)))return;
 b.$male=false;
 this.note_JString(now,(((b.$name+" (")+J_World.$SP[s])+") zostaje samicą. U błazenków to normalne: samicą jest największa rybka z grupy."));
 }
-lay_IJZ(s,now,gold){const T893=this;
+lay_IJZ(s,now,gold){const T894=this;
 let a=new A_ArrayList();
 let b=new A_ArrayList();
-for(let i919=0,a919=$it(this.$fish);i919<a919.length;i919++){let f=a919[i919];if((((f.$sp===s)&&f.adult_J(now))))((f.$male?b:a)).add(f);
+for(let i920=0,a920=$it(this.$fish);i920<a920.length;i920++){let f=a920[i920];if((((f.$sp===s)&&f.adult_J(now))))((f.$male?b:a)).add(f);
 }
 if(((a.isEmpty()||b.isEmpty())))return false;
 let m=null;
@@ -30033,10 +30054,10 @@ let bt=J_Breed.type_I(s);
 this.note_JString(now,((bt===0)?(((m.$name+" (")+J_World.$SP[s])+") spodziewa się młodych. Urodzi żywe, pływające rybki."):((bt===4)?(((m.$name+" (")+J_World.$SP[s])+") nosi ikrę w pysku."):(((((m.$name+" i ")+t.$name)+" mają ikrę (")+J_World.$SP[s])+")."))));
 return true;
 }
-sick_(){const T893=this;
+sick_(){const T894=this;
 return (this.$vet.on_()?this.byId_I((this.$vet.$who|0)):null);
 }
-clinic_J(now){const T893=this;
+clinic_J(now){const T894=this;
 if((((this.$demo||J_Story.held_I(0))||this.$fish.isEmpty())))return;
 let q=new A_Random(now);
 if((this.$vet.late_())){this.$vet.end_();
@@ -30044,7 +30065,7 @@ this.note_JString(now,"Rybka wyzdrowiała sama, ale trwało to długo.");
 }
 if((((this.$vet.on_()&&(this.sick_()===null))||this.$vet.due_RandomI(q,this.day_J(now))))){let k=(this.$vet.on_()?this.$vet.$kind:this.$vet.pick_RandomI(q,((this.want_I(3)<0.2)?1:((this.want_I(2)<0.3)?2:(-1)))));
 let l=new A_ArrayList();
-for(let i920=0,a920=$it(this.$fish);i920<a920.length;i920++){let f=a920[i920];if((((f.$sp!==8)&&!(((k===1)&&((((J_World.$BASE[f.$sp]===3)||(J_World.$BASE[f.$sp]===12))||(J_World.$BASE[f.$sp]===5))))))))l.add(f);
+for(let i921=0,a921=$it(this.$fish);i921<a921.length;i921++){let f=a921[i921];if((((f.$sp!==8)&&!(((k===1)&&((((J_World.$BASE[f.$sp]===3)||(J_World.$BASE[f.$sp]===12))||(J_World.$BASE[f.$sp]===5))))))))l.add(f);
 }
 if((l.isEmpty()))return;
 let b=l.get(q.nextInt(l.size()));
@@ -30057,7 +30078,7 @@ static cap_(){return (((J_World.capAt_I(J_Game.$level[0])+((J_Game.crown_I(0)?8:
 }
 static capAt_I(l){return Math.min(48,((l<=12)?(8+Math.imul(2,l)|0):((l<=26)?(32+Math.round((((l-12|0))*0.58))|0):(40+(((l-26|0))/4|0)|0))));
 }
-come_IIJString(sp,n,now,txt){const T893=this;
+come_IIJString(sp,n,now,txt){const T894=this;
 if((((J_Game.lev_I(0)<J_Game.$FISH[sp])||((this.$fish.size()+n|0)>(J_World.cap_()+1|0))))){this.note_JString(now,"Pod szybą krąży nowy gatunek, ale jeszcze nie zamieszka. Zdobywaj poziomy akwarysty.");
 return;
 }
@@ -30070,7 +30091,7 @@ f.$name=this.name_Z(f.$male);
 }
 if(((n>0)))this.note_JString(now,txt);
 }
-surprise_IJ(d,now){const T893=this;
+surprise_IJ(d,now){const T894=this;
 let c0=A_Calendar.getInstance();
 c0.setTimeInMillis(now);
 if((((c0.get(2)===11)&&(c0.get(5)===31))))this.note_JString(now,"Sylwester! Od 20:00 pod wodą strzelają fajerwerki.");
@@ -30083,7 +30104,7 @@ return;
 case 3: this.$decor=((this.$decor|1)|0);
 this.note_JString(now,"Prąd odsłonił w piasku skrzynię ze skarbem. Czasem się otwiera.");
 return;
-case 4: for(let i921=0,a921=$it(this.$fish);i921<a921.length;i921++){let f=a921[i921];if(((f.$sp===0)))f.$born=Math.min(f.$born,(now-397439999));
+case 4: for(let i922=0,a922=$it(this.$fish);i922<a922.length;i922++){let f=a922[i922];if(((f.$sp===0)))f.$born=Math.min(f.$born,(now-397439999));
 }
 if((((!this.$demo&&(J_Breed.missing_WorldIJ(this,0,now)!==null))||!this.lay_IJZ(0,now,false))))this.surprise_IJ(99,now);
 else {let e=this.$eggs.get((this.$eggs.size()-1|0));
@@ -30212,45 +30233,45 @@ return;
 this.$visitor=1;
 this.note_JString(now,"Tylko dziś: odwiedziła nas świecąca meduza.");
 }
-save_(){const T893=this;
+save_(){const T894=this;
 let b=new A_StringBuilder(((((((((((((((((((((("v1|"+this.$start)+"|")+this.$last)+"|")+this.$rng)+"|")+this.$fed)+"|")+this.$nextId)+"|")+this.$decor)+"|")+this.$snails)+"|")+this.$shrimps)+"|")+this.$visitor)+"|")+this.$dayDone)+"|")+this.$births));
 for(let i=0;(i<6);i++)b.append("|").append(this.$cool[i]);
 b.append("|").append(this.$visitor2).append("|").append(this.$cycle).append("|").append(this.$flags).append("|").append(this.$theme);
 b.append(((((((((((((((((((("\nQ|"+$fs(this.$dirt))+"|")+$fs(this.$fresh))+"|")+$fs(this.$oxy))+"|")+$fs(this.$fill))+"|")+$fs(this.$care))+"|")+this.$pumpTo)+"|")+this.$qDay)+"|")+this.$paid)+"|")+this.$streak)+"|")+this.$met));
-for(let i922=0,a922=this.$todo;i922<a922.length;i922++){let i=a922[i922];b.append("|").append(i);
+for(let i923=0,a923=this.$todo;i923<a923.length;i923++){let i=a923[i923];b.append("|").append(i);
 }
-for(let i923=0,a923=this.$prog;i923<a923.length;i923++){let i=a923[i923];b.append("|").append(i);
+for(let i924=0,a924=this.$prog;i924<a924.length;i924++){let i=a924[i924];b.append("|").append(i);
 }
 b.append(this.$vet.save_());
 b.append("\n").append(this.$bon.save_()).append(((((((("\nC|"+this.$feedAt)+"|")+this.$cleanAt)+"|")+this.$waterAt)+"|")+this.$miniAt));
 b.append(("\nZ|"+this.$wide));
-for(let i924=0,a924=$it(this.$props);i924<a924.length;i924++){let p=a924[i924];b.append(((((((((("\nY|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$sink)));
+for(let i925=0,a925=$it(this.$props);i925<a925.length;i925++){let p=a925[i925];b.append(((((((((("\nY|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$sink)));
 }
-for(let i925=0,a925=$it(this.$boxP);i925<a925.length;i925++){let p=a925[i925];b.append(((("\ny|"+p.$type)+"|")+$fs(p.$rot)));
+for(let i926=0,a926=$it(this.$boxP);i926<a926.length;i926++){let p=a926[i926];b.append(((("\ny|"+p.$type)+"|")+$fs(p.$rot)));
 }
 b.append(((("\nG|"+this.$gOn)+"|")+this.$gOff));
 b.append((((((((("\nS|"+this.$sand)+"|")+this.$lift)+"|")+this.$sands)+"|")+this.$lifts)+"|2"));
-for(let i926=0,a926=$it(this.$moved.entrySet());i926<a926.length;i926++){let m=a926[i926];b.append(((((((((("\nM|"+m.getKey())+"|")+$fs(m.getValue()[0]))+"|")+$fs(m.getValue()[1]))+"|")+$fs(m.getValue()[2]))+"|")+$fs(m.getValue()[3])));
+for(let i927=0,a927=$it(this.$moved.entrySet());i927<a927.length;i927++){let m=a927[i927];b.append(((((((((("\nM|"+m.getKey())+"|")+$fs(m.getValue()[0]))+"|")+$fs(m.getValue()[1]))+"|")+$fs(m.getValue()[2]))+"|")+$fs(m.getValue()[3])));
 }
-for(let i927=0,a927=$it(this.$boxG);i927<a927.length;i927++){let p=a927[i927];b.append(((((((((((("\np|"+p.$type)+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed));
+for(let i928=0,a928=$it(this.$boxG);i928<a928.length;i928++){let p=a928[i928];b.append(((((((((((("\np|"+p.$type)+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed));
 }
-for(let i928=0,a928=$it(this.$junk);i928<a928.length;i928++){let j=a928[i928];if(((j[5]===0)))b.append(((((((("\nJ|"+$fs(j[0]))+"|")+$fs(j[1]))+"|")+$fs(j[2]))+"|")+$fs(j[3])));
+for(let i929=0,a929=$it(this.$junk);i929<a929.length;i929++){let j=a929[i929];if(((j[5]===0)))b.append(((((((("\nJ|"+$fs(j[0]))+"|")+$fs(j[1]))+"|")+$fs(j[2]))+"|")+$fs(j[3])));
 }
-for(let i929=0,a929=$it(this.$fish);i929<a929.length;i929++){let f=a929[i929];{b.append(((((((((((((((((((((((((("\nF|"+f.$id)+"|")+f.$sp)+"|")+f.$pat)+"|")+f.$gen)+"|")+f.$name)+"|")+f.$pa)+"|")+f.$ma)+"|")+((f.$male?1:0)))+"|")+((f.$glow?1:0)))+"|")+f.$born)+"|")+$fs(f.$life))+"|")+$fs(f.$fin))+"|")+$fs(f.$size)));
-for(let i930=0,a930=f.$c;i930<a930.length;i930++){let c=a930[i930];b.append("|").append($fs(c));
+for(let i930=0,a930=$it(this.$fish);i930<a930.length;i930++){let f=a930[i930];{b.append(((((((((((((((((((((((((("\nF|"+f.$id)+"|")+f.$sp)+"|")+f.$pat)+"|")+f.$gen)+"|")+f.$name)+"|")+f.$pa)+"|")+f.$ma)+"|")+((f.$male?1:0)))+"|")+((f.$glow?1:0)))+"|")+f.$born)+"|")+$fs(f.$life))+"|")+$fs(f.$fin))+"|")+$fs(f.$size)));
+for(let i931=0,a931=f.$c;i931<a931.length;i931++){let c=a931[i931];b.append("|").append($fs(c));
 }
 b.append(((((("|"+$fs(f.$boost))+"|")+((f.$fo?1:0)))+"|")+f.$meal));
 }
 }
 b.append(((((("\nL|"+this.$lamp)+"|")+((this.$dark?1:0)))+"|")+this.$lampAt));
 b.append("\nB");
-for(let i931=0,a931=this.$cool;i931<a931.length;i931++){let k=a931[i931];b.append("|").append(k);
+for(let i932=0,a932=this.$cool;i932<a932.length;i932++){let k=a932[i932];b.append("|").append(k);
 }
-for(let i932=0,a932=$it(this.$eggs);i932<a932.length;i932++){let e=a932[i932];b.append(((((((((((((((((("\nE|"+e.$sp)+"|")+e.$ma)+"|")+e.$pa)+"|")+e.$n)+"|")+e.$at)+"|")+$fs(e.$x))+"|")+$fs(e.$y))+"|")+$fs(e.$z))+"|")+((e.$gold?1:0))));
+for(let i933=0,a933=$it(this.$eggs);i933<a933.length;i933++){let e=a933[i933];b.append(((((((((((((((((("\nE|"+e.$sp)+"|")+e.$ma)+"|")+e.$pa)+"|")+e.$n)+"|")+e.$at)+"|")+$fs(e.$x))+"|")+$fs(e.$y))+"|")+$fs(e.$z))+"|")+((e.$gold?1:0))));
 }
-for(let i933=0,a933=$it(this.$plants);i933<a933.length;i933++){let p=a933[i933];b.append(((((((((((((((((("\nP|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed)+"|")+((p.$own?1:0))));
+for(let i934=0,a934=$it(this.$plants);i934<a934.length;i934++){let p=a934[i934];b.append(((((((((((((((((("\nP|"+p.$type)+"|")+$fs(p.$x))+"|")+$fs(p.$z))+"|")+$fs(p.$rot))+"|")+$fs(p.$max))+"|")+$fs(p.$days))+"|")+p.$at)+"|")+p.$seed)+"|")+((p.$own?1:0))));
 }
-for(let i934=0,a934=$it(this.$notes);i934<a934.length;i934++){let n=a934[i934];b.append(((("\nN|"+n.$t)+"|")+n.$s));
+for(let i935=0,a935=$it(this.$notes);i935<a935.length;i935++){let n=a935[i935];b.append(((("\nN|"+n.$t)+"|")+n.$s));
 }
 return $str(b.append("\nEND"));
 }
@@ -30258,7 +30279,7 @@ static load_String(s){if(((((s===null)||!$S.startsWith(s,"v1|"))||!$S.endsWith(s
 try{let w=new J_World().c_();
 let old=false;
 let parts=false;
-for(let i935=0,a935=$S.split(s,"\n");i935<a935.length;i935++){let ln=a935[i935];{let a=$S.split(ln,"\\|",(-1));
+for(let i936=0,a936=$S.split(s,"\n");i936<a936.length;i936++){let ln=a936[i936];{let a=$S.split(ln,"\\|",(-1));
 if(($eq(a[0],"v1"))){w.$start=A_Long.parseLong(a[1]);
 w.$last=A_Long.parseLong(a[2]);
 w.$rng=A_Long.parseLong(a[3]);
@@ -30343,8 +30364,8 @@ w.$streak=A_Integer.parseInt(a[9]);
 w.$met=A_Integer.parseInt(a[10]);
 for(let i=0;(i<5);i++)w.$todo[i]=A_Integer.parseInt(a[(11+i|0)]);
 for(let i=0;(i<8);i++)w.$prog[i]=A_Integer.parseInt(a[(16+i|0)]);
-for(let i=0;(i<5);i++)if((((w.$todo[i]===6)&&((((w.$paid>>i)&1))===0))))for(let i936=0,a936=[5,4,7];i936<a936.length;i936++){let z=a936[i936];{let in$=false;
-for(let i937=0,a937=w.$todo;i937<a937.length;i937++){let y=a937[i937];in$=!!(in$|(y===z));
+for(let i=0;(i<5);i++)if((((w.$todo[i]===6)&&((((w.$paid>>i)&1))===0))))for(let i937=0,a937=[5,4,7];i937<a937.length;i937++){let z=a937[i937];{let in$=false;
+for(let i938=0,a938=w.$todo;i938<a938.length;i938++){let y=a938[i938];in$=!!(in$|(y===z));
 }
 if((!in$)){w.$todo[i]=z;
 break;
@@ -30413,7 +30434,7 @@ w.note_JString(w.$last,(("Wprowadził się glonojad "+g.$name)+". Szukaj go przy
 }
 if((((w.$cycle!==30)&&(w.$start!==0)))){let k=(30/w.$cycle);
 w.$start=J_World.midnight_J((w.$last-$tl(((((w.$last-w.$start))*k)))));
-for(let i938=0,a938=$it(w.$fish);i938<a938.length;i938++){let f=a938[i938];{f.$born=(w.$last-$tl(((((w.$last-f.$born))*k))));
+for(let i939=0,a939=$it(w.$fish);i939<a939.length;i939++){let f=a939[i939];{f.$born=(w.$last-$tl(((((w.$last-f.$born))*k))));
 f.$k=1;
 }
 }
@@ -30423,9 +30444,9 @@ w.$dayDone=w.day_J(w.$last);
 J_World.$more=w.$wide;
 return ((w.$start===0)?null:w);
 }
-catch(x939){x939=$ex(x939);if(x939 instanceof A_RuntimeException){let e=x939;{return null;
+catch(x940){x940=$ex(x940);if(x940 instanceof A_RuntimeException){let e=x940;{return null;
 }
-}else throw x939;}
+}else throw x940;}
 }
 }
 class J_World_Fish extends A_Object{
@@ -30447,37 +30468,37 @@ $life=0;
 $fin=0;
 $size=0;
 $c=null;
-$i940(){const T940=this;
+$i941(){const T941=this;
 this.$pa="";
 this.$ma="";
 this.$k=1;
 this.$c=new Float32Array(9);
 }
-c_(){const T940=this;
+c_(){const T941=this;
 0;
-this.$i940();
+this.$i941();
 return this;}
-days_J(now){const T940=this;
+days_J(now){const T941=this;
 return (((now-this.$born))/86400000);
 }
-grow_J(now){const T940=this;
+grow_J(now){const T941=this;
 let a=Math.max(0,Math.min(1,((this.days_J(now)*this.$k)/6.5)));
 return (0.34+(0.66*(((((a*a)*((3-(2*a))))*0.5)+(a*0.5)))));
 }
-founder_(){const T940=this;
+founder_(){const T941=this;
 return this.$fo;
 }
-giant_J(now){const T940=this;
+giant_J(now){const T941=this;
 let a=Math.max(0,Math.min(1,((((this.days_J(now)*this.$k)-4))/27)));
 return ((1+((((this.founder_()?((this.$sp===5)?1.7:2):((this.$sp===1)?0.15:0.55))))*a))+this.$boost);
 }
-scale_J(now){const T940=this;
+scale_J(now){const T941=this;
 return (((J_World.$SIZE[this.$sp]*this.$size)*this.grow_J(now))*this.giant_J(now));
 }
-cm_J(now){const T940=this;
+cm_J(now){const T941=this;
 return (this.scale_J(now)*12);
 }
-adult_J(now){const T940=this;
+adult_J(now){const T941=this;
 return ((this.days_J(now)*this.$k)>=4.5);
 }
 }
@@ -30491,7 +30512,7 @@ $x=0;
 $y=0;
 $z=0;
 $gold=false;
-c_(){const T941=this;
+c_(){const T942=this;
 0;
 return this;}
 }
@@ -30505,10 +30526,10 @@ $max=0;
 $days=0;
 $at=0;
 $seed=0;
-c_(){const T942=this;
+c_(){const T943=this;
 0;
 return this;}
-g_J(now){const T942=this;
+g_J(now){const T943=this;
 let a=Math.max(0,(((now-this.$at))/86400000));
 return (0.22+(0.78*((1-Math.exp(((-a)/this.$days))))));
 }
@@ -30516,7 +30537,7 @@ return (0.22+(0.78*((1-Math.exp(((-a)/this.$days))))));
 class J_World_Note extends A_Object{
 $t=0;
 $s=null;
-c_JString(t,s){const T943=this;
+c_JString(t,s){const T944=this;
 0;
 this.$t=t;
 this.$s=s;
@@ -30790,10 +30811,10 @@ J_Props.$WN=["Zwykłe akwarium","Szerokie akwarium","Ogromne akwarium","Podwodna
 J_Props.$FIX=[[[(-2.35),(-2.2),1.1]],[[(-2.5),(-2.2),0.8],[1.7,(-2.6),0.8]],[[(-1.2),(-2.8),1.3],[1.1,(-2.8),0.4],[2.5,(-2.6),0.4],[3.9,(-3.7),0.4]],[[(-2.7),(-2.2),1.1],[2.3,(-2.7),1],[0.2,(-4.6),1.1],[0.05,(-1.5),0.9]],[[(-1.6),(-2.9),0.9],[0,(-3),0.9],[1.5,(-3.1),0.9]]];
 });
 $lazy(J_Rank,{$NIC:null,$on:false,$base:null,$asked:false,$since:0,$sent:0,$at:0,$busy:false},function(){J_Rank.$NIC=new (class  extends A_Object{
-c_(){const T944=this;
+c_(){const T945=this;
 0;
 return this;}
-done_IString(k,s){const T944=this;
+done_IString(k,s){const T945=this;
 }
 })().c_();
 J_Rank.$base="";
