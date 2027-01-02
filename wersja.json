@@ -1,10 +1,10 @@
 {
- "kod": 40,
- "wersja": "25.4",
- "pl": "Naprawione aktualizowanie na telefonach Xiaomi, Redmi i POCO.",
- "en": "Updating fixed on Xiaomi, Redmi and POCO phones.",
- "sha256": "fd8fe2cdb9f62adae059949ed8bcc2d1a2b63d0ea12f962c0f354fbcce97d61f",
- "bajty": 23695410,
+ "kod": 41,
+ "wersja": "25.5",
+ "pl": "Dwa razy więcej monet na godzinę. Po godzinie przerwy raport, co się działo. Nowe mrówki rodzą się już po około dobie. Mrówki są mniejsze i mieszczą się w tunelach, a graty leżą na całej górze. Czytelniejszy nastrój na głównym ekranie.",
+ "en": "Twice as many coins per hour. A report after a break of an hour or more. New ants now arrive in about a day. Ants are smaller and fit the tunnels, and junk is spread over the whole surface. A clearer mood panel on the main screen.",
+ "sha256": "bb7cdb7ff485393aad49bea5441cbda6b18e4b97690b949ec23b5b9ec8037514",
+ "bajty": 23699506,
  "minSdk": 24,
- "plik": "https://github.com/gusman111-lang/antaqua/raw/e5166dfbacabb8a30042a65eab1625ce8286f568/Antaqua.apk"
+ "plik": "https://github.com/gusman111-lang/antaqua/raw/1a96e2bb42068267b3d9466c6a9d3108ec78efd8/Antaqua.apk"
 }
